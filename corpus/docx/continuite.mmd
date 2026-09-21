@@ -1,0 +1,208 @@
+flowchart TB
+
+%% =====================================================
+%% WORKFLOW METIER CENTRAL
+%% =====================================================
+
+A["1. Recensement des services essentiels de la plateforme<br/><small>Capacités qui doivent rester disponibles, pour quels utilisateurs,<br/>dans quel ordre de rétablissement</small>"]
+
+B["2. Expression des exigences de continuité<br/><small>Durée d'interruption admissible, perte de données admissible<br/>et niveau de service dégradé accepté, fixés par l'institution</small>"]
+
+C["3. Cartographie des dépendances d'hébergement<br/><small>Sites, socles techniques, dépendances externes<br/>et points uniques de défaillance identifiés</small>"]
+
+D["4. Validation du plan de continuité et de reprise<br/><small>Scénarios couverts, ordre de rétablissement, responsables désignés,<br/>approuvés par l'autorité compétente</small>"]
+
+E["5. Sauvegarde des données, configurations et référentiels<br/><small>Objets métier, preuves, journaux d'audit, habilitations,<br/>référentiels nationaux et paramétrage de la plateforme</small>"]
+
+F["6. Réplication sur un site souverain distinct<br/><small>Copie conservée sur un second site national,<br/>chiffrée, cloisonnée et sous maîtrise de l'institution</small>"]
+
+G["7. Contrôle d'intégrité et de restaurabilité<br/><small>Vérification que la sauvegarde est complète, lisible<br/>et effectivement restaurable, pas seulement écrite</small>"]
+
+H["8. Exercice de reprise planifié<br/><small>Répétition de la bascule et de la restauration<br/>sans attendre le sinistre, avec écarts consignés</small>"]
+
+I["9. Détection d'une indisponibilité ou d'une dégradation<br/><small>Perte d'un service essentiel, perte d'un site,<br/>altération de données ou dégradation durable des performances</small>"]
+
+J["10. Qualification de l'atteinte<br/><small>Périmètre touché, cause présumée, cinétique,<br/>données concernées et missions affectées</small>"]
+
+K{"11. Posture de<br/>continuité retenue ?" }
+
+L["12A. Maintien en service dégradé maîtrisé<br/><small>Les capacités essentielles restent accessibles,<br/>les fonctions secondaires sont suspendues et annoncées</small>"]
+
+M["12B. Bascule sur le site souverain de reprise<br/><small>Reprise du service depuis le second site national,<br/>décidée et tracée par l'autorité compétente</small>"]
+
+N["12C. Suspension maîtrisée du service<br/><small>Arrêt ordonné plutôt que fonctionnement incertain,<br/>avec bascule des unités sur le mode déconnecté</small>"]
+
+O["13. Information des utilisateurs et des autorités<br/><small>Périmètre indisponible, modalités de contournement,<br/>durée attendue et point de situation périodique</small>"]
+
+P["14. Restauration et remise en service par priorité<br/><small>Rétablissement dans l'ordre du plan : mémoire, accès,<br/>puis capacités de mission et fonctions secondaires</small>"]
+
+Q["15. Contrôle d'intégrité et de complétude après reprise<br/><small>Cohérence des objets métier, continuité du journal d'audit,<br/>identification des informations perdues ou à ressaisir</small>"]
+
+R{"16. Reprise conforme<br/>aux exigences ?" }
+
+S["17A. Retour au service nominal prononcé<br/><small>Fin de l'incident de continuité déclarée par l'autorité,<br/>risque résiduel accepté et tracé</small>"]
+
+T["17B. Reprise incomplète<br/><small>Écarts constatés : nouvelle restauration engagée<br/>sur le périmètre non conforme</small>"]
+
+U["18. Consolidation de la preuve de continuité<br/><small>Journal des bascules, durée réelle d'interruption,<br/>pertes constatées et écarts au plan</small>"]
+
+V["19. Retour d'expérience de continuité<br/><small>Causes profondes, points uniques de défaillance révélés,<br/>exigences et plan à faire évoluer</small>"]
+
+W["20. Plateforme disponible et souveraineté démontrée<br/><small>La continuité n'est plus une intention : elle est mesurée,<br/>répétée et prouvée sur des moyens nationaux</small>"]
+
+%% =====================================================
+%% CAPACITES SENTINEL DEFENSE
+%% =====================================================
+
+SA["SENTINEL DEFENSE<br/><b>Inventaire des services essentiels</b><br/><br/>• Capacités souveraines portées par la plateforme<br/>• Utilisateurs et missions dépendants<br/>• Ordre de rétablissement proposé<br/>• Fonctions secondaires identifiables<br/><br/><b>Valeur ajoutée</b><br/>On sait ce qu'il faut rétablir d'abord<br/>avant d'en avoir besoin"]
+
+SB["SENTINEL DEFENSE<br/><b>Cadre d'exigences de continuité</b><br/><br/>• Durée d'interruption admissible par service<br/>• Perte de données admissible<br/>• Niveau de service dégradé accepté<br/>• Valeurs fixées par l'institution, non par l'outil<br/><br/><b>Valeur ajoutée</b><br/>La continuité devient une exigence opposable<br/>au lieu d'une intention générale"]
+
+SC["SENTINEL DEFENSE<br/><b>Cartographie des dépendances et des fragilités</b><br/><br/>• Sites et socles techniques<br/>• Dépendances externes et souveraineté<br/>• Points uniques de défaillance<br/>• Effet d'une perte de site sur chaque capacité<br/><br/><b>Valeur ajoutée</b><br/>Les fragilités sont connues à froid,<br/>pas découvertes pendant la crise"]
+
+SD["SENTINEL DEFENSE<br/><b>Plan de continuité gouverné</b><br/><br/>• Scénarios couverts et scénarios exclus<br/>• Ordre de rétablissement validé<br/>• Responsables et suppléants désignés<br/>• Approbation et date de révision<br/><br/><b>Valeur ajoutée</b><br/>La reprise suit un plan approuvé<br/>et non l'initiative du moment"]
+
+SE["SENTINEL DEFENSE<br/><b>Sauvegarde complète du patrimoine</b><br/><br/>• Objets métier et preuves<br/>• Journaux d'audit et versions<br/>• Habilitations et référentiels nationaux<br/>• Paramétrage et règles de la plateforme<br/><br/><b>Valeur ajoutée</b><br/>La mémoire nationale survit à la perte<br/>du système qui la porte"]
+
+SF["SENTINEL DEFENSE<br/><b>Réplication souveraine cloisonnée</b><br/><br/>• Second site national<br/>• Chiffrement et cloisonnement des copies<br/>• Habilitations conservées avec les données<br/>• Aucune dépendance extérieure à l'institution<br/><br/><b>Valeur ajoutée</b><br/>La copie de secours reste sous la même<br/>souveraineté que l'original"]
+
+SG["SENTINEL DEFENSE<br/><b>Contrôle de restaurabilité</b><br/><br/>• Vérification d'intégrité des sauvegardes<br/>• Restauration d'épreuve sur environnement isolé<br/>• Détection des sauvegardes illisibles<br/>• Alerte en cas d'échec du contrôle<br/><br/><b>Valeur ajoutée</b><br/>Une sauvegarde non restaurable est détectée<br/>avant le sinistre, pas pendant"]
+
+SH["SENTINEL DEFENSE<br/><b>Exercice de reprise et mesure des écarts</b><br/><br/>• Bascule répétée en conditions planifiées<br/>• Durée réelle de rétablissement mesurée<br/>• Écarts aux exigences consignés<br/>• Enseignements versés au plan<br/><br/><b>Valeur ajoutée</b><br/>La capacité de reprise est prouvée<br/>périodiquement, pas supposée"]
+
+SI["SENTINEL DEFENSE<br/><b>Surveillance de disponibilité</b><br/><br/>• Indisponibilité d'un service essentiel<br/>• Perte de site ou de lien<br/>• Altération détectée sur les données<br/>• Dégradation durable des temps de réponse<br/><br/><b>Valeur ajoutée</b><br/>La dégradation est vue par la plateforme<br/>avant d'être signalée par les unités"]
+
+SJ["SENTINEL DEFENSE<br/><b>Qualification de l'atteinte de disponibilité</b><br/><br/>• Périmètre des capacités touchées<br/>• Cause présumée et cinétique<br/>• Données concernées et fraîcheur perdue<br/>• Missions affectées et urgence opérationnelle<br/><br/><b>Valeur ajoutée</b><br/>La réaction est proportionnée à l'atteinte<br/>et non au bruit ressenti"]
+
+SK["SENTINEL DEFENSE<br/><b>Règles de posture de continuité</b><br/><br/>• Critères de maintien en service dégradé<br/>• Seuils déclenchant la bascule<br/>• Motifs de suspension maîtrisée<br/>• Autorité compétente pour chaque posture<br/><br/><b>Valeur ajoutée</b><br/>La décision de basculer est encadrée<br/>au lieu d'être improvisée sous pression"]
+
+SL["SENTINEL DEFENSE<br/><b>Service dégradé annoncé</b><br/><br/>• Capacités essentielles maintenues<br/>• Fonctions secondaires suspendues<br/>• Restrictions visibles par l'utilisateur<br/>• Journalisation du fonctionnement dégradé<br/><br/><b>Valeur ajoutée</b><br/>L'utilisateur sait ce qui fonctionne<br/>et ce sur quoi il ne peut pas compter"]
+
+SM["SENTINEL DEFENSE<br/><b>Bascule tracée sur le site de reprise</b><br/><br/>• Décision et autorité enregistrées<br/>• Bascule des accès et des habilitations<br/>• Continuité du journal d'audit<br/>• Horodatage de début et de fin de bascule<br/><br/><b>Valeur ajoutée</b><br/>La bascule est un acte tracé,<br/>opposable au même titre qu'une décision"]
+
+SN["SENTINEL DEFENSE<br/><b>Suspension maîtrisée et repli</b><br/><br/>• Arrêt ordonné des traitements en cours<br/>• Conservation des travaux non transmis<br/>• Bascule des unités sur le mode déconnecté<br/>• Conditions de reprise annoncées<br/><br/><b>Valeur ajoutée</b><br/>Un arrêt décidé vaut mieux qu'un service<br/>dont on ne sait plus s'il dit vrai"]
+
+SO["SENTINEL DEFENSE<br/><b>Information de continuité</b><br/><br/>• Périmètre indisponible et durée attendue<br/>• Modalités de contournement<br/>• Destinataires selon leur habilitation<br/>• Point de situation périodique<br/><br/><b>Valeur ajoutée</b><br/>Les unités adaptent leur conduite<br/>au lieu de constater le silence"]
+
+SP["SENTINEL DEFENSE<br/><b>Restauration ordonnée par priorité</b><br/><br/>• Mémoire nationale et preuves d'abord<br/>• Contrôle d'accès et habilitations ensuite<br/>• Capacités de mission dans l'ordre du plan<br/>• Fonctions secondaires en dernier<br/><br/><b>Valeur ajoutée</b><br/>Le service revient dans l'ordre utile<br/>à l'opération, pas dans l'ordre technique"]
+
+SQ["SENTINEL DEFENSE<br/><b>Contrôle de cohérence après reprise</b><br/><br/>• Intégrité des objets métier et des versions<br/>• Continuité et complétude du journal d'audit<br/>• Informations perdues ou à ressaisir identifiées<br/>• Écart entre l'état rétabli et l'état attendu<br/><br/><b>Valeur ajoutée</b><br/>On sait exactement ce qui manque<br/>après une reprise, et ce qu'il faut refaire"]
+
+SR["SENTINEL DEFENSE<br/><b>Contrôle de conformité de la reprise</b><br/><br/>• Comparaison aux exigences de continuité<br/>• Durée d'interruption réelle<br/>• Perte de données constatée<br/>• Décision de conformité tracée<br/><br/><b>Valeur ajoutée</b><br/>La reprise est déclarée réussie sur preuve<br/>et non sur impression"]
+
+SS["SENTINEL DEFENSE<br/><b>Retour au service nominal</b><br/><br/>• Fin d'incident de continuité prononcée<br/>• Risque résiduel accepté et tracé<br/>• Retour au site nominal planifié<br/>• Rétablissement des fonctions suspendues<br/><br/><b>Valeur ajoutée</b><br/>La sortie de crise est une décision datée,<br/>pas un glissement progressif"]
+
+ST["SENTINEL DEFENSE<br/><b>Reprise du périmètre non conforme</b><br/><br/>• Écarts listés par service<br/>• Nouvelle restauration ciblée<br/>• Conservation des constats précédents<br/>• Escalade si l'écart persiste<br/><br/><b>Valeur ajoutée</b><br/>Une reprise partielle est traitée<br/>au lieu d'être acceptée en silence"]
+
+SU["SENTINEL DEFENSE<br/><b>Preuve de continuité</b><br/><br/>• Journal des bascules et des exercices<br/>• Durée réelle d'interruption par service<br/>• Pertes constatées et écarts au plan<br/>• Dossier opposable à l'autorité de sécurité<br/><br/><b>Valeur ajoutée</b><br/>La disponibilité se démontre par des traces<br/>et non par une déclaration"]
+
+SV["SENTINEL DEFENSE<br/><b>Enseignements de continuité</b><br/><br/>• Causes profondes de l'indisponibilité<br/>• Points uniques de défaillance révélés<br/>• Exigences à réviser<br/>• Plan et exercices à faire évoluer<br/><br/><b>Valeur ajoutée</b><br/>Chaque interruption rend la plateforme<br/>plus résistante à la suivante"]
+
+SW["SENTINEL DEFENSE<br/><b>Disponibilité souveraine démontrée</b><br/><br/>• Services essentiels rétablis dans les délais<br/>• Patrimoine conservé sur des moyens nationaux<br/>• Capacité de reprise prouvée périodiquement<br/>• Continuité opposable au commandement<br/><br/><b>Valeur ajoutée</b><br/>Les neuf autres capacités reposent<br/>sur une plateforme dont la survie est établie"]
+
+%% =====================================================
+%% FLUX METIER
+%% =====================================================
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+G --> H
+H --> I
+I --> J
+J --> K
+
+K -->|Service partiellement disponible| L
+K -->|Site nominal indisponible| M
+K -->|Reprise impossible à court terme| N
+
+L --> O
+M --> O
+N --> O
+
+O --> P
+P --> Q
+Q --> R
+
+R -->|Oui| S
+R -->|Non| T
+
+S --> U
+T -. Nouvelle restauration .-> P
+
+U --> V
+V --> W
+
+%% =====================================================
+%% LIENS VERS LES CAPACITES SENTINEL
+%% =====================================================
+
+A -.-> SA
+B -.-> SB
+C -.-> SC
+D -.-> SD
+E -.-> SE
+F -.-> SF
+G -.-> SG
+H -.-> SH
+I -.-> SI
+J -.-> SJ
+K -.-> SK
+L -.-> SL
+M -.-> SM
+N -.-> SN
+O -.-> SO
+P -.-> SP
+Q -.-> SQ
+R -.-> SR
+S -.-> SS
+T -.-> ST
+U -.-> SU
+V -.-> SV
+W -.-> SW
+
+%% =====================================================
+%% LEGENDE
+%% =====================================================
+
+subgraph LEGEND["LÉGENDE"]
+
+LG1["Étape du processus métier"]
+
+LG2["Capacité apportée par Sentinel Defense"]
+
+LG3["Action, contrôle ou validation humaine"]
+
+LG4["Décision de parcours"]
+
+LG5["Règle de gouvernance ou de sécurité"]
+
+LG6["Lien d'enrichissement fonctionnel"]
+
+end
+
+%% =====================================================
+%% STYLES
+%% =====================================================
+
+classDef business fill:#eef2f5,stroke:#566573,color:#111111,stroke-width:1.5px;
+classDef sentinel fill:#fce5cd,stroke:#b45f06,color:#111111,stroke-width:2px;
+classDef human fill:#d9ead3,stroke:#38761d,color:#111111,stroke-width:2px;
+classDef decision fill:#fff2cc,stroke:#bf9000,color:#111111,stroke-width:2px;
+classDef governance fill:#f4cccc,stroke:#990000,color:#111111,stroke-width:2px;
+
+class A,C,E,G,I,J,L,P,Q,T,U,V,W business;
+class D,H,S human;
+class K,R decision;
+class B,F,M,N,O governance;
+
+class SA,SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SP,SQ,SR,SS,ST,SU,SV,SW sentinel;
+
+class LG1 business;
+class LG2 sentinel;
+class LG3 human;
+class LG4 decision;
+class LG5 governance;

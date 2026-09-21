@@ -3,7 +3,7 @@
  * SENTINEL DEFENSE — Fiches détaillées de capacité CS01 à CS10 · partie narrative.
  * Tout le reste de chaque fiche (sous-capacités, services habilitants, contrôles, indicateurs,
  * acteurs, produits, dépendances, points ouverts) est assemblé mécaniquement depuis content.js,
- * map_services.js et les exports --dump des 22 workflows.
+ * map_services.js et les exports --dump des 23 workflows.
  *
  * Les sept garanties sont celles exigées par le cadrage : souveraineté, confidentialité, résilience,
  * interopérabilité, auditabilité, sécurité, contrôle humain. Chaque cellule cite l'étape ou le service
@@ -73,7 +73,7 @@ const FICHES = {
     garanties: {
       souverainete: "Enregistrement souverain de l'information validée (memoire, service C01) ; conservation de la source originale sur moyens nationaux (étape 2).",
       confidentialite: "Application des habilitations à la mise à disposition (memoire, étape 10) ; compartimentation dynamique par mission, unité, fonction et niveau de sensibilité (service C10).",
-      resilience: "Versionnement et conservation des preuves (memoire, étapes 5 et 8) ; sauvegarde et reprise de la plateforme : " + ACONF + " (CS09.6 sans workflow).",
+      resilience: "Versionnement et conservation des preuves (memoire, étapes 5 et 8) ; sauvegarde du patrimoine, réplication souveraine et restauration par ordre de priorité (continuite, étapes 5 à 7 et 14) — la mémoire nationale survit à la perte du système qui la porte.",
       interoperabilite: "Modélisation en objets métier et entités reliées (memoire, étapes 3 et 6) — base d'échange interne ; échanges externes : " + ACONF + ".",
       auditabilite: "Historique complet, versions et preuves conservées (memoire, étapes 5 et 8) ; l'audit (CS09.3) s'appuie sur ce socle pour restituer la vie d'une information.",
       securite: "Règles de conservation, déclassification et destruction autorisée (memoire, étape 9).",
@@ -218,7 +218,7 @@ const FICHES = {
       "L'IA ne voit jamais plus que l'utilisateur, ses résultats sont contrôlés avant affichage et validés par un humain avant tout usage opérationnel.",
     ],
     garanties: {
-      souverainete: "Hébergement, sauvegarde et reprise souverains (CS09.6 — " + ACONF + ", aucun workflow) ; IA souveraine dont l'apprentissage est contrôlé (ia, service C07).",
+      souverainete: "Hébergement, sauvegarde et reprise souverains : réplication sur un second site national cloisonné et sans dépendance extérieure (continuite, étape 6) ; IA souveraine dont l'apprentissage est contrôlé (ia, service C07).",
       confidentialite: "Contrôle d'accès en six vérifications (acces, étapes 2 à 7) ; triple contrôle avant diffusion (diffusion, étapes 2, 5, 6) ; version par destinataire et masquage (diffusion, service C08).",
       resilience: "Rappel des versions diffusées et retrait des copies hors ligne à la reconnexion (incident, service C09) ; sauvegarde et reprise : " + ACONF + ".",
       interoperabilite: "Notification aux autorités et partenaires selon les obligations applicables (incident, étape 11A) ; échanges en coalition : " + ACONF + ".",
@@ -227,7 +227,7 @@ const FICHES = {
       controle_humain: "Décision de diffusion et demande d'approbation (diffusion, étapes 8A, 8B) ; validation du plan de remédiation et clôture de l'incident (incident, étapes 14 et 17) ; analyse humaine de tout résultat IA (ia, étape 7).",
     },
     conditions: [
-      "Deux sous-capacités sans workflow : CS09.6 (disponibilité, sauvegarde, reprise, souveraineté de l'hébergement) et, partiellement, CS09.7 (sécurisation des secrets) — à traiter avant de considérer la capacité comme couverte.",
+      "CS09.6 est désormais portée par le workflow continuite ; deux réserves demeurent, hors corpus : les durées d'interruption et pertes de données admissibles (continuite, étape 2) relèvent de la doctrine de l'institution, et l'exploitant de la plateforme n'est pas désigné (point 11). CS09.7 (sécurisation des secrets) reste diffuse : elle apparaît comme service habilitant sans constituer un processus.",
       "Le cycle de vie administratif des habilitations — arrivée, mutation, montée d'habilitation, départ — n'est pas couvert : acces vérifie les droits, aucun workflow ne les attribue ni ne les retire.",
       "CS09 concentre cinq workflows et 25 étapes de gouvernance réparties dans les autres : ses sous-capacités doivent rester fermement délimitées pour ne pas devenir un fourre-tout.",
     ],
@@ -252,7 +252,7 @@ const FICHES = {
       controle_humain: "Validation institutionnelle de toute évolution (retex, étape 6) : aucune modification du système n'échappe au contrôle humain.",
     },
     conditions: [
-      "CS10 ne mesure que ce qui est instrumenté : les 111 indicateurs de pilotage n'ont pas de cible ; leur fixation est un préalable.",
+      "CS10 ne mesure que ce qui est instrumenté : les 117 indicateurs de pilotage n'ont pas de cible ; leur fixation est un préalable.",
       "La boucle d'amélioration continue (retex, 11 → 7) suppose une gouvernance des référentiels — propriétaires, fréquence de révision — qui n'est pas décrite.",
       "Les retours d'expérience intégrés aux autres workflows (alertes 17, incident 18, logistique 16, orientation 18) doivent effectivement alimenter le workflow RETEX ; le mécanisme de consolidation est " + ACONF + ".",
     ],
@@ -351,7 +351,7 @@ const MATURITE = {
     "Rapports de fin de mission archivés, rarement exploités.",
     "Format du retour d'expérience, circuit de validation institutionnelle et indicateurs de pilotage définis.",
     "Collecte des résultats, analyse, validation, évolution des référentiels et diffusion portés par la plateforme (CS10.1 à CS10.6).",
-    "Indicateurs des vingt-deux workflows exploités systématiquement ; récurrences et faux positifs analysés ; améliorations déployées mesurées.",
+    "Indicateurs des vingt-trois workflows exploités systématiquement ; récurrences et faux positifs analysés ; améliorations déployées mesurées.",
     "Amélioration continue institutionnalisée : référentiels, règles et modèles nationaux entretenus par l'institution elle-même, sans automatisation incontrôlée.",
   ],
 };

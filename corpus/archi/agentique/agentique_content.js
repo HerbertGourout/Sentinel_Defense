@@ -4,7 +4,8 @@
  * Source analysée : diagrammes 2 (organisation des équipes), 3 (correspondance capacités-équipes),
  * 5 (plateforme cognitive partagée) et 9 (vue de synthèse) d'un modèle produit indépendamment sur les
  * 17 workflows initiaux (numérotation C1–C10, W01–W17). Toutes les références Cnn ci-dessous sont
- * celles des 22 documents de workflow (exports --dump).
+ * celles des documents de workflow (exports --dump). Le rebasage a été fait sur 22 workflows ; le 23e
+ * (continuite, CS09.6) a été ajouté ensuite : il relève de la plateforme, non d'une équipe d'agents.
  */
 const ACONF = 'À confirmer avec les parties prenantes';
 
@@ -97,10 +98,10 @@ const PLATFORM = [
     corpus: "Identités → acces C01 · décision de politique → acces C03–C07 · classification → acces C05, diffusion C02, qualification C07, memoire C10 · expurgation → diffusion C08 · secrets → CS09.7 · garde-fous IA → ia C04–C05, incident C07 · surveillance → acces C08–C09.",
     manque: "Prévention des fuites (export, impression, téléchargement, détection de données sensibles) — point 19. Maillage zéro confiance : niveau technique.", niveau: 'logique / technique' },
   { n: 10, couche: "Observabilité, évaluation et exploitation des agents", contenu: "Traces distribuées, métriques, observabilité des modèles et des agents, plateforme d'évaluation, registre d'audit, contrôle d'exploitation (versions, déploiements, suspension, retour arrière, retrait), coûts et capacité, incidents et anomalies.",
-    corpus: "Registre d'audit → audit C01–C09 · évaluation → retex C02, C07–C08, ia C04 · incidents et anomalies → incident C01–C07 · métriques → les 111 indicateurs de pilotage.",
+    corpus: "Registre d'audit → audit C01–C09 · évaluation → retex C02, C07–C08, ia C04 · incidents et anomalies → incident C01–C07 · métriques → les 117 indicateurs de pilotage.",
     manque: "Contrôle d'exploitation des agents (suspension, retour arrière, retrait) — point 16. Coûts et capacité — point 20. Traces techniques : niveau technique.", niveau: 'logique / technique' },
   { n: 11, couche: "Fondation données et infrastructure", contenu: "Plateforme de données, flux et messagerie, orchestration de conteneurs, chaîne de déploiement sécurisée, résilience et reprise, opérations en environnement isolé.",
-    corpus: "Résilience et reprise → CS09.6 (point 6 : sans workflow) · environnement isolé → point 13 (support physique contrôlé) et offline C01–C10 (bord de réseau).",
+    corpus: "Résilience et reprise → CS09.6 (continuite C05–C08 : sauvegarde, réplication souveraine, restaurabilité, exercice de reprise ; C16–C18 : restauration ordonnée et conformité) · environnement isolé → point 13 (support physique contrôlé) et offline C01–C10 (bord de réseau).",
     manque: "Le reste relève de l'architecture technique — hors périmètre.", niveau: 'technique' },
 ];
 

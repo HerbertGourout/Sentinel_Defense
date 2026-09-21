@@ -9,11 +9,11 @@
    "Guarantee": 7,
    "Capability": 10,
    "SubCapability": 61,
-   "Workflow": 22,
-   "Phase": 93,
-   "Step": 344,
-   "Service": 320,
-   "Indicator": 111,
+   "Workflow": 23,
+   "Phase": 98,
+   "Step": 367,
+   "Service": 343,
+   "Indicator": 117,
    "Maillon": 10,
    "DashboardFamily": 7,
    "Dashboard": 23,
@@ -26,28 +26,28 @@
    "GUARANTEES": 70,
    "HAS_SUBCAPABILITY": 61,
    "DEPENDS_ON": 35,
-   "REALIZED_BY": 99,
-   "CONTRIBUTES_TO": 39,
-   "ON_MAILLON": 154,
-   "IN_FAMILY": 155,
-   "HAS_PHASE": 93,
-   "HAS_STEP": 344,
-   "FLOWS_TO": 347,
-   "LOOPS_TO": 13,
-   "HAS_SERVICE": 320,
-   "SUPPORTS": 321,
-   "MEASURES": 111,
-   "REALIZES": 350,
-   "ENABLES": 328,
+   "REALIZED_BY": 102,
+   "CONTRIBUTES_TO": 41,
+   "ON_MAILLON": 161,
+   "IN_FAMILY": 162,
+   "HAS_PHASE": 98,
+   "HAS_STEP": 367,
+   "FLOWS_TO": 371,
+   "LOOPS_TO": 14,
+   "HAS_SERVICE": 343,
+   "SUPPORTS": 344,
+   "MEASURES": 117,
+   "REALIZES": 374,
+   "ENABLES": 352,
    "MAILLON_OF": 16,
    "BUILT_ON": 12,
-   "GROUNDED_ON": 631,
+   "GROUNDED_ON": 635,
    "SPANS": 12,
    "RESPONSIBLE_FOR": 10,
-   "CONCERNS": 91
+   "CONCERNS": 92
   },
-  "nodes": 1058,
-  "edges": 3612,
+  "nodes": 1116,
+  "edges": 3789,
   "emptyTypes": [
    "OrganizationUnit",
    "DataAsset",
@@ -1209,7 +1209,7 @@
     "L'IA ne voit jamais plus que l'utilisateur, ses résultats sont contrôlés avant affichage et validés par un humain avant tout usage opérationnel."
    ],
    "conditions": [
-    "Deux sous-capacités sans workflow : CS09.6 (disponibilité, sauvegarde, reprise, souveraineté de l'hébergement) et, partiellement, CS09.7 (sécurisation des secrets) — à traiter avant de considérer la capacité comme couverte.",
+    "CS09.6 est désormais portée par le workflow continuite ; deux réserves demeurent, hors corpus : les durées d'interruption et pertes de données admissibles (continuite, étape 2) relèvent de la doctrine de l'institution, et l'exploitant de la plateforme n'est pas désigné (point 11). CS09.7 (sécurisation des secrets) reste diffuse : elle apparaît comme service habilitant sans constituer un processus.",
     "Le cycle de vie administratif des habilitations — arrivée, mutation, montée d'habilitation, départ — n'est pas couvert : acces vérifie les droits, aucun workflow ne les attribue ni ne les retire.",
     "CS09 concentre cinq workflows et 25 étapes de gouvernance réparties dans les autres : ses sous-capacités doivent rester fermement délimitées pour ne pas devenir un fourre-tout."
    ],
@@ -1322,8 +1322,8 @@
    "id": "CS09.6",
    "type": "SubCapability",
    "label": "Assurer disponibilité, sauvegarde, reprise et souveraineté de l'hébergement",
-   "desc": "Garantir la continuité de la plateforme elle-même — sauvegarde, reprise après sinistre, hébergement souverain. Aucun workflow ne la porte à ce jour.",
-   "wf": "Aucun workflow existant — manque identifié (À confirmer avec les parties prenantes)",
+   "desc": "Garantir la continuité de la plateforme elle-même : sauvegarder le patrimoine, le répliquer sur un site souverain, éprouver la capacité de reprise, décider la posture de continuité en cas d'atteinte, restaurer par ordre de priorité et démontrer la disponibilité.",
+   "wf": "continuite — étapes 1 à 20",
    "capability": "CS09"
   },
   {
@@ -1355,7 +1355,7 @@
     "L'IA progresse sans apprentissage incontrôlé : nouvelles connaissances, exemples, évaluations et prompts sont versionnés et testés avant mise en production."
    ],
    "conditions": [
-    "CS10 ne mesure que ce qui est instrumenté : les 111 indicateurs de pilotage n'ont pas de cible ; leur fixation est un préalable.",
+    "CS10 ne mesure que ce qui est instrumenté : les 117 indicateurs de pilotage n'ont pas de cible ; leur fixation est un préalable.",
     "La boucle d'amélioration continue (retex, 11 → 7) suppose une gouvernance des référentiels — propriétaires, fréquence de révision — qui n'est pas décrite.",
     "Les retours d'expérience intégrés aux autres workflows (alertes 17, incident 18, logistique 16, orientation 18) doivent effectivement alimenter le workflow RETEX ; le mécanisme de consolidation est À confirmer avec les parties prenantes."
    ],
@@ -1384,7 +1384,7 @@
     {
      "niveau": 5,
      "nom": "Automatisé et mesuré",
-     "desc": "Indicateurs des vingt-deux workflows exploités systématiquement ; récurrences et faux positifs analysés ; améliorations déployées mesurées."
+     "desc": "Indicateurs des vingt-trois workflows exploités systématiquement ; récurrences et faux positifs analysés ; améliorations déployées mesurées."
     },
     {
      "niveau": 6,
@@ -1395,7 +1395,7 @@
    "slug": "Apprendre_Ameliorer",
    "entree": {
     "titre": "Entrée — les résultats réels des missions, les indicateurs, les corrections humaines et les incidents remontent",
-    "desc": "Rapports de fin de mission, comptes rendus, preuves, indicateurs de pilotage des 22 workflows."
+    "desc": "Rapports de fin de mission, comptes rendus, preuves, indicateurs de pilotage des 23 workflows."
    },
    "effet": {
     "titre": "Effet souverain — chaque mission améliore les suivantes ; référentiels, règles et modèles progressent sans que le système se modifie seul"
@@ -1460,7 +1460,7 @@
    "type": "SubCapability",
    "label": "Mesurer la performance, les faux positifs et les récurrences",
    "desc": "Exploiter les indicateurs de pilotage et les retours d'expérience intégrés aux workflows — délais, qualité, faux positifs, incidents récurrents, pannes répétées.",
-   "wf": "indicateurs des 22 workflows ; alertes — étape 17 ; incident — étape 18 ; logistique — étape 16 ; orientation — étape 18",
+   "wf": "indicateurs des 23 workflows ; alertes — étape 17 ; incident — étape 18 ; logistique — étape 16 ; orientation — étape 18 ; continuite — étape 19",
    "capability": "CS10"
   },
   {
@@ -14346,6 +14346,850 @@
    "maillon": "MT"
   },
   {
+   "id": "wf:continuite",
+   "type": "Workflow",
+   "key": "continuite",
+   "label": "Continuité et reprise de la plateforme",
+   "title": "Workflow de continuité d'activité et de reprise de la plateforme",
+   "subtitle": "De l'exigence de continuité à la disponibilité prouvée : sauvegarde du patrimoine, réplication sur un site souverain, exercices de reprise, posture de continuité décidée, restauration ordonnée et preuve opposable.",
+   "capability": "CS09",
+   "acteurs": "Autorité de sécurité ; exploitant de la plateforme ; commandement (arbitrage de la posture) ; unités utilisatrices (À confirmer avec les parties prenantes).",
+   "produits": "Plan de continuité validé ; sauvegardes contrôlées et répliquées ; posture de continuité décidée et tracée ; service rétabli ; preuve de continuité opposable.",
+   "donnees": "Patrimoine informationnel et ses preuves ; journaux d'audit ; habilitations ; référentiels nationaux ; paramétrage de la plateforme.",
+   "controles": "Gouvernance : étapes 2 (exigences), 6 (réplication souveraine), 12B, 12C (bascule, suspension) et 13 (information). Humain : étapes 4 (validation du plan), 8 (exercice de reprise) et 17A (retour au service nominal). Décisions 11 (trois postures) et 16. Boucle 17B → 14.",
+   "note": "Ajouté après analyse des manques : CS09.6 était la seule sous-capacité de la carte sans workflow (point 6). Les durées d'interruption et pertes de données admissibles restent à fixer par l'institution — aucune valeur cible n'est portée par le corpus.",
+   "nSteps": 23,
+   "nServices": 23,
+   "nDecisions": 2,
+   "nBranches": 5,
+   "maillon": "MT",
+   "famille": "F5"
+  },
+  {
+   "id": "zone:continuite:1",
+   "type": "Phase",
+   "label": "Zone 1 · Préparation de la continuité — étapes 1 à 4",
+   "at": "1",
+   "palette": "business",
+   "workflow": "continuite",
+   "order": 1
+  },
+  {
+   "id": "zone:continuite:2",
+   "type": "Phase",
+   "label": "Zone 2 · Sauvegarde et réplication souveraines — étapes 5 à 8",
+   "at": "5",
+   "palette": "governance",
+   "workflow": "continuite",
+   "order": 2
+  },
+  {
+   "id": "zone:continuite:3",
+   "type": "Phase",
+   "label": "Zone 3 · Détection et posture de continuité — étapes 9 à 12C",
+   "at": "9",
+   "palette": "decision",
+   "workflow": "continuite",
+   "order": 3
+  },
+  {
+   "id": "zone:continuite:4",
+   "type": "Phase",
+   "label": "Zone 4 · Reprise et retour au service — étapes 13 à 17B",
+   "at": "13",
+   "palette": "business",
+   "workflow": "continuite",
+   "order": 4
+  },
+  {
+   "id": "zone:continuite:5",
+   "type": "Phase",
+   "label": "Zone 5 · Preuve et enseignements — étapes 18 à 20",
+   "at": "18",
+   "palette": "human",
+   "workflow": "continuite",
+   "order": 5
+  },
+  {
+   "id": "step:continuite:1",
+   "type": "Step",
+   "num": "1",
+   "label": "Recensement des services essentiels de la plateforme",
+   "desc": "Capacités qui doivent rester disponibles, pour quels utilisateurs, dans quel ordre de rétablissement",
+   "nature": "Étape métier",
+   "workflow": "continuite",
+   "order": 1,
+   "zone": "zone:continuite:1",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:continuite:2",
+   "type": "Step",
+   "num": "2",
+   "label": "Expression des exigences de continuité",
+   "desc": "Durée d'interruption admissible, perte de données admissible et niveau de service dégradé accepté, fixés par l'institution",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "continuite",
+   "order": 2,
+   "zone": "zone:continuite:1",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:continuite:3",
+   "type": "Step",
+   "num": "3",
+   "label": "Cartographie des dépendances d'hébergement",
+   "desc": "Sites, socles techniques, dépendances externes et points uniques de défaillance identifiés",
+   "nature": "Étape métier",
+   "workflow": "continuite",
+   "order": 3,
+   "zone": "zone:continuite:1",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:continuite:4",
+   "type": "Step",
+   "num": "4",
+   "label": "Validation du plan de continuité et de reprise",
+   "desc": "Scénarios couverts, ordre de rétablissement, responsables désignés, approuvés par l'autorité compétente",
+   "nature": "Contrôle humain",
+   "workflow": "continuite",
+   "order": 4,
+   "zone": "zone:continuite:1",
+   "decision": false,
+   "governance": false,
+   "human": true
+  },
+  {
+   "id": "step:continuite:5",
+   "type": "Step",
+   "num": "5",
+   "label": "Sauvegarde des données, configurations et référentiels",
+   "desc": "Objets métier, preuves, journaux d'audit, habilitations, référentiels nationaux et paramétrage de la plateforme",
+   "nature": "Étape métier",
+   "workflow": "continuite",
+   "order": 5,
+   "zone": "zone:continuite:2",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:continuite:6",
+   "type": "Step",
+   "num": "6",
+   "label": "Réplication sur un site souverain distinct",
+   "desc": "Copie conservée sur un second site national, chiffrée, cloisonnée et sous maîtrise de l'institution",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "continuite",
+   "order": 6,
+   "zone": "zone:continuite:2",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:continuite:7",
+   "type": "Step",
+   "num": "7",
+   "label": "Contrôle d'intégrité et de restaurabilité",
+   "desc": "Vérification que la sauvegarde est complète, lisible et effectivement restaurable, pas seulement écrite",
+   "nature": "Étape métier",
+   "workflow": "continuite",
+   "order": 7,
+   "zone": "zone:continuite:2",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:continuite:8",
+   "type": "Step",
+   "num": "8",
+   "label": "Exercice de reprise planifié",
+   "desc": "Répétition de la bascule et de la restauration sans attendre le sinistre, avec écarts consignés",
+   "nature": "Contrôle humain",
+   "workflow": "continuite",
+   "order": 8,
+   "zone": "zone:continuite:2",
+   "decision": false,
+   "governance": false,
+   "human": true
+  },
+  {
+   "id": "step:continuite:9",
+   "type": "Step",
+   "num": "9",
+   "label": "Détection d'une indisponibilité ou d'une dégradation",
+   "desc": "Perte d'un service essentiel, perte d'un site, altération de données ou dégradation durable des performances",
+   "nature": "Étape métier",
+   "workflow": "continuite",
+   "order": 9,
+   "zone": "zone:continuite:3",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:continuite:10",
+   "type": "Step",
+   "num": "10",
+   "label": "Qualification de l'atteinte",
+   "desc": "Périmètre touché, cause présumée, cinétique, données concernées et missions affectées",
+   "nature": "Étape métier",
+   "workflow": "continuite",
+   "order": 10,
+   "zone": "zone:continuite:3",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:continuite:11",
+   "type": "Step",
+   "num": "11",
+   "label": "Posture de continuité retenue ?",
+   "desc": "",
+   "nature": "Décision",
+   "workflow": "continuite",
+   "order": 11,
+   "zone": "zone:continuite:3",
+   "decision": true,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:continuite:12A",
+   "type": "Step",
+   "num": "12A",
+   "label": "Maintien en service dégradé maîtrisé",
+   "desc": "Les capacités essentielles restent accessibles, les fonctions secondaires sont suspendues et annoncées",
+   "nature": "Étape métier",
+   "workflow": "continuite",
+   "order": 12,
+   "zone": "zone:continuite:3",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:continuite:12B",
+   "type": "Step",
+   "num": "12B",
+   "label": "Bascule sur le site souverain de reprise",
+   "desc": "Reprise du service depuis le second site national, décidée et tracée par l'autorité compétente",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "continuite",
+   "order": 13,
+   "zone": "zone:continuite:3",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:continuite:12C",
+   "type": "Step",
+   "num": "12C",
+   "label": "Suspension maîtrisée du service",
+   "desc": "Arrêt ordonné plutôt que fonctionnement incertain, avec bascule des unités sur le mode déconnecté",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "continuite",
+   "order": 14,
+   "zone": "zone:continuite:3",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:continuite:13",
+   "type": "Step",
+   "num": "13",
+   "label": "Information des utilisateurs et des autorités",
+   "desc": "Périmètre indisponible, modalités de contournement, durée attendue et point de situation périodique",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "continuite",
+   "order": 15,
+   "zone": "zone:continuite:4",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:continuite:14",
+   "type": "Step",
+   "num": "14",
+   "label": "Restauration et remise en service par priorité",
+   "desc": "Rétablissement dans l'ordre du plan : mémoire, accès, puis capacités de mission et fonctions secondaires",
+   "nature": "Étape métier",
+   "workflow": "continuite",
+   "order": 16,
+   "zone": "zone:continuite:4",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:continuite:15",
+   "type": "Step",
+   "num": "15",
+   "label": "Contrôle d'intégrité et de complétude après reprise",
+   "desc": "Cohérence des objets métier, continuité du journal d'audit, identification des informations perdues ou à ressaisir",
+   "nature": "Étape métier",
+   "workflow": "continuite",
+   "order": 17,
+   "zone": "zone:continuite:4",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:continuite:16",
+   "type": "Step",
+   "num": "16",
+   "label": "Reprise conforme aux exigences ?",
+   "desc": "",
+   "nature": "Décision",
+   "workflow": "continuite",
+   "order": 18,
+   "zone": "zone:continuite:4",
+   "decision": true,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:continuite:17A",
+   "type": "Step",
+   "num": "17A",
+   "label": "Retour au service nominal prononcé",
+   "desc": "Fin de l'incident de continuité déclarée par l'autorité, risque résiduel accepté et tracé",
+   "nature": "Contrôle humain",
+   "workflow": "continuite",
+   "order": 19,
+   "zone": "zone:continuite:4",
+   "decision": false,
+   "governance": false,
+   "human": true
+  },
+  {
+   "id": "step:continuite:17B",
+   "type": "Step",
+   "num": "17B",
+   "label": "Reprise incomplète",
+   "desc": "Écarts constatés : nouvelle restauration engagée sur le périmètre non conforme",
+   "nature": "Étape métier",
+   "workflow": "continuite",
+   "order": 20,
+   "zone": "zone:continuite:4",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:continuite:18",
+   "type": "Step",
+   "num": "18",
+   "label": "Consolidation de la preuve de continuité",
+   "desc": "Journal des bascules, durée réelle d'interruption, pertes constatées et écarts au plan",
+   "nature": "Étape métier",
+   "workflow": "continuite",
+   "order": 21,
+   "zone": "zone:continuite:5",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:continuite:19",
+   "type": "Step",
+   "num": "19",
+   "label": "Retour d'expérience de continuité",
+   "desc": "Causes profondes, points uniques de défaillance révélés, exigences et plan à faire évoluer",
+   "nature": "Étape métier",
+   "workflow": "continuite",
+   "order": 22,
+   "zone": "zone:continuite:5",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:continuite:20",
+   "type": "Step",
+   "num": "20",
+   "label": "Plateforme disponible et souveraineté démontrée",
+   "desc": "La continuité n'est plus une intention : elle est mesurée, répétée et prouvée sur des moyens nationaux",
+   "nature": "Étape métier",
+   "workflow": "continuite",
+   "order": 23,
+   "zone": "zone:continuite:5",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "svc:continuite:C01",
+   "type": "Service",
+   "ref": "C01",
+   "label": "Inventaire des services essentiels",
+   "bullets": [
+    "Capacités souveraines portées par la plateforme",
+    "Utilisateurs et missions dépendants",
+    "Ordre de rétablissement proposé",
+    "Fonctions secondaires identifiables"
+   ],
+   "valeur": "On sait ce qu'il faut rétablir d'abord avant d'en avoir besoin",
+   "workflow": "continuite",
+   "steps": [
+    "1"
+   ]
+  },
+  {
+   "id": "svc:continuite:C02",
+   "type": "Service",
+   "ref": "C02",
+   "label": "Cadre d'exigences de continuité",
+   "bullets": [
+    "Durée d'interruption admissible par service",
+    "Perte de données admissible",
+    "Niveau de service dégradé accepté",
+    "Valeurs fixées par l'institution, non par l'outil"
+   ],
+   "valeur": "La continuité devient une exigence opposable au lieu d'une intention générale",
+   "workflow": "continuite",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "id": "svc:continuite:C03",
+   "type": "Service",
+   "ref": "C03",
+   "label": "Cartographie des dépendances et des fragilités",
+   "bullets": [
+    "Sites et socles techniques",
+    "Dépendances externes et souveraineté",
+    "Points uniques de défaillance",
+    "Effet d'une perte de site sur chaque capacité"
+   ],
+   "valeur": "Les fragilités sont connues à froid, pas découvertes pendant la crise",
+   "workflow": "continuite",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "id": "svc:continuite:C04",
+   "type": "Service",
+   "ref": "C04",
+   "label": "Plan de continuité gouverné",
+   "bullets": [
+    "Scénarios couverts et scénarios exclus",
+    "Ordre de rétablissement validé",
+    "Responsables et suppléants désignés",
+    "Approbation et date de révision"
+   ],
+   "valeur": "La reprise suit un plan approuvé et non l'initiative du moment",
+   "workflow": "continuite",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "id": "svc:continuite:C05",
+   "type": "Service",
+   "ref": "C05",
+   "label": "Sauvegarde complète du patrimoine",
+   "bullets": [
+    "Objets métier et preuves",
+    "Journaux d'audit et versions",
+    "Habilitations et référentiels nationaux",
+    "Paramétrage et règles de la plateforme"
+   ],
+   "valeur": "La mémoire nationale survit à la perte du système qui la porte",
+   "workflow": "continuite",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "id": "svc:continuite:C06",
+   "type": "Service",
+   "ref": "C06",
+   "label": "Réplication souveraine cloisonnée",
+   "bullets": [
+    "Second site national",
+    "Chiffrement et cloisonnement des copies",
+    "Habilitations conservées avec les données",
+    "Aucune dépendance extérieure à l'institution"
+   ],
+   "valeur": "La copie de secours reste sous la même souveraineté que l'original",
+   "workflow": "continuite",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "id": "svc:continuite:C07",
+   "type": "Service",
+   "ref": "C07",
+   "label": "Contrôle de restaurabilité",
+   "bullets": [
+    "Vérification d'intégrité des sauvegardes",
+    "Restauration d'épreuve sur environnement isolé",
+    "Détection des sauvegardes illisibles",
+    "Alerte en cas d'échec du contrôle"
+   ],
+   "valeur": "Une sauvegarde non restaurable est détectée avant le sinistre, pas pendant",
+   "workflow": "continuite",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "id": "svc:continuite:C08",
+   "type": "Service",
+   "ref": "C08",
+   "label": "Exercice de reprise et mesure des écarts",
+   "bullets": [
+    "Bascule répétée en conditions planifiées",
+    "Durée réelle de rétablissement mesurée",
+    "Écarts aux exigences consignés",
+    "Enseignements versés au plan"
+   ],
+   "valeur": "La capacité de reprise est prouvée périodiquement, pas supposée",
+   "workflow": "continuite",
+   "steps": [
+    "8"
+   ]
+  },
+  {
+   "id": "svc:continuite:C09",
+   "type": "Service",
+   "ref": "C09",
+   "label": "Surveillance de disponibilité",
+   "bullets": [
+    "Indisponibilité d'un service essentiel",
+    "Perte de site ou de lien",
+    "Altération détectée sur les données",
+    "Dégradation durable des temps de réponse"
+   ],
+   "valeur": "La dégradation est vue par la plateforme avant d'être signalée par les unités",
+   "workflow": "continuite",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "id": "svc:continuite:C10",
+   "type": "Service",
+   "ref": "C10",
+   "label": "Qualification de l'atteinte de disponibilité",
+   "bullets": [
+    "Périmètre des capacités touchées",
+    "Cause présumée et cinétique",
+    "Données concernées et fraîcheur perdue",
+    "Missions affectées et urgence opérationnelle"
+   ],
+   "valeur": "La réaction est proportionnée à l'atteinte et non au bruit ressenti",
+   "workflow": "continuite",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "id": "svc:continuite:C11",
+   "type": "Service",
+   "ref": "C11",
+   "label": "Règles de posture de continuité",
+   "bullets": [
+    "Critères de maintien en service dégradé",
+    "Seuils déclenchant la bascule",
+    "Motifs de suspension maîtrisée",
+    "Autorité compétente pour chaque posture"
+   ],
+   "valeur": "La décision de basculer est encadrée au lieu d'être improvisée sous pression",
+   "workflow": "continuite",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "id": "svc:continuite:C12",
+   "type": "Service",
+   "ref": "C12",
+   "label": "Service dégradé annoncé",
+   "bullets": [
+    "Capacités essentielles maintenues",
+    "Fonctions secondaires suspendues",
+    "Restrictions visibles par l'utilisateur",
+    "Journalisation du fonctionnement dégradé"
+   ],
+   "valeur": "L'utilisateur sait ce qui fonctionne et ce sur quoi il ne peut pas compter",
+   "workflow": "continuite",
+   "steps": [
+    "12A"
+   ]
+  },
+  {
+   "id": "svc:continuite:C13",
+   "type": "Service",
+   "ref": "C13",
+   "label": "Bascule tracée sur le site de reprise",
+   "bullets": [
+    "Décision et autorité enregistrées",
+    "Bascule des accès et des habilitations",
+    "Continuité du journal d'audit",
+    "Horodatage de début et de fin de bascule"
+   ],
+   "valeur": "La bascule est un acte tracé, opposable au même titre qu'une décision",
+   "workflow": "continuite",
+   "steps": [
+    "12B"
+   ]
+  },
+  {
+   "id": "svc:continuite:C14",
+   "type": "Service",
+   "ref": "C14",
+   "label": "Suspension maîtrisée et repli",
+   "bullets": [
+    "Arrêt ordonné des traitements en cours",
+    "Conservation des travaux non transmis",
+    "Bascule des unités sur le mode déconnecté",
+    "Conditions de reprise annoncées"
+   ],
+   "valeur": "Un arrêt décidé vaut mieux qu'un service dont on ne sait plus s'il dit vrai",
+   "workflow": "continuite",
+   "steps": [
+    "12C"
+   ]
+  },
+  {
+   "id": "svc:continuite:C15",
+   "type": "Service",
+   "ref": "C15",
+   "label": "Information de continuité",
+   "bullets": [
+    "Périmètre indisponible et durée attendue",
+    "Modalités de contournement",
+    "Destinataires selon leur habilitation",
+    "Point de situation périodique"
+   ],
+   "valeur": "Les unités adaptent leur conduite au lieu de constater le silence",
+   "workflow": "continuite",
+   "steps": [
+    "13"
+   ]
+  },
+  {
+   "id": "svc:continuite:C16",
+   "type": "Service",
+   "ref": "C16",
+   "label": "Restauration ordonnée par priorité",
+   "bullets": [
+    "Mémoire nationale et preuves d'abord",
+    "Contrôle d'accès et habilitations ensuite",
+    "Capacités de mission dans l'ordre du plan",
+    "Fonctions secondaires en dernier"
+   ],
+   "valeur": "Le service revient dans l'ordre utile à l'opération, pas dans l'ordre technique",
+   "workflow": "continuite",
+   "steps": [
+    "14"
+   ]
+  },
+  {
+   "id": "svc:continuite:C17",
+   "type": "Service",
+   "ref": "C17",
+   "label": "Contrôle de cohérence après reprise",
+   "bullets": [
+    "Intégrité des objets métier et des versions",
+    "Continuité et complétude du journal d'audit",
+    "Informations perdues ou à ressaisir identifiées",
+    "Écart entre l'état rétabli et l'état attendu"
+   ],
+   "valeur": "On sait exactement ce qui manque après une reprise, et ce qu'il faut refaire",
+   "workflow": "continuite",
+   "steps": [
+    "15"
+   ]
+  },
+  {
+   "id": "svc:continuite:C18",
+   "type": "Service",
+   "ref": "C18",
+   "label": "Contrôle de conformité de la reprise",
+   "bullets": [
+    "Comparaison aux exigences de continuité",
+    "Durée d'interruption réelle",
+    "Perte de données constatée",
+    "Décision de conformité tracée"
+   ],
+   "valeur": "La reprise est déclarée réussie sur preuve et non sur impression",
+   "workflow": "continuite",
+   "steps": [
+    "16"
+   ]
+  },
+  {
+   "id": "svc:continuite:C19",
+   "type": "Service",
+   "ref": "C19",
+   "label": "Retour au service nominal",
+   "bullets": [
+    "Fin d'incident de continuité prononcée",
+    "Risque résiduel accepté et tracé",
+    "Retour au site nominal planifié",
+    "Rétablissement des fonctions suspendues"
+   ],
+   "valeur": "La sortie de crise est une décision datée, pas un glissement progressif",
+   "workflow": "continuite",
+   "steps": [
+    "17A"
+   ]
+  },
+  {
+   "id": "svc:continuite:C20",
+   "type": "Service",
+   "ref": "C20",
+   "label": "Reprise du périmètre non conforme",
+   "bullets": [
+    "Écarts listés par service",
+    "Nouvelle restauration ciblée",
+    "Conservation des constats précédents",
+    "Escalade si l'écart persiste"
+   ],
+   "valeur": "Une reprise partielle est traitée au lieu d'être acceptée en silence",
+   "workflow": "continuite",
+   "steps": [
+    "17B"
+   ]
+  },
+  {
+   "id": "svc:continuite:C21",
+   "type": "Service",
+   "ref": "C21",
+   "label": "Preuve de continuité",
+   "bullets": [
+    "Journal des bascules et des exercices",
+    "Durée réelle d'interruption par service",
+    "Pertes constatées et écarts au plan",
+    "Dossier opposable à l'autorité de sécurité"
+   ],
+   "valeur": "La disponibilité se démontre par des traces et non par une déclaration",
+   "workflow": "continuite",
+   "steps": [
+    "18"
+   ]
+  },
+  {
+   "id": "svc:continuite:C22",
+   "type": "Service",
+   "ref": "C22",
+   "label": "Enseignements de continuité",
+   "bullets": [
+    "Causes profondes de l'indisponibilité",
+    "Points uniques de défaillance révélés",
+    "Exigences à réviser",
+    "Plan et exercices à faire évoluer"
+   ],
+   "valeur": "Chaque interruption rend la plateforme plus résistante à la suivante",
+   "workflow": "continuite",
+   "steps": [
+    "19"
+   ]
+  },
+  {
+   "id": "svc:continuite:C23",
+   "type": "Service",
+   "ref": "C23",
+   "label": "Disponibilité souveraine démontrée",
+   "bullets": [
+    "Services essentiels rétablis dans les délais",
+    "Patrimoine conservé sur des moyens nationaux",
+    "Capacité de reprise prouvée périodiquement",
+    "Continuité opposable au commandement"
+   ],
+   "valeur": "Les neuf autres capacités reposent sur une plateforme dont la survie est établie",
+   "workflow": "continuite",
+   "steps": [
+    "20"
+   ]
+  },
+  {
+   "id": "ind:continuite:1",
+   "type": "Indicator",
+   "label": "Délai indisponibilité → posture décidée",
+   "at": "Étape 9 → étape 11",
+   "famille": "Délai",
+   "sens": "À réduire",
+   "workflow": "continuite",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "id": "ind:continuite:2",
+   "type": "Indicator",
+   "label": "Délai bascule → service rétabli",
+   "at": "Étape 12B → étape 17A",
+   "famille": "Délai",
+   "sens": "À réduire",
+   "workflow": "continuite",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "id": "ind:continuite:3",
+   "type": "Indicator",
+   "label": "Taux de sauvegardes effectivement restaurables",
+   "at": "Étape 7",
+   "famille": "Disponibilité",
+   "sens": "À augmenter",
+   "workflow": "continuite",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "id": "ind:continuite:4",
+   "type": "Indicator",
+   "label": "Taux d'exercices de reprise réalisés",
+   "at": "Étape 8",
+   "famille": "Disponibilité",
+   "sens": "À augmenter",
+   "workflow": "continuite",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "id": "ind:continuite:5",
+   "type": "Indicator",
+   "label": "Taux de reprises conformes au premier contrôle",
+   "at": "Étape 16 · décision 16",
+   "famille": "Qualité",
+   "sens": "À augmenter",
+   "workflow": "continuite",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "id": "ind:continuite:6",
+   "type": "Indicator",
+   "label": "Perte de données constatée après reprise",
+   "at": "Étape 15",
+   "famille": "Disponibilité",
+   "sens": "À réduire",
+   "workflow": "continuite",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
    "id": "maillon:M1",
    "type": "Maillon",
    "label": "Source et collecte",
@@ -14441,9 +15285,9 @@
    "label": "Gouvernance et sécurité — transverse",
    "question": "Sous quelle confiance",
    "cs": "CS09",
-   "sub": "acces, diffusion, audit, incident, ia",
+   "sub": "acces, diffusion, audit, incident, ia, continuite",
    "order": 10,
-   "indicateurs": 26
+   "indicateurs": 32
   },
   {
    "id": "fam:F1",
@@ -14528,11 +15372,12 @@
    "maillons": "MT — transverse",
    "produits": "Audit permanent et surveillance des accès (acces C08–C09) · supervision et contrôle continu de la diffusion (diffusion C14–C15) · exploration et restitution d'audit (audit C08–C09) · guichet, gravité et périmètre exposé des incidents (incident C01, C03, C10)",
    "manques": "Prévention des fuites (point 19) ; agents suspendus et outils bloqués (point 16).",
-   "indicateurs": 21,
+   "indicateurs": 27,
    "parNature": {
-    "Délai": 5,
-    "Qualité": 3,
-    "Sécurité": 13
+    "Délai": 7,
+    "Qualité": 4,
+    "Sécurité": 13,
+    "Disponibilité": 3
    }
   },
   {
@@ -14761,7 +15606,7 @@
    "label": "Attente humaine (validations en cours)",
    "famille": "transverse",
    "maillon": "tous",
-   "corpus": "Étapes humaines des 22 workflows — validation ét. 8A, 8B, 9, 11A, 11B, 12 · alertes ét. 6, 16 · decision ét. 6, 7, 8 · execution ét. 14 · diffusion ét. 8A, 8B · incident ét. 14, 17 · retex ét. 6 · geospatial ét. 13 · collecte ét. 5 · logistique ét. 9 · ia ét. 7 · structuration ét. 11B · indicateurs validation (délai d'attente en revue d'expert, recours à l'expertise), structuration (charge de correction humaine), brq (charge de relecture), ia (temps d'analyse humaine)",
+   "corpus": "Étapes humaines des 23 workflows — validation ét. 8A, 8B, 9, 11A, 11B, 12 · alertes ét. 6, 16 · decision ét. 6, 7, 8 · execution ét. 14 · diffusion ét. 8A, 8B · incident ét. 14, 17 · retex ét. 6 · geospatial ét. 13 · collecte ét. 5 · logistique ét. 9 · ia ét. 7 · structuration ét. 11B · continuite ét. 4, 8, 17A · indicateurs validation (délai d'attente en revue d'expert, recours à l'expertise), structuration (charge de correction humaine), brq (charge de relecture), ia (temps d'analyse humaine)",
    "statut": "partiel",
    "note": "Indicateur 2 — temps plateforme contre temps d'attente humaine. Le tableau le plus stratégique pour l'organisation : il montre où l'institution, pas la machine, ralentit — et où l'attente est une garantie voulue.",
    "order": 18
@@ -15115,7 +15960,7 @@
    "type": "PlatformLayer",
    "label": "Observabilité, évaluation et exploitation des agents",
    "contenu": "Traces distribuées, métriques, observabilité des modèles et des agents, plateforme d'évaluation, registre d'audit, contrôle d'exploitation (versions, déploiements, suspension, retour arrière, retrait), coûts et capacité, incidents et anomalies.",
-   "corpus": "Registre d'audit → audit C01–C09 · évaluation → retex C02, C07–C08, ia C04 · incidents et anomalies → incident C01–C07 · métriques → les 111 indicateurs de pilotage.",
+   "corpus": "Registre d'audit → audit C01–C09 · évaluation → retex C02, C07–C08, ia C04 · incidents et anomalies → incident C01–C07 · métriques → les 117 indicateurs de pilotage.",
    "manque": "Contrôle d'exploitation des agents (suspension, retour arrière, retrait) — point 16. Coûts et capacité — point 20. Traces techniques : niveau technique.",
    "niveau": "logique / technique",
    "order": 10
@@ -15125,7 +15970,7 @@
    "type": "PlatformLayer",
    "label": "Fondation données et infrastructure",
    "contenu": "Plateforme de données, flux et messagerie, orchestration de conteneurs, chaîne de déploiement sécurisée, résilience et reprise, opérations en environnement isolé.",
-   "corpus": "Résilience et reprise → CS09.6 (point 6 : sans workflow) · environnement isolé → point 13 (support physique contrôlé) et offline C01–C10 (bord de réseau).",
+   "corpus": "Résilience et reprise → CS09.6 (continuite C05–C08 : sauvegarde, réplication souveraine, restaurabilité, exercice de reprise ; C16–C18 : restauration ordonnée et conformité) · environnement isolé → point 13 (support physique contrôlé) et offline C01–C10 (bord de réseau).",
    "manque": "Le reste relève de l'architecture technique — hors périmètre.",
    "niveau": "technique",
    "order": 11
@@ -15178,9 +16023,9 @@
   {
    "id": "point:6",
    "type": "ArchitecturePoint",
-   "label": "CS09.6 — disponibilité, sauvegarde, reprise et souveraineté de l'hébergement — sans workflow.",
-   "kind": "Manque",
-   "detail": "Le mode déconnecté traite le terminal isolé, pas la perte du centre. Un workflow de continuité et de reprise de la plateforme sera nécessaire avant les fiches détaillées de CS09, ou la sous-capacité devra être explicitement reportée.",
+   "label": "CS09.6 — continuité et reprise de la plateforme : le workflow manquant a été écrit.",
+   "kind": "Décision prise",
+   "detail": "Le manque était réel : le mode déconnecté traite le terminal isolé, pas la perte du centre, et CS09.6 était la seule sous-capacité de la carte qu'aucun workflow ne réalisait. Le workflow continuite comble l'écart — préparation et exigences, sauvegarde et réplication sur un site souverain, exercices de reprise, posture de continuité décidée en cas d'atteinte, restauration par ordre de priorité, preuve de continuité opposable. Deux réserves subsistent, qui ne relèvent pas du corpus : les durées d'interruption et les pertes de données admissibles (étape 2) sont une doctrine à fixer par l'institution, et la désignation de l'exploitant de la plateforme reste À confirmer avec les parties prenantes (point 11).",
    "origine": "capacites",
    "order": 6
   },
@@ -15234,7 +16079,7 @@
    "type": "ArchitecturePoint",
    "label": "Numérotation CS01–CS10 distincte des références « Capacité Cnn » des documents de workflow.",
    "kind": "Décision prise",
-   "detail": "Les 320 services habilitants conservent leur référence Cnn propre à chaque document. Les capacités souveraines portent le préfixe CS pour éviter toute collision. Cette convention est à propager dans la documentation du générateur.",
+   "detail": "Les 343 services habilitants conservent leur référence Cnn propre à chaque document. Les capacités souveraines portent le préfixe CS pour éviter toute collision. Cette convention est à propager dans la documentation du générateur.",
    "origine": "capacites",
    "order": 12
   },
@@ -15288,7 +16133,7 @@
    "type": "ArchitecturePoint",
    "label": "Rôle de responsable IA et autorité d'homologation.",
    "kind": "À confirmer",
-   "detail": "Le modèle agentique confie à un responsable IA la suspension ou le retrait d'un agent, et à une autorité l'homologation des agents et des outils. Ni l'un ni l'autre n'apparaissent parmi les acteurs des 22 workflows (acteurs à confirmer : point 11). Leur désignation institutionnelle, leur rattachement (autorité de sécurité ? direction de la transformation ?) et leur articulation avec le contrôle institutionnel de CS10.3 (retex, étape 6) sont à établir.",
+   "detail": "Le modèle agentique confie à un responsable IA la suspension ou le retrait d'un agent, et à une autorité l'homologation des agents et des outils. Ni l'un ni l'autre n'apparaissent parmi les acteurs des 23 workflows (acteurs à confirmer : point 11). Leur désignation institutionnelle, leur rattachement (autorité de sécurité ? direction de la transformation ?) et leur articulation avec le contrôle institutionnel de CS10.3 (retex, étape 6) sont à établir.",
    "origine": "agentique",
    "order": 18
   },
@@ -15306,7 +16151,7 @@
    "type": "ArchitecturePoint",
    "label": "Maîtrise des ressources de calcul, des quotas et des coûts par mission.",
    "kind": "À confirmer",
-   "detail": "Le modèle agentique prévoit des quotas, des budgets, une priorité de mission et une protection contre les boucles d'agents. Le corpus mesure les délais, la qualité et la disponibilité (111 indicateurs) mais jamais la consommation de ressources : sur une infrastructure souveraine et bornée, la capacité de calcul est un bien rare à arbitrer entre missions. Relève de CS09.6 (disponibilité) et de CS10.5 (mesure) ; à établir avec la direction de la transformation.",
+   "detail": "Le modèle agentique prévoit des quotas, des budgets, une priorité de mission et une protection contre les boucles d'agents. Le corpus mesure les délais, la qualité et la disponibilité (117 indicateurs) mais jamais la consommation de ressources : sur une infrastructure souveraine et bornée, la capacité de calcul est un bien rare à arbitrer entre missions. Relève de CS09.6 (disponibilité) et de CS10.5 (mesure) ; à établir avec la direction de la transformation.",
    "origine": "agentique",
    "order": 20
   },
@@ -15508,7 +16353,7 @@
    "type": "GUARANTEES",
    "from": "CS03",
    "to": "gar:resilience",
-   "text": "Versionnement et conservation des preuves (memoire, étapes 5 et 8) ; sauvegarde et reprise de la plateforme : À confirmer avec les parties prenantes (CS09.6 sans workflow)."
+   "text": "Versionnement et conservation des preuves (memoire, étapes 5 et 8) ; sauvegarde du patrimoine, réplication souveraine et restauration par ordre de priorité (continuite, étapes 5 à 7 et 14) — la mémoire nationale survit à la perte du système qui la porte."
   },
   {
    "type": "GUARANTEES",
@@ -15958,7 +16803,7 @@
    "type": "GUARANTEES",
    "from": "CS09",
    "to": "gar:souverainete",
-   "text": "Hébergement, sauvegarde et reprise souverains (CS09.6 — À confirmer avec les parties prenantes, aucun workflow) ; IA souveraine dont l'apprentissage est contrôlé (ia, service C07)."
+   "text": "Hébergement, sauvegarde et reprise souverains : réplication sur un second site national cloisonné et sans dépendance extérieure (continuite, étape 6) ; IA souveraine dont l'apprentissage est contrôlé (ia, service C07)."
   },
   {
    "type": "GUARANTEES",
@@ -27055,6 +27900,700 @@
   },
   {
    "type": "REALIZED_BY",
+   "from": "CS09",
+   "to": "wf:continuite",
+   "primary": true
+  },
+  {
+   "type": "CONTRIBUTES_TO",
+   "from": "wf:continuite",
+   "to": "CS03"
+  },
+  {
+   "type": "CONTRIBUTES_TO",
+   "from": "wf:continuite",
+   "to": "CS10"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "wf:continuite",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "wf:continuite",
+   "to": "fam:F5"
+  },
+  {
+   "type": "HAS_PHASE",
+   "from": "wf:continuite",
+   "to": "zone:continuite:1",
+   "order": 1
+  },
+  {
+   "type": "HAS_PHASE",
+   "from": "wf:continuite",
+   "to": "zone:continuite:2",
+   "order": 2
+  },
+  {
+   "type": "HAS_PHASE",
+   "from": "wf:continuite",
+   "to": "zone:continuite:3",
+   "order": 3
+  },
+  {
+   "type": "HAS_PHASE",
+   "from": "wf:continuite",
+   "to": "zone:continuite:4",
+   "order": 4
+  },
+  {
+   "type": "HAS_PHASE",
+   "from": "wf:continuite",
+   "to": "zone:continuite:5",
+   "order": 5
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:1",
+   "order": 1
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:2",
+   "order": 2
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:3",
+   "order": 3
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:4",
+   "order": 4
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:5",
+   "order": 5
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:6",
+   "order": 6
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:7",
+   "order": 7
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:8",
+   "order": 8
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:9",
+   "order": 9
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:10",
+   "order": 10
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:11",
+   "order": 11
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:12A",
+   "order": 12
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:12B",
+   "order": 13
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:12C",
+   "order": 14
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:13",
+   "order": 15
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:14",
+   "order": 16
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:15",
+   "order": 17
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:16",
+   "order": 18
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:17A",
+   "order": 19
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:17B",
+   "order": 20
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:18",
+   "order": 21
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:19",
+   "order": 22
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:continuite",
+   "to": "step:continuite:20",
+   "order": 23
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:1",
+   "to": "step:continuite:2",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:2",
+   "to": "step:continuite:3",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:3",
+   "to": "step:continuite:4",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:4",
+   "to": "step:continuite:5",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:5",
+   "to": "step:continuite:6",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:6",
+   "to": "step:continuite:7",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:7",
+   "to": "step:continuite:8",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:8",
+   "to": "step:continuite:9",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:9",
+   "to": "step:continuite:10",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:10",
+   "to": "step:continuite:11",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:11",
+   "to": "step:continuite:12A",
+   "label": "Service partiellement disponible",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:11",
+   "to": "step:continuite:12B",
+   "label": "Site nominal indisponible",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:11",
+   "to": "step:continuite:12C",
+   "label": "Reprise impossible à court terme",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:12A",
+   "to": "step:continuite:13",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:12B",
+   "to": "step:continuite:13",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:12C",
+   "to": "step:continuite:13",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:13",
+   "to": "step:continuite:14",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:14",
+   "to": "step:continuite:15",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:15",
+   "to": "step:continuite:16",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:16",
+   "to": "step:continuite:17A",
+   "label": "Oui",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:16",
+   "to": "step:continuite:17B",
+   "label": "Non",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:17A",
+   "to": "step:continuite:18",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:18",
+   "to": "step:continuite:19",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:continuite:19",
+   "to": "step:continuite:20",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "LOOPS_TO",
+   "from": "step:continuite:17B",
+   "to": "step:continuite:14",
+   "label": "Nouvelle restauration"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C01"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C01",
+   "to": "step:continuite:1"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C02"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C02",
+   "to": "step:continuite:2"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C03"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C03",
+   "to": "step:continuite:3"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C04"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C04",
+   "to": "step:continuite:4"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C05"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C05",
+   "to": "step:continuite:5"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C06"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C06",
+   "to": "step:continuite:6"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C07"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C07",
+   "to": "step:continuite:7"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C08"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C08",
+   "to": "step:continuite:8"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C09"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C09",
+   "to": "step:continuite:9"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C10"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C10",
+   "to": "step:continuite:10"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C11"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C11",
+   "to": "step:continuite:11"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C12"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C12",
+   "to": "step:continuite:12A"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C13"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C13",
+   "to": "step:continuite:12B"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C14"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C14",
+   "to": "step:continuite:12C"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C15"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C15",
+   "to": "step:continuite:13"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C16"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C16",
+   "to": "step:continuite:14"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C17"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C17",
+   "to": "step:continuite:15"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C18"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C18",
+   "to": "step:continuite:16"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C19"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C19",
+   "to": "step:continuite:17A"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C20"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C20",
+   "to": "step:continuite:17B"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C21"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C21",
+   "to": "step:continuite:18"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C22"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C22",
+   "to": "step:continuite:19"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:continuite",
+   "to": "svc:continuite:C23"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:continuite:C23",
+   "to": "step:continuite:20"
+  },
+  {
+   "type": "MEASURES",
+   "from": "ind:continuite:1",
+   "to": "wf:continuite",
+   "at": "Étape 9 → étape 11"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "ind:continuite:1",
+   "to": "fam:F5"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "ind:continuite:1",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "MEASURES",
+   "from": "ind:continuite:2",
+   "to": "wf:continuite",
+   "at": "Étape 12B → étape 17A"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "ind:continuite:2",
+   "to": "fam:F5"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "ind:continuite:2",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "MEASURES",
+   "from": "ind:continuite:3",
+   "to": "wf:continuite",
+   "at": "Étape 7"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "ind:continuite:3",
+   "to": "fam:F5"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "ind:continuite:3",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "MEASURES",
+   "from": "ind:continuite:4",
+   "to": "wf:continuite",
+   "at": "Étape 8"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "ind:continuite:4",
+   "to": "fam:F5"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "ind:continuite:4",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "MEASURES",
+   "from": "ind:continuite:5",
+   "to": "wf:continuite",
+   "at": "Étape 16 · décision 16"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "ind:continuite:5",
+   "to": "fam:F5"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "ind:continuite:5",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "MEASURES",
+   "from": "ind:continuite:6",
+   "to": "wf:continuite",
+   "at": "Étape 15"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "ind:continuite:6",
+   "to": "fam:F5"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "ind:continuite:6",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "REALIZED_BY",
    "from": "CS01.1",
    "to": "wf:orientation",
    "spec": "étapes 1 à 8C",
@@ -31122,6 +32661,267 @@
   },
   {
    "type": "REALIZED_BY",
+   "from": "CS09.6",
+   "to": "wf:continuite",
+   "spec": "étapes 1 à 20",
+   "steps": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12A",
+    "12B",
+    "12C",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17A",
+    "17B",
+    "18",
+    "19",
+    "20"
+   ]
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:1",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:2",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:3",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:4",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:5",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:6",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:7",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:8",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:9",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:10",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:11",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:12A",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:12B",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:12C",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:13",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:14",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:15",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:16",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:17A",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:17B",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:18",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:19",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:20",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C01",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C02",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C03",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C04",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C05",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C06",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C07",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C08",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C09",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C10",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C11",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C12",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C13",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C14",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C15",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C16",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C17",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C18",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C19",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C20",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C21",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C22",
+   "to": "CS09.6"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C23",
+   "to": "CS09.6"
+  },
+  {
+   "type": "REALIZED_BY",
    "from": "CS09.7",
    "to": "wf:collecte",
    "spec": "étape 4",
@@ -31360,6 +33160,20 @@
    "to": "CS10.5"
   },
   {
+   "type": "REALIZED_BY",
+   "from": "CS10.5",
+   "to": "wf:continuite",
+   "spec": "étape 19",
+   "steps": [
+    "19"
+   ]
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:continuite:19",
+   "to": "CS10.5"
+  },
+  {
    "type": "ENABLES",
    "from": "svc:alertes:C20",
    "to": "CS10.5"
@@ -31377,6 +33191,11 @@
   {
    "type": "ENABLES",
    "from": "svc:orientation:C21",
+   "to": "CS10.5"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:continuite:C22",
    "to": "CS10.5"
   },
   {
@@ -34998,6 +36817,26 @@
   {
    "type": "GROUNDED_ON",
    "from": "layer:11",
+   "to": "svc:continuite:C05"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "layer:11",
+   "to": "svc:continuite:C06"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "layer:11",
+   "to": "svc:continuite:C07"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "layer:11",
+   "to": "svc:continuite:C08"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "layer:11",
    "to": "svc:offline:C01"
   },
   {
@@ -35154,6 +36993,11 @@
    "type": "CONCERNS",
    "from": "point:6",
    "to": "CS09"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:6",
+   "to": "wf:continuite"
   },
   {
    "type": "CONCERNS",

@@ -1,0 +1,72 @@
+{
+  "title": "Workflow de continuité d'activité et de reprise de la plateforme",
+  "subtitle": "De l'exigence de continuité à la disponibilité prouvée : sauvegarde du patrimoine, réplication sur un site souverain, exercices de reprise, posture de continuité décidée, restauration ordonnée et preuve opposable.",
+  "version": "v1.0",
+  "classification": "DIFFUSION RESTREINTE",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. Les étapes 2, 6, 12B, 12C et 13 relèvent de la gouvernance ; les étapes 4, 8 et 17A du contrôle humain. Les durées d'interruption et les pertes de données admissibles (étape 2) sont fixées par l'institution : le corpus ne porte aucune valeur cible.",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Préparation de la continuité — étapes 1 à 4",
+      "palette": "business"
+    },
+    {
+      "at": "E",
+      "label": "Zone 2 · Sauvegarde et réplication souveraines — étapes 5 à 8",
+      "palette": "governance"
+    },
+    {
+      "at": "I",
+      "label": "Zone 3 · Détection et posture de continuité — étapes 9 à 12C",
+      "palette": "decision"
+    },
+    {
+      "at": "O",
+      "label": "Zone 4 · Reprise et retour au service — étapes 13 à 17B",
+      "palette": "business"
+    },
+    {
+      "at": "U",
+      "label": "Zone 5 · Preuve et enseignements — étapes 18 à 20",
+      "palette": "human"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Délai indisponibilité → posture décidée",
+      "at": "Étape 9 → étape 11",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Délai bascule → service rétabli",
+      "at": "Étape 12B → étape 17A",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux de sauvegardes effectivement restaurables",
+      "at": "Étape 7",
+      "sens": "up",
+      "famille": "Disponibilité"
+    },
+    {
+      "label": "Taux d'exercices de reprise réalisés",
+      "at": "Étape 8",
+      "sens": "up",
+      "famille": "Disponibilité"
+    },
+    {
+      "label": "Taux de reprises conformes au premier contrôle",
+      "at": "Étape 16 · décision 16",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Perte de données constatée après reprise",
+      "at": "Étape 15",
+      "sens": "down",
+      "famille": "Disponibilité"
+    }
+  ]
+}

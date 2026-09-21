@@ -5,8 +5,8 @@ Corpus d'architecture d'une plateforme d'intelligence de défense (fiction insti
 ```
 sentinel-blueprint/
 ├── corpus/                 la source — rien n'est saisi ailleurs
-│   ├── docx/               22 workflows Mermaid (+ config) et le générateur mermaid2docx.js
-│   ├── dump/               22 exports JSON du générateur (--dump)            [dérivé]
+│   ├── docx/               23 workflows Mermaid (+ config) et le générateur mermaid2docx.js
+│   ├── dump/               23 exports JSON du générateur (--dump)            [dérivé]
 │   ├── archi/              architecture de capacités : content.js, fiches, flux, agentique, analytique, charte
 │   ├── graph/              Blueprint Graph Model V1 : schema.md, build_graph.js, graph.json [dérivé]
 │   ├── build.sh            dumps → analytique → graph → (docs)
@@ -32,7 +32,7 @@ bash build.sh            # écrit corpus/dump/*.json, analytique_data.json et co
 # 2. l'application
 cd ../app
 npm install
-npm test                 # 180 contrôles (données + affichage), sans navigateur
+npm test                 # 183 contrôles (données + affichage), sans navigateur
 npm run dev              # http://localhost:5173
 ```
 
@@ -52,15 +52,15 @@ Extensions VS Code utiles : *ESLint* / *Prettier* si vous en avez l'habitude, *M
 | **Partage de l'espace** | poignée déplaçable entre le schéma et le panneau (souris, tactile, clavier), plein écran sur l'un ou l'autre, retour au 50/50 | préférences conservées dans le navigateur ; disposition empilée sous 900 px |
 | **Mode présentation** | le schéma occupe l'écran, seules restent les commandes de transport et le compteur | Échap pour sortir, Espace pour lire ou mettre en pause |
 
-Rien n'est stocké côté application : toute donnée affichée vient de `corpus/graph/graph.json` (1 058 nœuds, 3 612 liens au 21 septembre 2026).
+Rien n'est stocké côté application : toute donnée affichée vient de `corpus/graph/graph.json` (1 116 nœuds, 3 789 liens au 21 septembre 2026).
 
 ## Régénérer les documents Word
 
 ```bash
 cd corpus
-bash build.sh dumps      # 22 workflows Word dans corpus/docx/out/ + dumps
+bash build.sh dumps      # 23 workflows Word dans corpus/docx/out/ + dumps
 bash build.sh docs       # fiches (Étape 2), 10 documents de flux par capacité (nécessite les dumps)
-bash build.sh check      # compare les 22 workflows régénérés aux références déposées dans corpus/docx/ref/
+bash build.sh check      # compare les workflows régénérés aux références de corpus/docx/ref/ (un document sans référence est signalé, pas en échec)
 ```
 
 Les documents avec image (Étape 1, modèle agentique, architecture analytique) demandent en plus `python3` et `playwright` (`node render_png.js`) ; les scripts sont dans `corpus/archi/` avec leur mode d'emploi en tête de fichier.

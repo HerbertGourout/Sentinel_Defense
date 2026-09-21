@@ -8,7 +8,7 @@ content.js · fiches_content.js · flows_design.js │ →  build_graph.js  → 
 agentique_content.js · analytique_content.js     ┘
 ```
 
-`graph.json` = `{ meta, nodes[], edges[] }`. Chaque nœud a `id`, `type`, `label` et des propriétés propres à son type ; chaque arête a `type`, `from`, `to` et des propriétés optionnelles. Les identifiants sont stables, lisibles et reprennent la numérotation du corpus (CS01–CS10, 22 workflows, `Cnn` pour les services).
+`graph.json` = `{ meta, nodes[], edges[] }`. Chaque nœud a `id`, `type`, `label` et des propriétés propres à son type ; chaque arête a `type`, `from`, `to` et des propriétés optionnelles. Les identifiants sont stables, lisibles et reprennent la numérotation du corpus (CS01–CS10, 23 workflows, `Cnn` pour les services).
 
 ## Nœuds
 
@@ -16,11 +16,11 @@ agentique_content.js · analytique_content.js     ┘
 |---|---|---|---|---|
 | `Capability` | `CS01` … `CS10` | content.js `L1`, fiches_content.js, flows_design.js | `label`, `kind` (Cœur de mission / Habilitante / Transverse), `objectif`, `beneficiaires`, `effets[]`, `enonce`, `apport[]`, `conditions[]`, `hypothese`, `maturite[6]`, `ordreLecture[]`, `phases[]`, `entree`, `effet` | 10 |
 | `SubCapability` | `CS01.1` … | content.js `L2` | `label`, `desc`, `wf` (plage d'étapes lisible), `capability` | 61 |
-| `Workflow` | `wf:<clé>` | dump + content.js `MATRIX` | `key`, `label`, `title`, `subtitle`, `capability`, `acteurs`, `produits`, `donnees`, `controles`, `nSteps`, `nServices`, `nDecisions`, `maillon`, `famille` | 22 |
-| `Phase` | `zone:<clé>:<n>` | dump `zonesAt` | `label`, `at` (étape d'ancrage), `palette`, `order` | 93 |
-| `Step` | `step:<clé>:<num>` | dump `steps` | `num`, `label`, `desc`, `nature`, `order`, `zone`, `decision`, `governance`, `human` | 344 |
-| `Service` | `svc:<clé>:Cnn` | dump `services` | `ref`, `label`, `bullets[]`, `valeur`, `steps[]` | 320 |
-| `Indicator` | `ind:<clé>:<n>` | dump `indicators` + analytique_data.json | `label`, `at`, `famille` (nature), `sens`, `familleTB`, `maillon` | 111 |
+| `Workflow` | `wf:<clé>` | dump + content.js `MATRIX` | `key`, `label`, `title`, `subtitle`, `capability`, `acteurs`, `produits`, `donnees`, `controles`, `nSteps`, `nServices`, `nDecisions`, `maillon`, `famille` | 23 |
+| `Phase` | `zone:<clé>:<n>` | dump `zonesAt` | `label`, `at` (étape d'ancrage), `palette`, `order` | 98 |
+| `Step` | `step:<clé>:<num>` | dump `steps` | `num`, `label`, `desc`, `nature`, `order`, `zone`, `decision`, `governance`, `human` | 367 |
+| `Service` | `svc:<clé>:Cnn` | dump `services` | `ref`, `label`, `bullets[]`, `valeur`, `steps[]` | 343 |
+| `Indicator` | `ind:<clé>:<n>` | dump `indicators` + analytique_data.json | `label`, `at`, `famille` (nature), `sens`, `familleTB`, `maillon` | 117 |
 | `Guarantee` | `gar:<clé>` | fiches_content.js `GARANTIES` | `label` | 7 |
 | `Maillon` | `maillon:M1` … `maillon:MT` | analytique_content.js | `label`, `question`, `cs`, `order`, `indicateurs` | 10 |
 | `DashboardFamily` | `fam:F1` … `fam:F7` | analytique_content.js | `label`, `roles`, `produits`, `manques`, `indicateurs`, `parNature` | 7 |
@@ -66,11 +66,11 @@ Types **déclarés mais vides** dans ce dépôt (`meta.emptyTypes`) : `Organizat
 - toute référence textuelle `<workflow> Cnn` (équipes, couches, familles, tableaux de bord, indicateurs de bout en bout, points) existe dans le dump correspondant — sinon l'export échoue ;
 - chaque service est rattaché à au moins une étape et à au moins une sous-capacité ;
 - chaque indicateur d'un dump est présent dans `analytique_data.json` — sinon l'export échoue plutôt que de produire un rattachement vide (`bash build.sh analytique` régénère cet export) ;
-- les écarts connus du corpus restent visibles tels quels : `CS09.6` sans workflow (manque identifié), `point:11` transverse sans capacité, les étapes d'entrée `collecte 1` et `structuration 1` hors plage de sous-capacité.
+- les écarts connus du corpus restent visibles tels quels : `point:11` transverse sans capacité, les étapes d'entrée `collecte 1` et `structuration 1` hors plage de sous-capacité. `CS09.6`, longtemps seule sous-capacité sans workflow, est désormais réalisée par `continuite` : **aucune sous-capacité n'est plus sans workflow**.
 
 ## Conventions
 
-- Numérotation : `CS01`–`CS10`, sous-capacités `CSxx.n`, 22 workflows identifiés par leur clé (`orientation`, `collecte`, …), services `Cnn` propres à chaque workflow (`svc:orientation:C01` ≠ `svc:collecte:C01`).
+- Numérotation : `CS01`–`CS10`, sous-capacités `CSxx.n`, 23 workflows identifiés par leur clé (`orientation`, `collecte`, …, `continuite`), services `Cnn` propres à chaque workflow (`svc:orientation:C01` ≠ `svc:collecte:C01`).
 - Vocabulaire : français institutionnel ; « aide à la décision », jamais « décision » ; « suivi d'exécution ».
 - Les textes des nœuds sont ceux du corpus, sans reformulation ; les propriétés vides (`''`, `[]`) signifient « non renseigné dans le corpus », jamais « sans objet ».
 - Le fichier est regénéré par `bash corpus/build.sh graph` ; `node build_graph.js --check` vérifie sans écrire. `bash corpus/build.sh` enchaîne dumps → analytique → graph, dans cet ordre.

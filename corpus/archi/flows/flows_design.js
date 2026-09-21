@@ -8,7 +8,7 @@
  *
  * Tout le reste — libellés des sous-capacités, workflows réalisateurs, étapes couvertes, services
  * habilitants avec leur référence Cnn, contrôles, dépendances, effets — est lu mécaniquement dans
- * content.js, map_services.js et les exports --dump des 22 workflows par build_capa_flows.js.
+ * content.js, map_services.js et les exports --dump des 23 workflows par build_capa_flows.js.
  *
  * Règles :
  *  - une décision est un aiguillage de parcours ; la décision humaine de fond (valider, arbitrer,
@@ -206,7 +206,7 @@ module.exports = {
   CS10: {
     slug: 'Apprendre_Ameliorer',
     entree: { titre: "Entrée — les résultats réels des missions, les indicateurs, les corrections humaines et les incidents remontent",
-      desc: "Rapports de fin de mission, comptes rendus, preuves, indicateurs de pilotage des 22 workflows." },
+      desc: "Rapports de fin de mission, comptes rendus, preuves, indicateurs de pilotage des 23 workflows." },
     effet: { titre: "Effet souverain — chaque mission améliore les suivantes ; référentiels, règles et modèles progressent sans que le système se modifie seul" },
     ordre: ['CS10.1', 'CS10.5', 'CS10.2', 'CS10.3', 'CS10.4', 'CS10.6'],
     classes: { 'CS10.3': 'human' },

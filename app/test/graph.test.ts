@@ -21,9 +21,9 @@ console.log('index');
 check(ix.byId.size === ix.graph.meta.nodes, `${ix.byId.size} nœuds indexés = meta.nodes`);
 check(capabilities(ix).length === 10, '10 capacités CS01–CS10');
 check(capabilities(ix).map(c => c.id).join() === 'CS01,CS02,CS03,CS04,CS05,CS06,CS07,CS08,CS09,CS10', 'ordre CS01…CS10');
-check(ix.byType.get('Workflow')?.length === 22, '22 workflows');
-check(ix.byType.get('Service')?.length === 320, '320 services habilitants');
-check(ix.byType.get('Step')?.length === 344, '344 étapes');
+check(ix.byType.get('Workflow')?.length === 23, '23 workflows');
+check(ix.byType.get('Service')?.length === 343, '343 services habilitants');
+check(ix.byType.get('Step')?.length === 367, '367 étapes');
 
 console.log('requêtes');
 const subs01 = subCapabilities(ix, 'CS01');
@@ -33,7 +33,10 @@ check(workflowsOf(ix, 'CS01').map(w => w.key).join() === 'orientation,collecte,q
 const w011 = workflowsOfSub(ix, 'CS01.1');
 check(w011.length === 1 && w011[0].wf.key === 'orientation' && w011[0].steps.includes('8C'), 'CS01.1 réalisée par orientation, étapes 1 à 8C');
 check(servicesOfSub(ix, 'CS01.1').length > 0, 'CS01.1 : services rattachés');
-check(servicesOfSub(ix, 'CS09.6').length === 0, 'CS09.6 : aucun service (manque identifié, conservé tel quel)');
+// CS09.6 était la seule sous-capacité sans workflow ; le workflow continuite l'a fermée (point 6)
+check(servicesOfSub(ix, 'CS09.6').length === 23, 'CS09.6 : 23 services habilitants (manque fermé par le workflow continuite)');
+check(workflowsOfSub(ix, 'CS09.6')[0]?.wf.key === 'continuite', 'CS09.6 réalisée par continuite');
+check(subCapabilities(ix, 'CS09').every(s => workflowsOfSub(ix, s.id).length > 0), 'CS09 : plus aucune sous-capacité sans workflow');
 const steps = stepsOf(ix, 'wf:orientation');
 check(steps.length === 22 && steps[0].num === '1' && steps[7].num === '8A', 'orientation : 22 étapes dans l\'ordre du source');
 const { flow, loops } = flowsOf(ix, 'wf:orientation');

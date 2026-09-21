@@ -13,7 +13,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$HERE"
 
-KEYS="orientation collecte qualification offline structuration validation memoire recherche geospatial detection alertes production brq decision execution logistique diffusion acces audit incident ia retex"
+KEYS="orientation collecte qualification offline structuration validation memoire recherche geospatial detection alertes production brq decision execution logistique diffusion acces audit incident ia continuite retex"
 
 dumps() {
   mkdir -p docx/out dump
@@ -50,7 +50,10 @@ ref = {os.path.basename(f): f for f in glob.glob(os.path.join(D, 'ref', '*.docx'
 if not ref:
     print("Aucune référence dans docx/ref/ — déposer les 22 documents Word validés pour activer le contrôle."); sys.exit(0)
 core = lambda z: {n: hashlib.md5(z.read(n)).hexdigest() for n in z.namelist() if n != 'docProps/core.xml'}
-bad = 0
+# Deux situations distinctes : un ÉCART sur un document qui a une référence validée est une régression
+# (sortie en erreur) ; un document SANS référence est un document nouveau, pas encore validé par
+# l'institution — il est signalé, il ne fait pas échouer le contrôle.
+bad = 0; unref = []
 for cfg in sorted(glob.glob(os.path.join(D, '*.config.json'))):
     k = os.path.basename(cfg)[:-12]; out = os.path.join(tmp, k + '.docx')
     subprocess.run(['node', os.path.join(D, 'mermaid2docx.js'), os.path.join(D, k + '.mmd'), out, cfg], check=True, capture_output=True)
@@ -58,11 +61,12 @@ for cfg in sorted(glob.glob(os.path.join(D, '*.config.json'))):
     for name, f in ref.items():
         ze = zipfile.ZipFile(f)
         if hashlib.md5(ze.read('word/header1.xml')).hexdigest() == hn['word/header1.xml']: m = (name, core(ze)); break
-    if not m: print(f'{k:14s} ?? pas de référence'); bad += 1; continue
+    if not m: print(f'{k:14s} -- sans référence déposée (document nouveau, à faire valider)'); unref.append(k); continue
     diff = [n for n in set(hn) | set(m[1]) if hn.get(n) != m[1].get(n)]
     print(f'{k:14s} → {m[0]:58s} ' + ('IDENTIQUE' if not diff else 'DIFF ' + str(diff)))
     bad += bool(diff)
-print('écarts :', bad); sys.exit(1 if bad else 0)
+print(f'écarts : {bad}' + (f' · sans référence : {len(unref)} ({", ".join(unref)})' if unref else ''))
+sys.exit(1 if bad else 0)
 PY
 }
 

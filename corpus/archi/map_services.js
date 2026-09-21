@@ -18,6 +18,7 @@ const DOCS = {
   decision: 'Aide à la décision', execution: 'Exécution et suivi des décisions', logistique: 'Gestion logistique',
   retex: 'Retour d\'expérience', diffusion: 'Diffusion contrôlée', acces: 'Contrôle d\'accès', audit: 'Audit et traçabilité',
   incident: 'Incident de sécurité', offline: 'Mode déconnecté', ia: 'Assistance IA',
+  continuite: 'Continuité et reprise de la plateforme',
 };
 
 const dumps = {};

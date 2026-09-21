@@ -5,6 +5,60 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 21 septembre 2026 (nuit, suite 5) — Corpus : 23ᵉ workflow `continuite`, CS09.6 n'est plus un manque
+
+Origine : décision de ne pas assumer les manques du registre mais de les fermer, en commençant par le seul
+trou structurel de la carte — **CS09.6 était la seule sous-capacité qu'aucun workflow ne réalisait**
+(point 6). Premier ajout au corpus depuis l'architecture analytique ; il porte le nombre de workflows de
+22 à 23, invariant modifié en connaissance de cause et propagé partout.
+
+### Le workflow
+
+`continuite` — « Continuité d'activité et reprise de la plateforme ». 23 étapes, 23 services habilitants,
+2 décisions, 5 parcours, 1 boucle, 5 zones, 6 indicateurs. Cinq temps : préparation et exigences
+(étapes 1 à 4) ; sauvegarde du patrimoine et réplication sur un second site national (5 à 8, avec
+contrôle de restaurabilité et exercice de reprise) ; détection d'une atteinte et **posture de continuité
+décidée** — service dégradé maîtrisé, bascule, ou suspension ordonnée (9 à 12C) ; information,
+restauration par ordre de priorité et contrôle de conformité (13 à 17B) ; preuve de continuité et
+enseignements (18 à 20).
+
+Trois principes repris du reste du corpus : la mémoire nationale et les preuves sont restaurées **avant**
+les capacités de mission ; un arrêt décidé vaut mieux qu'un service dont on ne sait plus s'il dit vrai ;
+la disponibilité se démontre par des traces (journal des bascules, durée réelle d'interruption, pertes
+constatées), jamais par une déclaration.
+
+**Aucune valeur inventée.** Les durées d'interruption et les pertes de données admissibles (étape 2) sont
+décrites comme fixées par l'institution ; le corpus ne porte aucune cible, conformément au point 22.
+
+### Ce que cela ferme, et ce qui reste
+
+`point:6` passe de **Manque** à **Décision prise** ; les manques du registre tombent de 7 à 6. Plus aucune
+sous-capacité n'est sans workflow. Deux réserves sont consignées, qui ne relèvent pas du corpus : les
+seuils de continuité (doctrine de l'institution) et la désignation de l'exploitant de la plateforme
+(point 11, acteurs à confirmer). Les textes qui affirmaient le manque ont été corrigés : fiches CS03
+(résilience), CS09 (souveraineté, conditions), schema.md, CLAUDE.md.
+
+### Effets sur les comptes et la chaîne
+
+23 workflows · 367 étapes · 343 services · 117 indicateurs · 1 116 nœuds · 3 789 arêtes. Propagé dans
+`content.js` (synthèse, matrice, CS10.5, points 12, 18 et 20), `fiches_content.js`, `analytique_content.js`
+(MT, F5, tableau 18, ensemble de démarrage), `agentique_content.js` (couche 11), `flows_design.js`,
+`schema.md`, `CLAUDE.md`, `AGENTS.md`, `README.md`, `copilot-instructions.md`. Les textes qui relatent une
+analyse passée (rebasage agentique sur 22 workflows, architecture analytique rédigée sur 22) gardent leur
+nombre et portent désormais une précision : le 23ᵉ a été ajouté après.
+
+`build.sh check` distingue maintenant deux situations : un **écart** sur un document ayant une référence
+validée reste une régression et fait échouer le contrôle ; un document **sans référence** — nouveau, pas
+encore validé par l'institution — est signalé sans faire échouer. Résultat : `écarts : 0 · sans
+référence : 1 (continuite)`. Le document Word de `continuite` est à faire valider avant dépôt dans
+`docx/ref/`.
+
+### Vérifications
+
+`bash build.sh` ✔ · `build.sh check` 22/22 IDENTIQUE, écarts 0 ✔ · `build.sh docs` 10 flux de capacité
+régénérés (79 segments, 352 rattachements de services) et fiches ✔ · `npm test` 183/183 ✔ ·
+`npm run typecheck` ✔ · `npm run build` ✔.
+
 ## 21 septembre 2026 (nuit, suite 4) — Explorateur : décisions conformes aux documents, chemin isolé — chantier schémas soldé
 
 Deux derniers points du chantier d'interface, retenus parce qu'ils se justifient autrement que par le

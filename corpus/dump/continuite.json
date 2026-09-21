@@ -1,0 +1,728 @@
+{
+ "title": "Workflow de continuité d'activité et de reprise de la plateforme",
+ "subtitle": "De l'exigence de continuité à la disponibilité prouvée : sauvegarde du patrimoine, réplication sur un site souverain, exercices de reprise, posture de continuité décidée, restauration ordonnée et preuve opposable.",
+ "nSteps": 23,
+ "nSen": 23,
+ "nDec": 2,
+ "nBranches": 5,
+ "zones": [
+  "Zone 1 · Préparation de la continuité — étapes 1 à 4",
+  "Zone 2 · Sauvegarde et réplication souveraines — étapes 5 à 8",
+  "Zone 3 · Détection et posture de continuité — étapes 9 à 12C",
+  "Zone 4 · Reprise et retour au service — étapes 13 à 17B",
+  "Zone 5 · Preuve et enseignements — étapes 18 à 20"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Inventaire des services essentiels",
+   "bullets": [
+    "Capacités souveraines portées par la plateforme",
+    "Utilisateurs et missions dépendants",
+    "Ordre de rétablissement proposé",
+    "Fonctions secondaires identifiables"
+   ],
+   "valeur": "On sait ce qu'il faut rétablir d'abord avant d'en avoir besoin",
+   "steps": [
+    "1"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Cadre d'exigences de continuité",
+   "bullets": [
+    "Durée d'interruption admissible par service",
+    "Perte de données admissible",
+    "Niveau de service dégradé accepté",
+    "Valeurs fixées par l'institution, non par l'outil"
+   ],
+   "valeur": "La continuité devient une exigence opposable au lieu d'une intention générale",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Cartographie des dépendances et des fragilités",
+   "bullets": [
+    "Sites et socles techniques",
+    "Dépendances externes et souveraineté",
+    "Points uniques de défaillance",
+    "Effet d'une perte de site sur chaque capacité"
+   ],
+   "valeur": "Les fragilités sont connues à froid, pas découvertes pendant la crise",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Plan de continuité gouverné",
+   "bullets": [
+    "Scénarios couverts et scénarios exclus",
+    "Ordre de rétablissement validé",
+    "Responsables et suppléants désignés",
+    "Approbation et date de révision"
+   ],
+   "valeur": "La reprise suit un plan approuvé et non l'initiative du moment",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Sauvegarde complète du patrimoine",
+   "bullets": [
+    "Objets métier et preuves",
+    "Journaux d'audit et versions",
+    "Habilitations et référentiels nationaux",
+    "Paramétrage et règles de la plateforme"
+   ],
+   "valeur": "La mémoire nationale survit à la perte du système qui la porte",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Réplication souveraine cloisonnée",
+   "bullets": [
+    "Second site national",
+    "Chiffrement et cloisonnement des copies",
+    "Habilitations conservées avec les données",
+    "Aucune dépendance extérieure à l'institution"
+   ],
+   "valeur": "La copie de secours reste sous la même souveraineté que l'original",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Contrôle de restaurabilité",
+   "bullets": [
+    "Vérification d'intégrité des sauvegardes",
+    "Restauration d'épreuve sur environnement isolé",
+    "Détection des sauvegardes illisibles",
+    "Alerte en cas d'échec du contrôle"
+   ],
+   "valeur": "Une sauvegarde non restaurable est détectée avant le sinistre, pas pendant",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Exercice de reprise et mesure des écarts",
+   "bullets": [
+    "Bascule répétée en conditions planifiées",
+    "Durée réelle de rétablissement mesurée",
+    "Écarts aux exigences consignés",
+    "Enseignements versés au plan"
+   ],
+   "valeur": "La capacité de reprise est prouvée périodiquement, pas supposée",
+   "steps": [
+    "8"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Surveillance de disponibilité",
+   "bullets": [
+    "Indisponibilité d'un service essentiel",
+    "Perte de site ou de lien",
+    "Altération détectée sur les données",
+    "Dégradation durable des temps de réponse"
+   ],
+   "valeur": "La dégradation est vue par la plateforme avant d'être signalée par les unités",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Qualification de l'atteinte de disponibilité",
+   "bullets": [
+    "Périmètre des capacités touchées",
+    "Cause présumée et cinétique",
+    "Données concernées et fraîcheur perdue",
+    "Missions affectées et urgence opérationnelle"
+   ],
+   "valeur": "La réaction est proportionnée à l'atteinte et non au bruit ressenti",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "ref": "C11",
+   "title": "Règles de posture de continuité",
+   "bullets": [
+    "Critères de maintien en service dégradé",
+    "Seuils déclenchant la bascule",
+    "Motifs de suspension maîtrisée",
+    "Autorité compétente pour chaque posture"
+   ],
+   "valeur": "La décision de basculer est encadrée au lieu d'être improvisée sous pression",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "ref": "C12",
+   "title": "Service dégradé annoncé",
+   "bullets": [
+    "Capacités essentielles maintenues",
+    "Fonctions secondaires suspendues",
+    "Restrictions visibles par l'utilisateur",
+    "Journalisation du fonctionnement dégradé"
+   ],
+   "valeur": "L'utilisateur sait ce qui fonctionne et ce sur quoi il ne peut pas compter",
+   "steps": [
+    "12A"
+   ]
+  },
+  {
+   "ref": "C13",
+   "title": "Bascule tracée sur le site de reprise",
+   "bullets": [
+    "Décision et autorité enregistrées",
+    "Bascule des accès et des habilitations",
+    "Continuité du journal d'audit",
+    "Horodatage de début et de fin de bascule"
+   ],
+   "valeur": "La bascule est un acte tracé, opposable au même titre qu'une décision",
+   "steps": [
+    "12B"
+   ]
+  },
+  {
+   "ref": "C14",
+   "title": "Suspension maîtrisée et repli",
+   "bullets": [
+    "Arrêt ordonné des traitements en cours",
+    "Conservation des travaux non transmis",
+    "Bascule des unités sur le mode déconnecté",
+    "Conditions de reprise annoncées"
+   ],
+   "valeur": "Un arrêt décidé vaut mieux qu'un service dont on ne sait plus s'il dit vrai",
+   "steps": [
+    "12C"
+   ]
+  },
+  {
+   "ref": "C15",
+   "title": "Information de continuité",
+   "bullets": [
+    "Périmètre indisponible et durée attendue",
+    "Modalités de contournement",
+    "Destinataires selon leur habilitation",
+    "Point de situation périodique"
+   ],
+   "valeur": "Les unités adaptent leur conduite au lieu de constater le silence",
+   "steps": [
+    "13"
+   ]
+  },
+  {
+   "ref": "C16",
+   "title": "Restauration ordonnée par priorité",
+   "bullets": [
+    "Mémoire nationale et preuves d'abord",
+    "Contrôle d'accès et habilitations ensuite",
+    "Capacités de mission dans l'ordre du plan",
+    "Fonctions secondaires en dernier"
+   ],
+   "valeur": "Le service revient dans l'ordre utile à l'opération, pas dans l'ordre technique",
+   "steps": [
+    "14"
+   ]
+  },
+  {
+   "ref": "C17",
+   "title": "Contrôle de cohérence après reprise",
+   "bullets": [
+    "Intégrité des objets métier et des versions",
+    "Continuité et complétude du journal d'audit",
+    "Informations perdues ou à ressaisir identifiées",
+    "Écart entre l'état rétabli et l'état attendu"
+   ],
+   "valeur": "On sait exactement ce qui manque après une reprise, et ce qu'il faut refaire",
+   "steps": [
+    "15"
+   ]
+  },
+  {
+   "ref": "C18",
+   "title": "Contrôle de conformité de la reprise",
+   "bullets": [
+    "Comparaison aux exigences de continuité",
+    "Durée d'interruption réelle",
+    "Perte de données constatée",
+    "Décision de conformité tracée"
+   ],
+   "valeur": "La reprise est déclarée réussie sur preuve et non sur impression",
+   "steps": [
+    "16"
+   ]
+  },
+  {
+   "ref": "C19",
+   "title": "Retour au service nominal",
+   "bullets": [
+    "Fin d'incident de continuité prononcée",
+    "Risque résiduel accepté et tracé",
+    "Retour au site nominal planifié",
+    "Rétablissement des fonctions suspendues"
+   ],
+   "valeur": "La sortie de crise est une décision datée, pas un glissement progressif",
+   "steps": [
+    "17A"
+   ]
+  },
+  {
+   "ref": "C20",
+   "title": "Reprise du périmètre non conforme",
+   "bullets": [
+    "Écarts listés par service",
+    "Nouvelle restauration ciblée",
+    "Conservation des constats précédents",
+    "Escalade si l'écart persiste"
+   ],
+   "valeur": "Une reprise partielle est traitée au lieu d'être acceptée en silence",
+   "steps": [
+    "17B"
+   ]
+  },
+  {
+   "ref": "C21",
+   "title": "Preuve de continuité",
+   "bullets": [
+    "Journal des bascules et des exercices",
+    "Durée réelle d'interruption par service",
+    "Pertes constatées et écarts au plan",
+    "Dossier opposable à l'autorité de sécurité"
+   ],
+   "valeur": "La disponibilité se démontre par des traces et non par une déclaration",
+   "steps": [
+    "18"
+   ]
+  },
+  {
+   "ref": "C22",
+   "title": "Enseignements de continuité",
+   "bullets": [
+    "Causes profondes de l'indisponibilité",
+    "Points uniques de défaillance révélés",
+    "Exigences à réviser",
+    "Plan et exercices à faire évoluer"
+   ],
+   "valeur": "Chaque interruption rend la plateforme plus résistante à la suivante",
+   "steps": [
+    "19"
+   ]
+  },
+  {
+   "ref": "C23",
+   "title": "Disponibilité souveraine démontrée",
+   "bullets": [
+    "Services essentiels rétablis dans les délais",
+    "Patrimoine conservé sur des moyens nationaux",
+    "Capacité de reprise prouvée périodiquement",
+    "Continuité opposable au commandement"
+   ],
+   "valeur": "Les neuf autres capacités reposent sur une plateforme dont la survie est établie",
+   "steps": [
+    "20"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Délai indisponibilité → posture décidée",
+   "at": "Étape 9 → étape 11",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Délai bascule → service rétabli",
+   "at": "Étape 12B → étape 17A",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de sauvegardes effectivement restaurables",
+   "at": "Étape 7",
+   "famille": "Disponibilité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux d'exercices de reprise réalisés",
+   "at": "Étape 8",
+   "famille": "Disponibilité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux de reprises conformes au premier contrôle",
+   "at": "Étape 16 · décision 16",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Perte de données constatée après reprise",
+   "at": "Étape 15",
+   "famille": "Disponibilité",
+   "sens": "À réduire"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Recensement des services essentiels de la plateforme",
+   "nature": "Étape métier",
+   "desc": "Capacités qui doivent rester disponibles, pour quels utilisateurs, dans quel ordre de rétablissement"
+  },
+  {
+   "num": "2",
+   "title": "Expression des exigences de continuité",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Durée d'interruption admissible, perte de données admissible et niveau de service dégradé accepté, fixés par l'institution"
+  },
+  {
+   "num": "3",
+   "title": "Cartographie des dépendances d'hébergement",
+   "nature": "Étape métier",
+   "desc": "Sites, socles techniques, dépendances externes et points uniques de défaillance identifiés"
+  },
+  {
+   "num": "4",
+   "title": "Validation du plan de continuité et de reprise",
+   "nature": "Contrôle humain",
+   "desc": "Scénarios couverts, ordre de rétablissement, responsables désignés, approuvés par l'autorité compétente"
+  },
+  {
+   "num": "5",
+   "title": "Sauvegarde des données, configurations et référentiels",
+   "nature": "Étape métier",
+   "desc": "Objets métier, preuves, journaux d'audit, habilitations, référentiels nationaux et paramétrage de la plateforme"
+  },
+  {
+   "num": "6",
+   "title": "Réplication sur un site souverain distinct",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Copie conservée sur un second site national, chiffrée, cloisonnée et sous maîtrise de l'institution"
+  },
+  {
+   "num": "7",
+   "title": "Contrôle d'intégrité et de restaurabilité",
+   "nature": "Étape métier",
+   "desc": "Vérification que la sauvegarde est complète, lisible et effectivement restaurable, pas seulement écrite"
+  },
+  {
+   "num": "8",
+   "title": "Exercice de reprise planifié",
+   "nature": "Contrôle humain",
+   "desc": "Répétition de la bascule et de la restauration sans attendre le sinistre, avec écarts consignés"
+  },
+  {
+   "num": "9",
+   "title": "Détection d'une indisponibilité ou d'une dégradation",
+   "nature": "Étape métier",
+   "desc": "Perte d'un service essentiel, perte d'un site, altération de données ou dégradation durable des performances"
+  },
+  {
+   "num": "10",
+   "title": "Qualification de l'atteinte",
+   "nature": "Étape métier",
+   "desc": "Périmètre touché, cause présumée, cinétique, données concernées et missions affectées"
+  },
+  {
+   "num": "11",
+   "title": "Posture de continuité retenue ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "12A",
+   "title": "Maintien en service dégradé maîtrisé",
+   "nature": "Étape métier",
+   "desc": "Les capacités essentielles restent accessibles, les fonctions secondaires sont suspendues et annoncées"
+  },
+  {
+   "num": "12B",
+   "title": "Bascule sur le site souverain de reprise",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Reprise du service depuis le second site national, décidée et tracée par l'autorité compétente"
+  },
+  {
+   "num": "12C",
+   "title": "Suspension maîtrisée du service",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Arrêt ordonné plutôt que fonctionnement incertain, avec bascule des unités sur le mode déconnecté"
+  },
+  {
+   "num": "13",
+   "title": "Information des utilisateurs et des autorités",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Périmètre indisponible, modalités de contournement, durée attendue et point de situation périodique"
+  },
+  {
+   "num": "14",
+   "title": "Restauration et remise en service par priorité",
+   "nature": "Étape métier",
+   "desc": "Rétablissement dans l'ordre du plan : mémoire, accès, puis capacités de mission et fonctions secondaires"
+  },
+  {
+   "num": "15",
+   "title": "Contrôle d'intégrité et de complétude après reprise",
+   "nature": "Étape métier",
+   "desc": "Cohérence des objets métier, continuité du journal d'audit, identification des informations perdues ou à ressaisir"
+  },
+  {
+   "num": "16",
+   "title": "Reprise conforme aux exigences ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "17A",
+   "title": "Retour au service nominal prononcé",
+   "nature": "Contrôle humain",
+   "desc": "Fin de l'incident de continuité déclarée par l'autorité, risque résiduel accepté et tracé"
+  },
+  {
+   "num": "17B",
+   "title": "Reprise incomplète",
+   "nature": "Étape métier",
+   "desc": "Écarts constatés : nouvelle restauration engagée sur le périmètre non conforme"
+  },
+  {
+   "num": "18",
+   "title": "Consolidation de la preuve de continuité",
+   "nature": "Étape métier",
+   "desc": "Journal des bascules, durée réelle d'interruption, pertes constatées et écarts au plan"
+  },
+  {
+   "num": "19",
+   "title": "Retour d'expérience de continuité",
+   "nature": "Étape métier",
+   "desc": "Causes profondes, points uniques de défaillance révélés, exigences et plan à faire évoluer"
+  },
+  {
+   "num": "20",
+   "title": "Plateforme disponible et souveraineté démontrée",
+   "nature": "Étape métier",
+   "desc": "La continuité n'est plus une intention : elle est mesurée, répétée et prouvée sur des moyens nationaux"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Préparation de la continuité — étapes 1 à 4",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Sauvegarde et réplication souveraines — étapes 5 à 8",
+   "at": "5",
+   "palette": "governance"
+  },
+  {
+   "label": "Zone 3 · Détection et posture de continuité — étapes 9 à 12C",
+   "at": "9",
+   "palette": "decision"
+  },
+  {
+   "label": "Zone 4 · Reprise et retour au service — étapes 13 à 17B",
+   "at": "13",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 5 · Preuve et enseignements — étapes 18 à 20",
+   "at": "18",
+   "palette": "human"
+  }
+ ],
+ "decisions": [
+  {
+   "step": "11",
+   "question": "Posture de continuité retenue ?",
+   "issues": [
+    "Service partiellement disponible",
+    "Site nominal indisponible",
+    "Reprise impossible à court terme"
+   ],
+   "branches": [
+    {
+     "label": "Service partiellement disponible",
+     "to": "12A"
+    },
+    {
+     "label": "Site nominal indisponible",
+     "to": "12B"
+    },
+    {
+     "label": "Reprise impossible à court terme",
+     "to": "12C"
+    }
+   ]
+  },
+  {
+   "step": "16",
+   "question": "Reprise conforme aux exigences ?",
+   "issues": [
+    "Oui",
+    "Non"
+   ],
+   "branches": [
+    {
+     "label": "Oui",
+     "to": "17A"
+    },
+    {
+     "label": "Non",
+     "to": "17B"
+    }
+   ]
+  }
+ ],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8",
+   "label": ""
+  },
+  {
+   "from": "8",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "10",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "11",
+   "to": "12A",
+   "label": "Service partiellement disponible"
+  },
+  {
+   "from": "11",
+   "to": "12B",
+   "label": "Site nominal indisponible"
+  },
+  {
+   "from": "11",
+   "to": "12C",
+   "label": "Reprise impossible à court terme"
+  },
+  {
+   "from": "12A",
+   "to": "13",
+   "label": ""
+  },
+  {
+   "from": "12B",
+   "to": "13",
+   "label": ""
+  },
+  {
+   "from": "12C",
+   "to": "13",
+   "label": ""
+  },
+  {
+   "from": "13",
+   "to": "14",
+   "label": ""
+  },
+  {
+   "from": "14",
+   "to": "15",
+   "label": ""
+  },
+  {
+   "from": "15",
+   "to": "16",
+   "label": ""
+  },
+  {
+   "from": "16",
+   "to": "17A",
+   "label": "Oui"
+  },
+  {
+   "from": "16",
+   "to": "17B",
+   "label": "Non"
+  },
+  {
+   "from": "17A",
+   "to": "18",
+   "label": ""
+  },
+  {
+   "from": "18",
+   "to": "19",
+   "label": ""
+  },
+  {
+   "from": "19",
+   "to": "20",
+   "label": ""
+  }
+ ],
+ "governance": [
+  "2",
+  "6",
+  "12B",
+  "12C",
+  "13"
+ ],
+ "human": [
+  "4",
+  "8",
+  "17A"
+ ],
+ "loops": [
+  {
+   "label": "Nouvelle restauration",
+   "from": "17B",
+   "to": "14"
+  }
+ ]
+}

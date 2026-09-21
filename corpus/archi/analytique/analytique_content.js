@@ -3,12 +3,14 @@
  * SENTINEL DEFENSE — Architecture analytique : chaîne de mesure et tableaux de bord.
  * Source analysée : proposition indépendante de 23 tableaux de bord en 7 familles, organisée sur la
  * chaîne « source → qualité → structuration → situation → détection → intelligence → décision →
- * exécution → RETEX ». Tout est rebasé sur CS01–CS10 ; les références Cnn sont celles des 22 documents
- * de workflow (exports --dump) ; les indicateurs de pilotage cités sont ceux des workflows (111).
+ * exécution → RETEX ». Tout est rebasé sur CS01–CS10 ; les références Cnn sont celles des documents
+ * de workflow (exports --dump) ; les indicateurs de pilotage cités sont ceux des workflows (117).
+ * Le document a été rédigé sur 22 workflows ; le 23e (continuite) a été ajouté ensuite et porte
+ * six indicateurs de disponibilité rattachés au maillon MT et à la famille F5.
  */
 
 const SYNTHESE = [
-  ["L'architecture analytique décrit ", "comment la plateforme mesure et montre", " : ce qui se passe dans le monde, et comment la plateforme et l'institution performent. Elle est la spécification de la sous-capacité CS10.5 — mesurer la performance, les faux positifs et les récurrences — et la mise en forme des produits de situation de CS04, CS05 et CS06. Elle s'appuie sur ce que le corpus porte déjà : cent onze indicateurs de pilotage rattachés à des étapes précises, et les services de situation, de cartographie et de supervision des workflows."],
+  ["L'architecture analytique décrit ", "comment la plateforme mesure et montre", " : ce qui se passe dans le monde, et comment la plateforme et l'institution performent. Elle est la spécification de la sous-capacité CS10.5 — mesurer la performance, les faux positifs et les récurrences — et la mise en forme des produits de situation de CS04, CS05 et CS06. Elle s'appuie sur ce que le corpus porte déjà : cent dix-sept indicateurs de pilotage rattachés à des étapes précises, et les services de situation, de cartographie et de supervision des workflows."],
   ["Deux natures de tableaux, à ne jamais confondre : les ", "tableaux de situation", " montrent le monde (carte de situation, chronologie, menaces, alertes ouvertes, exécution en cours) — ce sont des produits des capacités ; les ", "tableaux de pilotage", " montrent la plateforme et l'institution (délais, qualité, attente humaine, sécurité, valeur) — ce sont les indicateurs. On ne pilote pas la plateforme avec une carte, et on ne comprend pas une situation avec un taux de rejet."],
   ["La chaîne de mesure proposée — ce qui est arrivé, ce que nous savons, ce qui change, ce qui semble anormal, ce que cela signifie, quelles options, quelle décision, quel effet réel — est la chaîne des capacités CS01 à CS10 lue comme une suite de mesures. Le rebasage n'a donc rien à inventer pour la structure ; il ajoute ", "six indicateurs de bout en bout", " que les indicateurs par workflow ne peuvent pas donner, retient ", "sept familles", " de tableaux par rôle plutôt que vingt-trois écrans, fixe un ", "ensemble de démarrage", " de six tableaux, et pose ", "quatre garde-fous", " — dont un est une règle : aucun chiffre de valeur sans ligne de base mesurée."],
 ];
@@ -26,14 +28,14 @@ const MAILLONS = [
   { id: 'M7', q: "Quelles options, quelle décision", nom: "Aide à la décision", cs: 'CS07', sub: "decision" },
   { id: 'M8', q: "Ce qui est fait", nom: "Exécution et moyens", cs: 'CS08', sub: "execution, logistique" },
   { id: 'M9', q: "Quel effet réel, quel enseignement", nom: "Retour d'expérience", cs: 'CS10', sub: "retex" },
-  { id: 'MT', q: "Sous quelle confiance", nom: "Gouvernance et sécurité — transverse", cs: 'CS09', sub: "acces, diffusion, audit, incident, ia" },
+  { id: 'MT', q: "Sous quelle confiance", nom: "Gouvernance et sécurité — transverse", cs: 'CS09', sub: "acces, diffusion, audit, incident, ia, continuite" },
 ];
 const WF_MAILLON = {
   orientation: 'M1', collecte: 'M1', offline: 'M1', qualification: 'M2',
   structuration: 'M3', validation: 'M3', memoire: 'M3', recherche: 'M4', geospatial: 'M4',
   detection: 'M5', alertes: 'M5', production: 'M6', brq: 'M6', decision: 'M7',
   execution: 'M8', logistique: 'M8', retex: 'M9',
-  acces: 'MT', diffusion: 'MT', audit: 'MT', incident: 'MT', ia: 'MT',
+  acces: 'MT', diffusion: 'MT', audit: 'MT', incident: 'MT', ia: 'MT', continuite: 'MT',
 };
 
 // ---------------------------------------------------------------------------
@@ -67,7 +69,7 @@ const WF_FAMILLE = {
   recherche: 'F2', geospatial: 'F2', detection: 'F2', production: 'F2', brq: 'F2',
   decision: 'F3', execution: 'F3', logistique: 'F3',
   collecte: 'F4', qualification: 'F4', offline: 'F4', structuration: 'F4', validation: 'F4', memoire: 'F4',
-  acces: 'F5', diffusion: 'F5', audit: 'F5', incident: 'F5',
+  acces: 'F5', diffusion: 'F5', audit: 'F5', incident: 'F5', continuite: 'F5',
   ia: 'F6',
   retex: 'F7',
 };
@@ -95,7 +97,7 @@ const DASHBOARDS = [
   { n: 15, nom: "Performance des sources", fam: 'F4', m: 'M1', corpus: "qualification C01 (provenance) · collecte C03 (auteur, unité, site d'origine) · indicateurs collecte et qualification", statut: 'partiel', note: "Volume, fraîcheur, complétude : dérivables. Fiabilité, contradictions, utilisation analytique par source : point 21 — notation gouvernée, jamais un classement affiché." },
   { n: 16, nom: "Analytique des agents", fam: 'F6', m: 'plateforme', corpus: "—", statut: 'plateforme', note: "Réussite des tâches, correction humaine, coût, temps, appels d'outils, délégations, erreurs, comportements anormaux : couche d'observabilité de la plateforme — points 16 et 20." },
   { n: 17, nom: "Modèles d'IA", fam: 'F6', m: 'plateforme', corpus: "ia C04–C05 (contrôle qualité, explicabilité) · indicateurs ia (résultats acceptés, corrigés, affirmations sans source, temps d'analyse humaine)", statut: 'partiel', note: "Qualité : couverte. Coût, latence, ressources, repli : point 20." },
-  { n: 18, nom: "Attente humaine (validations en cours)", fam: 'transverse', m: 'tous', corpus: "Étapes humaines des 22 workflows — validation ét. 8A, 8B, 9, 11A, 11B, 12 · alertes ét. 6, 16 · decision ét. 6, 7, 8 · execution ét. 14 · diffusion ét. 8A, 8B · incident ét. 14, 17 · retex ét. 6 · geospatial ét. 13 · collecte ét. 5 · logistique ét. 9 · ia ét. 7 · structuration ét. 11B · indicateurs validation (délai d'attente en revue d'expert, recours à l'expertise), structuration (charge de correction humaine), brq (charge de relecture), ia (temps d'analyse humaine)", statut: 'partiel', note: "Indicateur 2 — temps plateforme contre temps d'attente humaine. Le tableau le plus stratégique pour l'organisation : il montre où l'institution, pas la machine, ralentit — et où l'attente est une garantie voulue." },
+  { n: 18, nom: "Attente humaine (validations en cours)", fam: 'transverse', m: 'tous', corpus: "Étapes humaines des 23 workflows — validation ét. 8A, 8B, 9, 11A, 11B, 12 · alertes ét. 6, 16 · decision ét. 6, 7, 8 · execution ét. 14 · diffusion ét. 8A, 8B · incident ét. 14, 17 · retex ét. 6 · geospatial ét. 13 · collecte ét. 5 · logistique ét. 9 · ia ét. 7 · structuration ét. 11B · continuite ét. 4, 8, 17A · indicateurs validation (délai d'attente en revue d'expert, recours à l'expertise), structuration (charge de correction humaine), brq (charge de relecture), ia (temps d'analyse humaine)", statut: 'partiel', note: "Indicateur 2 — temps plateforme contre temps d'attente humaine. Le tableau le plus stratégique pour l'organisation : il montre où l'institution, pas la machine, ralentit — et où l'attente est une garantie voulue." },
   { n: 19, nom: "Sécurité", fam: 'F5', m: 'MT', corpus: "acces C08–C09 (audit permanent, surveillance des accès) · diffusion C14–C17 (supervision, contrôle continu, révocation) · incident C01–C22 · indicateurs acces, diffusion, incident (refus, droits expirés non révoqués, anomalies d'accès, révocations, délais de confinement)", statut: 'indicateurs', note: "Prévention des fuites → point 19 ; agents suspendus, outils bloqués → point 16 ; accès d'urgence (« break-glass ») : à décrire dans le cycle de vie des habilitations (point 7)." },
   { n: 20, nom: "Audit — chaîne de responsabilité", fam: 'F5', m: 'MT', corpus: "audit C01–C09 (chaîne de responsabilité, traçabilité, contexte, journal, versionnement, contrôle des politiques, registre de preuves, exploration, restitution) · indicateurs audit", statut: 'produit', note: "La chaîne mission → sources → agents → modèles → outils → analyse → validation → décision → action exige les traces de la plateforme (couche 10) en plus du journal d'audit." },
   { n: 21, nom: "Retour d'expérience", fam: 'F7', m: 'M9', corpus: "retex C01–C04 (capitalisation, analyse comparative, causes, enseignements), C09–C10 · indicateurs retex (délai fin de mission → enseignements, missions avec RETEX, écart objectifs → résultats, améliorations déployées)", statut: 'indicateurs', note: "Hypothèses correctes ou incorrectes : indicateur 3." },
@@ -135,7 +137,7 @@ const DEMARRAGE = [
   { nom: "Alertes et menaces en cours", tb: 5, fam: 'F2', decision: "Confirmer, écarter, escalader, clôturer", role: "Analystes, officier de permanence", corpus: "alertes C02–C08, C15–C18 · detection C10–C12 · indicateurs alertes" },
   { nom: "Exécution des décisions", tb: 9, fam: 'F3', decision: "Relancer, corriger, escalader, réaffecter des moyens", role: "Responsables de mission, cellule logistique", corpus: "execution C11–C15 · logistique C14, C21 · indicateurs execution et logistique" },
   { nom: "Qualité des données entrantes", tb: 2, fam: 'F4', decision: "Retourner au producteur, former une unité, régler un contrôle", role: "Gestionnaires de données, chefs de cellule", corpus: "qualification C01–C05, C13 · structuration C07–C08 · indicateurs qualification et structuration" },
-  { nom: "Attente humaine", tb: 18, fam: 'transverse', decision: "Renforcer une cellule, déléguer, ajuster un seuil de validation", role: "Chefs de cellule, direction", corpus: "étapes humaines des 22 workflows · indicateur de bout en bout 2" },
+  { nom: "Attente humaine", tb: 18, fam: 'transverse', decision: "Renforcer une cellule, déléguer, ajuster un seuil de validation", role: "Chefs de cellule, direction", corpus: "étapes humaines des 23 workflows · indicateur de bout en bout 2" },
   { nom: "Sécurité et accès", tb: 19, fam: 'F5', decision: "Révoquer, confiner, enquêter", role: "Autorité de sécurité, cellule de sécurité", corpus: "acces C08–C09 · diffusion C14–C17 · incident C01–C10 · indicateurs acces, diffusion, incident" },
 ];
 
