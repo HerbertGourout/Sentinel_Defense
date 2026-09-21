@@ -8,7 +8,7 @@ content.js · fiches_content.js · flows_design.js │ →  build_graph.js  → 
 agentique_content.js · analytique_content.js     ┘
 ```
 
-`graph.json` = `{ meta, nodes[], edges[] }`. Chaque nœud a `id`, `type`, `label` et des propriétés propres à son type ; chaque arête a `type`, `from`, `to` et des propriétés optionnelles. Les identifiants sont stables, lisibles et reprennent la numérotation du corpus (CS01–CS10, 23 workflows, `Cnn` pour les services).
+`graph.json` = `{ meta, nodes[], edges[] }`. Chaque nœud a `id`, `type`, `label` et des propriétés propres à son type ; chaque arête a `type`, `from`, `to` et des propriétés optionnelles. Les identifiants sont stables, lisibles et reprennent la numérotation du corpus (CS01–CS10, 24 workflows, `Cnn` pour les services).
 
 ## Nœuds
 
@@ -70,7 +70,7 @@ Types **déclarés mais vides** dans ce dépôt (`meta.emptyTypes`) : `Organizat
 
 ## Conventions
 
-- Numérotation : `CS01`–`CS10`, sous-capacités `CSxx.n`, 23 workflows identifiés par leur clé (`orientation`, `collecte`, …, `continuite`), services `Cnn` propres à chaque workflow (`svc:orientation:C01` ≠ `svc:collecte:C01`).
+- Numérotation : `CS01`–`CS10`, sous-capacités `CSxx.n`, 24 workflows identifiés par leur clé (`orientation`, `collecte`, …, `continuite`), services `Cnn` propres à chaque workflow (`svc:orientation:C01` ≠ `svc:collecte:C01`).
 - Vocabulaire : français institutionnel ; « aide à la décision », jamais « décision » ; « suivi d'exécution ».
 - Les textes des nœuds sont ceux du corpus, sans reformulation ; les propriétés vides (`''`, `[]`) signifient « non renseigné dans le corpus », jamais « sans objet ».
 - Le fichier est regénéré par `bash corpus/build.sh graph` ; `node build_graph.js --check` vérifie sans écrire. `bash corpus/build.sh` enchaîne dumps → analytique → graph, dans cet ordre.

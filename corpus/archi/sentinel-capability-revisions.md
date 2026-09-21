@@ -5,6 +5,61 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 21 septembre 2026 (nuit, suite 7) — 24ᵉ workflow `homologation` : le cycle de vie des agents n'est plus un manque
+
+Origine : fermeture du deuxième manque de modélisation du registre. `point:16` le désignait lui-même
+comme « candidat à un vingt-troisième workflow » : CS09.5 contrôlait l'usage de l'IA et CS10.4 faisait
+évoluer les assistants, mais **aucun workflow ne décrivait la mise en service d'un agent ou d'un outil**.
+
+### Le workflow
+
+`homologation` — « Homologation et cycle de vie des agents et des outils ». 22 étapes, 22 services,
+2 décisions, 5 parcours, 2 boucles, 4 zones, 6 indicateurs. Quatre temps : demande, cadrage de
+l'autonomie et analyse de risque **proportionnée à l'emploi** (1 à 4) ; jeux d'évaluation, mesure de
+qualité et d'explicabilité, contrôle de cloisonnement, revue et décision d'homologation — homologué,
+réserves à lever, refus motivé (5 à 10C) ; registre, déploiement progressif réversible, observation en
+service réel, extension ou suspension (11 à 15B) ; réévaluation périodique, arbitrage de maintien,
+d'évolution ou de retrait, retrait et conservation des preuves (16 à 19).
+
+Principes tenus : l'autonomie est **déclarée et bornée**, elle ne s'installe pas par l'usage ; une
+autorisation a une portée et une fin ; un agent ne devient jamais un chemin d'accès plus large que son
+utilisateur ; arrêter un agent est une opération prévue, pas une improvisation ; la formalité du dossier
+est proportionnée au risque (point 17), une recherche documentaire assistée et une aide à la décision
+n'exigeant pas la même instruction.
+
+### Rattachement dual assumé
+
+CS09.5 pour le contrôle (étapes 1 à 15B) et CS10.4 pour la réévaluation et la sortie de service
+(étapes 16 à 19) — les deux sous-capacités que `point:16` désignait. C'est le même parti que pour le
+workflow `ia`, dont le rattachement dual était déjà documenté.
+
+### Ce que cela ferme
+
+`point:16` passe de **Manque** à **Décision prise** ; les manques tombent de 6 à **5**. Effets en
+cascade consignés : le tableau de bord 16 « Analytique des agents » passe de *plateforme* à *partiel*
+(réussite des tâches, corrections humaines, comportements anormaux désormais portés par
+`homologation C15`) ; la famille F6 gagne quatre produits ; l'écart de l'équipe T10 et les manques des
+couches 6 et 10 du modèle agentique sont réécrits. Reste ouvert sur le sujet : `point:20` (coûts, temps
+de calcul, appels d'outils) et `point:18` (désignation de l'autorité d'homologation et du responsable
+IA), qui relèvent de l'institution.
+
+### Comptes
+
+24 workflows · 389 étapes · 365 services · 123 indicateurs · 1 171 nœuds · 3 958 arêtes · 38 documents
+Word. Propagation faite par table de remplacement explicite sur quatorze fichiers, journal exclu — il
+enregistre des états passés et ne doit pas être réécrit. **Deux formulations ont échappé à la table**
+(« trois cent quarante-trois services » au lieu de « cartes », « 23 exports JSON ») et deux comparaisons
+numériques de tests ont dû être reprises à la main : la propagation des comptes par chaîne de caractères
+est fragile, c'est le vrai coût de l'invariant « N workflows » écrit en toutes lettres.
+
+### Vérifications
+
+`bash build.sh` ✔ · `build.sh check` : 23/23 IDENTIQUE, écarts 0, sans référence 1 (homologation) ✔ ·
+`build.sh docs` → 38 documents ✔ · `npm test` 186/186 ✔ · `npm run typecheck` ✔.
+
+Le document Word de `continuite` a été validé et déposé en référence : il est désormais couvert par le
+contrôle de non-régression. Celui d'`homologation` attend la même validation.
+
 ## 21 septembre 2026 (nuit, suite 6) — Le dossier complet se régénère : 37 documents en une commande
 
 Origine : le corpus étant destiné à une remise au ministère, la première chose à sécuriser n'est pas le

@@ -213,7 +213,7 @@ PLT = [("Connaissance et recherche", "recherche C03–C05 · memoire C11 · stru
        ("Communication entre agents", "sans équivalent dans le corpus · architecture logique"),
        ("Workflows durables et tâches humaines", "execution C11–C15 · alertes C16–C19 · validation C01–C15"),
        ("Politiques et identités", "acces C01–C10 · diffusion C01–C19 · secrets : CS09.7"),
-       ("Observabilité et évaluation", "audit C01–C09 · retex C02, C07–C08 · 117 indicateurs")]
+       ("Observabilité et évaluation", "audit C01–C09 · retex C02, C07–C08 · 123 indicateurs")]
 n = len(PLT); gap = 12; cw = (x1 - x0 - gap * (n - 1)) / n
 for i, (t, ref) in enumerate(PLT):
     x = x0 + i * (cw + gap)
@@ -239,7 +239,7 @@ for lab, fill, stroke, dash in [("Entrée d'une capacité", C["eff_fill"], C["ef
     rect(lx, ly - 12, 30, 17, fill, stroke, sw=1.2, r=3, dash=dash)
     text(lx + 38, ly + 1, lab, size=12, fill=C["ink2"])
     lx += 38 + len(lab) * 6.6 + 30
-text(W - M, ly + 1, "Rebasé sur la Capability Map v1.2 et les 23 workflows  ·  Proposé par HIDIYA  ·  DIFFUSION RESTREINTE", size=11.5, fill=C["muted"], anchor="end")
+text(W - M, ly + 1, "Rebasé sur la Capability Map v1.2 et les 24 workflows  ·  Proposé par HIDIYA  ·  DIFFUSION RESTREINTE", size=11.5, fill=C["muted"], anchor="end")
 
 add("</svg>")
 Path(__file__).with_name("agentique_synthese.svg").write_text("\n".join(out), encoding="utf-8")

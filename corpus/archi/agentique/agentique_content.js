@@ -63,7 +63,7 @@ const TEAMS = [
   { id: 'T10', orig: 'Continuous Learning', nom: "Apprentissage continu", cs: 'CS10', pal: 'lrn',
     perimetre: "CS10.1 à CS10.6 — retex, retours intégrés aux workflows.",
     agents: "RETEX Collector → retex C01 · Lessons Learned → retex C04 · Root Cause → retex C03 · Evaluation → retex C02, ia C04 · Improvement Proposal → retex C04, C06 · Knowledge Evolution → retex C06–C08 · Training Support → retex C09",
-    ecart: "Correspondance complète. La validation institutionnelle (CS10.3 — retex, étape 6) reste humaine. Le cycle « test → homologation → déploiement progressif → mesure → retour arrière » n'est décrit nulle part dans le corpus — point 16." },
+    ecart: "Correspondance complète. La validation institutionnelle (CS10.3 — retex, étape 6) reste humaine. Le cycle « test → homologation → déploiement progressif → mesure → retour arrière » est désormais décrit par le workflow homologation (point 16 fermé) : T10 en est l'utilisateur pour la réévaluation et la sortie de service (homologation C19–C21)." },
 ];
 
 // ---------------------------------------------------------------------------
@@ -87,7 +87,7 @@ const PLATFORM = [
     manque: "Catalogue de modèles et serveur d'inférence : niveau technique. Le principe « déploiement local obligatoire » rejoint la souveraineté de CS09.6.", niveau: 'logique / technique' },
   { n: 6, couche: "Outils, connecteurs et protocole d'outils", contenu: "Registre d'outils (version, propriétaire, classification, statut d'homologation), passerelle d'invocation, connecteurs (GED, bases, SIG, logistique, RH, partenaires), outils métier, exécution isolée, politique d'outils par agent et par mission.",
     corpus: "Connecteurs → collecte C01–C02 (import de documents et systèmes existants), logistique C02 (référentiel des moyens) · outils métier → geospatial C10–C13, production C07–C08 · politique d'outils → ia C01, acces C06.",
-    manque: "Registre avec statut d'homologation et exécution isolée : liés au cycle de vie des agents — point 16. Connecteurs RH et partenaires : hors périmètre du corpus (point 10).", niveau: 'logique' },
+    manque: "Registre avec statut d'homologation : porté par homologation C13 (point 16 fermé). Exécution isolée : niveau technique. Connecteurs RH et partenaires : hors périmètre du corpus (point 10).", niveau: 'logique' },
   { n: 7, couche: "Communication entre agents et événements", contenu: "Annuaire d'agents, bus de délégation (demande, résultat, refus, escalade, annulation), flux d'événements, échange de tâches et d'états, registre de contrats et de schémas, canal sécurisé (identité mutuelle, chiffrement, classification propagée).",
     corpus: "Événements et notifications → alertes C11–C13, execution C08, C10 · tâches et états → execution C09–C11, logistique C14 · canal sécurisé → CS09.7 (collecte C05, C07 ; diffusion C11).",
     manque: "Annuaire d'agents, délégation et contrats entre agents : sans équivalent — architecture logique. La propagation de la classification entre agents doit être une exigence de CS09.2.", niveau: 'logique' },
@@ -98,8 +98,8 @@ const PLATFORM = [
     corpus: "Identités → acces C01 · décision de politique → acces C03–C07 · classification → acces C05, diffusion C02, qualification C07, memoire C10 · expurgation → diffusion C08 · secrets → CS09.7 · garde-fous IA → ia C04–C05, incident C07 · surveillance → acces C08–C09.",
     manque: "Prévention des fuites (export, impression, téléchargement, détection de données sensibles) — point 19. Maillage zéro confiance : niveau technique.", niveau: 'logique / technique' },
   { n: 10, couche: "Observabilité, évaluation et exploitation des agents", contenu: "Traces distribuées, métriques, observabilité des modèles et des agents, plateforme d'évaluation, registre d'audit, contrôle d'exploitation (versions, déploiements, suspension, retour arrière, retrait), coûts et capacité, incidents et anomalies.",
-    corpus: "Registre d'audit → audit C01–C09 · évaluation → retex C02, C07–C08, ia C04 · incidents et anomalies → incident C01–C07 · métriques → les 117 indicateurs de pilotage.",
-    manque: "Contrôle d'exploitation des agents (suspension, retour arrière, retrait) — point 16. Coûts et capacité — point 20. Traces techniques : niveau technique.", niveau: 'logique / technique' },
+    corpus: "Registre d'audit → audit C01–C09 · évaluation → retex C02, C07–C08, ia C04 · incidents et anomalies → incident C01–C07 · métriques → les 123 indicateurs de pilotage.",
+    manque: "Contrôle d'exploitation des agents (suspension, retour arrière, retrait) : porté par homologation C18, C20 et C21 (point 16 fermé). Coûts et capacité — point 20. Traces techniques : niveau technique.", niveau: 'logique / technique' },
   { n: 11, couche: "Fondation données et infrastructure", contenu: "Plateforme de données, flux et messagerie, orchestration de conteneurs, chaîne de déploiement sécurisée, résilience et reprise, opérations en environnement isolé.",
     corpus: "Résilience et reprise → CS09.6 (continuite C05–C08 : sauvegarde, réplication souveraine, restaurabilité, exercice de reprise ; C16–C18 : restauration ordonnée et conformité) · environnement isolé → point 13 (support physique contrôlé) et offline C01–C10 (bord de réseau).",
     manque: "Le reste relève de l'architecture technique — hors périmètre.", niveau: 'technique' },

@@ -1,0 +1,67 @@
+{
+  "title": "Workflow d'homologation et de cycle de vie des agents et des outils",
+  "subtitle": "De la demande de mise en service au retrait : cadrage de l'autonomie, analyse de risque proportionnée, évaluation et cloisonnement, décision d'homologation, déploiement progressif réversible, observation en service réel, réévaluation et sortie de service.",
+  "version": "v1.0",
+  "classification": "DIFFUSION RESTREINTE",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. Les étapes 2, 7, 10A, 10C, 11, 15B et 18 relèvent de la gouvernance ; les étapes 8 et 17 sont des décisions humaines d'autorité. La formalité du dossier est proportionnée au risque d'emploi (étape 3) : une recherche documentaire assistée et une aide à la décision n'exigent pas la même instruction.",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Demande, cadrage et dossier — étapes 1 à 4",
+      "palette": "business"
+    },
+    {
+      "at": "E",
+      "label": "Zone 2 · Évaluation et décision d'homologation — étapes 5 à 10C",
+      "palette": "decision"
+    },
+    {
+      "at": "M",
+      "label": "Zone 3 · Mise en service progressive et observation — étapes 11 à 15B",
+      "palette": "governance"
+    },
+    {
+      "at": "S",
+      "label": "Zone 4 · Vie en service, réévaluation et sortie — étapes 16 à 19",
+      "palette": "human"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Délai demande → décision d'homologation",
+      "at": "Étape 1 → étape 9",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux d'agents homologués sans réserve",
+      "at": "Étape 10A · décision 9",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Taux de corrections humaines sur les résultats des agents",
+      "at": "Étape 13",
+      "sens": "down",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Taux de suspensions après mise en service",
+      "at": "Étape 15B · décision 14",
+      "sens": "down",
+      "famille": "Sécurité"
+    },
+    {
+      "label": "Délai suspension → retour arrière effectif",
+      "at": "Étape 15B",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Part des agents en service réévalués dans la période",
+      "at": "Étape 16",
+      "sens": "up",
+      "famille": "Sécurité"
+    }
+  ]
+}

@@ -19,6 +19,7 @@ const DOCS = {
   retex: 'Retour d\'expérience', diffusion: 'Diffusion contrôlée', acces: 'Contrôle d\'accès', audit: 'Audit et traçabilité',
   incident: 'Incident de sécurité', offline: 'Mode déconnecté', ia: 'Assistance IA',
   continuite: 'Continuité et reprise de la plateforme',
+  homologation: 'Homologation et cycle de vie des agents',
 };
 
 const dumps = {};

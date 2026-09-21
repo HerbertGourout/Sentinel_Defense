@@ -21,9 +21,9 @@ console.log('index');
 check(ix.byId.size === ix.graph.meta.nodes, `${ix.byId.size} nœuds indexés = meta.nodes`);
 check(capabilities(ix).length === 10, '10 capacités CS01–CS10');
 check(capabilities(ix).map(c => c.id).join() === 'CS01,CS02,CS03,CS04,CS05,CS06,CS07,CS08,CS09,CS10', 'ordre CS01…CS10');
-check(ix.byType.get('Workflow')?.length === 23, '23 workflows');
-check(ix.byType.get('Service')?.length === 343, '343 services habilitants');
-check(ix.byType.get('Step')?.length === 367, '367 étapes');
+check(ix.byType.get('Workflow')?.length === 24, '24 workflows');
+check(ix.byType.get('Service')?.length === 365, '365 services habilitants');
+check(ix.byType.get('Step')?.length === 389, '389 étapes');
 
 console.log('requêtes');
 const subs01 = subCapabilities(ix, 'CS01');
@@ -37,6 +37,12 @@ check(servicesOfSub(ix, 'CS01.1').length > 0, 'CS01.1 : services rattachés');
 check(servicesOfSub(ix, 'CS09.6').length === 23, 'CS09.6 : 23 services habilitants (manque fermé par le workflow continuite)');
 check(workflowsOfSub(ix, 'CS09.6')[0]?.wf.key === 'continuite', 'CS09.6 réalisée par continuite');
 check(subCapabilities(ix, 'CS09').every(s => workflowsOfSub(ix, s.id).length > 0), 'CS09 : plus aucune sous-capacité sans workflow');
+// le cycle de vie des agents (point 16) est porté par homologation, à cheval sur CS09.5 et CS10.4
+check(workflowsOfSub(ix, 'CS09.5').some(w => w.wf.key === 'homologation')
+  && workflowsOfSub(ix, 'CS10.4').some(w => w.wf.key === 'homologation'),
+  'homologation réalise CS09.5 (contrôle) et CS10.4 (réévaluation, sortie de service)');
+check(ix.byType.get('ArchitecturePoint')?.filter(p => (p as { kind: string }).kind === 'Manque').length === 5,
+  '5 manques restants au registre (7 au départ, points 6 et 16 fermés)');
 const steps = stepsOf(ix, 'wf:orientation');
 check(steps.length === 22 && steps[0].num === '1' && steps[7].num === '8A', 'orientation : 22 étapes dans l\'ordre du source');
 const { flow, loops } = flowsOf(ix, 'wf:orientation');

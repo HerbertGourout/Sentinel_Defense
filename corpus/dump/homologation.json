@@ -1,0 +1,705 @@
+{
+ "title": "Workflow d'homologation et de cycle de vie des agents et des outils",
+ "subtitle": "De la demande de mise en service au retrait : cadrage de l'autonomie, analyse de risque proportionnée, évaluation et cloisonnement, décision d'homologation, déploiement progressif réversible, observation en service réel, réévaluation et sortie de service.",
+ "nSteps": 22,
+ "nSen": 22,
+ "nDec": 2,
+ "nBranches": 5,
+ "zones": [
+  "Zone 1 · Demande, cadrage et dossier — étapes 1 à 4",
+  "Zone 2 · Évaluation et décision d'homologation — étapes 5 à 10C",
+  "Zone 3 · Mise en service progressive et observation — étapes 11 à 15B",
+  "Zone 4 · Vie en service, réévaluation et sortie — étapes 16 à 19"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Guichet de mise en service",
+   "bullets": [
+    "Demande qualifiée dès l'entrée",
+    "Capacité et sous-capacité visées",
+    "Tâches attendues et volume espéré",
+    "Travail existant que l'agent assisterait"
+   ],
+   "valeur": "Un agent n'arrive jamais en service sans que personne n'ait demandé sa mise en place",
+   "steps": [
+    "1"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Grille des niveaux d'autonomie",
+   "bullets": [
+    "Ce que l'agent peut consulter",
+    "Ce qu'il peut produire",
+    "Ce qu'il peut déclencher",
+    "Ce qui reste décidé par un humain",
+    "Délégation héritée de l'utilisateur"
+   ],
+   "valeur": "L'autonomie est déclarée et bornée, elle ne s'installe pas par l'usage",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Analyse de risque proportionnée",
+   "bullets": [
+    "Sensibilité des informations accessibles",
+    "Effet d'une erreur non détectée",
+    "Réversibilité de l'action produite",
+    "Criticité des missions concernées",
+    "Formalité exigée en conséquence"
+   ],
+   "valeur": "Une recherche documentaire et une aide à la décision ne demandent pas le même dossier",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Dossier d'homologation normalisé",
+   "bullets": [
+    "Périmètre et conditions d'emploi",
+    "Risques et mesures de maîtrise",
+    "Responsable désigné",
+    "Durée de validité proposée",
+    "Conditions de suspension"
+   ],
+   "valeur": "Les autorités examinent des dossiers comparables au lieu de démonstrations",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Jeux d'évaluation institutionnels",
+   "bullets": [
+    "Cas métier représentatifs",
+    "Cas limites et cas piégés",
+    "Cas de refus attendu",
+    "Conservation et versionnement des jeux"
+   ],
+   "valeur": "Les agents sont comparés entre eux et dans le temps sur la même épreuve",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Mesure de qualité et d'explicabilité",
+   "bullets": [
+    "Résultats sourcés et vérifiables",
+    "Affirmations sans source détectées",
+    "Contradictions signalées",
+    "Capacité à dire « je ne sais pas »",
+    "Explication du cheminement"
+   ],
+   "valeur": "La qualité d'un agent se constate sur preuve, pas sur impression d'usage",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Contrôle de cloisonnement",
+   "bullets": [
+    "Habilitations héritées de l'utilisateur",
+    "Outils et connecteurs autorisés",
+    "Classification propagée aux résultats",
+    "Traces produites pour l'audit"
+   ],
+   "valeur": "Un agent ne devient jamais un chemin d'accès plus large que son utilisateur",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Environnement de revue d'homologation",
+   "bullets": [
+    "Résultats d'évaluation présentés",
+    "Risques résiduels explicités",
+    "Comparaison aux agents déjà homologués",
+    "Avis et réserves consignés"
+   ],
+   "valeur": "L'autorité décide sur un dossier instruit, dans un temps raisonnable",
+   "steps": [
+    "8"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Règles de décision d'homologation",
+   "bullets": [
+    "Critères d'homologation par niveau de risque",
+    "Motifs de réserve",
+    "Motifs de refus",
+    "Traçabilité de la décision et de son auteur"
+   ],
+   "valeur": "La mise en service ne dépend pas de qui a instruit le dossier",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Homologation bornée et datée",
+   "bullets": [
+    "Périmètre d'emploi autorisé",
+    "Niveau d'autonomie accordé",
+    "Durée de validité",
+    "Conditions de suspension immédiate"
+   ],
+   "valeur": "Une autorisation a une portée et une fin, elle n'est jamais définitive par défaut",
+   "steps": [
+    "10A"
+   ]
+  },
+  {
+   "ref": "C11",
+   "title": "Suivi des réserves",
+   "bullets": [
+    "Écarts listés et affectés",
+    "Corrections attendues",
+    "Nouvelle évaluation ciblée",
+    "Conservation de l'instruction précédente"
+   ],
+   "valeur": "Une réserve se lève et se vérifie au lieu de se perdre en discussion",
+   "steps": [
+    "10B"
+   ]
+  },
+  {
+   "ref": "C12",
+   "title": "Journal des refus",
+   "bullets": [
+    "Motif de refus conservé",
+    "Conditions d'un réexamen",
+    "Comptage par type d'emploi",
+    "Enseignements pour les demandes suivantes"
+   ],
+   "valeur": "Un refus instruit évite de réexaminer dix fois la même proposition",
+   "steps": [
+    "10C"
+   ]
+  },
+  {
+   "ref": "C13",
+   "title": "Registre des agents et des outils",
+   "bullets": [
+    "Version et propriétaire",
+    "Classification et périmètre",
+    "Statut d'homologation et date de réévaluation",
+    "Outils autorisés et interdits",
+    "Historique des décisions"
+   ],
+   "valeur": "L'institution sait, à tout instant, ce qui tourne en son nom",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "ref": "C14",
+   "title": "Déploiement progressif réversible",
+   "bullets": [
+    "Périmètre restreint d'abord",
+    "Volume et durée bornés",
+    "Retour arrière préparé avant la mise en service",
+    "Comparaison avec le fonctionnement sans agent"
+   ],
+   "valeur": "La mise en service est une expérience maîtrisée et non un basculement",
+   "steps": [
+    "12"
+   ]
+  },
+  {
+   "ref": "C15",
+   "title": "Observation des agents en service",
+   "bullets": [
+    "Tâches réussies et abandonnées",
+    "Corrections humaines apportées",
+    "Refus et passages de relais",
+    "Comportements anormaux",
+    "Écarts aux conditions d'emploi"
+   ],
+   "valeur": "Ce qui se passe en service réel est mesuré, pas seulement ce qui se passait à l'évaluation",
+   "steps": [
+    "13"
+   ]
+  },
+  {
+   "ref": "C16",
+   "title": "Règles de conformité d'emploi",
+   "bullets": [
+    "Seuils de dérive admissibles",
+    "Signaux de suspension immédiate",
+    "Conditions d'extension du périmètre",
+    "Autorité compétente pour chaque suite"
+   ],
+   "valeur": "On sait à l'avance ce qui déclenche l'extension ou l'arrêt",
+   "steps": [
+    "14"
+   ]
+  },
+  {
+   "ref": "C17",
+   "title": "Extension tracée du périmètre",
+   "bullets": [
+    "Élargissement par paliers",
+    "Maintien dans les limites homologuées",
+    "Mesure conservée entre paliers",
+    "Réversibilité à chaque palier"
+   ],
+   "valeur": "L'agent gagne du terrain à mesure qu'il fait ses preuves, jamais avant",
+   "steps": [
+    "15A"
+   ]
+  },
+  {
+   "ref": "C18",
+   "title": "Suspension et retour arrière",
+   "bullets": [
+    "Retrait immédiat du service",
+    "Retour à l'état antérieur",
+    "Information des utilisateurs concernés",
+    "Travaux en cours préservés",
+    "Décision et motif journalisés"
+   ],
+   "valeur": "Arrêter un agent est une opération prévue, pas une improvisation",
+   "steps": [
+    "15B"
+   ]
+  },
+  {
+   "ref": "C19",
+   "title": "Réévaluation périodique",
+   "bullets": [
+    "Rejeu du jeu d'évaluation",
+    "Dérive mesurée depuis l'homologation",
+    "Nouveaux cas d'emploi constatés",
+    "Évolution du modèle sous-jacent"
+   ],
+   "valeur": "Un agent homologué hier ne reste pas homologué par habitude",
+   "steps": [
+    "16"
+   ]
+  },
+  {
+   "ref": "C20",
+   "title": "Arbitrage de cycle de vie",
+   "bullets": [
+    "Maintien aux mêmes conditions",
+    "Évolution et nouvelle homologation",
+    "Sortie de service programmée",
+    "Décision de l'autorité tracée"
+   ],
+   "valeur": "La sortie de service est décidée, elle n'arrive pas par abandon",
+   "steps": [
+    "17"
+   ]
+  },
+  {
+   "ref": "C21",
+   "title": "Retrait et conservation des preuves",
+   "bullets": [
+    "Retrait du registre",
+    "Conservation du dossier et des évaluations",
+    "Conservation des traces d'emploi",
+    "Versement à la mémoire nationale"
+   ],
+   "valeur": "Ce qu'un agent a produit reste explicable après son retrait",
+   "steps": [
+    "18"
+   ]
+  },
+  {
+   "ref": "C22",
+   "title": "Parc maîtrisé et opposable",
+   "bullets": [
+    "Tout agent en service est homologué",
+    "Chaque agent a une autorité et un responsable",
+    "Chaque emploi est mesuré et réversible",
+    "État du parc présentable à l'autorité de sécurité"
+   ],
+   "valeur": "L'institution répond de ce que font les agents agissant en son nom",
+   "steps": [
+    "19"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Délai demande → décision d'homologation",
+   "at": "Étape 1 → étape 9",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux d'agents homologués sans réserve",
+   "at": "Étape 10A · décision 9",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux de corrections humaines sur les résultats des agents",
+   "at": "Étape 13",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de suspensions après mise en service",
+   "at": "Étape 15B · décision 14",
+   "famille": "Sécurité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Délai suspension → retour arrière effectif",
+   "at": "Étape 15B",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Part des agents en service réévalués dans la période",
+   "at": "Étape 16",
+   "famille": "Sécurité",
+   "sens": "À augmenter"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Demande de mise en service d'un agent ou d'un outil",
+   "nature": "Étape métier",
+   "desc": "Besoin exprimé, capacité visée, tâches attendues et gain espéré sur le travail existant"
+  },
+  {
+   "num": "2",
+   "title": "Cadrage de l'emploi et du niveau d'autonomie",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Ce que l'agent peut voir, ce qu'il peut faire, ce qu'il propose, et ce qui reste décidé par un humain"
+  },
+  {
+   "num": "3",
+   "title": "Analyse de risque proportionnée à l'emploi",
+   "nature": "Étape métier",
+   "desc": "Sensibilité des informations accessibles, effet d'une erreur, réversibilité de l'action et criticité des missions concernées"
+  },
+  {
+   "num": "4",
+   "title": "Constitution du dossier d'homologation",
+   "nature": "Étape métier",
+   "desc": "Périmètre, risques, mesures de maîtrise, responsable désigné et conditions d'emploi proposées"
+  },
+  {
+   "num": "5",
+   "title": "Constitution du jeu d'évaluation",
+   "nature": "Étape métier",
+   "desc": "Cas métier représentatifs, cas limites, cas où l'agent doit refuser de répondre ou passer la main"
+  },
+  {
+   "num": "6",
+   "title": "Évaluation de la qualité et de l'explicabilité",
+   "nature": "Étape métier",
+   "desc": "Résultats sourcés, contradictions signalées, affirmations sans source, capacité à expliquer et à dire qu'il ne sait pas"
+  },
+  {
+   "num": "7",
+   "title": "Contrôle de sécurité et de cloisonnement",
+   "nature": "Gouvernance / sécurité",
+   "desc": "L'agent ne voit jamais plus que l'utilisateur qui le mobilise ; outils autorisés, classification propagée, traces produites"
+  },
+  {
+   "num": "8",
+   "title": "Revue du dossier par l'autorité d'homologation",
+   "nature": "Contrôle humain",
+   "desc": "Examen des résultats d'évaluation, des risques résiduels et des conditions d'emploi proposées"
+  },
+  {
+   "num": "9",
+   "title": "Décision d'homologation ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "10A",
+   "title": "Homologué pour un emploi borné",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Périmètre, niveau d'autonomie, durée de validité et conditions de suspension fixés et tracés"
+  },
+  {
+   "num": "10B",
+   "title": "Réserves à lever",
+   "nature": "Étape métier",
+   "desc": "Écarts identifiés : correction puis nouvelle évaluation avant réexamen du dossier"
+  },
+  {
+   "num": "10C",
+   "title": "Refus motivé et journalisé",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Mise en service écartée, motif conservé et réexamen possible sur dossier nouveau"
+  },
+  {
+   "num": "11",
+   "title": "Inscription au registre des agents et des outils",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Version, propriétaire, classification, statut d'homologation, date de réévaluation et conditions d'emploi"
+  },
+  {
+   "num": "12",
+   "title": "Mise en service progressive",
+   "nature": "Étape métier",
+   "desc": "Périmètre restreint d'abord : une cellule, une mission, un volume borné, avec retour arrière préparé"
+  },
+  {
+   "num": "13",
+   "title": "Observation en service réel",
+   "nature": "Étape métier",
+   "desc": "Tâches réussies, corrections humaines, refus, délais, comportements anormaux et écarts aux conditions d'emploi"
+  },
+  {
+   "num": "14",
+   "title": "Emploi conforme à l'homologation ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "15A",
+   "title": "Extension du périmètre d'emploi",
+   "nature": "Étape métier",
+   "desc": "Élargissement progressif dans les limites de l'homologation, tracé et réversible"
+  },
+  {
+   "num": "15B",
+   "title": "Suspension immédiate et retour arrière",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Retrait du service décidé par le responsable IA, retour à l'état antérieur et information des utilisateurs"
+  },
+  {
+   "num": "16",
+   "title": "Réévaluation périodique et à chaque évolution",
+   "nature": "Étape métier",
+   "desc": "Dérive mesurée sur le jeu d'évaluation, nouveaux cas d'emploi, évolution du besoin ou du modèle sous-jacent"
+  },
+  {
+   "num": "17",
+   "title": "Arbitrage de maintien, d'évolution ou de retrait",
+   "nature": "Contrôle humain",
+   "desc": "Décision de l'autorité : poursuite aux mêmes conditions, nouvelle homologation, ou sortie de service"
+  },
+  {
+   "num": "18",
+   "title": "Retrait de service et conservation des preuves",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Retrait du registre, conservation du dossier, des évaluations et des traces d'emploi dans la mémoire nationale"
+  },
+  {
+   "num": "19",
+   "title": "Parc d'agents et d'outils maîtrisé",
+   "nature": "Étape métier",
+   "desc": "Chaque agent en service est homologué, mesuré, réversible et rattaché à une autorité identifiée"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Demande, cadrage et dossier — étapes 1 à 4",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Évaluation et décision d'homologation — étapes 5 à 10C",
+   "at": "5",
+   "palette": "decision"
+  },
+  {
+   "label": "Zone 3 · Mise en service progressive et observation — étapes 11 à 15B",
+   "at": "11",
+   "palette": "governance"
+  },
+  {
+   "label": "Zone 4 · Vie en service, réévaluation et sortie — étapes 16 à 19",
+   "at": "16",
+   "palette": "human"
+  }
+ ],
+ "decisions": [
+  {
+   "step": "9",
+   "question": "Décision d'homologation ?",
+   "issues": [
+    "Homologué",
+    "Réserves",
+    "Refusé"
+   ],
+   "branches": [
+    {
+     "label": "Homologué",
+     "to": "10A"
+    },
+    {
+     "label": "Réserves",
+     "to": "10B"
+    },
+    {
+     "label": "Refusé",
+     "to": "10C"
+    }
+   ]
+  },
+  {
+   "step": "14",
+   "question": "Emploi conforme à l'homologation ?",
+   "issues": [
+    "Oui",
+    "Non"
+   ],
+   "branches": [
+    {
+     "label": "Oui",
+     "to": "15A"
+    },
+    {
+     "label": "Non",
+     "to": "15B"
+    }
+   ]
+  }
+ ],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8",
+   "label": ""
+  },
+  {
+   "from": "8",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10A",
+   "label": "Homologué"
+  },
+  {
+   "from": "9",
+   "to": "10B",
+   "label": "Réserves"
+  },
+  {
+   "from": "9",
+   "to": "10C",
+   "label": "Refusé"
+  },
+  {
+   "from": "10A",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "11",
+   "to": "12",
+   "label": ""
+  },
+  {
+   "from": "12",
+   "to": "13",
+   "label": ""
+  },
+  {
+   "from": "13",
+   "to": "14",
+   "label": ""
+  },
+  {
+   "from": "14",
+   "to": "15A",
+   "label": "Oui"
+  },
+  {
+   "from": "14",
+   "to": "15B",
+   "label": "Non"
+  },
+  {
+   "from": "15A",
+   "to": "16",
+   "label": ""
+  },
+  {
+   "from": "15B",
+   "to": "16",
+   "label": ""
+  },
+  {
+   "from": "16",
+   "to": "17",
+   "label": ""
+  },
+  {
+   "from": "17",
+   "to": "18",
+   "label": ""
+  },
+  {
+   "from": "18",
+   "to": "19",
+   "label": ""
+  }
+ ],
+ "governance": [
+  "2",
+  "7",
+  "10A",
+  "10C",
+  "11",
+  "15B",
+  "18"
+ ],
+ "human": [
+  "8",
+  "17"
+ ],
+ "loops": [
+  {
+   "label": "Nouvelle évaluation",
+   "from": "10B",
+   "to": "5"
+  },
+  {
+   "label": "Nouvelle homologation",
+   "from": "17",
+   "to": "4"
+  }
+ ]
+}

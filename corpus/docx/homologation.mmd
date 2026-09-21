@@ -1,0 +1,201 @@
+flowchart TB
+
+%% =====================================================
+%% WORKFLOW METIER CENTRAL
+%% =====================================================
+
+A["1. Demande de mise en service d'un agent ou d'un outil<br/><small>Besoin exprimé, capacité visée, tâches attendues<br/>et gain espéré sur le travail existant</small>"]
+
+B["2. Cadrage de l'emploi et du niveau d'autonomie<br/><small>Ce que l'agent peut voir, ce qu'il peut faire, ce qu'il propose,<br/>et ce qui reste décidé par un humain</small>"]
+
+C["3. Analyse de risque proportionnée à l'emploi<br/><small>Sensibilité des informations accessibles, effet d'une erreur,<br/>réversibilité de l'action et criticité des missions concernées</small>"]
+
+D["4. Constitution du dossier d'homologation<br/><small>Périmètre, risques, mesures de maîtrise, responsable désigné<br/>et conditions d'emploi proposées</small>"]
+
+E["5. Constitution du jeu d'évaluation<br/><small>Cas métier représentatifs, cas limites, cas où l'agent<br/>doit refuser de répondre ou passer la main</small>"]
+
+F["6. Évaluation de la qualité et de l'explicabilité<br/><small>Résultats sourcés, contradictions signalées, affirmations sans source,<br/>capacité à expliquer et à dire qu'il ne sait pas</small>"]
+
+G["7. Contrôle de sécurité et de cloisonnement<br/><small>L'agent ne voit jamais plus que l'utilisateur qui le mobilise ;<br/>outils autorisés, classification propagée, traces produites</small>"]
+
+H["8. Revue du dossier par l'autorité d'homologation<br/><small>Examen des résultats d'évaluation, des risques résiduels<br/>et des conditions d'emploi proposées</small>"]
+
+I{"9. Décision<br/>d'homologation ?" }
+
+J["10A. Homologué pour un emploi borné<br/><small>Périmètre, niveau d'autonomie, durée de validité<br/>et conditions de suspension fixés et tracés</small>"]
+
+K["10B. Réserves à lever<br/><small>Écarts identifiés : correction puis nouvelle évaluation<br/>avant réexamen du dossier</small>"]
+
+L["10C. Refus motivé et journalisé<br/><small>Mise en service écartée, motif conservé<br/>et réexamen possible sur dossier nouveau</small>"]
+
+M["11. Inscription au registre des agents et des outils<br/><small>Version, propriétaire, classification, statut d'homologation,<br/>date de réévaluation et conditions d'emploi</small>"]
+
+N["12. Mise en service progressive<br/><small>Périmètre restreint d'abord : une cellule, une mission,<br/>un volume borné, avec retour arrière préparé</small>"]
+
+O["13. Observation en service réel<br/><small>Tâches réussies, corrections humaines, refus, délais,<br/>comportements anormaux et écarts aux conditions d'emploi</small>"]
+
+P{"14. Emploi conforme<br/>à l'homologation ?" }
+
+Q["15A. Extension du périmètre d'emploi<br/><small>Élargissement progressif dans les limites de l'homologation,<br/>tracé et réversible</small>"]
+
+R["15B. Suspension immédiate et retour arrière<br/><small>Retrait du service décidé par le responsable IA,<br/>retour à l'état antérieur et information des utilisateurs</small>"]
+
+S["16. Réévaluation périodique et à chaque évolution<br/><small>Dérive mesurée sur le jeu d'évaluation, nouveaux cas d'emploi,<br/>évolution du besoin ou du modèle sous-jacent</small>"]
+
+T["17. Arbitrage de maintien, d'évolution ou de retrait<br/><small>Décision de l'autorité : poursuite aux mêmes conditions,<br/>nouvelle homologation, ou sortie de service</small>"]
+
+U["18. Retrait de service et conservation des preuves<br/><small>Retrait du registre, conservation du dossier, des évaluations<br/>et des traces d'emploi dans la mémoire nationale</small>"]
+
+V["19. Parc d'agents et d'outils maîtrisé<br/><small>Chaque agent en service est homologué, mesuré, réversible<br/>et rattaché à une autorité identifiée</small>"]
+
+%% =====================================================
+%% CAPACITES SENTINEL DEFENSE
+%% =====================================================
+
+SA["SENTINEL DEFENSE<br/><b>Guichet de mise en service</b><br/><br/>• Demande qualifiée dès l'entrée<br/>• Capacité et sous-capacité visées<br/>• Tâches attendues et volume espéré<br/>• Travail existant que l'agent assisterait<br/><br/><b>Valeur ajoutée</b><br/>Un agent n'arrive jamais en service<br/>sans que personne n'ait demandé sa mise en place"]
+
+SB["SENTINEL DEFENSE<br/><b>Grille des niveaux d'autonomie</b><br/><br/>• Ce que l'agent peut consulter<br/>• Ce qu'il peut produire<br/>• Ce qu'il peut déclencher<br/>• Ce qui reste décidé par un humain<br/>• Délégation héritée de l'utilisateur<br/><br/><b>Valeur ajoutée</b><br/>L'autonomie est déclarée et bornée,<br/>elle ne s'installe pas par l'usage"]
+
+SC["SENTINEL DEFENSE<br/><b>Analyse de risque proportionnée</b><br/><br/>• Sensibilité des informations accessibles<br/>• Effet d'une erreur non détectée<br/>• Réversibilité de l'action produite<br/>• Criticité des missions concernées<br/>• Formalité exigée en conséquence<br/><br/><b>Valeur ajoutée</b><br/>Une recherche documentaire et une aide<br/>à la décision ne demandent pas le même dossier"]
+
+SD["SENTINEL DEFENSE<br/><b>Dossier d'homologation normalisé</b><br/><br/>• Périmètre et conditions d'emploi<br/>• Risques et mesures de maîtrise<br/>• Responsable désigné<br/>• Durée de validité proposée<br/>• Conditions de suspension<br/><br/><b>Valeur ajoutée</b><br/>Les autorités examinent des dossiers comparables<br/>au lieu de démonstrations"]
+
+SE["SENTINEL DEFENSE<br/><b>Jeux d'évaluation institutionnels</b><br/><br/>• Cas métier représentatifs<br/>• Cas limites et cas piégés<br/>• Cas de refus attendu<br/>• Conservation et versionnement des jeux<br/><br/><b>Valeur ajoutée</b><br/>Les agents sont comparés entre eux<br/>et dans le temps sur la même épreuve"]
+
+SF["SENTINEL DEFENSE<br/><b>Mesure de qualité et d'explicabilité</b><br/><br/>• Résultats sourcés et vérifiables<br/>• Affirmations sans source détectées<br/>• Contradictions signalées<br/>• Capacité à dire « je ne sais pas »<br/>• Explication du cheminement<br/><br/><b>Valeur ajoutée</b><br/>La qualité d'un agent se constate sur preuve,<br/>pas sur impression d'usage"]
+
+SG["SENTINEL DEFENSE<br/><b>Contrôle de cloisonnement</b><br/><br/>• Habilitations héritées de l'utilisateur<br/>• Outils et connecteurs autorisés<br/>• Classification propagée aux résultats<br/>• Traces produites pour l'audit<br/><br/><b>Valeur ajoutée</b><br/>Un agent ne devient jamais un chemin<br/>d'accès plus large que son utilisateur"]
+
+SH["SENTINEL DEFENSE<br/><b>Environnement de revue d'homologation</b><br/><br/>• Résultats d'évaluation présentés<br/>• Risques résiduels explicités<br/>• Comparaison aux agents déjà homologués<br/>• Avis et réserves consignés<br/><br/><b>Valeur ajoutée</b><br/>L'autorité décide sur un dossier instruit,<br/>dans un temps raisonnable"]
+
+SI["SENTINEL DEFENSE<br/><b>Règles de décision d'homologation</b><br/><br/>• Critères d'homologation par niveau de risque<br/>• Motifs de réserve<br/>• Motifs de refus<br/>• Traçabilité de la décision et de son auteur<br/><br/><b>Valeur ajoutée</b><br/>La mise en service ne dépend pas<br/>de qui a instruit le dossier"]
+
+SJ["SENTINEL DEFENSE<br/><b>Homologation bornée et datée</b><br/><br/>• Périmètre d'emploi autorisé<br/>• Niveau d'autonomie accordé<br/>• Durée de validité<br/>• Conditions de suspension immédiate<br/><br/><b>Valeur ajoutée</b><br/>Une autorisation a une portée et une fin,<br/>elle n'est jamais définitive par défaut"]
+
+SK["SENTINEL DEFENSE<br/><b>Suivi des réserves</b><br/><br/>• Écarts listés et affectés<br/>• Corrections attendues<br/>• Nouvelle évaluation ciblée<br/>• Conservation de l'instruction précédente<br/><br/><b>Valeur ajoutée</b><br/>Une réserve se lève et se vérifie<br/>au lieu de se perdre en discussion"]
+
+SL["SENTINEL DEFENSE<br/><b>Journal des refus</b><br/><br/>• Motif de refus conservé<br/>• Conditions d'un réexamen<br/>• Comptage par type d'emploi<br/>• Enseignements pour les demandes suivantes<br/><br/><b>Valeur ajoutée</b><br/>Un refus instruit évite de réexaminer<br/>dix fois la même proposition"]
+
+SM["SENTINEL DEFENSE<br/><b>Registre des agents et des outils</b><br/><br/>• Version et propriétaire<br/>• Classification et périmètre<br/>• Statut d'homologation et date de réévaluation<br/>• Outils autorisés et interdits<br/>• Historique des décisions<br/><br/><b>Valeur ajoutée</b><br/>L'institution sait, à tout instant,<br/>ce qui tourne en son nom"]
+
+SN["SENTINEL DEFENSE<br/><b>Déploiement progressif réversible</b><br/><br/>• Périmètre restreint d'abord<br/>• Volume et durée bornés<br/>• Retour arrière préparé avant la mise en service<br/>• Comparaison avec le fonctionnement sans agent<br/><br/><b>Valeur ajoutée</b><br/>La mise en service est une expérience maîtrisée<br/>et non un basculement"]
+
+SO["SENTINEL DEFENSE<br/><b>Observation des agents en service</b><br/><br/>• Tâches réussies et abandonnées<br/>• Corrections humaines apportées<br/>• Refus et passages de relais<br/>• Comportements anormaux<br/>• Écarts aux conditions d'emploi<br/><br/><b>Valeur ajoutée</b><br/>Ce qui se passe en service réel est mesuré,<br/>pas seulement ce qui se passait à l'évaluation"]
+
+SP["SENTINEL DEFENSE<br/><b>Règles de conformité d'emploi</b><br/><br/>• Seuils de dérive admissibles<br/>• Signaux de suspension immédiate<br/>• Conditions d'extension du périmètre<br/>• Autorité compétente pour chaque suite<br/><br/><b>Valeur ajoutée</b><br/>On sait à l'avance ce qui déclenche<br/>l'extension ou l'arrêt"]
+
+SQ["SENTINEL DEFENSE<br/><b>Extension tracée du périmètre</b><br/><br/>• Élargissement par paliers<br/>• Maintien dans les limites homologuées<br/>• Mesure conservée entre paliers<br/>• Réversibilité à chaque palier<br/><br/><b>Valeur ajoutée</b><br/>L'agent gagne du terrain à mesure<br/>qu'il fait ses preuves, jamais avant"]
+
+SR["SENTINEL DEFENSE<br/><b>Suspension et retour arrière</b><br/><br/>• Retrait immédiat du service<br/>• Retour à l'état antérieur<br/>• Information des utilisateurs concernés<br/>• Travaux en cours préservés<br/>• Décision et motif journalisés<br/><br/><b>Valeur ajoutée</b><br/>Arrêter un agent est une opération prévue,<br/>pas une improvisation"]
+
+SS["SENTINEL DEFENSE<br/><b>Réévaluation périodique</b><br/><br/>• Rejeu du jeu d'évaluation<br/>• Dérive mesurée depuis l'homologation<br/>• Nouveaux cas d'emploi constatés<br/>• Évolution du modèle sous-jacent<br/><br/><b>Valeur ajoutée</b><br/>Un agent homologué hier ne reste pas<br/>homologué par habitude"]
+
+ST["SENTINEL DEFENSE<br/><b>Arbitrage de cycle de vie</b><br/><br/>• Maintien aux mêmes conditions<br/>• Évolution et nouvelle homologation<br/>• Sortie de service programmée<br/>• Décision de l'autorité tracée<br/><br/><b>Valeur ajoutée</b><br/>La sortie de service est décidée,<br/>elle n'arrive pas par abandon"]
+
+SU["SENTINEL DEFENSE<br/><b>Retrait et conservation des preuves</b><br/><br/>• Retrait du registre<br/>• Conservation du dossier et des évaluations<br/>• Conservation des traces d'emploi<br/>• Versement à la mémoire nationale<br/><br/><b>Valeur ajoutée</b><br/>Ce qu'un agent a produit reste explicable<br/>après son retrait"]
+
+SV["SENTINEL DEFENSE<br/><b>Parc maîtrisé et opposable</b><br/><br/>• Tout agent en service est homologué<br/>• Chaque agent a une autorité et un responsable<br/>• Chaque emploi est mesuré et réversible<br/>• État du parc présentable à l'autorité de sécurité<br/><br/><b>Valeur ajoutée</b><br/>L'institution répond de ce que font<br/>les agents agissant en son nom"]
+
+%% =====================================================
+%% FLUX METIER
+%% =====================================================
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+G --> H
+H --> I
+
+I -->|Homologué| J
+I -->|Réserves| K
+I -->|Refusé| L
+
+J --> M
+M --> N
+N --> O
+O --> P
+
+P -->|Oui| Q
+P -->|Non| R
+
+Q --> S
+R --> S
+S --> T
+T --> U
+U --> V
+
+K -. Nouvelle évaluation .-> E
+T -. Nouvelle homologation .-> D
+
+%% =====================================================
+%% LIENS VERS LES CAPACITES SENTINEL
+%% =====================================================
+
+A -.-> SA
+B -.-> SB
+C -.-> SC
+D -.-> SD
+E -.-> SE
+F -.-> SF
+G -.-> SG
+H -.-> SH
+I -.-> SI
+J -.-> SJ
+K -.-> SK
+L -.-> SL
+M -.-> SM
+N -.-> SN
+O -.-> SO
+P -.-> SP
+Q -.-> SQ
+R -.-> SR
+S -.-> SS
+T -.-> ST
+U -.-> SU
+V -.-> SV
+
+%% =====================================================
+%% LEGENDE
+%% =====================================================
+
+subgraph LEGEND["LÉGENDE"]
+
+LG1["Étape du processus métier"]
+
+LG2["Capacité apportée par Sentinel Defense"]
+
+LG3["Action, contrôle ou validation humaine"]
+
+LG4["Décision de parcours"]
+
+LG5["Règle de gouvernance ou de sécurité"]
+
+LG6["Lien d'enrichissement fonctionnel"]
+
+end
+
+%% =====================================================
+%% STYLES
+%% =====================================================
+
+classDef business fill:#eef2f5,stroke:#566573,color:#111111,stroke-width:1.5px;
+classDef sentinel fill:#fce5cd,stroke:#b45f06,color:#111111,stroke-width:2px;
+classDef human fill:#d9ead3,stroke:#38761d,color:#111111,stroke-width:2px;
+classDef decision fill:#fff2cc,stroke:#bf9000,color:#111111,stroke-width:2px;
+classDef governance fill:#f4cccc,stroke:#990000,color:#111111,stroke-width:2px;
+
+class A,C,D,E,F,K,N,O,Q,S,V business;
+class H,T human;
+class I,P decision;
+class B,G,J,L,M,R,U governance;
+
+class SA,SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SP,SQ,SR,SS,ST,SU,SV sentinel;
+
+class LG1 business;
+class LG2 sentinel;
+class LG3 human;
+class LG4 decision;
+class LG5 governance;

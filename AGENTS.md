@@ -8,7 +8,7 @@ Une seule source (`corpus/`), tout le reste est dérivé : `corpus/dump/*.json`,
 
 ## Invariants
 
-- Capacités **CS01–CS10**, sous-capacités **CSxx.n**, **23 workflows** (clés : orientation, collecte, qualification, offline, structuration, validation, memoire, recherche, geospatial, detection, alertes, production, brq, decision, execution, logistique, diffusion, acces, audit, incident, ia, continuite, retex), services **Cnn** par workflow. Jamais C01–C10 pour les capacités, jamais W01–W17.
+- Capacités **CS01–CS10**, sous-capacités **CSxx.n**, **24 workflows** (clés : orientation, collecte, qualification, offline, structuration, validation, memoire, recherche, geospatial, detection, alertes, production, brq, decision, execution, logistique, diffusion, acces, audit, incident, ia, continuite, retex), services **Cnn** par workflow. Jamais C01–C10 pour les capacités, jamais W01–W17.
 - Toute référence `<workflow> Cnn` doit exister dans `corpus/dump/<workflow>.json` — `build_graph.js` échoue sinon ; ne contourne pas la vérification.
 - Aucun chiffre inventé, aucun score, aucune unité réelle, aucun nom, aucun système en service. Vide = « non renseigné dans le corpus ».
 - Français institutionnel ; « aide à la décision », « suivi d'exécution », « services habilitants ». Libellés du corpus sans reformulation.

@@ -14,7 +14,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$HERE"
 
-KEYS="orientation collecte qualification offline structuration validation memoire recherche geospatial detection alertes production brq decision execution logistique diffusion acces audit incident ia continuite retex"
+KEYS="orientation collecte qualification offline structuration validation memoire recherche geospatial detection alertes production brq decision execution logistique diffusion acces audit incident ia continuite homologation retex"
 
 dumps() {
   mkdir -p docx/out dump

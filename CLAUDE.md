@@ -17,7 +17,7 @@ corpus/archi/analytique/analytique_data.json (compute_analytique.js)            
 
 ## Numérotation et vocabulaire (invariants)
 
-- Dix capacités **CS01–CS10** ; sous-capacités **CSxx.n** ; **23 workflows** identifiés par leur clé (`orientation, collecte, qualification, offline, structuration, validation, memoire, recherche, geospatial, detection, alertes, production, brq, decision, execution, logistique, diffusion, acces, audit, incident, ia, continuite, retex`) ; services **Cnn** propres à chaque workflow. Jamais `C01–C10` pour les capacités, jamais `W01–W17`.
+- Dix capacités **CS01–CS10** ; sous-capacités **CSxx.n** ; **24 workflows** identifiés par leur clé (`orientation, collecte, qualification, offline, structuration, validation, memoire, recherche, geospatial, detection, alertes, production, brq, decision, execution, logistique, diffusion, acces, audit, incident, ia, continuite, retex`) ; services **Cnn** propres à chaque workflow. Jamais `C01–C10` pour les capacités, jamais `W01–W17`.
 - Français institutionnel, ton sobre. « aide à la décision », jamais « décision » seule pour CS07 ; « suivi d'exécution » ; « services habilitants » ; « points d'architecture ».
 - Le modèle agentique (`AgentTeam`, `PlatformLayer`) est une **option de réalisation**, pas la carte des capacités. La carte est invariante.
 - Les écarts connus restent visibles tels quels (ex. `point:11` transverse sans capacité) : on ne les « répare » pas en silence. Fermer un manque est possible — `CS09.6` l'a été par le workflow `continuite` — mais cela se fait explicitement : le point d'architecture passe de « Manque » à « Décision prise », les textes qui affirmaient le manque sont corrigés, et le journal reçoit une entrée.

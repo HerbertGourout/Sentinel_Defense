@@ -1,5 +1,5 @@
 {
- "total": 117,
+ "total": 123,
  "parFamille": {
   "F1": 11,
   "F4": 30,
@@ -7,7 +7,7 @@
   "F3": 16,
   "F7": 4,
   "F5": 27,
-  "F6": 5
+  "F6": 11
  },
  "parMaillon": {
   "M1": 15,
@@ -19,7 +19,7 @@
   "M7": 4,
   "M8": 12,
   "M9": 4,
-  "MT": 32
+  "MT": 38
  },
  "parFamilleNature": {
   "F1": {
@@ -54,9 +54,10 @@
    "Disponibilité": 3
   },
   "F6": {
-   "Délai": 1,
-   "Qualité": 3,
-   "Charge": 1
+   "Délai": 3,
+   "Qualité": 5,
+   "Charge": 1,
+   "Sécurité": 2
   },
   "F7": {
    "Délai": 1,
@@ -105,7 +106,8 @@
    "audit": 4,
    "incident": 6,
    "ia": 5,
-   "continuite": 6
+   "continuite": 6,
+   "homologation": 6
   }
  },
  "indicators": [
@@ -1394,6 +1396,72 @@
    "at": "Étape 15",
    "sens": "À réduire",
    "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "homologation",
+   "doc": "Homologation et cycle de vie des agents",
+   "cs": "CS09",
+   "famille": "Délai",
+   "label": "Délai demande → décision d'homologation",
+   "at": "Étape 1 → étape 9",
+   "sens": "À réduire",
+   "familleTB": "F6",
+   "maillon": "MT"
+  },
+  {
+   "k": "homologation",
+   "doc": "Homologation et cycle de vie des agents",
+   "cs": "CS09",
+   "famille": "Qualité",
+   "label": "Taux d'agents homologués sans réserve",
+   "at": "Étape 10A · décision 9",
+   "sens": "À augmenter",
+   "familleTB": "F6",
+   "maillon": "MT"
+  },
+  {
+   "k": "homologation",
+   "doc": "Homologation et cycle de vie des agents",
+   "cs": "CS09",
+   "famille": "Qualité",
+   "label": "Taux de corrections humaines sur les résultats des agents",
+   "at": "Étape 13",
+   "sens": "À réduire",
+   "familleTB": "F6",
+   "maillon": "MT"
+  },
+  {
+   "k": "homologation",
+   "doc": "Homologation et cycle de vie des agents",
+   "cs": "CS09",
+   "famille": "Sécurité",
+   "label": "Taux de suspensions après mise en service",
+   "at": "Étape 15B · décision 14",
+   "sens": "À réduire",
+   "familleTB": "F6",
+   "maillon": "MT"
+  },
+  {
+   "k": "homologation",
+   "doc": "Homologation et cycle de vie des agents",
+   "cs": "CS09",
+   "famille": "Délai",
+   "label": "Délai suspension → retour arrière effectif",
+   "at": "Étape 15B",
+   "sens": "À réduire",
+   "familleTB": "F6",
+   "maillon": "MT"
+  },
+  {
+   "k": "homologation",
+   "doc": "Homologation et cycle de vie des agents",
+   "cs": "CS09",
+   "famille": "Sécurité",
+   "label": "Part des agents en service réévalués dans la période",
+   "at": "Étape 16",
+   "sens": "À augmenter",
+   "familleTB": "F6",
    "maillon": "MT"
   }
  ]

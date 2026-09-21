@@ -9,11 +9,11 @@
    "Guarantee": 7,
    "Capability": 10,
    "SubCapability": 61,
-   "Workflow": 23,
-   "Phase": 98,
-   "Step": 367,
-   "Service": 343,
-   "Indicator": 117,
+   "Workflow": 24,
+   "Phase": 102,
+   "Step": 389,
+   "Service": 365,
+   "Indicator": 123,
    "Maillon": 10,
    "DashboardFamily": 7,
    "Dashboard": 23,
@@ -26,28 +26,28 @@
    "GUARANTEES": 70,
    "HAS_SUBCAPABILITY": 61,
    "DEPENDS_ON": 35,
-   "REALIZED_BY": 102,
-   "CONTRIBUTES_TO": 41,
-   "ON_MAILLON": 161,
-   "IN_FAMILY": 162,
-   "HAS_PHASE": 98,
-   "HAS_STEP": 367,
-   "FLOWS_TO": 371,
-   "LOOPS_TO": 14,
-   "HAS_SERVICE": 343,
-   "SUPPORTS": 344,
-   "MEASURES": 117,
-   "REALIZES": 374,
-   "ENABLES": 352,
+   "REALIZED_BY": 105,
+   "CONTRIBUTES_TO": 42,
+   "ON_MAILLON": 168,
+   "IN_FAMILY": 169,
+   "HAS_PHASE": 102,
+   "HAS_STEP": 389,
+   "FLOWS_TO": 393,
+   "LOOPS_TO": 16,
+   "HAS_SERVICE": 365,
+   "SUPPORTS": 366,
+   "MEASURES": 123,
+   "REALIZES": 396,
+   "ENABLES": 374,
    "MAILLON_OF": 16,
    "BUILT_ON": 12,
-   "GROUNDED_ON": 635,
+   "GROUNDED_ON": 640,
    "SPANS": 12,
    "RESPONSIBLE_FOR": 10,
-   "CONCERNS": 92
+   "CONCERNS": 94
   },
-  "nodes": 1116,
-  "edges": 3789,
+  "nodes": 1171,
+  "edges": 3958,
   "emptyTypes": [
    "OrganizationUnit",
    "DataAsset",
@@ -1314,8 +1314,8 @@
    "id": "CS09.5",
    "type": "SubCapability",
    "label": "Contrôler les usages de l'IA et garantir l'autorité humaine",
-   "desc": "Borner ce que l'IA peut voir, contrôler ses résultats — sources, contradictions, hallucinations —, expliquer, et soumettre à validation humaine avant tout usage opérationnel.",
-   "wf": "ia — étapes 1 à 10",
+   "desc": "Borner ce que l'IA peut voir, contrôler ses résultats — sources, contradictions, hallucinations —, expliquer, et soumettre à validation humaine avant tout usage opérationnel ; n'admettre en service que des agents et des outils homologués, au niveau d'autonomie accordé.",
+   "wf": "ia — étapes 1 à 10 ; homologation — étapes 1 à 15B",
    "capability": "CS09"
   },
   {
@@ -1355,7 +1355,7 @@
     "L'IA progresse sans apprentissage incontrôlé : nouvelles connaissances, exemples, évaluations et prompts sont versionnés et testés avant mise en production."
    ],
    "conditions": [
-    "CS10 ne mesure que ce qui est instrumenté : les 117 indicateurs de pilotage n'ont pas de cible ; leur fixation est un préalable.",
+    "CS10 ne mesure que ce qui est instrumenté : les 123 indicateurs de pilotage n'ont pas de cible ; leur fixation est un préalable.",
     "La boucle d'amélioration continue (retex, 11 → 7) suppose une gouvernance des référentiels — propriétaires, fréquence de révision — qui n'est pas décrite.",
     "Les retours d'expérience intégrés aux autres workflows (alertes 17, incident 18, logistique 16, orientation 18) doivent effectivement alimenter le workflow RETEX ; le mécanisme de consolidation est À confirmer avec les parties prenantes."
    ],
@@ -1384,7 +1384,7 @@
     {
      "niveau": 5,
      "nom": "Automatisé et mesuré",
-     "desc": "Indicateurs des vingt-trois workflows exploités systématiquement ; récurrences et faux positifs analysés ; améliorations déployées mesurées."
+     "desc": "Indicateurs des vingt-quatre workflows exploités systématiquement ; récurrences et faux positifs analysés ; améliorations déployées mesurées."
     },
     {
      "niveau": 6,
@@ -1395,7 +1395,7 @@
    "slug": "Apprendre_Ameliorer",
    "entree": {
     "titre": "Entrée — les résultats réels des missions, les indicateurs, les corrections humaines et les incidents remontent",
-    "desc": "Rapports de fin de mission, comptes rendus, preuves, indicateurs de pilotage des 23 workflows."
+    "desc": "Rapports de fin de mission, comptes rendus, preuves, indicateurs de pilotage des 24 workflows."
    },
    "effet": {
     "titre": "Effet souverain — chaque mission améliore les suivantes ; référentiels, règles et modèles progressent sans que le système se modifie seul"
@@ -1451,8 +1451,8 @@
    "id": "CS10.4",
    "type": "SubCapability",
    "label": "Faire évoluer référentiels, règles d'analyse et assistants IA",
-   "desc": "Mettre à jour doctrine, règles métier, bases de connaissance, règles de détection, prompts et jeux d'évaluation.",
-   "wf": "retex — étapes 7 à 9",
+   "desc": "Mettre à jour doctrine, règles métier, bases de connaissance, règles de détection, prompts et jeux d'évaluation ; réévaluer les agents en service et décider de leur maintien, de leur évolution ou de leur retrait.",
+   "wf": "retex — étapes 7 à 9 ; homologation — étapes 16 à 19",
    "capability": "CS10"
   },
   {
@@ -1460,7 +1460,7 @@
    "type": "SubCapability",
    "label": "Mesurer la performance, les faux positifs et les récurrences",
    "desc": "Exploiter les indicateurs de pilotage et les retours d'expérience intégrés aux workflows — délais, qualité, faux positifs, incidents récurrents, pannes répétées.",
-   "wf": "indicateurs des 23 workflows ; alertes — étape 17 ; incident — étape 18 ; logistique — étape 16 ; orientation — étape 18 ; continuite — étape 19",
+   "wf": "indicateurs des 24 workflows ; alertes — étape 17 ; incident — étape 18 ; logistique — étape 16 ; orientation — étape 18 ; continuite — étape 19",
    "capability": "CS10"
   },
   {
@@ -15190,6 +15190,817 @@
    "maillon": "MT"
   },
   {
+   "id": "wf:homologation",
+   "type": "Workflow",
+   "key": "homologation",
+   "label": "Homologation et cycle de vie des agents",
+   "title": "Workflow d'homologation et de cycle de vie des agents et des outils",
+   "subtitle": "De la demande de mise en service au retrait : cadrage de l'autonomie, analyse de risque proportionnée, évaluation et cloisonnement, décision d'homologation, déploiement progressif réversible, observation en service réel, réévaluation et sortie de service.",
+   "capability": "CS09",
+   "acteurs": "Demandeur (cellule ou direction métier) ; autorité d'homologation ; responsable IA (suspension, retrait) ; utilisateurs du périmètre d'emploi — désignations à confirmer (point 18).",
+   "produits": "Dossier d'homologation instruit ; décision d'homologation bornée et datée ; inscription au registre des agents et des outils ; parc maîtrisé et opposable.",
+   "donnees": "Jeux d'évaluation institutionnels ; résultats d'évaluation ; registre des agents (version, propriétaire, classification, statut) ; traces d'emploi.",
+   "controles": "Gouvernance : étapes 2 (niveau d'autonomie), 7 (cloisonnement), 10A et 10C (homologation, refus), 11 (registre), 15B (suspension) et 18 (retrait). Humain : étapes 8 (revue d'homologation) et 17 (arbitrage de cycle de vie). Décisions 9 (trois issues) et 14. Boucles 10B → 5 et 17 → 4.",
+   "note": "Ajouté après analyse des manques : aucun workflow ne décrivait la mise en service d'un agent ou d'un outil (point 16). La formalité est proportionnée au risque d'emploi (étape 3), conformément au point 17. Rattachement dual assumé : le contrôle relève de CS09.5, la réévaluation et la sortie de service de CS10.4.",
+   "nSteps": 22,
+   "nServices": 22,
+   "nDecisions": 2,
+   "nBranches": 5,
+   "maillon": "MT",
+   "famille": "F6"
+  },
+  {
+   "id": "zone:homologation:1",
+   "type": "Phase",
+   "label": "Zone 1 · Demande, cadrage et dossier — étapes 1 à 4",
+   "at": "1",
+   "palette": "business",
+   "workflow": "homologation",
+   "order": 1
+  },
+  {
+   "id": "zone:homologation:2",
+   "type": "Phase",
+   "label": "Zone 2 · Évaluation et décision d'homologation — étapes 5 à 10C",
+   "at": "5",
+   "palette": "decision",
+   "workflow": "homologation",
+   "order": 2
+  },
+  {
+   "id": "zone:homologation:3",
+   "type": "Phase",
+   "label": "Zone 3 · Mise en service progressive et observation — étapes 11 à 15B",
+   "at": "11",
+   "palette": "governance",
+   "workflow": "homologation",
+   "order": 3
+  },
+  {
+   "id": "zone:homologation:4",
+   "type": "Phase",
+   "label": "Zone 4 · Vie en service, réévaluation et sortie — étapes 16 à 19",
+   "at": "16",
+   "palette": "human",
+   "workflow": "homologation",
+   "order": 4
+  },
+  {
+   "id": "step:homologation:1",
+   "type": "Step",
+   "num": "1",
+   "label": "Demande de mise en service d'un agent ou d'un outil",
+   "desc": "Besoin exprimé, capacité visée, tâches attendues et gain espéré sur le travail existant",
+   "nature": "Étape métier",
+   "workflow": "homologation",
+   "order": 1,
+   "zone": "zone:homologation:1",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:homologation:2",
+   "type": "Step",
+   "num": "2",
+   "label": "Cadrage de l'emploi et du niveau d'autonomie",
+   "desc": "Ce que l'agent peut voir, ce qu'il peut faire, ce qu'il propose, et ce qui reste décidé par un humain",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "homologation",
+   "order": 2,
+   "zone": "zone:homologation:1",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:homologation:3",
+   "type": "Step",
+   "num": "3",
+   "label": "Analyse de risque proportionnée à l'emploi",
+   "desc": "Sensibilité des informations accessibles, effet d'une erreur, réversibilité de l'action et criticité des missions concernées",
+   "nature": "Étape métier",
+   "workflow": "homologation",
+   "order": 3,
+   "zone": "zone:homologation:1",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:homologation:4",
+   "type": "Step",
+   "num": "4",
+   "label": "Constitution du dossier d'homologation",
+   "desc": "Périmètre, risques, mesures de maîtrise, responsable désigné et conditions d'emploi proposées",
+   "nature": "Étape métier",
+   "workflow": "homologation",
+   "order": 4,
+   "zone": "zone:homologation:1",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:homologation:5",
+   "type": "Step",
+   "num": "5",
+   "label": "Constitution du jeu d'évaluation",
+   "desc": "Cas métier représentatifs, cas limites, cas où l'agent doit refuser de répondre ou passer la main",
+   "nature": "Étape métier",
+   "workflow": "homologation",
+   "order": 5,
+   "zone": "zone:homologation:2",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:homologation:6",
+   "type": "Step",
+   "num": "6",
+   "label": "Évaluation de la qualité et de l'explicabilité",
+   "desc": "Résultats sourcés, contradictions signalées, affirmations sans source, capacité à expliquer et à dire qu'il ne sait pas",
+   "nature": "Étape métier",
+   "workflow": "homologation",
+   "order": 6,
+   "zone": "zone:homologation:2",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:homologation:7",
+   "type": "Step",
+   "num": "7",
+   "label": "Contrôle de sécurité et de cloisonnement",
+   "desc": "L'agent ne voit jamais plus que l'utilisateur qui le mobilise ; outils autorisés, classification propagée, traces produites",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "homologation",
+   "order": 7,
+   "zone": "zone:homologation:2",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:homologation:8",
+   "type": "Step",
+   "num": "8",
+   "label": "Revue du dossier par l'autorité d'homologation",
+   "desc": "Examen des résultats d'évaluation, des risques résiduels et des conditions d'emploi proposées",
+   "nature": "Contrôle humain",
+   "workflow": "homologation",
+   "order": 8,
+   "zone": "zone:homologation:2",
+   "decision": false,
+   "governance": false,
+   "human": true
+  },
+  {
+   "id": "step:homologation:9",
+   "type": "Step",
+   "num": "9",
+   "label": "Décision d'homologation ?",
+   "desc": "",
+   "nature": "Décision",
+   "workflow": "homologation",
+   "order": 9,
+   "zone": "zone:homologation:2",
+   "decision": true,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:homologation:10A",
+   "type": "Step",
+   "num": "10A",
+   "label": "Homologué pour un emploi borné",
+   "desc": "Périmètre, niveau d'autonomie, durée de validité et conditions de suspension fixés et tracés",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "homologation",
+   "order": 10,
+   "zone": "zone:homologation:2",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:homologation:10B",
+   "type": "Step",
+   "num": "10B",
+   "label": "Réserves à lever",
+   "desc": "Écarts identifiés : correction puis nouvelle évaluation avant réexamen du dossier",
+   "nature": "Étape métier",
+   "workflow": "homologation",
+   "order": 11,
+   "zone": "zone:homologation:2",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:homologation:10C",
+   "type": "Step",
+   "num": "10C",
+   "label": "Refus motivé et journalisé",
+   "desc": "Mise en service écartée, motif conservé et réexamen possible sur dossier nouveau",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "homologation",
+   "order": 12,
+   "zone": "zone:homologation:2",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:homologation:11",
+   "type": "Step",
+   "num": "11",
+   "label": "Inscription au registre des agents et des outils",
+   "desc": "Version, propriétaire, classification, statut d'homologation, date de réévaluation et conditions d'emploi",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "homologation",
+   "order": 13,
+   "zone": "zone:homologation:3",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:homologation:12",
+   "type": "Step",
+   "num": "12",
+   "label": "Mise en service progressive",
+   "desc": "Périmètre restreint d'abord : une cellule, une mission, un volume borné, avec retour arrière préparé",
+   "nature": "Étape métier",
+   "workflow": "homologation",
+   "order": 14,
+   "zone": "zone:homologation:3",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:homologation:13",
+   "type": "Step",
+   "num": "13",
+   "label": "Observation en service réel",
+   "desc": "Tâches réussies, corrections humaines, refus, délais, comportements anormaux et écarts aux conditions d'emploi",
+   "nature": "Étape métier",
+   "workflow": "homologation",
+   "order": 15,
+   "zone": "zone:homologation:3",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:homologation:14",
+   "type": "Step",
+   "num": "14",
+   "label": "Emploi conforme à l'homologation ?",
+   "desc": "",
+   "nature": "Décision",
+   "workflow": "homologation",
+   "order": 16,
+   "zone": "zone:homologation:3",
+   "decision": true,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:homologation:15A",
+   "type": "Step",
+   "num": "15A",
+   "label": "Extension du périmètre d'emploi",
+   "desc": "Élargissement progressif dans les limites de l'homologation, tracé et réversible",
+   "nature": "Étape métier",
+   "workflow": "homologation",
+   "order": 17,
+   "zone": "zone:homologation:3",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:homologation:15B",
+   "type": "Step",
+   "num": "15B",
+   "label": "Suspension immédiate et retour arrière",
+   "desc": "Retrait du service décidé par le responsable IA, retour à l'état antérieur et information des utilisateurs",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "homologation",
+   "order": 18,
+   "zone": "zone:homologation:3",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:homologation:16",
+   "type": "Step",
+   "num": "16",
+   "label": "Réévaluation périodique et à chaque évolution",
+   "desc": "Dérive mesurée sur le jeu d'évaluation, nouveaux cas d'emploi, évolution du besoin ou du modèle sous-jacent",
+   "nature": "Étape métier",
+   "workflow": "homologation",
+   "order": 19,
+   "zone": "zone:homologation:4",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:homologation:17",
+   "type": "Step",
+   "num": "17",
+   "label": "Arbitrage de maintien, d'évolution ou de retrait",
+   "desc": "Décision de l'autorité : poursuite aux mêmes conditions, nouvelle homologation, ou sortie de service",
+   "nature": "Contrôle humain",
+   "workflow": "homologation",
+   "order": 20,
+   "zone": "zone:homologation:4",
+   "decision": false,
+   "governance": false,
+   "human": true
+  },
+  {
+   "id": "step:homologation:18",
+   "type": "Step",
+   "num": "18",
+   "label": "Retrait de service et conservation des preuves",
+   "desc": "Retrait du registre, conservation du dossier, des évaluations et des traces d'emploi dans la mémoire nationale",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "homologation",
+   "order": 21,
+   "zone": "zone:homologation:4",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:homologation:19",
+   "type": "Step",
+   "num": "19",
+   "label": "Parc d'agents et d'outils maîtrisé",
+   "desc": "Chaque agent en service est homologué, mesuré, réversible et rattaché à une autorité identifiée",
+   "nature": "Étape métier",
+   "workflow": "homologation",
+   "order": 22,
+   "zone": "zone:homologation:4",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "svc:homologation:C01",
+   "type": "Service",
+   "ref": "C01",
+   "label": "Guichet de mise en service",
+   "bullets": [
+    "Demande qualifiée dès l'entrée",
+    "Capacité et sous-capacité visées",
+    "Tâches attendues et volume espéré",
+    "Travail existant que l'agent assisterait"
+   ],
+   "valeur": "Un agent n'arrive jamais en service sans que personne n'ait demandé sa mise en place",
+   "workflow": "homologation",
+   "steps": [
+    "1"
+   ]
+  },
+  {
+   "id": "svc:homologation:C02",
+   "type": "Service",
+   "ref": "C02",
+   "label": "Grille des niveaux d'autonomie",
+   "bullets": [
+    "Ce que l'agent peut consulter",
+    "Ce qu'il peut produire",
+    "Ce qu'il peut déclencher",
+    "Ce qui reste décidé par un humain",
+    "Délégation héritée de l'utilisateur"
+   ],
+   "valeur": "L'autonomie est déclarée et bornée, elle ne s'installe pas par l'usage",
+   "workflow": "homologation",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "id": "svc:homologation:C03",
+   "type": "Service",
+   "ref": "C03",
+   "label": "Analyse de risque proportionnée",
+   "bullets": [
+    "Sensibilité des informations accessibles",
+    "Effet d'une erreur non détectée",
+    "Réversibilité de l'action produite",
+    "Criticité des missions concernées",
+    "Formalité exigée en conséquence"
+   ],
+   "valeur": "Une recherche documentaire et une aide à la décision ne demandent pas le même dossier",
+   "workflow": "homologation",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "id": "svc:homologation:C04",
+   "type": "Service",
+   "ref": "C04",
+   "label": "Dossier d'homologation normalisé",
+   "bullets": [
+    "Périmètre et conditions d'emploi",
+    "Risques et mesures de maîtrise",
+    "Responsable désigné",
+    "Durée de validité proposée",
+    "Conditions de suspension"
+   ],
+   "valeur": "Les autorités examinent des dossiers comparables au lieu de démonstrations",
+   "workflow": "homologation",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "id": "svc:homologation:C05",
+   "type": "Service",
+   "ref": "C05",
+   "label": "Jeux d'évaluation institutionnels",
+   "bullets": [
+    "Cas métier représentatifs",
+    "Cas limites et cas piégés",
+    "Cas de refus attendu",
+    "Conservation et versionnement des jeux"
+   ],
+   "valeur": "Les agents sont comparés entre eux et dans le temps sur la même épreuve",
+   "workflow": "homologation",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "id": "svc:homologation:C06",
+   "type": "Service",
+   "ref": "C06",
+   "label": "Mesure de qualité et d'explicabilité",
+   "bullets": [
+    "Résultats sourcés et vérifiables",
+    "Affirmations sans source détectées",
+    "Contradictions signalées",
+    "Capacité à dire « je ne sais pas »",
+    "Explication du cheminement"
+   ],
+   "valeur": "La qualité d'un agent se constate sur preuve, pas sur impression d'usage",
+   "workflow": "homologation",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "id": "svc:homologation:C07",
+   "type": "Service",
+   "ref": "C07",
+   "label": "Contrôle de cloisonnement",
+   "bullets": [
+    "Habilitations héritées de l'utilisateur",
+    "Outils et connecteurs autorisés",
+    "Classification propagée aux résultats",
+    "Traces produites pour l'audit"
+   ],
+   "valeur": "Un agent ne devient jamais un chemin d'accès plus large que son utilisateur",
+   "workflow": "homologation",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "id": "svc:homologation:C08",
+   "type": "Service",
+   "ref": "C08",
+   "label": "Environnement de revue d'homologation",
+   "bullets": [
+    "Résultats d'évaluation présentés",
+    "Risques résiduels explicités",
+    "Comparaison aux agents déjà homologués",
+    "Avis et réserves consignés"
+   ],
+   "valeur": "L'autorité décide sur un dossier instruit, dans un temps raisonnable",
+   "workflow": "homologation",
+   "steps": [
+    "8"
+   ]
+  },
+  {
+   "id": "svc:homologation:C09",
+   "type": "Service",
+   "ref": "C09",
+   "label": "Règles de décision d'homologation",
+   "bullets": [
+    "Critères d'homologation par niveau de risque",
+    "Motifs de réserve",
+    "Motifs de refus",
+    "Traçabilité de la décision et de son auteur"
+   ],
+   "valeur": "La mise en service ne dépend pas de qui a instruit le dossier",
+   "workflow": "homologation",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "id": "svc:homologation:C10",
+   "type": "Service",
+   "ref": "C10",
+   "label": "Homologation bornée et datée",
+   "bullets": [
+    "Périmètre d'emploi autorisé",
+    "Niveau d'autonomie accordé",
+    "Durée de validité",
+    "Conditions de suspension immédiate"
+   ],
+   "valeur": "Une autorisation a une portée et une fin, elle n'est jamais définitive par défaut",
+   "workflow": "homologation",
+   "steps": [
+    "10A"
+   ]
+  },
+  {
+   "id": "svc:homologation:C11",
+   "type": "Service",
+   "ref": "C11",
+   "label": "Suivi des réserves",
+   "bullets": [
+    "Écarts listés et affectés",
+    "Corrections attendues",
+    "Nouvelle évaluation ciblée",
+    "Conservation de l'instruction précédente"
+   ],
+   "valeur": "Une réserve se lève et se vérifie au lieu de se perdre en discussion",
+   "workflow": "homologation",
+   "steps": [
+    "10B"
+   ]
+  },
+  {
+   "id": "svc:homologation:C12",
+   "type": "Service",
+   "ref": "C12",
+   "label": "Journal des refus",
+   "bullets": [
+    "Motif de refus conservé",
+    "Conditions d'un réexamen",
+    "Comptage par type d'emploi",
+    "Enseignements pour les demandes suivantes"
+   ],
+   "valeur": "Un refus instruit évite de réexaminer dix fois la même proposition",
+   "workflow": "homologation",
+   "steps": [
+    "10C"
+   ]
+  },
+  {
+   "id": "svc:homologation:C13",
+   "type": "Service",
+   "ref": "C13",
+   "label": "Registre des agents et des outils",
+   "bullets": [
+    "Version et propriétaire",
+    "Classification et périmètre",
+    "Statut d'homologation et date de réévaluation",
+    "Outils autorisés et interdits",
+    "Historique des décisions"
+   ],
+   "valeur": "L'institution sait, à tout instant, ce qui tourne en son nom",
+   "workflow": "homologation",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "id": "svc:homologation:C14",
+   "type": "Service",
+   "ref": "C14",
+   "label": "Déploiement progressif réversible",
+   "bullets": [
+    "Périmètre restreint d'abord",
+    "Volume et durée bornés",
+    "Retour arrière préparé avant la mise en service",
+    "Comparaison avec le fonctionnement sans agent"
+   ],
+   "valeur": "La mise en service est une expérience maîtrisée et non un basculement",
+   "workflow": "homologation",
+   "steps": [
+    "12"
+   ]
+  },
+  {
+   "id": "svc:homologation:C15",
+   "type": "Service",
+   "ref": "C15",
+   "label": "Observation des agents en service",
+   "bullets": [
+    "Tâches réussies et abandonnées",
+    "Corrections humaines apportées",
+    "Refus et passages de relais",
+    "Comportements anormaux",
+    "Écarts aux conditions d'emploi"
+   ],
+   "valeur": "Ce qui se passe en service réel est mesuré, pas seulement ce qui se passait à l'évaluation",
+   "workflow": "homologation",
+   "steps": [
+    "13"
+   ]
+  },
+  {
+   "id": "svc:homologation:C16",
+   "type": "Service",
+   "ref": "C16",
+   "label": "Règles de conformité d'emploi",
+   "bullets": [
+    "Seuils de dérive admissibles",
+    "Signaux de suspension immédiate",
+    "Conditions d'extension du périmètre",
+    "Autorité compétente pour chaque suite"
+   ],
+   "valeur": "On sait à l'avance ce qui déclenche l'extension ou l'arrêt",
+   "workflow": "homologation",
+   "steps": [
+    "14"
+   ]
+  },
+  {
+   "id": "svc:homologation:C17",
+   "type": "Service",
+   "ref": "C17",
+   "label": "Extension tracée du périmètre",
+   "bullets": [
+    "Élargissement par paliers",
+    "Maintien dans les limites homologuées",
+    "Mesure conservée entre paliers",
+    "Réversibilité à chaque palier"
+   ],
+   "valeur": "L'agent gagne du terrain à mesure qu'il fait ses preuves, jamais avant",
+   "workflow": "homologation",
+   "steps": [
+    "15A"
+   ]
+  },
+  {
+   "id": "svc:homologation:C18",
+   "type": "Service",
+   "ref": "C18",
+   "label": "Suspension et retour arrière",
+   "bullets": [
+    "Retrait immédiat du service",
+    "Retour à l'état antérieur",
+    "Information des utilisateurs concernés",
+    "Travaux en cours préservés",
+    "Décision et motif journalisés"
+   ],
+   "valeur": "Arrêter un agent est une opération prévue, pas une improvisation",
+   "workflow": "homologation",
+   "steps": [
+    "15B"
+   ]
+  },
+  {
+   "id": "svc:homologation:C19",
+   "type": "Service",
+   "ref": "C19",
+   "label": "Réévaluation périodique",
+   "bullets": [
+    "Rejeu du jeu d'évaluation",
+    "Dérive mesurée depuis l'homologation",
+    "Nouveaux cas d'emploi constatés",
+    "Évolution du modèle sous-jacent"
+   ],
+   "valeur": "Un agent homologué hier ne reste pas homologué par habitude",
+   "workflow": "homologation",
+   "steps": [
+    "16"
+   ]
+  },
+  {
+   "id": "svc:homologation:C20",
+   "type": "Service",
+   "ref": "C20",
+   "label": "Arbitrage de cycle de vie",
+   "bullets": [
+    "Maintien aux mêmes conditions",
+    "Évolution et nouvelle homologation",
+    "Sortie de service programmée",
+    "Décision de l'autorité tracée"
+   ],
+   "valeur": "La sortie de service est décidée, elle n'arrive pas par abandon",
+   "workflow": "homologation",
+   "steps": [
+    "17"
+   ]
+  },
+  {
+   "id": "svc:homologation:C21",
+   "type": "Service",
+   "ref": "C21",
+   "label": "Retrait et conservation des preuves",
+   "bullets": [
+    "Retrait du registre",
+    "Conservation du dossier et des évaluations",
+    "Conservation des traces d'emploi",
+    "Versement à la mémoire nationale"
+   ],
+   "valeur": "Ce qu'un agent a produit reste explicable après son retrait",
+   "workflow": "homologation",
+   "steps": [
+    "18"
+   ]
+  },
+  {
+   "id": "svc:homologation:C22",
+   "type": "Service",
+   "ref": "C22",
+   "label": "Parc maîtrisé et opposable",
+   "bullets": [
+    "Tout agent en service est homologué",
+    "Chaque agent a une autorité et un responsable",
+    "Chaque emploi est mesuré et réversible",
+    "État du parc présentable à l'autorité de sécurité"
+   ],
+   "valeur": "L'institution répond de ce que font les agents agissant en son nom",
+   "workflow": "homologation",
+   "steps": [
+    "19"
+   ]
+  },
+  {
+   "id": "ind:homologation:1",
+   "type": "Indicator",
+   "label": "Délai demande → décision d'homologation",
+   "at": "Étape 1 → étape 9",
+   "famille": "Délai",
+   "sens": "À réduire",
+   "workflow": "homologation",
+   "familleTB": "F6",
+   "maillon": "MT"
+  },
+  {
+   "id": "ind:homologation:2",
+   "type": "Indicator",
+   "label": "Taux d'agents homologués sans réserve",
+   "at": "Étape 10A · décision 9",
+   "famille": "Qualité",
+   "sens": "À augmenter",
+   "workflow": "homologation",
+   "familleTB": "F6",
+   "maillon": "MT"
+  },
+  {
+   "id": "ind:homologation:3",
+   "type": "Indicator",
+   "label": "Taux de corrections humaines sur les résultats des agents",
+   "at": "Étape 13",
+   "famille": "Qualité",
+   "sens": "À réduire",
+   "workflow": "homologation",
+   "familleTB": "F6",
+   "maillon": "MT"
+  },
+  {
+   "id": "ind:homologation:4",
+   "type": "Indicator",
+   "label": "Taux de suspensions après mise en service",
+   "at": "Étape 15B · décision 14",
+   "famille": "Sécurité",
+   "sens": "À réduire",
+   "workflow": "homologation",
+   "familleTB": "F6",
+   "maillon": "MT"
+  },
+  {
+   "id": "ind:homologation:5",
+   "type": "Indicator",
+   "label": "Délai suspension → retour arrière effectif",
+   "at": "Étape 15B",
+   "famille": "Délai",
+   "sens": "À réduire",
+   "workflow": "homologation",
+   "familleTB": "F6",
+   "maillon": "MT"
+  },
+  {
+   "id": "ind:homologation:6",
+   "type": "Indicator",
+   "label": "Part des agents en service réévalués dans la période",
+   "at": "Étape 16",
+   "famille": "Sécurité",
+   "sens": "À augmenter",
+   "workflow": "homologation",
+   "familleTB": "F6",
+   "maillon": "MT"
+  },
+  {
    "id": "maillon:M1",
    "type": "Maillon",
    "label": "Source et collecte",
@@ -15285,9 +16096,9 @@
    "label": "Gouvernance et sécurité — transverse",
    "question": "Sous quelle confiance",
    "cs": "CS09",
-   "sub": "acces, diffusion, audit, incident, ia, continuite",
+   "sub": "acces, diffusion, audit, incident, ia, continuite, homologation",
    "order": 10,
-   "indicateurs": 32
+   "indicateurs": 38
   },
   {
    "id": "fam:F1",
@@ -15371,7 +16182,7 @@
    "pal": "gov",
    "maillons": "MT — transverse",
    "produits": "Audit permanent et surveillance des accès (acces C08–C09) · supervision et contrôle continu de la diffusion (diffusion C14–C15) · exploration et restitution d'audit (audit C08–C09) · guichet, gravité et périmètre exposé des incidents (incident C01, C03, C10)",
-   "manques": "Prévention des fuites (point 19) ; agents suspendus et outils bloqués (point 16).",
+   "manques": "Prévention des fuites (point 19). Agents suspendus et outils retirés : portés par homologation C13, C18 et C21 (point 16 fermé).",
    "indicateurs": 27,
    "parNature": {
     "Délai": 7,
@@ -15388,13 +16199,14 @@
    "roles": "Équipe IA et plateforme, responsable IA (point 18)",
    "pal": "learn",
    "maillons": "plateforme — hors chaîne métier",
-   "produits": "Contrôle qualité et explicabilité de l'IA (ia C04–C05) · apprentissage contrôlé (ia C07) · amélioration des assistants (retex C08)",
-   "manques": "Réussite des tâches, délégations, coûts, temps, appels d'outils, comportements anormaux, modèles et ressources : points 16 et 20 — couche d'observabilité de la plateforme.",
-   "indicateurs": 5,
+   "produits": "Contrôle qualité et explicabilité de l'IA (ia C04–C05) · apprentissage contrôlé (ia C07) · amélioration des assistants (retex C08) · registre des agents et des outils (homologation C13) · observation en service réel (homologation C15) · suspension et retour arrière (homologation C18) · réévaluation périodique (homologation C19)",
+   "manques": "Coûts, temps de calcul, appels d'outils et délégations entre agents : point 20 — couche d'observabilité de la plateforme. La réussite des tâches, les corrections humaines et les comportements anormaux sont désormais portés par homologation C15.",
+   "indicateurs": 11,
    "parNature": {
-    "Délai": 1,
-    "Qualité": 3,
-    "Charge": 1
+    "Délai": 3,
+    "Qualité": 5,
+    "Charge": 1,
+    "Sécurité": 2
    }
   },
   {
@@ -15584,9 +16396,9 @@
    "label": "Analytique des agents",
    "famille": "F6",
    "maillon": "plateforme",
-   "corpus": "—",
-   "statut": "plateforme",
-   "note": "Réussite des tâches, correction humaine, coût, temps, appels d'outils, délégations, erreurs, comportements anormaux : couche d'observabilité de la plateforme — points 16 et 20.",
+   "corpus": "homologation C13 (registre : version, propriétaire, statut), C15 (tâches réussies, corrections humaines, refus, comportements anormaux), C16–C18 (conformité d'emploi, extension, suspension), C19 (réévaluation) · indicateurs homologation (délai d'homologation, corrections humaines, suspensions, réévaluations)",
+   "statut": "partiel",
+   "note": "Réussite des tâches, correction humaine, erreurs et comportements anormaux : couverts depuis l'ajout du workflow homologation (point 16 fermé). Coût, temps de calcul, appels d'outils et délégations entre agents : point 20, couche d'observabilité de la plateforme.",
    "order": 16
   },
   {
@@ -15606,7 +16418,7 @@
    "label": "Attente humaine (validations en cours)",
    "famille": "transverse",
    "maillon": "tous",
-   "corpus": "Étapes humaines des 23 workflows — validation ét. 8A, 8B, 9, 11A, 11B, 12 · alertes ét. 6, 16 · decision ét. 6, 7, 8 · execution ét. 14 · diffusion ét. 8A, 8B · incident ét. 14, 17 · retex ét. 6 · geospatial ét. 13 · collecte ét. 5 · logistique ét. 9 · ia ét. 7 · structuration ét. 11B · continuite ét. 4, 8, 17A · indicateurs validation (délai d'attente en revue d'expert, recours à l'expertise), structuration (charge de correction humaine), brq (charge de relecture), ia (temps d'analyse humaine)",
+   "corpus": "Étapes humaines des 24 workflows — validation ét. 8A, 8B, 9, 11A, 11B, 12 · alertes ét. 6, 16 · decision ét. 6, 7, 8 · execution ét. 14 · diffusion ét. 8A, 8B · incident ét. 14, 17 · retex ét. 6 · geospatial ét. 13 · collecte ét. 5 · logistique ét. 9 · ia ét. 7 · structuration ét. 11B · continuite ét. 4, 8, 17A · indicateurs validation (délai d'attente en revue d'expert, recours à l'expertise), structuration (charge de correction humaine), brq (charge de relecture), ia (temps d'analyse humaine)",
    "statut": "partiel",
    "note": "Indicateur 2 — temps plateforme contre temps d'attente humaine. Le tableau le plus stratégique pour l'organisation : il montre où l'institution, pas la machine, ralentit — et où l'attente est une garantie voulue.",
    "order": 18
@@ -15863,7 +16675,7 @@
    "pal": "lrn",
    "perimetre": "CS10.1 à CS10.6 — retex, retours intégrés aux workflows.",
    "agents": "RETEX Collector → retex C01 · Lessons Learned → retex C04 · Root Cause → retex C03 · Evaluation → retex C02, ia C04 · Improvement Proposal → retex C04, C06 · Knowledge Evolution → retex C06–C08 · Training Support → retex C09",
-   "ecart": "Correspondance complète. La validation institutionnelle (CS10.3 — retex, étape 6) reste humaine. Le cycle « test → homologation → déploiement progressif → mesure → retour arrière » n'est décrit nulle part dans le corpus — point 16."
+   "ecart": "Correspondance complète. La validation institutionnelle (CS10.3 — retex, étape 6) reste humaine. Le cycle « test → homologation → déploiement progressif → mesure → retour arrière » est désormais décrit par le workflow homologation (point 16 fermé) : T10 en est l'utilisateur pour la réévaluation et la sortie de service (homologation C19–C21)."
   },
   {
    "id": "layer:1",
@@ -15921,7 +16733,7 @@
    "label": "Outils, connecteurs et protocole d'outils",
    "contenu": "Registre d'outils (version, propriétaire, classification, statut d'homologation), passerelle d'invocation, connecteurs (GED, bases, SIG, logistique, RH, partenaires), outils métier, exécution isolée, politique d'outils par agent et par mission.",
    "corpus": "Connecteurs → collecte C01–C02 (import de documents et systèmes existants), logistique C02 (référentiel des moyens) · outils métier → geospatial C10–C13, production C07–C08 · politique d'outils → ia C01, acces C06.",
-   "manque": "Registre avec statut d'homologation et exécution isolée : liés au cycle de vie des agents — point 16. Connecteurs RH et partenaires : hors périmètre du corpus (point 10).",
+   "manque": "Registre avec statut d'homologation : porté par homologation C13 (point 16 fermé). Exécution isolée : niveau technique. Connecteurs RH et partenaires : hors périmètre du corpus (point 10).",
    "niveau": "logique",
    "order": 6
   },
@@ -15960,8 +16772,8 @@
    "type": "PlatformLayer",
    "label": "Observabilité, évaluation et exploitation des agents",
    "contenu": "Traces distribuées, métriques, observabilité des modèles et des agents, plateforme d'évaluation, registre d'audit, contrôle d'exploitation (versions, déploiements, suspension, retour arrière, retrait), coûts et capacité, incidents et anomalies.",
-   "corpus": "Registre d'audit → audit C01–C09 · évaluation → retex C02, C07–C08, ia C04 · incidents et anomalies → incident C01–C07 · métriques → les 117 indicateurs de pilotage.",
-   "manque": "Contrôle d'exploitation des agents (suspension, retour arrière, retrait) — point 16. Coûts et capacité — point 20. Traces techniques : niveau technique.",
+   "corpus": "Registre d'audit → audit C01–C09 · évaluation → retex C02, C07–C08, ia C04 · incidents et anomalies → incident C01–C07 · métriques → les 123 indicateurs de pilotage.",
+   "manque": "Contrôle d'exploitation des agents (suspension, retour arrière, retrait) : porté par homologation C18, C20 et C21 (point 16 fermé). Coûts et capacité — point 20. Traces techniques : niveau technique.",
    "niveau": "logique / technique",
    "order": 10
   },
@@ -16079,7 +16891,7 @@
    "type": "ArchitecturePoint",
    "label": "Numérotation CS01–CS10 distincte des références « Capacité Cnn » des documents de workflow.",
    "kind": "Décision prise",
-   "detail": "Les 343 services habilitants conservent leur référence Cnn propre à chaque document. Les capacités souveraines portent le préfixe CS pour éviter toute collision. Cette convention est à propager dans la documentation du générateur.",
+   "detail": "Les 365 services habilitants conservent leur référence Cnn propre à chaque document. Les capacités souveraines portent le préfixe CS pour éviter toute collision. Cette convention est à propager dans la documentation du générateur.",
    "origine": "capacites",
    "order": 12
   },
@@ -16113,9 +16925,9 @@
   {
    "id": "point:16",
    "type": "ArchitecturePoint",
-   "label": "Homologation et cycle de vie des agents et des outils.",
-   "kind": "Manque",
-   "detail": "CS09.5 contrôle l'usage de l'IA (ia, étapes 1 à 10) et CS10.4 fait évoluer règles et assistants sous contrôle institutionnel (retex, étapes 6 à 9, services C06 à C08 : versionnement et tests). Aucun workflow ne décrit la mise en service d'un agent ou d'un outil : conception, test, homologation, déploiement progressif, mesure, suspension, retour arrière, retrait. Candidat à un vingt-troisième workflow, comme l'ont été les deux derniers ajoutés au corpus ; relève de CS09.5 et de CS10.4.",
+   "label": "Homologation et cycle de vie des agents et des outils : le workflow manquant a été écrit.",
+   "kind": "Décision prise",
+   "detail": "Le manque était réel : CS09.5 contrôlait l'usage de l'IA (ia, étapes 1 à 10) et CS10.4 faisait évoluer règles et assistants (retex, étapes 6 à 9), mais aucun workflow ne décrivait la mise en service d'un agent ou d'un outil. Le workflow homologation comble l'écart sur tout le cycle : cadrage de l'autonomie, analyse de risque proportionnée, évaluation et cloisonnement, décision d'homologation bornée et datée, registre, déploiement progressif réversible, observation en service, suspension et retour arrière, réévaluation, retrait. Rattachement dual assumé : le contrôle relève de CS09.5, la réévaluation et la sortie de service de CS10.4. Reste à établir, hors corpus : la désignation de l'autorité d'homologation et du responsable IA (point 18).",
    "origine": "agentique",
    "order": 16
   },
@@ -16133,7 +16945,7 @@
    "type": "ArchitecturePoint",
    "label": "Rôle de responsable IA et autorité d'homologation.",
    "kind": "À confirmer",
-   "detail": "Le modèle agentique confie à un responsable IA la suspension ou le retrait d'un agent, et à une autorité l'homologation des agents et des outils. Ni l'un ni l'autre n'apparaissent parmi les acteurs des 23 workflows (acteurs à confirmer : point 11). Leur désignation institutionnelle, leur rattachement (autorité de sécurité ? direction de la transformation ?) et leur articulation avec le contrôle institutionnel de CS10.3 (retex, étape 6) sont à établir.",
+   "detail": "Le modèle agentique confie à un responsable IA la suspension ou le retrait d'un agent, et à une autorité l'homologation des agents et des outils. Ni l'un ni l'autre n'apparaissent parmi les acteurs des 24 workflows (acteurs à confirmer : point 11). Leur désignation institutionnelle, leur rattachement (autorité de sécurité ? direction de la transformation ?) et leur articulation avec le contrôle institutionnel de CS10.3 (retex, étape 6) sont à établir.",
    "origine": "agentique",
    "order": 18
   },
@@ -16151,7 +16963,7 @@
    "type": "ArchitecturePoint",
    "label": "Maîtrise des ressources de calcul, des quotas et des coûts par mission.",
    "kind": "À confirmer",
-   "detail": "Le modèle agentique prévoit des quotas, des budgets, une priorité de mission et une protection contre les boucles d'agents. Le corpus mesure les délais, la qualité et la disponibilité (117 indicateurs) mais jamais la consommation de ressources : sur une infrastructure souveraine et bornée, la capacité de calcul est un bien rare à arbitrer entre missions. Relève de CS09.6 (disponibilité) et de CS10.5 (mesure) ; à établir avec la direction de la transformation.",
+   "detail": "Le modèle agentique prévoit des quotas, des budgets, une priorité de mission et une protection contre les boucles d'agents. Le corpus mesure les délais, la qualité et la disponibilité (123 indicateurs) mais jamais la consommation de ressources : sur une infrastructure souveraine et bornée, la capacité de calcul est un bien rare à arbitrer entre missions. Relève de CS09.6 (disponibilité) et de CS10.5 (mesure) ; à établir avec la direction de la transformation.",
    "origine": "agentique",
    "order": 20
   },
@@ -28594,6 +29406,665 @@
   },
   {
    "type": "REALIZED_BY",
+   "from": "CS09",
+   "to": "wf:homologation",
+   "primary": true
+  },
+  {
+   "type": "CONTRIBUTES_TO",
+   "from": "wf:homologation",
+   "to": "CS10"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "wf:homologation",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "wf:homologation",
+   "to": "fam:F6"
+  },
+  {
+   "type": "HAS_PHASE",
+   "from": "wf:homologation",
+   "to": "zone:homologation:1",
+   "order": 1
+  },
+  {
+   "type": "HAS_PHASE",
+   "from": "wf:homologation",
+   "to": "zone:homologation:2",
+   "order": 2
+  },
+  {
+   "type": "HAS_PHASE",
+   "from": "wf:homologation",
+   "to": "zone:homologation:3",
+   "order": 3
+  },
+  {
+   "type": "HAS_PHASE",
+   "from": "wf:homologation",
+   "to": "zone:homologation:4",
+   "order": 4
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:1",
+   "order": 1
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:2",
+   "order": 2
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:3",
+   "order": 3
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:4",
+   "order": 4
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:5",
+   "order": 5
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:6",
+   "order": 6
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:7",
+   "order": 7
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:8",
+   "order": 8
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:9",
+   "order": 9
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:10A",
+   "order": 10
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:10B",
+   "order": 11
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:10C",
+   "order": 12
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:11",
+   "order": 13
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:12",
+   "order": 14
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:13",
+   "order": 15
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:14",
+   "order": 16
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:15A",
+   "order": 17
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:15B",
+   "order": 18
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:16",
+   "order": 19
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:17",
+   "order": 20
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:18",
+   "order": 21
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:homologation",
+   "to": "step:homologation:19",
+   "order": 22
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:1",
+   "to": "step:homologation:2",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:2",
+   "to": "step:homologation:3",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:3",
+   "to": "step:homologation:4",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:4",
+   "to": "step:homologation:5",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:5",
+   "to": "step:homologation:6",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:6",
+   "to": "step:homologation:7",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:7",
+   "to": "step:homologation:8",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:8",
+   "to": "step:homologation:9",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:9",
+   "to": "step:homologation:10A",
+   "label": "Homologué",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:9",
+   "to": "step:homologation:10B",
+   "label": "Réserves",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:9",
+   "to": "step:homologation:10C",
+   "label": "Refusé",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:10A",
+   "to": "step:homologation:11",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:11",
+   "to": "step:homologation:12",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:12",
+   "to": "step:homologation:13",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:13",
+   "to": "step:homologation:14",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:14",
+   "to": "step:homologation:15A",
+   "label": "Oui",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:14",
+   "to": "step:homologation:15B",
+   "label": "Non",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:15A",
+   "to": "step:homologation:16",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:15B",
+   "to": "step:homologation:16",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:16",
+   "to": "step:homologation:17",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:17",
+   "to": "step:homologation:18",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:18",
+   "to": "step:homologation:19",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "LOOPS_TO",
+   "from": "step:homologation:10B",
+   "to": "step:homologation:5",
+   "label": "Nouvelle évaluation"
+  },
+  {
+   "type": "LOOPS_TO",
+   "from": "step:homologation:17",
+   "to": "step:homologation:4",
+   "label": "Nouvelle homologation"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C01"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C01",
+   "to": "step:homologation:1"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C02"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C02",
+   "to": "step:homologation:2"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C03"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C03",
+   "to": "step:homologation:3"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C04"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C04",
+   "to": "step:homologation:4"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C05"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C05",
+   "to": "step:homologation:5"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C06"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C06",
+   "to": "step:homologation:6"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C07"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C07",
+   "to": "step:homologation:7"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C08"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C08",
+   "to": "step:homologation:8"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C09"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C09",
+   "to": "step:homologation:9"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C10"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C10",
+   "to": "step:homologation:10A"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C11"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C11",
+   "to": "step:homologation:10B"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C12"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C12",
+   "to": "step:homologation:10C"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C13"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C13",
+   "to": "step:homologation:11"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C14"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C14",
+   "to": "step:homologation:12"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C15"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C15",
+   "to": "step:homologation:13"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C16"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C16",
+   "to": "step:homologation:14"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C17"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C17",
+   "to": "step:homologation:15A"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C18"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C18",
+   "to": "step:homologation:15B"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C19"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C19",
+   "to": "step:homologation:16"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C20"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C20",
+   "to": "step:homologation:17"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C21"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C21",
+   "to": "step:homologation:18"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:homologation",
+   "to": "svc:homologation:C22"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:homologation:C22",
+   "to": "step:homologation:19"
+  },
+  {
+   "type": "MEASURES",
+   "from": "ind:homologation:1",
+   "to": "wf:homologation",
+   "at": "Étape 1 → étape 9"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "ind:homologation:1",
+   "to": "fam:F6"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "ind:homologation:1",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "MEASURES",
+   "from": "ind:homologation:2",
+   "to": "wf:homologation",
+   "at": "Étape 10A · décision 9"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "ind:homologation:2",
+   "to": "fam:F6"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "ind:homologation:2",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "MEASURES",
+   "from": "ind:homologation:3",
+   "to": "wf:homologation",
+   "at": "Étape 13"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "ind:homologation:3",
+   "to": "fam:F6"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "ind:homologation:3",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "MEASURES",
+   "from": "ind:homologation:4",
+   "to": "wf:homologation",
+   "at": "Étape 15B · décision 14"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "ind:homologation:4",
+   "to": "fam:F6"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "ind:homologation:4",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "MEASURES",
+   "from": "ind:homologation:5",
+   "to": "wf:homologation",
+   "at": "Étape 15B"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "ind:homologation:5",
+   "to": "fam:F6"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "ind:homologation:5",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "MEASURES",
+   "from": "ind:homologation:6",
+   "to": "wf:homologation",
+   "at": "Étape 16"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "ind:homologation:6",
+   "to": "fam:F6"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "ind:homologation:6",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "REALIZED_BY",
    "from": "CS01.1",
    "to": "wf:orientation",
    "spec": "étapes 1 à 8C",
@@ -32625,6 +34096,122 @@
    "to": "CS09.5"
   },
   {
+   "type": "REALIZED_BY",
+   "from": "CS09.5",
+   "to": "wf:homologation",
+   "spec": "étapes 1 à 15B",
+   "steps": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10A",
+    "10B",
+    "10C",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15A",
+    "15B"
+   ]
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:1",
+   "to": "CS09.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:2",
+   "to": "CS09.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:3",
+   "to": "CS09.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:4",
+   "to": "CS09.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:5",
+   "to": "CS09.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:6",
+   "to": "CS09.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:7",
+   "to": "CS09.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:8",
+   "to": "CS09.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:9",
+   "to": "CS09.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:10A",
+   "to": "CS09.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:10B",
+   "to": "CS09.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:10C",
+   "to": "CS09.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:11",
+   "to": "CS09.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:12",
+   "to": "CS09.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:13",
+   "to": "CS09.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:14",
+   "to": "CS09.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:15A",
+   "to": "CS09.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:15B",
+   "to": "CS09.5"
+  },
+  {
    "type": "ENABLES",
    "from": "svc:ia:C01",
    "to": "CS09.5"
@@ -32657,6 +34244,96 @@
   {
    "type": "ENABLES",
    "from": "svc:ia:C07",
+   "to": "CS09.5"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C01",
+   "to": "CS09.5"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C02",
+   "to": "CS09.5"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C03",
+   "to": "CS09.5"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C04",
+   "to": "CS09.5"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C05",
+   "to": "CS09.5"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C06",
+   "to": "CS09.5"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C07",
+   "to": "CS09.5"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C08",
+   "to": "CS09.5"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C09",
+   "to": "CS09.5"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C10",
+   "to": "CS09.5"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C11",
+   "to": "CS09.5"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C12",
+   "to": "CS09.5"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C13",
+   "to": "CS09.5"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C14",
+   "to": "CS09.5"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C15",
+   "to": "CS09.5"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C16",
+   "to": "CS09.5"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C17",
+   "to": "CS09.5"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C18",
    "to": "CS09.5"
   },
   {
@@ -33089,6 +34766,38 @@
    "to": "CS10.4"
   },
   {
+   "type": "REALIZED_BY",
+   "from": "CS10.4",
+   "to": "wf:homologation",
+   "spec": "étapes 16 à 19",
+   "steps": [
+    "16",
+    "17",
+    "18",
+    "19"
+   ]
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:16",
+   "to": "CS10.4"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:17",
+   "to": "CS10.4"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:18",
+   "to": "CS10.4"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:homologation:19",
+   "to": "CS10.4"
+  },
+  {
    "type": "ENABLES",
    "from": "svc:retex:C06",
    "to": "CS10.4"
@@ -33101,6 +34810,26 @@
   {
    "type": "ENABLES",
    "from": "svc:retex:C08",
+   "to": "CS10.4"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C19",
+   "to": "CS10.4"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C20",
+   "to": "CS10.4"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C21",
+   "to": "CS10.4"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:homologation:C22",
    "to": "CS10.4"
   },
   {
@@ -33641,6 +35370,26 @@
    "type": "GROUNDED_ON",
    "from": "fam:F6",
    "to": "svc:retex:C08"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "fam:F6",
+   "to": "svc:homologation:C13"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "fam:F6",
+   "to": "svc:homologation:C15"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "fam:F6",
+   "to": "svc:homologation:C18"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "fam:F6",
+   "to": "svc:homologation:C19"
   },
   {
    "type": "GROUNDED_ON",
@@ -34296,6 +36045,11 @@
    "type": "IN_FAMILY",
    "from": "dash:16",
    "to": "fam:F6"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "dash:16",
+   "to": "svc:homologation:C13"
   },
   {
    "type": "IN_FAMILY",
@@ -37146,6 +38900,11 @@
   },
   {
    "type": "CONCERNS",
+   "from": "point:16",
+   "to": "wf:homologation"
+  },
+  {
+   "type": "CONCERNS",
    "from": "point:17",
    "to": "CS01"
   },
@@ -37238,6 +38997,11 @@
    "type": "CONCERNS",
    "from": "point:18",
    "to": "wf:ia"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:18",
+   "to": "wf:homologation"
   },
   {
    "type": "CONCERNS",
