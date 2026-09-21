@@ -32,7 +32,7 @@ bash build.sh            # écrit corpus/dump/*.json, analytique_data.json et co
 # 2. l'application
 cd ../app
 npm install
-npm test                 # 164 contrôles (données + affichage), sans navigateur
+npm test                 # 180 contrôles (données + affichage), sans navigateur
 npm run dev              # http://localhost:5173
 ```
 
@@ -44,7 +44,7 @@ Extensions VS Code utiles : *ESLint* / *Prettier* si vous en avez l'habitude, *M
 |---|---|---|
 | **Carte des capacités** | dix capacités CS01–CS10 (chaîne cœur de mission, bande habilitante CS03, bandes transverses CS09/CS10) et les flux entre capacités | clic → panneau de détail ; « Ouvrir le focus » |
 | **Focus capacité** | capacité → sous-capacités (ordre de lecture des documents de flux) → workflows → services habilitants de la sous-capacité sélectionnée | clic sur une sous-capacité → ses services ; clic sur un workflow → son flux |
-| **Flux d'un workflow** | étapes dans l'ordre du source, décisions et branches côte à côte, boucles en pointillé, phases en marge | clic sur une étape → ses services habilitants, sa sous-capacité, ses points d'architecture |
+| **Flux d'un workflow** | étapes dans l'ordre du source, décisions (◆ et leurs issues, comme les documents Word) et branches côte à côte, boucles en pointillé, phases en marge | clic sur une étape → ses services habilitants, sa sous-capacité, ses points d'architecture ; **« Isoler le chemin »** atténue tout ce qui n'est ni en amont ni en aval |
 | **Panneau de détail** | texte du corpus du nœud sélectionné et tous ses liens typés (schema.md), navigables | recherche plein texte dans la barre (identifiant, libellé, `brq C05`…) |
 | **Barre de commandes** | une seule barre, en trois familles — **Parcourir** (carte, capacité, workflow), **Affichage** (disposition, sens de lecture, tracé des liens, thème, zoom, export, présentation), **Lecture** | export **SVG** et **PNG** dans un menu replié ; le zoom agit sur le canevas |
 | **Lecture progressive** | révélation du schéma dans l'ordre du corpus : lecture, pause, pas à pas, retour, vitesse (0,3x à 5x), compteur et barre de progression | décochez « Tout » pour dérouler ; « Auto » lance la lecture à l'ouverture d'une vue |

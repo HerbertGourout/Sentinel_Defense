@@ -126,6 +126,19 @@ export function workflowLayout(ix: GraphIndex, wfId: string): Layout {
     if (last && lastKey === key) { last.push(s.id); rowOf.set(s.id, rows.length - 1); }
     else { rows.push([s.id]); rowOf.set(s.id, rows.length - 1); }
   }
+  // issues d'une décision : les branches sortantes avec leur libellé, dans l'ordre des étapes cibles.
+  // Les documents Word les listent dans la cellule de décision (« Oui → 11A · Non → 11B ») ; l'écran
+  // les affichait pas, alors que le graphe les porte.
+  const issuesOf = new Map<string, { label: string; to: string }[]>();
+  for (const e of flow) {
+    const target = ix.byId.get(e.to) as Step | undefined;
+    if (!target) continue;
+    const list = issuesOf.get(e.from) ?? [];
+    list.push({ label: e.label ?? '', to: target.num });
+    issuesOf.set(e.from, list);
+  }
+  for (const list of issuesOf.values()) list.sort((a, b) => a.to.localeCompare(b.to, 'fr', { numeric: true }));
+
   const maxCols = Math.max(...rows.map(r => r.length));
   const totalW = maxCols * STEP_W + (maxCols - 1) * STEP_GAP_X;
   const nodes: LNode[] = [];
@@ -135,7 +148,10 @@ export function workflowLayout(ix: GraphIndex, wfId: string): Layout {
       const s = ix.byId.get(id) as Step;
       nodes.push({
         id, kind: 'step', x: PHASE_W + (totalW - rowW) / 2 + ci * (STEP_W + STEP_GAP_X), y: ri * (STEP_H + STEP_GAP_Y), w: STEP_W, h: STEP_H,
-        data: { num: s.num, label: s.label, desc: s.desc, decision: s.decision, governance: s.governance, human: s.human, nature: s.nature },
+        data: {
+          num: s.num, label: s.label, desc: s.desc, decision: s.decision, governance: s.governance, human: s.human, nature: s.nature,
+          issues: s.decision ? issuesOf.get(id) ?? [] : [],
+        },
       });
     });
   });
@@ -158,6 +174,15 @@ export function workflowLayout(ix: GraphIndex, wfId: string): Layout {
 // ---------------------------------------------------------------------------------------------
 // Contrôles utilisés par les tests : aucun chevauchement entre nœuds d'une même mise en page
 // ---------------------------------------------------------------------------------------------
+/**
+ * Issues d'une décision en une ligne — même règle que les documents Word : au-delà de quatre sorties,
+ * la cellule annonce le nombre de parcours au lieu de les énumérer (voir corpus/docx/README.md).
+ */
+export const issuesLabel = (issues: { label: string; to: string }[]): string =>
+  issues.length > 4
+    ? `${issues.length} parcours possibles`
+    : issues.map(i => (i.label ? `${i.label} → ${i.to}` : `→ ${i.to}`)).join(' · ');
+
 export function overlaps(nodes: LNode[]): [string, string][] {
   const bad: [string, string][] = [];
   for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {

@@ -10,6 +10,7 @@ import '@xyflow/react/dist/style.css';
 import type { LEdge, Layout } from '../graph/layout';
 import type { Curve, ViewOptions } from '../graph/viewOptions';
 import type { Revealed } from '../graph/reveal';
+import type { PathSelection } from '../graph/paths';
 import { PALETTES, type Colors } from '../theme';
 import { NODE_TYPES } from './nodes';
 
@@ -39,23 +40,29 @@ export interface FlowCanvasProps {
   options: ViewOptions;
   /** ce qui est visible à l'étape courante de la révélation progressive */
   revealed: Revealed;
+  /** chemin isolé : le reste du flux est atténué, jamais masqué (le contexte doit rester lisible) */
+  path?: PathSelection;
   /** en mode présentation, mini-map et contrôles du canevas s'effacent */
   bare?: boolean;
 }
 
-export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, revealed, bare = false }: FlowCanvasProps) {
+/** Opacité d'un élément : d'abord la révélation, puis l'atténuation hors chemin. */
+const DIMMED = 0.14;
+
+export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, revealed, path, bare = false }: FlowCanvasProps) {
   const colors = PALETTES[options.theme];
   const reversed = layout.direction === 'RL' || layout.direction === 'BT';
 
   // la révélation progressive joue sur l'opacité : les positions ne bougent pas, le schéma ne « saute » jamais
   const nodes = useMemo<Node[]>(() => layout.nodes.map(n => {
     const on = revealed.nodes.has(n.id);
+    const inPath = !path || path.nodes.has(n.id);
     return {
       id: n.id, type: n.kind, position: { x: n.x, y: n.y }, data: n.data,
-      style: { width: n.w, height: n.h, opacity: on ? 1 : 0, pointerEvents: on ? 'auto' : 'none' },
+      style: { width: n.w, height: n.h, opacity: on ? (inPath ? 1 : DIMMED) : 0, pointerEvents: on ? 'auto' : 'none' },
       selected: n.id === selectedId, draggable: n.kind !== 'phase', selectable: on && n.kind !== 'phase',
     };
-  }), [layout, selectedId, revealed]);
+  }), [layout, selectedId, revealed, path]);
 
   const edges = useMemo<Edge[]>(() => layout.edges.map(e => {
     const h = e.orientation === 'h';
@@ -68,9 +75,12 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
       markerEnd: { type: MarkerType.ArrowClosed, width: 16, height: 16, color: (styled.style as { stroke: string }).stroke },
       labelStyle: { fontSize: 10, fill: colors.ink2 }, labelBgStyle: { fill: colors.surface, fillOpacity: .9 }, labelBgPadding: [4, 2] as [number, number],
       ...styled,
-      style: { ...(styled.style ?? {}), opacity: revealed.edges.has(e.id) ? 1 : 0 },
+      style: {
+        ...(styled.style ?? {}),
+        opacity: revealed.edges.has(e.id) ? (!path || path.edges.has(e.id) ? 1 : DIMMED) : 0,
+      },
     };
-  }), [layout, options.curve, colors, reversed, revealed]);
+  }), [layout, options.curve, colors, reversed, revealed, path]);
 
   return (
     <ReactFlow

@@ -5,7 +5,7 @@
  * aperçus hors navigateur de test/preview.ts. Le SVG produit est autonome : il ne dépend d'aucune
  * variable CSS, les couleurs y sont écrites en clair, ce qui le rend lisible dans n'importe quel outil.
  */
-import type { LNode, Layout } from './layout';
+import { issuesLabel, type LNode, type Layout } from './layout';
 import type { Colors, Palette } from '../theme';
 import { csPalette } from '../theme';
 
@@ -76,7 +76,7 @@ export function layoutToSvg(l: Layout, { title, colors: c }: SvgOptions): string
     const badge = n.kind === 'capability' || n.kind === 'band' ? n.id
       : n.kind === 'sub' ? String(d.sub)
       : n.kind === 'service' ? `${d.workflow} ${d.ref}`
-      : n.kind === 'step' ? (d.decision ? `Décision ${d.num}` : `Étape ${d.num}`)
+      : n.kind === 'step' ? (d.decision ? `◆ Décision ${d.num}` : `Étape ${d.num}`)
       : n.kind === 'workflow' ? 'workflow' : '';
     const fill = n.kind === 'band' || n.kind === 'phase' ? p.band
       : n.kind === 'workflow' || (n.kind === 'step' && !d.decision) ? c.surface : p.fill;
@@ -90,7 +90,12 @@ export function layoutToSvg(l: Layout, { title, colors: c }: SvgOptions): string
       parts.push(`<text x="${n.x + 10}" y="${y + 2}" font-size="11.5" font-weight="700" fill="${c.ink}">${esc(line)}</text>`);
       y += 14;
     }
-    if (n.kind === 'step' && d.desc) for (const line of wrap(String(d.desc), Math.floor(n.w / 5.6)).slice(0, 2)) {
+    const issues = (d.issues ?? []) as { label: string; to: string }[];
+    if (n.kind === 'step' && d.decision && issues.length) {
+      // mêmes issues que la cellule de décision des documents Word
+      parts.push(`<text x="${n.x + 10}" y="${y + 3}" font-size="10" font-weight="700" fill="${p.stroke}">${esc(issuesLabel(issues))}</text>`);
+      y += 12;
+    } else if (n.kind === 'step' && d.desc) for (const line of wrap(String(d.desc), Math.floor(n.w / 5.6)).slice(0, 2)) {
       parts.push(`<text x="${n.x + 10}" y="${y + 2}" font-size="10" fill="${c.muted}">${esc(line)}</text>`);
       y += 12;
     }

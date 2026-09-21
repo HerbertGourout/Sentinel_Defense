@@ -57,7 +57,15 @@ function Value({ v }: { v: unknown }) {
   return <span>{String(v)}</span>;
 }
 
-export function DetailPanel({ id, nav }: { id: string; nav: Nav }) {
+export interface DetailPanelProps {
+  id: string;
+  nav: Nav;
+  /** étape dont le chemin est isolé, s'il y en a une */
+  isolated?: string;
+  onIsolate?: (stepId: string) => void;
+}
+
+export function DetailPanel({ id, nav, isolated = '', onIsolate }: DetailPanelProps) {
   const n = GRAPH.byId.get(id);
   if (!n) return <div className="sd-panel"><p style={{ color: C.muted }}>Sélectionnez un élément du schéma. Le panneau affiche le texte du corpus et les liens typés du graphe.</p></div>;
   const pal = csPalette(csOf(n.id) || ('capability' in n ? String(n.capability) : ''));
@@ -76,6 +84,11 @@ export function DetailPanel({ id, nav }: { id: string; nav: Nav }) {
         {n.type === 'SubCapability' && <button onClick={() => nav({ view: 'focus', cs: n.capability, sub: n.id })}>Ouvrir dans le focus</button>}
         {n.type === 'Workflow' && <button onClick={() => nav({ view: 'workflow', wf: n.id })}>Ouvrir le flux</button>}
         {n.type === 'Step' && <button onClick={() => nav({ view: 'workflow', wf: `wf:${n.workflow}`, select: n.id })}>Voir dans le flux</button>}
+        {n.type === 'Step' && onIsolate && (
+          <button onClick={() => onIsolate(isolated === n.id ? '' : n.id)}>
+            {isolated === n.id ? 'Afficher tout le flux' : 'Isoler le chemin'}
+          </button>
+        )}
         {n.type === 'Service' && <button onClick={() => nav({ view: 'workflow', wf: `wf:${n.workflow}`, select: `step:${n.workflow}:${n.steps[0]}` })}>Voir l'étape enrichie</button>}
       </div>
       {short.length > 0 && <dl className="sd-kv">{short.map(([k, v]) => <div key={k}><dt>{k}</dt><dd><Value v={v} /></dd></div>)}</dl>}

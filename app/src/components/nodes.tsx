@@ -4,6 +4,7 @@
  */
 import type { CSSProperties } from 'react';
 import { Handle, Position, type Node, type NodeProps } from '@xyflow/react';
+import { issuesLabel } from '../graph/layout';
 import { C, csPalette, type Palette } from '../theme';
 
 const Handles = () => (
@@ -104,7 +105,12 @@ export function ServiceNodeView({ data, selected }: NodeProps<ServiceNode>) {
 }
 
 // ---- étape (flux d'un workflow) --------------------------------------------------------------
-export type StepData = { num: string; label: string; desc: string; decision: boolean; governance: boolean; human: boolean; nature: string };
+// Une décision porte le glyphe ◆ et la liste de ses issues, comme la cellule de décision des
+// documents Word (mermaid2docx.js) : l'écran et le document disent la même chose.
+export type StepData = {
+  num: string; label: string; desc: string; decision: boolean; governance: boolean; human: boolean; nature: string;
+  issues: { label: string; to: string }[];
+};
 export type StepNode = Node<StepData, 'step'>;
 export function StepNodeView({ data, selected }: NodeProps<StepNode>) {
   const pal = data.decision ? C.decision : data.governance ? C.gov : data.human ? C.human : C.core;
@@ -112,11 +118,13 @@ export function StepNodeView({ data, selected }: NodeProps<StepNode>) {
     <div style={box(pal, selected, { background: data.decision ? pal.fill : C.surface, borderStyle: data.decision ? 'dashed' : 'solid' })}>
       <Handles />
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Badge text={data.decision ? `Décision ${data.num}` : `Étape ${data.num}`} pal={pal} />
+        <Badge text={data.decision ? `◆ Décision ${data.num}` : `Étape ${data.num}`} pal={pal} />
         {data.nature !== 'Étape métier' && !data.decision && <span style={{ fontSize: 10, color: pal.stroke, fontWeight: 700 }}>{data.nature}</span>}
       </div>
       <div style={{ fontSize: 12, fontWeight: 700, marginTop: 3, color: C.ink, lineHeight: 1.2 }}>{data.label}</div>
-      {data.desc && <div style={{ fontSize: 10.5, color: C.muted, marginTop: 2, lineHeight: 1.2, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{data.desc}</div>}
+      {data.decision && data.issues.length > 0
+        ? <div style={{ fontSize: 10.5, color: pal.stroke, marginTop: 3, fontWeight: 700, lineHeight: 1.2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{issuesLabel(data.issues)}</div>
+        : data.desc && <div style={{ fontSize: 10.5, color: C.muted, marginTop: 2, lineHeight: 1.2, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{data.desc}</div>}
     </div>
   );
 }

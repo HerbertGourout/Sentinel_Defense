@@ -6,7 +6,10 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { assertGraph, buildIndex } from '../src/graph/index';
-import { capabilityMapLayout, focusLayout, workflowLayout, type Layout } from '../src/graph/layout';
+import { capabilityMapLayout, focusLayout, issuesLabel, workflowLayout, type Layout } from '../src/graph/layout';
+import { isolatePath, pathLabel } from '../src/graph/paths';
+import { layoutToSvg } from '../src/graph/svg';
+import { PALETTES } from '../src/theme';
 import { activePhase, firstStepOf, phaseCards, splitPhaseLabel } from '../src/graph/phases';
 import { stepsOf } from '../src/graph/queries';
 import { orient } from '../src/graph/viewOptions';
@@ -141,6 +144,51 @@ check(activePhase(cards, '', new Set([...cards[0].steps, ...cards[2].steps])) ==
   'le chapitre retenu est le plus avancé des chapitres révélés');
 check(phaseCards(ix, 'wf:acces').length > 0 && phaseCards(ix, 'CS01').length === 0,
   'un nœud sans phase ne produit aucun chapitre');
+
+console.log('issues de décision');
+const struct = workflowLayout(ix, 'wf:structuration');
+const dec10 = struct.nodes.find(n => (n.data as Record<string, unknown>).num === '10')!;
+const dec3 = struct.nodes.find(n => (n.data as Record<string, unknown>).num === '3')!;
+const iss10 = (dec10.data as { issues: { label: string; to: string }[] }).issues;
+const iss3 = (dec3.data as { issues: { label: string; to: string }[] }).issues;
+check(issuesLabel(iss10) === 'Non → 11B · Oui → 11A' || issuesLabel(iss10) === 'Oui → 11A · Non → 11B',
+  `décision 10 : issues portées par la mise en page (« ${issuesLabel(iss10)} »)`);
+check(iss3.length === 6 && issuesLabel(iss3) === '6 parcours possibles',
+  'décision 3 : au-delà de quatre sorties, le nombre de parcours — même règle que les documents Word');
+const plain = struct.nodes.find(n => (n.data as Record<string, unknown>).num === '8')!;
+check(((plain.data as { issues: unknown[] }).issues).length === 0, 'une étape qui n\'est pas une décision n\'a aucune issue');
+check(issuesLabel([]) === '' && issuesLabel([{ label: '', to: '4' }]) === '→ 4', 'issue sans libellé : la cible seule');
+const svgStruct = layoutToSvg(struct, { title: 'Structuration', colors: PALETTES.charte });
+check(svgStruct.includes('◆ Décision 10') && svgStruct.includes('6 parcours possibles'),
+  'export SVG : glyphe ◆ et issues, comme la cellule de décision du document');
+
+console.log('chemin isolé');
+const p8 = isolatePath(ix, 'step:structuration:8');
+check(p8.nodes.has('step:structuration:8'), "le chemin contient l'étape d'origine");
+check(p8.upstream > 0 && p8.downstream > 0, `étape 8 : ${p8.upstream} en amont, ${p8.downstream} en aval`);
+check(p8.nodes.has('step:structuration:1') && p8.nodes.has('step:structuration:14'),
+  "le chemin remonte à l'entrée du flux et descend jusqu'à la sortie");
+const edgesOk = [...p8.edges].every(id => {
+  const [from, to] = id.replace(/^loop:/, '').split('>');
+  return p8.nodes.has(from) && p8.nodes.has(to);
+});
+check(edgesOk, 'aucun lien du chemin ne sort du chemin');
+check([...p8.nodes].some(id => id.startsWith('zone:')), 'les phases traversées restent dans le chemin');
+
+// une branche exclut ses sœurs : c'est tout l'intérêt de l'isolement
+const p11A = isolatePath(ix, 'step:structuration:11A');
+check(p11A.nodes.has('step:structuration:11A') && !p11A.nodes.has('step:structuration:11B'),
+  'brancher sur 11A exclut la branche sœur 11B');
+const p3A = isolatePath(ix, 'step:structuration:3A');
+check(!p3A.nodes.has('step:structuration:3B') && !p3A.nodes.has('step:structuration:3F'),
+  'branche 3A : les cinq autres branches de la décision 3 sont hors chemin');
+check(p3A.nodes.size < struct.nodes.length, `le chemin isolé (${p3A.nodes.size}) est plus court que le flux entier (${struct.nodes.length})`);
+
+// une boucle de retour est reprise quand ses deux extrémités sont dans le chemin
+const vali = isolatePath(ix, 'step:validation:14B');
+check([...vali.edges].some(id => id.startsWith('loop:')), 'validation 14B : la boucle de retour fait partie du chemin');
+check(isolatePath(ix, 'CS01').nodes.size === 0, "isoler un nœud qui n'est pas une étape ne donne aucun chemin");
+check(pathLabel(ix, p8).startsWith('étape 8 —'), 'intitulé lisible du chemin');
 
 console.log(failed ? `\n${failed} contrôle(s) en échec` : '\nTous les contrôles passent');
 process.exit(failed ? 1 : 0);

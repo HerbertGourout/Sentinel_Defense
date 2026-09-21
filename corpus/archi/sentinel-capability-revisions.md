@@ -5,6 +5,41 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 21 septembre 2026 (nuit, suite 4) — Explorateur : décisions conformes aux documents, chemin isolé — chantier schémas soldé
+
+Deux derniers points du chantier d'interface, retenus parce qu'ils se justifient autrement que par le
+goût. Le reste de la refonte proposée (halos, verre, atténuation décorative, palette, typographie) est
+abandonné : rendements décroissants, et chaque effet d'écran devrait être répliqué dans l'export.
+
+### Décisions : ◆ et issues
+
+Vérification faite dans `mermaid2docx.js` (ligne 328), le générateur ne dessine pas un losange : il pose
+un **glyphe ◆ centré** dans la cellule et liste les issues. L'écran affichait les décisions en rectangle
+pointillé, **sans leurs issues**, alors que les dumps les portent (`decisions[].branches`). Corrigé :
+`workflowLayout` rattache désormais les issues à la donnée de l'étape (libellé + étape cible, triés), et
+`issuesLabel` applique la règle du document — au-delà de quatre sorties, on annonce le nombre de parcours
+au lieu de les énumérer. Le même libellé sert à l'écran et à l'export SVG : une seule source, aucune
+divergence possible. Écart document / écran fermé.
+
+### Chemin isolé
+
+`graph/paths.ts` (pur) : amont et aval d'une étape par parcours des arêtes `FLOWS_TO`, phases traversées
+incluses, boucles `LOOPS_TO` reprises seulement lorsque leurs deux extrémités appartiennent déjà au
+chemin — une boucle ne sert jamais à étendre le parcours. Le reste du flux est **atténué, jamais masqué** :
+le contexte doit rester lisible. Répond à une question du corpus (« si la décision 10 part en 11B, que
+se passe-t-il ensuite ? ») et non à un effet d'interface ; une branche exclut ses sœurs, ce qui est tout
+l'intérêt.
+
+### Vérifications
+
+180 contrôles (contre 164), dont : issues portées par la mise en page, règle des quatre sorties, ◆ et
+issues présents dans l'export SVG, aucun lien du chemin ne sort du chemin, branches sœurs exclues,
+boucle de retour reprise sur `validation 14B`. `npm run typecheck` ✔ · `npm run build` ✔ ·
+aperçus SVG régénérés.
+
+**Le chantier schémas est soldé.** Restent, hors interface, les sept manques du registre — au premier
+rang desquels CS09.6, seule sous-capacité de la carte sans aucun workflow.
+
 ## 21 septembre 2026 (nuit, suite 3) — Explorateur : barre de commandes unique, rail narratif, mode présentation
 
 Origine : proposition de refonte vers un rendu plus « premium ». Trois chantiers retenus sur sept, ceux

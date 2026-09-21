@@ -11,6 +11,7 @@ import { GRAPH } from './graph/load';
 import { capabilityMapLayout, focusLayout, workflowLayout } from './graph/layout';
 import type { Layout } from './graph/layout';
 import { activePhase, phaseCards } from './graph/phases';
+import { isolatePath, pathLabel } from './graph/paths';
 import { orient, type ViewOptions } from './graph/viewOptions';
 import { loadPrefs, savePrefs, type PlaybackPrefs, type Prefs } from './prefs';
 import { DEFAULT_SPLIT, togglePane, type SplitState } from './split';
@@ -42,6 +43,8 @@ export default function App() {
   const [state, setState] = useState<ViewState>({ view: 'map' });
   const [selected, setSelected] = useState<string>('');
   const [presenting, setPresenting] = useState(false);
+  // étape dont le chemin est isolé ; remis à zéro dès qu'on change de vue
+  const [isolated, setIsolated] = useState('');
   // préférences d'affichage (partage de l'espace, sens de lecture, thème, rythme) : relues au démarrage,
   // réécrites à chaque changement. Elles ne portent aucune donnée du corpus.
   const [prefs, setPrefs] = useState<Prefs>(loadPrefs);
@@ -90,6 +93,10 @@ export default function App() {
   const phases = useMemo(() => (state.view === 'workflow' ? phaseCards(GRAPH, state.wf) : []), [state]);
   const phaseId = activePhase(phases, selected, playback.revealed.nodes);
 
+  // chemin isolé : amont et aval de l'étape, calculés sur les arêtes du graphe
+  useEffect(() => { setIsolated(''); }, [state]);
+  const path = useMemo(() => (isolated ? isolatePath(GRAPH, isolated) : undefined), [isolated]);
+
   const title = state.view === 'map' ? 'Carte des capacités — dix capacités, flux entre capacités'
     : state.view === 'focus' ? `${state.cs} — sous-capacités, workflows et services habilitants de la sous-capacité sélectionnée`
     : `${GRAPH.byId.get(state.wf)?.label ?? ''} — flux étape par étape (décisions, branches, boucles)`;
@@ -99,9 +106,15 @@ export default function App() {
   const stage = (
     <div className="sd-canvas">
       {!presenting && <div className="sd-title">{title}</div>}
+      {path && (
+        <div className="sd-isolated">
+          Chemin isolé — {pathLabel(GRAPH, path)}
+          <button type="button" onClick={() => setIsolated('')}>Afficher tout le flux</button>
+        </div>
+      )}
       <div className="sd-stage">
         <FlowCanvas layout={layout} selectedId={selected} onSelect={onSelect} viewKey={viewKey}
-          options={options} revealed={playback.revealed} bare={presenting} />
+          options={options} revealed={playback.revealed} path={path} bare={presenting} />
       </div>
       <PhaseRail cards={phases} activeId={phaseId} onSelect={onSelect} />
     </div>
@@ -128,7 +141,7 @@ export default function App() {
               onReset={resetSplit}
               labels={{ first: 'le schéma', second: 'le panneau de détail' }}
               first={stage}
-              second={<aside className="sd-side"><DetailPanel id={selected} nav={nav} /></aside>}
+              second={<aside className="sd-side"><DetailPanel id={selected} nav={nav} isolated={isolated} onIsolate={setIsolated} /></aside>}
             />
           )}
         </div>
