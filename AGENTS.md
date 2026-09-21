@@ -39,6 +39,7 @@ npm run typecheck && npm run dev                 # tsc strict puis Vite sur http
 | Option d'affichage (sens, tracé, thème) | `app/src/graph/viewOptions.ts` + `app/test/graph.test.ts` + `app/src/components/DiagramToolbar.tsx` |
 | Ordre de révélation progressive | `app/src/graph/reveal.ts` + `app/test/ui.test.ts` (l'ordre suit les rangs du layout, pas l'interface) |
 | Disposition, préférence conservée | `app/src/split.ts` ou `app/src/prefs.ts` + `app/test/ui.test.ts` + le composant concerné |
+| Nouveau contrôle d'interface | une des trois familles de `app/src/components/CommandRail.tsx` — jamais une quatrième barre |
 
 ## Définition de « terminé »
 

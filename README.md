@@ -32,7 +32,7 @@ bash build.sh            # écrit corpus/dump/*.json, analytique_data.json et co
 # 2. l'application
 cd ../app
 npm install
-npm test                 # 149 contrôles (données + affichage), sans navigateur
+npm test                 # 164 contrôles (données + affichage), sans navigateur
 npm run dev              # http://localhost:5173
 ```
 
@@ -46,9 +46,11 @@ Extensions VS Code utiles : *ESLint* / *Prettier* si vous en avez l'habitude, *M
 | **Focus capacité** | capacité → sous-capacités (ordre de lecture des documents de flux) → workflows → services habilitants de la sous-capacité sélectionnée | clic sur une sous-capacité → ses services ; clic sur un workflow → son flux |
 | **Flux d'un workflow** | étapes dans l'ordre du source, décisions et branches côte à côte, boucles en pointillé, phases en marge | clic sur une étape → ses services habilitants, sa sous-capacité, ses points d'architecture |
 | **Panneau de détail** | texte du corpus du nœud sélectionné et tous ses liens typés (schema.md), navigables | recherche plein texte dans la barre (identifiant, libellé, `brq C05`…) |
-| **Barre d'outils du schéma** | sens de lecture (TB, LR, RL, BT), tracé des liens (droit, arrondi, courbe, angle droit), thème (charte du corpus ou sombre), zoom et export | export **SVG** et **PNG** de la vue courante, dans le thème affiché |
-| **Barre de lecture** | révélation progressive du schéma dans l'ordre du corpus : lecture, pause, pas à pas, retour, vitesse (0,3x à 5x), compteur et barre de progression | décochez « Tout afficher » pour dérouler ; « Auto » lance la lecture à l'ouverture d'une vue |
+| **Barre de commandes** | une seule barre, en trois familles — **Parcourir** (carte, capacité, workflow), **Affichage** (disposition, sens de lecture, tracé des liens, thème, zoom, export, présentation), **Lecture** | export **SVG** et **PNG** dans un menu replié ; le zoom agit sur le canevas |
+| **Lecture progressive** | révélation du schéma dans l'ordre du corpus : lecture, pause, pas à pas, retour, vitesse (0,3x à 5x), compteur et barre de progression | décochez « Tout » pour dérouler ; « Auto » lance la lecture à l'ouverture d'une vue |
+| **Rail narratif** | les phases du workflow lues comme des chapitres, sous le schéma ; le chapitre courant suit la sélection ou la révélation | clic sur un chapitre → sa première étape |
 | **Partage de l'espace** | poignée déplaçable entre le schéma et le panneau (souris, tactile, clavier), plein écran sur l'un ou l'autre, retour au 50/50 | préférences conservées dans le navigateur ; disposition empilée sous 900 px |
+| **Mode présentation** | le schéma occupe l'écran, seules restent les commandes de transport et le compteur | Échap pour sortir, Espace pour lire ou mettre en pause |
 
 Rien n'est stocké côté application : toute donnée affichée vient de `corpus/graph/graph.json` (1 058 nœuds, 3 612 liens au 21 septembre 2026).
 

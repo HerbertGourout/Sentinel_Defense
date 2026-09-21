@@ -1,11 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ReactFlowProvider } from '@xyflow/react';
+import { AppHeader } from './components/AppHeader';
+import { CommandRail } from './components/CommandRail';
 import { FlowCanvas } from './components/FlowCanvas';
 import { DetailPanel } from './components/DetailPanel';
-import { Toolbar } from './components/Toolbar';
+import { PhaseRail } from './components/PhaseRail';
+import { PresentationBar } from './components/PresentationBar';
 import { SplitPane } from './components/SplitPane';
 import { GRAPH } from './graph/load';
 import { capabilityMapLayout, focusLayout, workflowLayout } from './graph/layout';
 import type { Layout } from './graph/layout';
+import { activePhase, phaseCards } from './graph/phases';
 import { orient, type ViewOptions } from './graph/viewOptions';
 import { loadPrefs, savePrefs, type PlaybackPrefs, type Prefs } from './prefs';
 import { DEFAULT_SPLIT, togglePane, type SplitState } from './split';
@@ -36,6 +41,7 @@ function viewFor(id: string, current: ViewState): ViewState {
 export default function App() {
   const [state, setState] = useState<ViewState>({ view: 'map' });
   const [selected, setSelected] = useState<string>('');
+  const [presenting, setPresenting] = useState(false);
   // préférences d'affichage (partage de l'espace, sens de lecture, thème, rythme) : relues au démarrage,
   // réécrites à chaque changement. Elles ne portent aucune donnée du corpus.
   const [prefs, setPrefs] = useState<Prefs>(loadPrefs);
@@ -80,32 +86,57 @@ export default function App() {
   const layout = useMemo<Layout>(() => (options.direction ? orient(base, options.direction) : base), [base, options.direction]);
   const playback = usePlayback(layout, prefs.playback);
 
+  // chapitres de lecture : seules les vues de flux en portent
+  const phases = useMemo(() => (state.view === 'workflow' ? phaseCards(GRAPH, state.wf) : []), [state]);
+  const phaseId = activePhase(phases, selected, playback.revealed.nodes);
+
   const title = state.view === 'map' ? 'Carte des capacités — dix capacités, flux entre capacités'
     : state.view === 'focus' ? `${state.cs} — sous-capacités, workflows et services habilitants de la sous-capacité sélectionnée`
     : `${GRAPH.byId.get(state.wf)?.label ?? ''} — flux étape par étape (décisions, branches, boucles)`;
-  const viewKey = (state.view === 'map' ? 'map' : state.view === 'focus' ? `focus:${state.cs}` : `wf:${state.wf}`) + `:${layout.direction}`;
+  const viewKey = (state.view === 'map' ? 'map' : state.view === 'focus' ? `focus:${state.cs}` : `wf:${state.wf}`)
+    + `:${layout.direction}:${presenting ? 'p' : 'n'}`;
+
+  const stage = (
+    <div className="sd-canvas">
+      {!presenting && <div className="sd-title">{title}</div>}
+      <div className="sd-stage">
+        <FlowCanvas layout={layout} selectedId={selected} onSelect={onSelect} viewKey={viewKey}
+          options={options} revealed={playback.revealed} bare={presenting} />
+      </div>
+      <PhaseRail cards={phases} activeId={phaseId} onSelect={onSelect} />
+    </div>
+  );
 
   return (
-    <div className="sd-app">
-      <Toolbar state={state} nav={nav} split={prefs.split} onPane={onPane} onResetSplit={resetSplit} />
-      <div className="sd-main">
-        <SplitPane
-          state={prefs.split}
-          onChange={setSplit}
-          onReset={resetSplit}
-          labels={{ first: 'le schéma', second: 'le panneau de détail' }}
-          first={(
-            <div className="sd-canvas">
-              <div className="sd-title">{title}</div>
-              <FlowCanvas layout={layout} selectedId={selected} onSelect={onSelect} viewKey={viewKey}
-                title={title} options={options} onOptionsChange={setOption}
-                revealed={playback.revealed} playback={playback}
-                playbackPrefs={prefs.playback} onPlaybackPrefs={setPlaybackPrefs} />
-            </div>
+    <ReactFlowProvider>
+      <div className={`sd-app${presenting ? ' presenting' : ''}`}>
+        {!presenting && <AppHeader nav={nav} />}
+        {!presenting && (
+          <CommandRail
+            state={state} nav={nav} layout={layout} title={title}
+            options={options} onOptions={setOption}
+            split={prefs.split} onPane={onPane} onResetSplit={resetSplit}
+            playback={playback} playbackPrefs={prefs.playback} onPlaybackPrefs={setPlaybackPrefs}
+            onPresent={() => setPresenting(true)}
+          />
+        )}
+        <div className="sd-main">
+          {presenting ? stage : (
+            <SplitPane
+              state={prefs.split}
+              onChange={setSplit}
+              onReset={resetSplit}
+              labels={{ first: 'le schéma', second: 'le panneau de détail' }}
+              first={stage}
+              second={<aside className="sd-side"><DetailPanel id={selected} nav={nav} /></aside>}
+            />
           )}
-          second={<aside className="sd-side"><DetailPanel id={selected} nav={nav} /></aside>}
-        />
+        </div>
+        {presenting && (
+          <PresentationBar playback={playback} prefs={prefs.playback} onPrefs={setPlaybackPrefs}
+            title={title} onExit={() => setPresenting(false)} />
+        )}
       </div>
-    </div>
+    </ReactFlowProvider>
   );
 }

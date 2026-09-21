@@ -7,6 +7,8 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { assertGraph, buildIndex } from '../src/graph/index';
 import { capabilityMapLayout, focusLayout, workflowLayout, type Layout } from '../src/graph/layout';
+import { activePhase, firstStepOf, phaseCards, splitPhaseLabel } from '../src/graph/phases';
+import { stepsOf } from '../src/graph/queries';
 import { orient } from '../src/graph/viewOptions';
 import { buildRevealSteps, revealAll, revealedAt } from '../src/graph/reveal';
 import {
@@ -107,6 +109,38 @@ const csAt = (id: string) => carteSteps.findIndex(s => s.nodes.includes(id));
 check(csAt('CS01') < csAt('CS02') && csAt('CS02') < csAt('CS03'),
   'carte : la chaîne se déroule CS01, CS02… puis les bandes transverses en dernier');
 check(carteSteps[carteSteps.length - 1].kind === 'bands', 'carte : les capacités transverses ferment le déroulé');
+
+console.log('rail narratif (phases)');
+const lab = splitPhaseLabel('Zone 4 · Contrôle et confiance — étapes 8 à 11');
+check(lab.rank === 'Zone 4' && lab.title === 'Contrôle et confiance' && lab.detail === 'étapes 8 à 11',
+  'libellé découpé en rang, titre et complément');
+const lab2 = splitPhaseLabel('Phase 1 · Orienter — du besoin exprimé aux ordres de recherche');
+check(lab2.rank === 'Phase 1' && lab2.title === 'Orienter', 'découpe valable aussi pour les flux de capacité');
+const lab3 = splitPhaseLabel('Un libellé sans séparateur');
+check(lab3.rank === '' && lab3.title === 'Un libellé sans séparateur' && lab3.detail === '',
+  'libellé hors format conservé entier — aucune découpe inventée');
+
+const cards = phaseCards(ix, 'wf:structuration');
+check(cards.length === 5, `structuration : ${cards.length} chapitres`);
+check(cards.every((c, i) => c.order === i + 1), 'chapitres dans l\'ordre du corpus');
+check(cards[3].rank === 'Zone 4' && cards[3].title === 'Contrôle et confiance', 'zone 4 : « Contrôle et confiance »');
+
+// les chapitres couvrent toutes les étapes du workflow, sans recouvrement
+const stepIds = stepsOf(ix, 'wf:structuration').map(s => s.id);
+const covered = cards.flatMap(c => c.steps);
+check(covered.length === stepIds.length && new Set(covered).size === covered.length,
+  `les ${cards.length} chapitres couvrent les ${stepIds.length} étapes, sans recouvrement`);
+check(covered.every(id => stepIds.includes(id)), 'aucune étape étrangère au workflow');
+check(firstStepOf(cards[0]) === stepIds[0], 'premier chapitre : première étape du workflow');
+
+check(activePhase(cards, 'step:structuration:8') === cards[3].id, 'étape 8 sélectionnée → chapitre « Contrôle et confiance »');
+check(activePhase(cards, cards[1].id) === cards[1].id, 'chapitre sélectionné directement');
+check(activePhase(cards, '') === '', 'rien de sélectionné : aucun chapitre mis en avant');
+check(activePhase(cards, '', new Set(cards[0].steps)) === cards[0].id, 'à défaut, le chapitre de la dernière étape révélée');
+check(activePhase(cards, '', new Set([...cards[0].steps, ...cards[2].steps])) === cards[2].id,
+  'le chapitre retenu est le plus avancé des chapitres révélés');
+check(phaseCards(ix, 'wf:acces').length > 0 && phaseCards(ix, 'CS01').length === 0,
+  'un nœud sans phase ne produit aucun chapitre');
 
 console.log(failed ? `\n${failed} contrôle(s) en échec` : '\nTous les contrôles passent');
 process.exit(failed ? 1 : 0);

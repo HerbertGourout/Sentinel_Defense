@@ -1,0 +1,99 @@
+/**
+ * Barre de commandes unique, en trois familles : Parcourir, Affichage, Lecture.
+ *
+ * Elle remplace les trois barres empilées de la version précédente (navigation, options du schéma,
+ * lecture). Aucune logique métier : elle ne fait que changer de vue, d'option d'affichage ou d'étape.
+ * Le zoom passe par le contexte React Flow, dont le fournisseur est posé par App.
+ */
+import type { ChangeEvent, ReactNode } from 'react';
+import { useReactFlow } from '@xyflow/react';
+import { GRAPH } from '../graph/load';
+import { capabilities, ofType } from '../graph/queries';
+import type { Workflow } from '../graph/types';
+import type { Layout } from '../graph/layout';
+import { CURVES, DIRECTIONS, THEMES, type Curve, type Direction, type ThemeMode, type ViewOptions } from '../graph/viewOptions';
+import type { PlaybackPrefs } from '../prefs';
+import type { SplitState } from '../split';
+import type { Playback } from '../usePlayback';
+import type { Nav, ViewState } from '../App';
+import { ExportMenu } from './ExportMenu';
+import { PlaybackBar } from './PlaybackBar';
+
+export interface CommandRailProps {
+  state: ViewState;
+  nav: Nav;
+  layout: Layout;
+  title: string;
+  options: ViewOptions;
+  onOptions: (patch: Partial<ViewOptions>) => void;
+  split: SplitState;
+  onPane: (pane: 'canvas' | 'text') => void;
+  onResetSplit: () => void;
+  playback: Playback;
+  playbackPrefs: PlaybackPrefs;
+  onPlaybackPrefs: (patch: Partial<PlaybackPrefs>) => void;
+  onPresent: () => void;
+}
+
+const Group = ({ label, children }: { label: string; children: ReactNode }) => (
+  <section className="sd-rail-group" aria-label={label}>
+    <span className="sd-rail-tag">{label}</span>
+    {children}
+  </section>
+);
+
+export function CommandRail(p: CommandRailProps) {
+  const { zoomIn, zoomOut, fitView, setViewport } = useReactFlow();
+  const wfs = ofType<Workflow>(GRAPH, 'Workflow');
+
+  return (
+    <div className="sd-rail" role="toolbar" aria-label="Commandes">
+      <Group label="Parcourir">
+        <button className={p.state.view === 'map' ? 'on' : ''} onClick={() => p.nav({ view: 'map' })}
+          title="Revenir à la carte des dix capacités">Carte</button>
+        <select value={p.state.view === 'focus' ? p.state.cs : ''} aria-label="Focus capacité"
+          onChange={(e: ChangeEvent<HTMLSelectElement>) => e.target.value && p.nav({ view: 'focus', cs: e.target.value })}>
+          <option value="">Capacité…</option>
+          {capabilities(GRAPH).map(c => <option key={c.id} value={c.id}>{c.id} — {c.label}</option>)}
+        </select>
+        <select value={p.state.view === 'workflow' ? p.state.wf : ''} aria-label="Flux d'un workflow"
+          onChange={(e: ChangeEvent<HTMLSelectElement>) => e.target.value && p.nav({ view: 'workflow', wf: e.target.value })}>
+          <option value="">Workflow…</option>
+          {wfs.map(w => <option key={w.id} value={w.id}>{w.label}</option>)}
+        </select>
+      </Group>
+
+      <Group label="Affichage">
+        <span className="sd-segmented" role="group" aria-label="Disposition">
+          <button className={p.split.mode === 'canvas' ? 'on' : ''} onClick={() => p.onPane('canvas')} title="Schéma seul">Schéma</button>
+          <button className={p.split.mode === 'both' ? 'on' : ''} onClick={p.onResetSplit} title="Partage 50 / 50">Partagé</button>
+          <button className={p.split.mode === 'text' ? 'on' : ''} onClick={() => p.onPane('text')} title="Texte seul">Texte</button>
+        </span>
+        <select value={p.options.direction ?? p.layout.direction} aria-label="Sens de lecture"
+          onChange={e => p.onOptions({ direction: e.target.value as Direction })}>
+          {DIRECTIONS.map(d => <option key={d.value} value={d.value}>{d.label}</option>)}
+        </select>
+        <select value={p.options.curve} aria-label="Tracé des liens"
+          onChange={e => p.onOptions({ curve: e.target.value as Curve })}>
+          {CURVES.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
+        </select>
+        <select value={p.options.theme} aria-label="Thème"
+          onChange={e => p.onOptions({ theme: e.target.value as ThemeMode })}>
+          {THEMES.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
+        </select>
+        <span className="sd-segmented" role="group" aria-label="Zoom">
+          <button onClick={() => zoomOut()} title="Dézoomer" aria-label="Dézoomer">−</button>
+          <button onClick={() => zoomIn()} title="Zoomer" aria-label="Zoomer">+</button>
+          <button onClick={() => setViewport({ x: 0, y: 0, zoom: 1 })} title="Zoom 100 %">100 %</button>
+          <button onClick={() => fitView({ padding: 0.12 })} title="Ajuster à la fenêtre">Ajuster</button>
+        </span>
+        <ExportMenu layout={p.layout} title={p.title} theme={p.options.theme} />
+        <button onClick={p.onPresent} title="Mode présentation — plein écran, commandes masquées (Échap pour sortir)">⛶ Présentation</button>
+      </Group>
+
+      <Group label="Lecture">
+        <PlaybackBar playback={p.playback} prefs={p.playbackPrefs} onPrefs={p.onPlaybackPrefs} />
+      </Group>
+    </div>
+  );
+}

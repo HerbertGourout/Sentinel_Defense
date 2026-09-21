@@ -5,6 +5,57 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 21 septembre 2026 (nuit, suite 3) — Explorateur : barre de commandes unique, rail narratif, mode présentation
+
+Origine : proposition de refonte vers un rendu plus « premium ». Trois chantiers retenus sur sept, ceux
+qui ne touchent ni la charte, ni le corpus, ni le moteur d'export. Trois recommandations écartées, avec
+leur motif ci-dessous.
+
+### Barre de commandes unique (dette de conception)
+
+Les deux missions précédentes avaient laissé **trois barres empilées** (navigation, options du schéma,
+lecture). Elles sont réunies dans `CommandRail.tsx`, en trois familles — Parcourir, Affichage, Lecture —
+avec groupes soudés pour la disposition et le zoom, et l'export replié dans un menu. `Toolbar.tsx` et
+`DiagramToolbar.tsx` disparaissent au profit de `AppHeader.tsx` (identité, volumétrie, recherche) et
+`ExportMenu.tsx`. `FlowCanvas.tsx` ne porte plus aucune commande : c'est la scène. Le fournisseur
+React Flow remonte dans `App`, ce qui donne le zoom à la barre.
+
+### Rail narratif des phases
+
+`graph/phases.ts` (pur) regroupe les phases d'un workflow avec les étapes qu'elles couvrent et découpe
+leur libellé (« Zone 4 · Contrôle et confiance — étapes 8 à 11 ») ; un libellé hors format est conservé
+entier, aucune découpe n'est inventée. `PhaseRail.tsx` les affiche en chapitres sous le schéma : le
+chapitre courant suit la sélection, sinon la dernière étape révélée ; un clic mène à la première étape.
+Vérifié que les chapitres couvrent toutes les étapes du workflow sans recouvrement (21 étapes,
+5 chapitres pour structuration). Les étiquettes en marge du schéma sont conservées : elles seules
+figurent dans l'export SVG, où il n'y a pas de rail.
+
+### Mode présentation
+
+Le schéma occupe l'écran, mini-map et contrôles du canevas s'effacent, seules restent les commandes de
+transport et le compteur ; Échap pour sortir, Espace pour lire ou mettre en pause. État volatil, non
+conservé dans les préférences.
+
+### Écarté, et pourquoi
+
+- **Palette dark générique** (accent primaire, secondaire, alerte, décision) : quatre créneaux
+  sémantiques pour les huit familles de la charte. `theme.ts` reprend `charte.js`, c'est-à-dire les
+  couleurs des 22 documents Word ; les remplacer romprait la correspondance document / écran. Le thème
+  `sombre` existant couvre le besoin, à teinte constante.
+- **Polices Sora / Inter par CDN** : dépendance externe, rédhibitoire pour un déploiement en
+  environnement contrôlé, et divergence avec l'export SVG qui reste en Calibri. À reprendre en
+  auto-hébergé si l'institution le demande.
+- **Titre « Operational Intelligence Command Canvas » et sous-titre anglais** : contraires au français
+  institutionnel et au ton sobre du dépôt.
+
+Restent ouverts : restyle du graphe (losanges de décision, atténuation, chemin actif — à faire des deux
+côtés, écran et export) et actions contextuelles de l'inspecteur (isoler le chemin, voisins, comparer),
+qui sont des fonctionnalités et non du style.
+
+### Vérifications
+
+164 contrôles (contre 149) · `npm run typecheck` ✔ · `npm run build` ✔ · `build_graph --check` inchangé.
+
 ## 21 septembre 2026 (nuit, suite 2) — Explorateur : partage de l'espace et révélation progressive
 
 Origine : demande d'un partage texte / schéma redimensionnable et d'une lecture animée des schémas, sur
