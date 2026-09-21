@@ -35,6 +35,7 @@ npm run typecheck && npm run dev                 # tsc strict puis Vite sur http
 | Chaîne analytique, tableaux de bord | `corpus/archi/analytique/analytique_content.js` |
 | Équipes d'agents, couches de plateforme | `corpus/archi/agentique/agentique_content.js` |
 | Nouveau type de nœud ou d'arête | `corpus/graph/schema.md` d'abord, puis `build_graph.js`, puis `app/src/graph/types.ts` |
+| Point du registre relevant de la doctrine | `corpus/archi/decisions_content.js` (fiche de décision) — on instruit, on ne tranche pas à la place de l'autorité |
 | Nouvelle vue | `app/src/graph/layout.ts` (fonction pure) + `app/test/graph.test.ts` + `App.tsx` |
 | Option d'affichage (sens, tracé, thème) | `app/src/graph/viewOptions.ts` + `app/test/graph.test.ts` + `app/src/components/DiagramToolbar.tsx` |
 | Ordre de révélation progressive | `app/src/graph/reveal.ts` + `app/test/ui.test.ts` (l'ordre suit les rangs du layout, pas l'interface) |

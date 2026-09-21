@@ -53,10 +53,16 @@ export interface E2EIndicator extends Base<'E2EIndicator'> {
 export interface AgentTeam extends Base<'AgentTeam'> { orig: string; cs: string; pal: string; perimetre: string; agents: string; ecart: string }
 export interface PlatformLayer extends Base<'PlatformLayer'> { contenu: string; corpus: string; manque: string; niveau: string; order: number }
 export interface ArchitecturePoint extends Base<'ArchitecturePoint'> { kind: string; detail: string; origine: PointOrigin; order: number }
+/** Fiche qui instruit un point d'architecture resté ouvert, sans le trancher (decisions_content.js). */
+export interface DecisionSheet extends Base<'DecisionSheet'> {
+  question: string; couvert: string; nonCouvert: string; competent: string;
+  options: { titre: string; consequences: string }[];
+  eclairage: string; effets: string; point: number; cs: string; order: number;
+}
 
 export type GraphNode =
   | Capability | SubCapability | Workflow | Phase | Step | Service | Indicator | Guarantee
-  | Maillon | DashboardFamily | Dashboard | E2EIndicator | AgentTeam | PlatformLayer | ArchitecturePoint;
+  | Maillon | DashboardFamily | Dashboard | E2EIndicator | AgentTeam | PlatformLayer | ArchitecturePoint | DecisionSheet;
 
 export type NodeType = GraphNode['type'];
 
@@ -64,7 +70,7 @@ export type EdgeType =
   | 'HAS_SUBCAPABILITY' | 'DEPENDS_ON' | 'GUARANTEES' | 'REALIZED_BY' | 'CONTRIBUTES_TO'
   | 'HAS_PHASE' | 'HAS_STEP' | 'FLOWS_TO' | 'LOOPS_TO' | 'HAS_SERVICE' | 'SUPPORTS' | 'REALIZES' | 'ENABLES'
   | 'MEASURES' | 'IN_FAMILY' | 'ON_MAILLON' | 'MAILLON_OF' | 'BUILT_ON' | 'SPANS' | 'GROUNDED_ON'
-  | 'RESPONSIBLE_FOR' | 'CONCERNS';
+  | 'RESPONSIBLE_FOR' | 'CONCERNS' | 'INSTRUCTS';
 
 export interface GraphEdge {
   type: EdgeType;

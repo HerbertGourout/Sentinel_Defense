@@ -30,13 +30,15 @@ const EDGE_LABEL: Record<EdgeType, [string, string]> = {
   SPANS: ['De / à', 'Indicateurs de bout en bout'],
   GROUNDED_ON: ['Fondé sur', 'Cité par'],
   RESPONSIBLE_FOR: ['Responsable de', 'Équipe responsable'],
-  CONCERNS: ['Concerne', "Points d'architecture"],
+  CONCERNS: ['Concerne', "Points d'architecture et fiches de décision"],
+  INSTRUCTS: ['Instruit le point', 'Instruit par'],
 };
 const TYPE_LABEL: Record<GraphNode['type'], string> = {
   Capability: 'Capacité', SubCapability: 'Sous-capacité', Workflow: 'Workflow', Phase: 'Phase', Step: 'Étape', Service: 'Service habilitant',
   Indicator: 'Indicateur', Guarantee: 'Garantie transverse', Maillon: 'Maillon de la chaîne analytique', DashboardFamily: 'Famille de tableaux de bord',
   Dashboard: 'Tableau de bord', E2EIndicator: 'Indicateur de bout en bout', AgentTeam: "Équipe d'agents (option de réalisation)",
   PlatformLayer: 'Couche de plateforme (option de réalisation)', ArchitecturePoint: "Point d'architecture",
+  DecisionSheet: 'Fiche de décision — question ouverte',
 };
 // propriétés affichées en premier, par type ; le reste est listé de façon générique
 const HIDDEN = new Set(['id', 'type', 'label', 'ordreLecture', 'phases', 'slug', 'order', 'pal', 'zone', 'capability', 'workflow']);

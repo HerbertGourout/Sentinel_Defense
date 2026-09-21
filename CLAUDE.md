@@ -56,5 +56,6 @@ Conventions : TypeScript strict, pas de `any`, composants fonctionnels, aucun é
 
 1. Dis d'abord si elle touche le **corpus** (source), le **graphe** (export) ou l'**application** (vue).
 2. Pour le corpus : indique le fichier source et le document Word impacté ; le journal `corpus/archi/sentinel-capability-revisions.md` reçoit une entrée datée.
+   Un point du registre qui relève de la **doctrine de l'institution** (mention « à instruire avec l'autorité de sécurité ») ne se ferme pas en écrivant un workflow à sa place : il s'instruit dans `corpus/archi/decisions_content.js` — question, ce que le corpus couvre, ce qu'il ne couvre pas, qui est compétent, options et conséquences. Une fiche n'instruit qu'un point **encore ouvert** ; `build_graph.js` le vérifie.
 3. Pour le graphe : propose l'évolution de `schema.md` avant le code ; les types existants ne changent pas de sens, on ajoute.
 4. Pour l'application : une vue = un layout pur + un test + un rendu. Pas de logique métier dans les composants.

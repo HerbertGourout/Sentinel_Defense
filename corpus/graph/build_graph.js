@@ -30,6 +30,7 @@ const FI = require(path.join(ROOT, 'archi/fiches_content.js'));
 const FD = require(path.join(ROOT, 'archi/flows/flows_design.js'));
 const AG = require(path.join(ROOT, 'archi/agentique/agentique_content.js'));
 const AN = require(path.join(ROOT, 'archi/analytique/analytique_content.js'));
+const DEC = require(path.join(ROOT, 'archi/decisions_content.js'));
 const ANDATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'archi/analytique/analytique_data.json'), 'utf8'));
 
 const CHECK_ONLY = process.argv.includes('--check');
@@ -73,6 +74,7 @@ const ID = {
   maillon: (id) => `maillon:${id}`,                // maillon:M1
   point: (n) => `point:${n}`,                      // point:1
   gar: (key) => `gar:${key}`,                      // gar:souverainete
+  fd: (n) => `fd:${n}`,                            // fd:1
 };
 
 // ---------------------------------------------------------------------------
@@ -247,6 +249,28 @@ CT.POINTS.forEach((pt, i) => {
   for (const k of WF_KEYS) if (new RegExp('\\b' + k + '\\b', 'i').test(text)) edge('CONCERNS', ID.point(n), ID.wf(k));
   for (const s of serviceRefs(text, `point ${n}`)) edge('CONCERNS', ID.point(n), s);
 });
+
+// ---------------------------------------------------------------------------
+// Fiches de décision : elles instruisent un point resté ouvert, elles ne le tranchent pas
+// ---------------------------------------------------------------------------
+const pointKind = {};
+CT.POINTS.forEach((pt, i) => { pointKind[i + 1] = pt.kind; });
+for (const d of DEC.DECISIONS) {
+  const text = [d.titre, d.question, d.couvert, d.nonCouvert, d.eclairage, d.effets,
+    ...d.options.map(o => o.titre + ' ' + o.consequences)].join(' ');
+  node(ID.fd(d.n), 'DecisionSheet', {
+    label: d.titre, question: d.question, couvert: d.couvert, nonCouvert: d.nonCouvert,
+    competent: d.competent, options: d.options, eclairage: d.eclairage, effets: d.effets,
+    point: d.point, cs: d.cs, order: d.n,
+  });
+  // une fiche qui instruirait un point déjà tranché n'a pas lieu d'être
+  if (!pointKind[d.point]) problems.push(`fiche de décision ${d.n} : point ${d.point} inexistant`);
+  else if (pointKind[d.point] === 'Décision prise') problems.push(`fiche de décision ${d.n} : le point ${d.point} est tranché (« ${pointKind[d.point]} ») — une fiche n'instruit qu'un point ouvert`);
+  else edge('INSTRUCTS', ID.fd(d.n), ID.point(d.point));
+  for (const cs of csRefs(d.cs + ' ' + text)) if (nodes.has(cs)) edge('CONCERNS', ID.fd(d.n), cs);
+  for (const k of WF_KEYS) if (new RegExp('\\b' + k + '\\b', 'i').test(text)) edge('CONCERNS', ID.fd(d.n), ID.wf(k));
+  for (const s of serviceRefs(text, `fiche de décision ${d.n}`)) edge('CONCERNS', ID.fd(d.n), s);
+}
 
 // ---------------------------------------------------------------------------
 // Intégrité : toute arête pointe vers deux nœuds existants ; aucune référence non résolue

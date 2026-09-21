@@ -29,6 +29,7 @@ agentique_content.js · analytique_content.js     ┘
 | `AgentTeam` | `team:MC`, `team:T1` … `team:T10` | agentique_content.js | `label`, `orig`, `cs`, `perimetre`, `agents`, `ecart` | 11 |
 | `PlatformLayer` | `layer:1` … `layer:11` | agentique_content.js | `label`, `contenu`, `corpus`, `manque`, `niveau` | 11 |
 | `ArchitecturePoint` | `point:1` … `point:22` | content.js `POINTS` | `label`, `kind`, `detail`, `origine` (capacites / agentique / analytique) | 22 |
+| `DecisionSheet` | `fd:1` … | decisions_content.js | `label`, `question`, `couvert`, `nonCouvert`, `competent`, `options[]` (`titre`, `consequences`), `eclairage`, `effets`, `point`, `order` | 4 |
 
 Types **déclarés mais vides** dans ce dépôt (`meta.emptyTypes`) : `OrganizationUnit`, `DataAsset`, `LogicalService`, `Technology`, `RoadmapItem`. Ils sont réservés aux couches qui seront construites et conservées au ministère (organisation réelle, patrimoine de données, architecture logique et technique, trajectoire). La règle : **aucune unité réelle, aucun nom de personne, aucun système en service n'est renseigné dans ce dépôt**.
 
@@ -58,7 +59,8 @@ Types **déclarés mais vides** dans ce dépôt (`meta.emptyTypes`) : `Organizat
 | `SPANS` | E2EIndicator → Maillon | maillon de départ (`role: de`) et d'arrivée (`role: à`) | `role` |
 | `GROUNDED_ON` | DashboardFamily / Dashboard / E2EIndicator / AgentTeam / PlatformLayer → Service | référence `<workflow> Cnn` citée dans le texte, résolue contre les dumps | |
 | `RESPONSIBLE_FOR` | AgentTeam → Capability | équipe responsable de la capacité | |
-| `CONCERNS` | ArchitecturePoint → Capability / Workflow / Service | rattachement d'un point d'architecture (même règle que les fiches) | |
+| `CONCERNS` | ArchitecturePoint / DecisionSheet → Capability / Workflow / Service | rattachement d'un point ou d'une fiche (même règle que les fiches de capacité) | |
+| `INSTRUCTS` | DecisionSheet → ArchitecturePoint | fiche qui instruit un point resté ouvert, sans le trancher | |
 
 ## Invariants vérifiés par `build_graph.js`
 
@@ -66,6 +68,7 @@ Types **déclarés mais vides** dans ce dépôt (`meta.emptyTypes`) : `Organizat
 - toute référence textuelle `<workflow> Cnn` (équipes, couches, familles, tableaux de bord, indicateurs de bout en bout, points) existe dans le dump correspondant — sinon l'export échoue ;
 - chaque service est rattaché à au moins une étape et à au moins une sous-capacité ;
 - chaque indicateur d'un dump est présent dans `analytique_data.json` — sinon l'export échoue plutôt que de produire un rattachement vide (`bash build.sh analytique` régénère cet export) ;
+- toute fiche de décision instruit un point d'architecture qui existe et qui est **encore ouvert** (`kind` ≠ « Décision prise ») : une fiche qui instruirait un point tranché fait échouer l'export ;
 - les écarts connus du corpus restent visibles tels quels : `point:11` transverse sans capacité, les étapes d'entrée `collecte 1` et `structuration 1` hors plage de sous-capacité. `CS09.6`, longtemps seule sous-capacité sans workflow, est désormais réalisée par `continuite` : **aucune sous-capacité n'est plus sans workflow**.
 
 ## Conventions

@@ -32,7 +32,7 @@ bash build.sh            # écrit corpus/dump/*.json, analytique_data.json et co
 # 2. l'application
 cd ../app
 npm install
-npm test                 # 187 contrôles (données + affichage), sans navigateur
+npm test                 # 192 contrôles (données + affichage), sans navigateur
 npm run dev              # http://localhost:5173
 ```
 
@@ -52,19 +52,19 @@ Extensions VS Code utiles : *ESLint* / *Prettier* si vous en avez l'habitude, *M
 | **Partage de l'espace** | poignée déplaçable entre le schéma et le panneau (souris, tactile, clavier), plein écran sur l'un ou l'autre, retour au 50/50 | préférences conservées dans le navigateur ; disposition empilée sous 900 px |
 | **Mode présentation** | le schéma occupe l'écran, seules restent les commandes de transport et le compteur | Échap pour sortir, Espace pour lire ou mettre en pause |
 
-Rien n'est stocké côté application : toute donnée affichée vient de `corpus/graph/graph.json` (1 228 nœuds, 4 129 liens au 21 septembre 2026).
+Rien n'est stocké côté application : toute donnée affichée vient de `corpus/graph/graph.json` (1 232 nœuds, 4 185 liens au 21 septembre 2026).
 
 ## Régénérer les documents Word
 
 ```bash
 cd corpus
 bash build.sh dumps      # 25 workflows Word dans corpus/docx/out/ + dumps
-bash build.sh docs       # les 14 documents d'architecture : fiches (Étape 2), 10 flux par capacité, Étape 1, agentique, analytique
+bash build.sh docs       # les 15 documents d'architecture : fiches (Étape 2), 10 flux par capacité, fiches de décision, Étape 1, agentique, analytique
 bash build.sh images     # seulement les schémas (SVG + PNG) et les trois documents qui les embarquent
 bash build.sh check      # compare les workflows régénérés aux références de corpus/docx/ref/ (un document sans référence est signalé, pas en échec)
 ```
 
-`bash build.sh docs` produit **l'intégralité du dossier** : 25 workflows + 14 documents d'architecture, soit 39 documents Word. Les trois documents à schéma (Étape 1, modèle agentique, architecture analytique) demandent `python3` et, une seule fois, `npx playwright install chromium` — les schémas sont produits en SVG à positions calculées (`corpus/archi/build_map_svg.py`, `build_deps_svg.py`, `agentique/build_agentique_svg.py`, `analytique/build_analytique_svg.py`) puis rasterisés. Aucun visuel n'est un fichier déposé à la main : tout se régénère.
+`bash build.sh docs` produit **l'intégralité du dossier** : 25 workflows + 15 documents d'architecture, soit 40 documents Word. Les trois documents à schéma (Étape 1, modèle agentique, architecture analytique) demandent `python3` et, une seule fois, `npx playwright install chromium` — les schémas sont produits en SVG à positions calculées (`corpus/archi/build_map_svg.py`, `build_deps_svg.py`, `agentique/build_agentique_svg.py`, `analytique/build_analytique_svg.py`) puis rasterisés. Aucun visuel n'est un fichier déposé à la main : tout se régénère.
 
 ## Périmètre et réserves
 

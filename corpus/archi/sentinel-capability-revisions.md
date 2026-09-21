@@ -5,6 +5,62 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 21 septembre 2026 (nuit, suite 9) — Quatre fiches de décision : instruire ce que ce dépôt ne peut pas trancher
+
+Origine : les quatre manques restants du registre ne relèvent pas de la modélisation. Le corpus porte
+lui-même, pour trois d'entre eux, la mention « à instruire avec l'autorité de sécurité ». Décision
+retenue, et c'est la décision de méthode la plus importante de la série : **on ne ferme pas un manque de
+doctrine en écrivant un processus à la place de l'autorité compétente.** Un dossier qui le ferait
+s'exposerait à être approuvé sans examen, ou jugé hors périmètre — les deux également mauvais.
+
+### Ce qu'est une fiche de décision
+
+`corpus/archi/decisions_content.js` : par point ouvert, la question posée ; ce que le corpus couvre, avec
+ses références `<workflow> Cnn` vérifiées ; ce qu'il ne couvre pas ; qui est compétent ; deux ou trois
+options avec leurs conséquences sur la carte ; et une rubrique **« Ce que le corpus établit »** — seul
+endroit où le dépôt se prononce, et uniquement sur des faits vérifiables. C'est un constat opposable,
+pas une recommandation.
+
+| Fiche | Point | Question |
+|---|---|---|
+| FD1 | 8 | CS09.7 : sous-capacité diffuse, workflow du cycle de vie des clés, ou report au niveau 4 ? |
+| FD2 | 13 | Import et export par support physique : processus du corpus ou procédure hors plateforme ? |
+| FD3 | 14 | Terminal perdu ou capturé : effacement à distance, expiration du cache, ou chiffrement seul ? |
+| FD4 | 19 | Prévention des fuites : tracer, empêcher, ou marquer ? |
+
+Trois constats que l'instruction fait apparaître, et qu'aucun des points ne disait :
+
+- **FD1** — la compromission d'un *terminal* déclenche un processus de dix-neuf étapes (incident) ; la
+  compromission d'une *clé* n'en déclenche aucun. Déséquilibre de fait, pas d'opinion.
+- **FD3** — toute option fondée sur un ordre transmis au terminal suppose le réseau, que l'hypothèse du
+  terminal capturé exclut. Seule l'expiration automatique du cache agit dans le cas qui motive la
+  question — au prix d'une tension avec CS01.3.
+- **FD4** — le corpus sait déjà *constater* une fuite (incident C10 énumère exports, impressions et
+  téléchargements dans le périmètre exposé) mais rien ne l'empêche. Empêcher techniquement contredit
+  deux capacités existantes ; marquer n'en contredit aucune.
+
+### Graphe : un type ajouté, selon la règle
+
+`schema.md` d'abord, puis le code : nœud `DecisionSheet` (`fd:1`…) et arête `INSTRUCTS` vers le point
+instruit, plus `CONCERNS` vers les capacités, workflows et services cités. **Nouvel invariant** : une
+fiche qui instruirait un point tranché (`kind` = « Décision prise ») fait échouer l'export — vérifié par
+test négatif. L'explorateur les affiche sans code de vue : le panneau de détail est générique.
+
+### Document
+
+`SENTINEL_DEFENSE_Capability_Architecture_Fiches_Decision.docx`, produit par `build_decisions_docx.js`,
+ajouté à `build.sh docs`. Le dossier passe à **40 documents**. Sa page de tête dit ce que le dossier ne
+tranche pas et pourquoi — c'est la page qu'un relecteur institutionnel doit trouver en premier.
+
+Au passage : le document des fiches de capacité portait une phrase de synthèse aux nombres figés
+(« Les 320 services… 328 rattachements… Deux sous-capacités de CS09 restent sans workflow »), devenue
+fausse. Elle est désormais **calculée**.
+
+### Vérifications
+
+1 232 nœuds · 4 185 arêtes · 40 documents · `npm test` 192/192 ✔ · `typecheck` ✔ ·
+`build.sh check` écarts 0 ✔ · test négatif de l'invariant des fiches ✔.
+
 ## 21 septembre 2026 (nuit, suite 8) — 25ᵉ workflow `habilitations` : dernier manque de modélisation fermé
 
 Origine : `point:7` — « le workflow acces vérifie les droits ; aucun workflow ne les attribue, ne les

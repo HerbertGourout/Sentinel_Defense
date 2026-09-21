@@ -43,6 +43,19 @@ check(workflowsOfSub(ix, 'CS09.5').some(w => w.wf.key === 'homologation')
   'homologation réalise CS09.5 (contrôle) et CS10.4 (réévaluation, sortie de service)');
 check(ix.byType.get('ArchitecturePoint')?.filter(p => (p as { kind: string }).kind === 'Manque').length === 4,
   '4 manques restants au registre (7 au départ, points 6, 7 et 16 fermés)');
+// les quatre manques restants relèvent de la doctrine : ils sont instruits, pas tranchés
+const sheets = ix.byType.get('DecisionSheet') ?? [];
+check(sheets.length === 4, '4 fiches de décision');
+const instruits = ix.graph.edges.filter(e => e.type === 'INSTRUCTS');
+check(instruits.length === 4, 'chaque fiche instruit un point');
+check(instruits.every(e => {
+  const pt = ix.byId.get(e.to);
+  return pt?.type === 'ArchitecturePoint' && (pt as { kind: string }).kind !== 'Décision prise';
+}), "aucune fiche n'instruit un point déjà tranché");
+check(sheets.every(s => (s as { options: unknown[] }).options.length >= 2),
+  'chaque fiche ouvre au moins deux options');
+check(sheets.every(s => (ix.out.get(s.id) ?? []).some(e => e.type === 'CONCERNS')),
+  'chaque fiche est rattachée à ce qu\'elle concerne');
 const steps = stepsOf(ix, 'wf:orientation');
 check(steps.length === 22 && steps[0].num === '1' && steps[7].num === '8A', 'orientation : 22 étapes dans l\'ordre du source');
 const { flow, loops } = flowsOf(ix, 'wf:orientation');

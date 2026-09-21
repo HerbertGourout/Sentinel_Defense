@@ -273,7 +273,18 @@ ovRows.push(row([cell(txt('', { size: 9 }), ovW[0]), cell(txt('Total', { size: 9
   cell(txt(`${TOT.cov} / ${TOT.sub}`, { size: 9, bold: true, align: AlignmentType.CENTER }), ovW[3]), cell(txt(`${TOT.svc} rattachements`, { size: 9, bold: true, align: AlignmentType.CENTER }), ovW[4]),
   cell(txt('', { size: 9 }), ovW[5]), cell(txt(String(TOT.ind), { size: 9, bold: true, align: AlignmentType.CENTER }), ovW[6]), cell(txt('', { size: 9 }), ovW[7])]));
 A.push(new Table({ columnWidths: ovW, width: { size: W, type: WidthType.DXA }, rows: ovRows }));
-A.push(p(t('Les 320 services habilitants du corpus donnent 328 rattachements : huit services servent deux sous-capacités parce qu\'ils portent une garantie transverse — chiffrement (CS09.7) ou retour d\'expérience (CS10.5). Deux sous-capacités de CS09 restent sans workflow.', { size: 8.5, italic: true, color: C.muted }), { before: 100, after: 0, line: 240 }));
+// Phrase de synthèse calculée : recopier ces nombres à la main les rendrait faux au premier ajout.
+{
+  const seen = {};
+  for (const cs of Object.keys(byCS)) for (const sub of Object.keys(byCS[cs])) for (const sv of byCS[cs][sub]) {
+    const key = sv.k + ':' + sv.ref; seen[key] = (seen[key] || 0) + 1;
+  }
+  const distincts = Object.keys(seen).length;
+  const multi = Object.values(seen).filter(n => n > 1).length;
+  const orphelines = TOT.sub - TOT.cov;
+  A.push(p(t(`Les ${distincts} services habilitants du corpus donnent ${TOT.svc} rattachements : ${multi} servent plusieurs sous-capacités parce qu'ils portent une garantie transverse — chiffrement (CS09.7) ou retour d'expérience (CS10.5). ${orphelines === 0 ? 'Aucune sous-capacité n\'est sans workflow.' : `${orphelines} sous-capacité(s) restent sans workflow.`}`,
+    { size: 8.5, italic: true, color: C.muted }), { before: 100, after: 0, line: 240 }));
+}
 
 // fiches
 const B = [];
