@@ -2,10 +2,14 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlowCanvas } from './components/FlowCanvas';
 import { DetailPanel } from './components/DetailPanel';
 import { Toolbar } from './components/Toolbar';
+import { SplitPane } from './components/SplitPane';
 import { GRAPH } from './graph/load';
 import { capabilityMapLayout, focusLayout, workflowLayout } from './graph/layout';
 import type { Layout } from './graph/layout';
-import { DEFAULT_OPTIONS, orient, type ViewOptions } from './graph/viewOptions';
+import { orient, type ViewOptions } from './graph/viewOptions';
+import { loadPrefs, savePrefs, type PlaybackPrefs, type Prefs } from './prefs';
+import { DEFAULT_SPLIT, togglePane, type SplitState } from './split';
+import { usePlayback } from './usePlayback';
 
 export type ViewState =
   | { view: 'map' }
@@ -32,10 +36,19 @@ function viewFor(id: string, current: ViewState): ViewState {
 export default function App() {
   const [state, setState] = useState<ViewState>({ view: 'map' });
   const [selected, setSelected] = useState<string>('');
-  const [options, setOptions] = useState<ViewOptions>(DEFAULT_OPTIONS);
+  // préférences d'affichage (partage de l'espace, sens de lecture, thème, rythme) : relues au démarrage,
+  // réécrites à chaque changement. Elles ne portent aucune donnée du corpus.
+  const [prefs, setPrefs] = useState<Prefs>(loadPrefs);
+  const options = prefs.view;
 
-  const setOption = useCallback((patch: Partial<ViewOptions>) => setOptions(o => ({ ...o, ...patch })), []);
+  useEffect(() => { savePrefs(prefs); }, [prefs]);
   useEffect(() => { document.documentElement.dataset.theme = options.theme; }, [options.theme]);
+
+  const setOption = useCallback((patch: Partial<ViewOptions>) => setPrefs(p => ({ ...p, view: { ...p.view, ...patch } })), []);
+  const setPlaybackPrefs = useCallback((patch: Partial<PlaybackPrefs>) => setPrefs(p => ({ ...p, playback: { ...p.playback, ...patch } })), []);
+  const setSplit = useCallback((split: SplitState) => setPrefs(p => ({ ...p, split })), []);
+  const resetSplit = useCallback(() => setPrefs(p => ({ ...p, split: DEFAULT_SPLIT })), []);
+  const onPane = useCallback((pane: 'canvas' | 'text') => setPrefs(p => ({ ...p, split: togglePane(p.split, pane) })), []);
 
   const nav = useCallback<Nav>((patch) => {
     setState(prev => {
@@ -65,6 +78,7 @@ export default function App() {
     return workflowLayout(GRAPH, state.wf);
   }, [state]);
   const layout = useMemo<Layout>(() => (options.direction ? orient(base, options.direction) : base), [base, options.direction]);
+  const playback = usePlayback(layout, prefs.playback);
 
   const title = state.view === 'map' ? 'Carte des capacités — dix capacités, flux entre capacités'
     : state.view === 'focus' ? `${state.cs} — sous-capacités, workflows et services habilitants de la sous-capacité sélectionnée`
@@ -73,14 +87,24 @@ export default function App() {
 
   return (
     <div className="sd-app">
-      <Toolbar state={state} nav={nav} />
+      <Toolbar state={state} nav={nav} split={prefs.split} onPane={onPane} onResetSplit={resetSplit} />
       <div className="sd-main">
-        <div className="sd-canvas">
-          <div className="sd-title">{title}</div>
-          <FlowCanvas layout={layout} selectedId={selected} onSelect={onSelect} viewKey={viewKey}
-            title={title} options={options} onOptionsChange={setOption} />
-        </div>
-        <aside className="sd-side"><DetailPanel id={selected} nav={nav} /></aside>
+        <SplitPane
+          state={prefs.split}
+          onChange={setSplit}
+          onReset={resetSplit}
+          labels={{ first: 'le schéma', second: 'le panneau de détail' }}
+          first={(
+            <div className="sd-canvas">
+              <div className="sd-title">{title}</div>
+              <FlowCanvas layout={layout} selectedId={selected} onSelect={onSelect} viewKey={viewKey}
+                title={title} options={options} onOptionsChange={setOption}
+                revealed={playback.revealed} playback={playback}
+                playbackPrefs={prefs.playback} onPlaybackPrefs={setPlaybackPrefs} />
+            </div>
+          )}
+          second={<aside className="sd-side"><DetailPanel id={selected} nav={nav} /></aside>}
+        />
       </div>
     </div>
   );

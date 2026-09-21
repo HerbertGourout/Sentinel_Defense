@@ -1,0 +1,112 @@
+/**
+ * Tests de la couche d'affichage (sans navigateur) : `npm test` (tsx).
+ * Partage de l'espace (src/split.ts), préférences (src/prefs.ts) et révélation progressive
+ * (src/graph/reveal.ts) sont des fonctions pures : elles se vérifient sans DOM ni React.
+ */
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { assertGraph, buildIndex } from '../src/graph/index';
+import { capabilityMapLayout, focusLayout, workflowLayout, type Layout } from '../src/graph/layout';
+import { orient } from '../src/graph/viewOptions';
+import { buildRevealSteps, revealAll, revealedAt } from '../src/graph/reveal';
+import {
+  DEFAULT_SPLIT, MAX_FRACTION, MIN_PANE_PX, clampRatio, orientationFor, paneSizes, ratioFromPointer, togglePane,
+} from '../src/split';
+import { DEFAULT_PLAYBACK, SPEED_MAX_MS, SPEED_MIN_MS, mergePrefs, speedLabel } from '../src/prefs';
+
+const file = fileURLToPath(new URL('../../corpus/graph/graph.json', import.meta.url));
+const ix = buildIndex(assertGraph(JSON.parse(readFileSync(file, 'utf8'))));
+
+let failed = 0;
+const check = (cond: unknown, msg: string) => { if (!cond) { failed++; console.error('  ✗ ' + msg); } else console.log('  ✓ ' + msg); };
+
+console.log("partage de l'espace");
+check(clampRatio(0.5, 1200) === 0.5, 'ratio au milieu conservé');
+check(clampRatio(0.99, 1000) === 1 - MIN_PANE_PX / 1000, `panneau de droite jamais sous ${MIN_PANE_PX} px`);
+check(clampRatio(0.01, 1000) === MIN_PANE_PX / 1000, `panneau de gauche jamais sous ${MIN_PANE_PX} px`);
+check(clampRatio(0.99, 4000) === MAX_FRACTION, 'jamais plus de 80 % sur grand écran');
+check(clampRatio(0.01, 4000) === 1 - MAX_FRACTION, 'jamais moins de 20 % sur grand écran');
+check(clampRatio(0.9, 300) === 0.5, 'conteneur trop petit pour deux panneaux : retour au milieu');
+check(clampRatio(Number.NaN, 1200) === DEFAULT_SPLIT.ratio && clampRatio(0.5, 0) === DEFAULT_SPLIT.ratio,
+  'valeurs aberrantes : valeur par défaut');
+check(ratioFromPointer(900, 100, 1000) === 0.8, 'glisser : position du curseur → ratio borné');
+check(orientationFor(1440) === 'row' && orientationFor(600) === 'column', 'disposition : côte à côte, empilée sur petit écran');
+
+const both = paneSizes({ ratio: 0.6, mode: 'both' }, 1200);
+check(Math.round(both.canvas) === 60 && Math.round(both.text) === 40, 'mode partagé : 60 / 40');
+check(paneSizes({ ratio: 0.6, mode: 'canvas' }, 1200).text === 0, 'schéma seul : panneau de détail masqué');
+check(paneSizes({ ratio: 0.6, mode: 'text' }, 1200).canvas === 0, 'texte seul : schéma masqué');
+check(togglePane({ ratio: 0.5, mode: 'both' }, 'canvas').mode === 'canvas'
+  && togglePane({ ratio: 0.5, mode: 'canvas' }, 'canvas').mode === 'both', 'bascule plein écran puis retour');
+check(togglePane({ ratio: 0.7, mode: 'both' }, 'text').ratio === 0.7, 'le ratio est conservé pendant un plein écran');
+
+console.log('préférences');
+check(JSON.stringify(mergePrefs(null)) === JSON.stringify(mergePrefs(undefined)), 'stockage vide : valeurs par défaut');
+check(mergePrefs({ split: { ratio: 'oui', mode: 'both' } }).split.ratio === DEFAULT_SPLIT.ratio, 'ratio non numérique rejeté');
+check(mergePrefs({ split: { ratio: 0.3, mode: 'canvas' } }).split.mode === 'canvas', 'mode valide conservé');
+check(mergePrefs({ split: { ratio: 0.3, mode: 'plein' } }).split.mode === 'both', 'mode inconnu rejeté');
+check(mergePrefs({ view: { direction: 'XX', curve: 'step', theme: 'sombre' } }).view.direction === 'TB', 'sens inconnu → TB');
+check(mergePrefs({ view: { curve: 'step', theme: 'sombre' } }).view.theme === 'sombre', 'thème valide conservé');
+check(mergePrefs({ view: {} }).view.direction === null, 'sens absent = sens naturel de la vue');
+check(mergePrefs({ playback: { speedMs: 99999 } }).playback.speedMs === SPEED_MAX_MS
+  && mergePrefs({ playback: { speedMs: 1 } }).playback.speedMs === SPEED_MIN_MS, 'vitesse ramenée dans les bornes');
+check(mergePrefs({ playback: { autoplay: 'oui' } }).playback.autoplay === DEFAULT_PLAYBACK.autoplay, 'case non booléenne rejetée');
+check(mergePrefs('{}').playback.showAll === DEFAULT_PLAYBACK.showAll, 'stockage corrompu : valeurs par défaut');
+check(speedLabel(1000) === '1.0x' && speedLabel(200) === '5.0x' && speedLabel(3000) === '0.3x', 'vitesse affichée en multiplicateur');
+
+console.log('révélation progressive');
+const views: { name: string; layout: Layout }[] = [
+  { name: 'carte', layout: capabilityMapLayout(ix) },
+  { name: 'focus CS09', layout: focusLayout(ix, 'CS09') },
+  { name: 'flux orientation', layout: workflowLayout(ix, 'wf:orientation') },
+  { name: 'flux validation', layout: workflowLayout(ix, 'wf:validation') },
+  { name: 'flux orientation (LR)', layout: orient(workflowLayout(ix, 'wf:orientation'), 'LR') },
+];
+for (const v of views) {
+  const steps = buildRevealSteps(v.layout);
+  const end = revealedAt(steps, steps.length - 1);
+  const all = revealAll(v.layout);
+  check(steps.length > 1, `${v.name} : ${steps.length} étapes`);
+  check(end.nodes.size === all.nodes.size && end.edges.size === all.edges.size,
+    `${v.name} : à la dernière étape, tout est visible (${all.nodes.size} nœuds, ${all.edges.size} liens)`);
+  const empty = revealedAt(steps, -1);
+  check(empty.nodes.size === 0 && empty.edges.size === 0, `${v.name} : avant la première étape, schéma vide`);
+  // la progression est monotone : rien ne disparaît d'une étape à l'autre
+  let prev = 0, monotone = true, everyStepAdds = true;
+  for (let i = 0; i < steps.length; i++) {
+    const n = revealedAt(steps, i).nodes.size + revealedAt(steps, i).edges.size;
+    if (n < prev) monotone = false;
+    if (n === prev) everyStepAdds = false;
+    prev = n;
+  }
+  check(monotone, `${v.name} : progression monotone, rien ne disparaît`);
+  check(everyStepAdds, `${v.name} : chaque étape fait apparaître quelque chose`);
+  // un lien n'apparaît jamais avant les deux nœuds qu'il relie
+  const byId = new Map(v.layout.edges.map(e => [e.id, e]));
+  let ordered = true;
+  for (let i = 0; i < steps.length; i++) {
+    const r = revealedAt(steps, i);
+    for (const id of r.edges) {
+      const e = byId.get(id)!;
+      if (!r.nodes.has(e.from) || !r.nodes.has(e.to)) ordered = false;
+    }
+  }
+  check(ordered, `${v.name} : aucun lien avant ses deux extrémités`);
+}
+
+// l'ordre suit le flux du corpus : l'étape 1 du workflow apparaît avant l'étape 2
+const flux = workflowLayout(ix, 'wf:orientation');
+const fluxSteps = buildRevealSteps(flux);
+const firstAt = (id: string) => fluxSteps.findIndex(s => s.nodes.includes(id));
+check(firstAt('step:orientation:1') < firstAt('step:orientation:2')
+  && firstAt('step:orientation:2') < firstAt('step:orientation:19'),
+  "flux orientation : l'ordre de révélation est celui des étapes du corpus");
+const carte = capabilityMapLayout(ix);
+const carteSteps = buildRevealSteps(carte);
+const csAt = (id: string) => carteSteps.findIndex(s => s.nodes.includes(id));
+check(csAt('CS01') < csAt('CS02') && csAt('CS02') < csAt('CS03'),
+  'carte : la chaîne se déroule CS01, CS02… puis les bandes transverses en dernier');
+check(carteSteps[carteSteps.length - 1].kind === 'bands', 'carte : les capacités transverses ferment le déroulé');
+
+console.log(failed ? `\n${failed} contrôle(s) en échec` : '\nTous les contrôles passent');
+process.exit(failed ? 1 : 0);

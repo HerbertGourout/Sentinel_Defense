@@ -32,7 +32,7 @@ bash build.sh            # écrit corpus/dump/*.json, analytique_data.json et co
 # 2. l'application
 cd ../app
 npm install
-npm test                 # 81 contrôles de la couche de données, sans navigateur
+npm test                 # 149 contrôles (données + affichage), sans navigateur
 npm run dev              # http://localhost:5173
 ```
 
@@ -47,6 +47,8 @@ Extensions VS Code utiles : *ESLint* / *Prettier* si vous en avez l'habitude, *M
 | **Flux d'un workflow** | étapes dans l'ordre du source, décisions et branches côte à côte, boucles en pointillé, phases en marge | clic sur une étape → ses services habilitants, sa sous-capacité, ses points d'architecture |
 | **Panneau de détail** | texte du corpus du nœud sélectionné et tous ses liens typés (schema.md), navigables | recherche plein texte dans la barre (identifiant, libellé, `brq C05`…) |
 | **Barre d'outils du schéma** | sens de lecture (TB, LR, RL, BT), tracé des liens (droit, arrondi, courbe, angle droit), thème (charte du corpus ou sombre), zoom et export | export **SVG** et **PNG** de la vue courante, dans le thème affiché |
+| **Barre de lecture** | révélation progressive du schéma dans l'ordre du corpus : lecture, pause, pas à pas, retour, vitesse (0,3x à 5x), compteur et barre de progression | décochez « Tout afficher » pour dérouler ; « Auto » lance la lecture à l'ouverture d'une vue |
+| **Partage de l'espace** | poignée déplaçable entre le schéma et le panneau (souris, tactile, clavier), plein écran sur l'un ou l'autre, retour au 50/50 | préférences conservées dans le navigateur ; disposition empilée sous 900 px |
 
 Rien n'est stocké côté application : toute donnée affichée vient de `corpus/graph/graph.json` (1 058 nœuds, 3 612 liens au 21 septembre 2026).
 

@@ -9,7 +9,7 @@
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
-    "test": "tsx test/graph.test.ts",
+    "test": "tsx test/graph.test.ts && tsx test/ui.test.ts",
     "graph": "node ../corpus/graph/build_graph.js"
   },
   "dependencies": {

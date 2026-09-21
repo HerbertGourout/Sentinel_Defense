@@ -5,6 +5,46 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 21 septembre 2026 (nuit, suite 2) — Explorateur : partage de l'espace et révélation progressive
+
+Origine : demande d'un partage texte / schéma redimensionnable et d'une lecture animée des schémas, sur
+« 80+ pages ». Même constat qu'à l'entrée précédente : la plateforme est une application d'une seule page
+avec trois vues, pas 80 pages — les composants s'écrivent une fois et valent pour les trois vues. Aucun
+contenu du corpus n'est modifié.
+
+### Partage de l'espace
+
+`src/split.ts` (pur) : `ratio` = part du schéma, bornes en pixels (200 px minimum par panneau, 80 % au
+plus), disposition empilée sous 900 px, bascule plein écran sur l'un des deux panneaux. `SplitPane.tsx`
+n'ajoute que le geste : poignée à la souris, au doigt (évènements Pointer) et au clavier (flèches, Home),
+avec les rôles ARIA d'un séparateur. Le panneau de détail était figé à 400 px ; il est désormais
+redimensionnable, masquable, et le partage par défaut est 50 / 50 — comme la commande « réinitialiser ».
+
+### Révélation progressive
+
+`src/graph/reveal.ts` (pur) découpe une mise en page en étapes. **L'ordre n'est pas inventé par
+l'interface** : il suit les rangs de la mise en page (`viewOptions.ranksOf`, extrait d'`orient()` et
+partagé), c'est-à-dire l'ordre de lecture du corpus. Pour un workflow, un rang est une étape — 8A, 8B et
+8C apparaissent ensemble parce que ce sont les branches d'une même décision ; pour la carte, c'est un
+maillon de la chaîne, les bandes transverses (CS03, CS09, CS10) fermant le déroulé. Chaque rang donne deux
+étapes : les nœuds, puis les liens qui les rejoignent. Un lien n'apparaît jamais avant ses deux extrémités
+(vérifié sur cinq vues). `usePlayback.ts` est la seule pièce qui lit une horloge ; `PlaybackBar.tsx` porte
+lecture, pause, pas à pas, retour, vitesse (0,3x à 5x), compteur et barre de progression.
+
+### Préférences
+
+`src/prefs.ts` conserve dans le navigateur le partage, les options du schéma et le rythme — **aucune
+donnée du corpus**. `mergePrefs` valide champ par champ : un stockage corrompu, tronqué ou d'une version
+antérieure retombe sur les valeurs par défaut sans casser l'explorateur, et le stockage refusé (navigation
+privée) est sans effet. Par défaut « Tout afficher » reste coché : l'explorateur s'ouvre comme avant, la
+révélation est à un clic.
+
+### Vérifications
+
+149 contrôles (contre 81), répartis en deux fichiers : `test/graph.test.ts` (données, mises en page,
+réorientation, export) et `test/ui.test.ts` (partage, préférences, révélation). `npm run typecheck` ✔ ·
+`npm run build` ✔.
+
 ## 21 septembre 2026 (nuit, suite) — Explorateur : options d'affichage des schémas et export SVG / PNG
 
 Origine : demande d'ajouter aux schémas une barre de personnalisation comparable à celle de Mermaid Live

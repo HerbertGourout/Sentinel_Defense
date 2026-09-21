@@ -3,9 +3,19 @@ import { GRAPH } from '../graph/load';
 import { capabilities, ofType, search } from '../graph/queries';
 import type { Workflow } from '../graph/types';
 import type { Nav, ViewState } from '../App';
+import type { SplitState } from '../split';
 import { C } from '../theme';
 
-export function Toolbar({ state, nav }: { state: ViewState; nav: Nav }) {
+export interface ToolbarProps {
+  state: ViewState;
+  nav: Nav;
+  split: SplitState;
+  /** plein écran sur l'un des deux panneaux, ou retour au partage */
+  onPane: (pane: 'canvas' | 'text') => void;
+  onResetSplit: () => void;
+}
+
+export function Toolbar({ state, nav, split, onPane, onResetSplit }: ToolbarProps) {
   const [q, setQ] = useState('');
   const hits = q.length >= 2 ? search(GRAPH, q, 12) : [];
   const wfs = ofType<Workflow>(GRAPH, 'Workflow');
@@ -25,6 +35,13 @@ export function Toolbar({ state, nav }: { state: ViewState; nav: Nav }) {
           <option value="">Flux d'un workflow…</option>
           {wfs.map(w => <option key={w.id} value={w.id}>{w.label}</option>)}
         </select>
+      </nav>
+      <nav className="sd-views sd-panes" aria-label="Disposition">
+        <button className={split.mode === 'canvas' ? 'on' : ''} onClick={() => onPane('canvas')}
+          title="Schéma seul (masque le panneau de détail)">Schéma seul</button>
+        <button className={split.mode === 'text' ? 'on' : ''} onClick={() => onPane('text')}
+          title="Texte seul (masque le schéma)">Texte seul</button>
+        <button onClick={onResetSplit} title="Revenir au partage 50 / 50">50/50</button>
       </nav>
       <div className="sd-search">
         <input placeholder="Rechercher (CS04.2, brq C05, alerte…)" value={q} onChange={(e: ChangeEvent<HTMLInputElement>) => setQ(e.target.value)} />

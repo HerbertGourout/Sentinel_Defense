@@ -44,6 +44,46 @@ const GAP_FLOW = 64, GAP_LANE = 28;
 const round = (v: number) => Math.round(v * 10) / 10;
 
 /**
+ * Lecture logique d'une mise en page : rangs (positions successives dans le sens de lecture) et voies
+ * (positions perpendiculaires à l'intérieur d'un rang). Les bandes et les phases sont mises à part :
+ * elles ne participent pas à la progression du flux.
+ *
+ * Utilisé par `orient()` pour replacer les nœuds et par `reveal.ts` pour dérouler le schéma étape par étape.
+ */
+export interface Ranks {
+  /** nœuds par rang, dans le sens de lecture ; à l'intérieur d'un rang, triés par voie */
+  ranks: LNode[][];
+  /** position de chaque rang dans la mise en page d'origine (même ordre que `ranks`) */
+  keys: number[];
+  bands: LNode[];
+  phases: LNode[];
+  flowOf: (n: LNode) => number;
+  laneOf: (n: LNode) => number;
+  flowSizeOf: (n: LNode) => number;
+  laneSizeOf: (n: LNode) => number;
+}
+
+export function ranksOf(layout: Layout): Ranks {
+  const h = isHorizontal(layout.direction), rev = isReversed(layout.direction);
+  const flowOf = (n: LNode) => (h ? (rev ? -(n.x + n.w) : n.x) : rev ? -(n.y + n.h) : n.y);
+  const laneOf = (n: LNode) => (h ? n.y : n.x);
+  const flowSizeOf = (n: LNode) => (h ? n.w : n.h);
+  const laneSizeOf = (n: LNode) => (h ? n.h : n.w);
+
+  const bands = layout.nodes.filter(n => n.kind === 'band');
+  const phases = layout.nodes.filter(n => n.kind === 'phase');
+  const byRank = new Map<number, LNode[]>();
+  for (const n of layout.nodes) {
+    if (n.kind === 'band' || n.kind === 'phase') continue;
+    const key = round(flowOf(n));
+    (byRank.get(key) ?? byRank.set(key, []).get(key)!).push(n);
+  }
+  const keys = [...byRank.keys()].sort((a, b) => a - b);
+  const ranks = keys.map(k => byRank.get(k)!.slice().sort((a, b) => laneOf(a) - laneOf(b)));
+  return { ranks, keys, bands, phases, flowOf, laneOf, flowSizeOf, laneSizeOf };
+}
+
+/**
  * Réoriente une mise en page vers un autre sens de lecture.
  *
  * Le rang (position dans le sens de lecture) et la voie (position perpendiculaire) de chaque nœud sont
@@ -55,30 +95,14 @@ const round = (v: number) => Math.round(v * 10) / 10;
 export function orient(layout: Layout, target: Direction): Layout {
   if (target === layout.direction) return layout;
 
-  const natH = isHorizontal(layout.direction), natRev = isReversed(layout.direction);
   const newH = isHorizontal(target), newRev = isReversed(target);
 
-  // coordonnées logiques dans la mise en page d'origine
-  const natFlow = (n: LNode) => (natH ? (natRev ? -(n.x + n.w) : n.x) : natRev ? -(n.y + n.h) : n.y);
-  const natLane = (n: LNode) => (natH ? n.y : n.x);
-  const natFlowSize = (n: LNode) => (natH ? n.w : n.h);
-  const natLaneSize = (n: LNode) => (natH ? n.h : n.w);
+  // 1. lecture logique de la mise en page d'origine : rangs (CS04/CS05 empilées, branches 8A/8B/8C), voies, bandes, phases
+  const { ranks, keys: rankKeys, bands, phases, flowOf: natFlow, laneOf: natLane, flowSizeOf: natFlowSize, laneSizeOf: natLaneSize } = ranksOf(layout);
+  const flowNodes = layout.nodes.filter(n => n.kind !== 'band' && n.kind !== 'phase');
   // tailles dans le nouveau sens : les boîtes ne tournent pas, seules les positions changent
   const newFlowSize = (n: LNode) => (newH ? n.w : n.h);
   const newLaneSize = (n: LNode) => (newH ? n.h : n.w);
-
-  const bands = layout.nodes.filter(n => n.kind === 'band');
-  const phases = layout.nodes.filter(n => n.kind === 'phase');
-  const flowNodes = layout.nodes.filter(n => n.kind !== 'band' && n.kind !== 'phase');
-
-  // 1. rangs : nœuds partageant la même position dans le sens de lecture (CS04/CS05 empilées, branches 8A/8B/8C)
-  const byRank = new Map<number, LNode[]>();
-  for (const n of flowNodes) {
-    const key = round(natFlow(n));
-    (byRank.get(key) ?? byRank.set(key, []).get(key)!).push(n);
-  }
-  const rankKeys = [...byRank.keys()].sort((a, b) => a - b);
-  const ranks = rankKeys.map(k => byRank.get(k)!.slice().sort((a, b) => natLane(a) - natLane(b)));
 
   // 2. positions dans le nouveau sens de lecture
   const rankAt: number[] = [];

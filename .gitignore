@@ -2,6 +2,8 @@ node_modules/
 dist/
 *.local
 .DS_Store
+# réglages locaux de l'assistant de codage (propres à la machine)
+.claude/settings.local.json
 # sorties régénérables (bash corpus/build.sh dumps|docs)
 corpus/docx/out/
 corpus/docx/ref/

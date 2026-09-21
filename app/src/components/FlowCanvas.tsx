@@ -8,9 +8,13 @@ import { Background, Controls, MarkerType, MiniMap, ReactFlow, ReactFlowProvider
 import '@xyflow/react/dist/style.css';
 import type { LEdge, Layout } from '../graph/layout';
 import type { Curve, ViewOptions } from '../graph/viewOptions';
+import type { Revealed } from '../graph/reveal';
+import type { PlaybackPrefs } from '../prefs';
+import type { Playback } from '../usePlayback';
 import { PALETTES, type Colors } from '../theme';
 import { NODE_TYPES } from './nodes';
 import { DiagramToolbar } from './DiagramToolbar';
+import { PlaybackBar } from './PlaybackBar';
 
 /** Tracé des liens : intitulés Mermaid à gauche, types d'arête React Flow à droite. */
 const EDGE_TYPE: Record<Curve, string> = { linear: 'straight', basis: 'smoothstep', cardinal: 'default', step: 'step' };
@@ -39,16 +43,26 @@ export interface FlowCanvasProps {
   title: string;
   options: ViewOptions;
   onOptionsChange: (patch: Partial<ViewOptions>) => void;
+  /** ce qui est visible à l'étape courante de la révélation progressive */
+  revealed: Revealed;
+  playback: Playback;
+  playbackPrefs: PlaybackPrefs;
+  onPlaybackPrefs: (patch: Partial<PlaybackPrefs>) => void;
 }
 
-function Canvas({ layout, selectedId, onSelect, viewKey, title, options, onOptionsChange }: FlowCanvasProps) {
+function Canvas({ layout, selectedId, onSelect, viewKey, title, options, onOptionsChange, revealed, playback, playbackPrefs, onPlaybackPrefs }: FlowCanvasProps) {
   const colors = PALETTES[options.theme];
   const reversed = layout.direction === 'RL' || layout.direction === 'BT';
 
-  const nodes = useMemo<Node[]>(() => layout.nodes.map(n => ({
-    id: n.id, type: n.kind, position: { x: n.x, y: n.y }, data: n.data,
-    style: { width: n.w, height: n.h }, selected: n.id === selectedId, draggable: n.kind !== 'phase', selectable: n.kind !== 'phase',
-  })), [layout, selectedId]);
+  // la révélation progressive joue sur l'opacité : les positions ne bougent pas, le schéma ne « saute » jamais
+  const nodes = useMemo<Node[]>(() => layout.nodes.map(n => {
+    const on = revealed.nodes.has(n.id);
+    return {
+      id: n.id, type: n.kind, position: { x: n.x, y: n.y }, data: n.data,
+      style: { width: n.w, height: n.h, opacity: on ? 1 : 0, pointerEvents: on ? 'auto' : 'none' },
+      selected: n.id === selectedId, draggable: n.kind !== 'phase', selectable: on && n.kind !== 'phase',
+    };
+  }), [layout, selectedId, revealed]);
 
   const edges = useMemo<Edge[]>(() => layout.edges.map(e => {
     const h = e.orientation === 'h';
@@ -61,12 +75,14 @@ function Canvas({ layout, selectedId, onSelect, viewKey, title, options, onOptio
       markerEnd: { type: MarkerType.ArrowClosed, width: 16, height: 16, color: (styled.style as { stroke: string }).stroke },
       labelStyle: { fontSize: 10, fill: colors.ink2 }, labelBgStyle: { fill: colors.surface, fillOpacity: .9 }, labelBgPadding: [4, 2] as [number, number],
       ...styled,
+      style: { ...(styled.style ?? {}), opacity: revealed.edges.has(e.id) ? 1 : 0 },
     };
-  }), [layout, options.curve, colors, reversed]);
+  }), [layout, options.curve, colors, reversed, revealed]);
 
   return (
     <>
       <DiagramToolbar layout={layout} title={title} options={options} onChange={onOptionsChange} />
+      <PlaybackBar playback={playback} prefs={playbackPrefs} onPrefs={onPlaybackPrefs} />
       <ReactFlow
         key={viewKey}
         nodes={nodes}

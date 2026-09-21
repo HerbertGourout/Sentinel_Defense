@@ -23,9 +23,37 @@ button, select, input { font: inherit; }
 .sd-hits b { color: var(--sd-accent); font-size: 10.5px; margin-right: 4px; }
 
 .sd-main { display: flex; flex: 1; min-height: 0; }
-.sd-canvas { flex: 1; position: relative; min-width: 0; }
-.sd-title { position: absolute; z-index: 5; top: 52px; left: 12px; background: var(--sd-surface); border: 1px solid var(--sd-line); border-radius: 4px; padding: 4px 10px; font-size: 12px; color: var(--sd-muted); }
-.sd-side { width: 400px; border-left: 1px solid var(--sd-line); background: var(--sd-surface); overflow: auto; }
+.sd-canvas { display: flex; flex-direction: column; height: 100%; position: relative; min-width: 0; }
+.sd-title { position: absolute; z-index: 5; top: 96px; left: 12px; background: var(--sd-surface); border: 1px solid var(--sd-line); border-radius: 4px; padding: 4px 10px; font-size: 12px; color: var(--sd-muted); }
+.sd-side { height: 100%; background: var(--sd-surface); overflow: auto; }
+
+/* partage redimensionnable schéma / panneau de détail — tailles calculées dans src/split.ts */
+.sd-split { display: flex; flex: 1; min-width: 0; min-height: 0; }
+.sd-split.vertical { flex-direction: column; }
+.sd-split-pane { min-width: 0; min-height: 0; overflow: hidden; transition: width .18s ease, height .18s ease; }
+.sd-split.dragging .sd-split-pane { transition: none; }
+.sd-split-handle { flex: 0 0 8px; background: var(--sd-bg); border-left: 1px solid var(--sd-line); border-right: 1px solid var(--sd-line); cursor: col-resize; display: flex; align-items: center; justify-content: center; touch-action: none; }
+.sd-split.vertical .sd-split-handle { flex-basis: 8px; cursor: row-resize; border: 0; border-top: 1px solid var(--sd-line); border-bottom: 1px solid var(--sd-line); }
+.sd-split-handle:hover, .sd-split.dragging .sd-split-handle { background: var(--sd-sentinel-fill); }
+.sd-split-handle:focus-visible { outline: 2px solid var(--sd-accent); outline-offset: -2px; }
+.sd-split-grip { width: 2px; height: 26px; border-radius: 1px; background: var(--sd-muted2); }
+.sd-split.vertical .sd-split-grip { width: 26px; height: 2px; }
+
+/* barre de lecture du schéma (révélation progressive) */
+.sd-playback { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 5px 12px; background: var(--sd-surface); border-bottom: 1px solid var(--sd-line); }
+.sd-pb-group { display: flex; align-items: center; gap: 5px; }
+.sd-pb-group label { font-size: 11px; color: var(--sd-muted); display: flex; align-items: center; gap: 4px; }
+.sd-playback button { min-width: 28px; border: 1px solid var(--sd-line); background: var(--sd-surface); color: var(--sd-ink2); border-radius: 4px; padding: 2px 7px; font-size: 12px; line-height: 1.5; cursor: pointer; }
+.sd-playback button:hover:not(:disabled) { border-color: var(--sd-accent); color: var(--sd-accent); }
+.sd-playback button:disabled { opacity: .4; cursor: not-allowed; }
+.sd-playback button.sd-pb-play { border-color: var(--sd-accent); color: var(--sd-accent); font-weight: 700; }
+.sd-pb-progress { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 220px; }
+.sd-pb-count { font-size: 11.5px; color: var(--sd-ink2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sd-pb-bar { flex: 1; height: 5px; min-width: 60px; border-radius: 3px; background: var(--sd-core-band); overflow: hidden; }
+.sd-pb-fill { display: block; height: 100%; background: var(--sd-accent); transition: width .25s ease; }
+.sd-pb-label { font-size: 11px; color: var(--sd-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; }
+.sd-pb-speed { font-size: 11.5px; color: var(--sd-ink2); font-variant-numeric: tabular-nums; min-width: 32px; }
+.sd-playback input[type="range"] { width: 110px; accent-color: var(--sd-accent); }
 .sd-panel { padding: 14px 16px 24px; }
 .sd-panel h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--sd-muted); margin: 14px 0 4px; }
 .sd-text { line-height: 1.4; }
@@ -53,6 +81,8 @@ details summary { cursor: pointer; font-weight: 700; color: var(--sd-ink2); padd
 
 /* poignées invisibles : les arêtes s'accrochent, rien ne dépasse */
 .sd-handle { width: 1px !important; height: 1px !important; min-width: 0 !important; min-height: 0 !important; background: transparent !important; border: 0 !important; }
+/* révélation progressive : seule l'opacité varie, les positions restent celles du layout */
+.react-flow__node, .react-flow__edge { transition: opacity .35s ease; }
 .react-flow__node { cursor: pointer; }
 .react-flow__edge-textbg { fill: var(--sd-surface); }
 .react-flow__controls-button { background: var(--sd-surface); border-bottom: 1px solid var(--sd-line); fill: var(--sd-ink2); }
