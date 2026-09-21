@@ -1,0 +1,731 @@
+{
+ "title": "Workflow de cycle de vie des habilitations et des accès",
+ "subtitle": "De l'événement de gestion du personnel au retrait vérifié : besoin d'en connaître instruit, décision d'habilitation bornée et datée, ouverture des droits, revue périodique, retrait effectif et contrôle d'absence d'accès résiduel.",
+ "nSteps": 23,
+ "nSen": 23,
+ "nDec": 2,
+ "nBranches": 5,
+ "zones": [
+  "Zone 1 · Événement de gestion et besoin d'en connaître — étapes 1 à 5",
+  "Zone 2 · Instruction et décision d'habilitation — étapes 6 à 9C",
+  "Zone 3 · Ouverture des droits et revue périodique — étapes 10 à 15B",
+  "Zone 4 · Fin de droits, retrait et preuve — étapes 16 à 20"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Guichet des événements de droits",
+   "bullets": [
+    "Arrivée et prise de fonction",
+    "Mutation et changement de périmètre",
+    "Montée ou perte d'habilitation",
+    "Fin de mission et départ"
+   ],
+   "valeur": "Un mouvement de personnel déclenche un traitement au lieu de dépendre d'un signalement informel",
+   "steps": [
+    "1"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Effets d'un événement sur les droits",
+   "bullets": [
+    "Droits à ouvrir, modifier, restreindre, retirer",
+    "Délai d'effet attendu selon l'événement",
+    "Urgence particulière des retraits",
+    "Traitement à effet différé programmé"
+   ],
+   "valeur": "Un départ ne se traite pas avec le même délai qu'une demande d'élargissement",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Identification et rattachement",
+   "bullets": [
+    "Identité de la personne",
+    "Unité d'affectation et fonction",
+    "Autorité hiérarchique de rattachement",
+    "Historique des affectations"
+   ],
+   "valeur": "Chaque droit a un titulaire, une fonction et une autorité qui en répond",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Cadrage du besoin d'en connaître",
+   "bullets": [
+    "Périmètre nécessaire à la fonction",
+    "Zones, missions et catégories d'information",
+    "Compartiments justifiés",
+    "Comparaison aux fonctions équivalentes"
+   ],
+   "valeur": "Le besoin d'en connaître est instruit, il n'est pas déduit du grade ou de l'usage",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Demande d'habilitation normalisée",
+   "bullets": [
+    "Niveau et périmètre demandés",
+    "Motif et durée souhaitée",
+    "Autorité demandeuse",
+    "Pièces exigées selon le niveau"
+   ],
+   "valeur": "Les autorités instruisent des demandes comparables au lieu de courriers hétérogènes",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Contrôle des prérequis",
+   "bullets": [
+    "Avis de l'autorité de sécurité",
+    "Engagement de confidentialité",
+    "Formation préalable exigée",
+    "Blocage tant qu'un prérequis manque"
+   ],
+   "valeur": "Un accès ne s'ouvre jamais avant les conditions qui le rendent légitime",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Environnement d'instruction",
+   "bullets": [
+    "Besoin d'en connaître présenté",
+    "Périmètre demandé et périmètre nécessaire",
+    "Droits déjà détenus par la personne",
+    "Avis et réserves consignés"
+   ],
+   "valeur": "L'autorité voit l'accumulation de droits avant d'en accorder de nouveaux",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Règles de décision d'habilitation",
+   "bullets": [
+    "Critères par niveau demandé",
+    "Motifs d'ajournement",
+    "Motifs de refus",
+    "Traçabilité de la décision et de son auteur"
+   ],
+   "valeur": "La décision ne dépend pas de qui a instruit le dossier",
+   "steps": [
+    "8"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Habilitation bornée et datée",
+   "bullets": [
+    "Niveau et compartiments accordés",
+    "Périmètre d'emploi",
+    "Date d'effet et date de fin",
+    "Conditions de retrait anticipé"
+   ],
+   "valeur": "Une habilitation expire d'elle-même si personne ne la renouvelle",
+   "steps": [
+    "9A"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Suivi des demandes incomplètes",
+   "bullets": [
+    "Éléments manquants identifiés",
+    "Retour au demandeur tracé",
+    "Délai de complément attendu",
+    "Conservation de l'instruction en cours"
+   ],
+   "valeur": "Une demande incomplète est relancée au lieu de rester sans réponse",
+   "steps": [
+    "9B"
+   ]
+  },
+  {
+   "ref": "C11",
+   "title": "Journal des refus et ajournements",
+   "bullets": [
+    "Motif conservé",
+    "Conditions de réexamen",
+    "Information de l'autorité demandeuse",
+    "Comptage par motif et par unité"
+   ],
+   "valeur": "Un refus est explicable et réexaminable, il ne se perd pas dans une messagerie",
+   "steps": [
+    "9C"
+   ]
+  },
+  {
+   "ref": "C12",
+   "title": "Traduction en droits effectifs",
+   "bullets": [
+    "Rôles attribués dans la plateforme",
+    "Compartiments et restrictions appliqués",
+    "Bornage au besoin d'en connaître",
+    "Effet immédiat et tracé"
+   ],
+   "valeur": "Ce qui a été décidé est exactement ce qui est ouvert dans le système",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "ref": "C13",
+   "title": "Notification au titulaire et à l'unité",
+   "bullets": [
+    "Périmètre accordé",
+    "Obligations attachées",
+    "Date de fin et date de revue",
+    "Conditions de retrait"
+   ],
+   "valeur": "Le titulaire connaît l'étendue et la limite de ce qui lui est confié",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "ref": "C14",
+   "title": "Registre des habilitations",
+   "bullets": [
+    "Titulaire, niveau, périmètre",
+    "Autorité et date de décision",
+    "Date de revue et date de fin",
+    "Historique complet des évolutions"
+   ],
+   "valeur": "L'institution sait qui a accès à quoi, depuis quand et pour combien de temps",
+   "steps": [
+    "12"
+   ]
+  },
+  {
+   "ref": "C15",
+   "title": "Revue périodique assistée",
+   "bullets": [
+    "Échéances de revue calculées",
+    "Droits accumulés mis en évidence",
+    "Accès jamais utilisés signalés",
+    "Compartiments devenus inutiles",
+    "Comparaison à la fonction exercée"
+   ],
+   "valeur": "La revue porte sur des écarts identifiés, pas sur une liste à relire en entier",
+   "steps": [
+    "13"
+   ]
+  },
+  {
+   "ref": "C16",
+   "title": "Règles de justification des droits",
+   "bullets": [
+    "Critères de maintien",
+    "Seuils d'inutilisation",
+    "Motifs d'ajustement ou de restriction",
+    "Autorité compétente pour chaque suite"
+   ],
+   "valeur": "Retirer un droit devenu inutile n'est pas une sanction, c'est la règle",
+   "steps": [
+    "14"
+   ]
+  },
+  {
+   "ref": "C17",
+   "title": "Clôture de revue tracée",
+   "bullets": [
+    "Décision de maintien et son auteur",
+    "Éléments examinés conservés",
+    "Prochaine échéance fixée",
+    "Preuve opposable à l'audit"
+   ],
+   "valeur": "Une revue laisse une trace, elle ne se résume pas à une absence de changement",
+   "steps": [
+    "15A"
+   ]
+  },
+  {
+   "ref": "C18",
+   "title": "Ajustement des droits",
+   "bullets": [
+    "Retrait ciblé des droits injustifiés",
+    "Restriction de compartiments",
+    "Information du titulaire et de son unité",
+    "Effet immédiat et journalisé"
+   ],
+   "valeur": "Les droits redescendent au besoin réel au lieu de s'accumuler avec la carrière",
+   "steps": [
+    "15B"
+   ]
+  },
+  {
+   "ref": "C19",
+   "title": "Déclenchement de la fin de droits",
+   "bullets": [
+    "Mutation et fin de mission",
+    "Départ de l'institution",
+    "Perte d'habilitation",
+    "Décision de l'autorité de sécurité",
+    "Déclenchement sans attendre le signalement"
+   ],
+   "valeur": "La fin des droits est un événement traité, pas un oubli constaté plus tard",
+   "steps": [
+    "16"
+   ]
+  },
+  {
+   "ref": "C20",
+   "title": "Retrait effectif des accès",
+   "bullets": [
+    "Retrait des droits et des rôles",
+    "Invalidation des sessions actives",
+    "Reprise des terminaux",
+    "Purge des caches hors ligne à la reconnexion",
+    "Horodatage de chaque retrait"
+   ],
+   "valeur": "Le retrait atteint aussi ce qui était emporté hors du centre",
+   "steps": [
+    "17"
+   ]
+  },
+  {
+   "ref": "C21",
+   "title": "Contrôle d'absence d'accès résiduel",
+   "bullets": [
+    "Comptes actifs sans titulaire en fonction",
+    "Droits orphelins ou hérités",
+    "Accès conservés par un partage",
+    "Automatismes agissant pour un compte fermé",
+    "Écarts remontés à l'autorité de sécurité"
+   ],
+   "valeur": "La question « reste-t-il un accès ouvert » reçoit une réponse vérifiée, pas une présomption",
+   "steps": [
+    "18"
+   ]
+  },
+  {
+   "ref": "C22",
+   "title": "Preuve du cycle de vie des droits",
+   "bullets": [
+    "Décisions et autorités successives",
+    "Périmètres détenus dans le temps",
+    "Revues et ajustements",
+    "Date et preuve du retrait"
+   ],
+   "valeur": "On peut établir qui avait accès à quoi à une date donnée, des années plus tard",
+   "steps": [
+    "19"
+   ]
+  },
+  {
+   "ref": "C23",
+   "title": "Parc de droits à jour",
+   "bullets": [
+    "Chaque accès a un titulaire en fonction",
+    "Chaque droit a une justification et une échéance",
+    "Chaque retrait est vérifié",
+    "État présentable à l'autorité de sécurité"
+   ],
+   "valeur": "Le contrôle d'accès s'appuie sur des droits dont la légitimité est tenue à jour",
+   "steps": [
+    "20"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Délai demande → décision d'habilitation",
+   "at": "Étape 5 → étape 8",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Délai prise de fonction → accès ouverts",
+   "at": "Étape 1 → étape 10",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Délai fin de droits → retrait effectif",
+   "at": "Étape 16 → étape 17",
+   "famille": "Sécurité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de comptes actifs sans titulaire en fonction",
+   "at": "Étape 18",
+   "famille": "Sécurité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Part des droits revus dans la période",
+   "at": "Étape 13",
+   "famille": "Sécurité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux de droits ajustés ou retirés à la revue",
+   "at": "Étape 15B · décision 14",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Événement de gestion du personnel",
+   "nature": "Étape métier",
+   "desc": "Arrivée, mutation, changement de fonction, montée d'habilitation, fin de mission ou départ"
+  },
+  {
+   "num": "2",
+   "title": "Qualification de l'événement et de ses effets sur les droits",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Droits à ouvrir, à modifier, à restreindre ou à retirer, et délai dans lequel l'effet doit être produit"
+  },
+  {
+   "num": "3",
+   "title": "Identification de la personne et rattachement organisationnel",
+   "nature": "Étape métier",
+   "desc": "Identité, unité d'affectation, fonction exercée et autorité hiérarchique de rattachement"
+  },
+  {
+   "num": "4",
+   "title": "Détermination du besoin d'en connaître",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Périmètre réellement nécessaire à la fonction : zones, missions, catégories d'information et compartiments"
+  },
+  {
+   "num": "5",
+   "title": "Constitution de la demande d'habilitation",
+   "nature": "Étape métier",
+   "desc": "Niveau demandé, périmètre, motif, durée souhaitée et autorité demandeuse"
+  },
+  {
+   "num": "6",
+   "title": "Vérification des prérequis exigés par l'institution",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Avis de l'autorité de sécurité, engagement de confidentialité et formation préalable, selon le niveau demandé"
+  },
+  {
+   "num": "7",
+   "title": "Instruction par l'autorité d'habilitation",
+   "nature": "Contrôle humain",
+   "desc": "Examen du besoin d'en connaître, du niveau demandé et de la proportionnalité du périmètre"
+  },
+  {
+   "num": "8",
+   "title": "Décision d'habilitation ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "9A",
+   "title": "Habilitation accordée",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Niveau, périmètre, compartiments et date de fin fixés, décision tracée avec son autorité"
+  },
+  {
+   "num": "9B",
+   "title": "Complément demandé",
+   "nature": "Étape métier",
+   "desc": "Dossier incomplet ou périmètre à préciser : retour au demandeur avant réexamen"
+  },
+  {
+   "num": "9C",
+   "title": "Habilitation refusée ou ajournée",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Motif journalisé, conditions d'un réexamen, information de l'autorité demandeuse"
+  },
+  {
+   "num": "10",
+   "title": "Ouverture des accès et attribution des rôles",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Traduction de l'habilitation en droits effectifs dans la plateforme, bornés au besoin d'en connaître"
+  },
+  {
+   "num": "11",
+   "title": "Notification à la personne et à son unité",
+   "nature": "Étape métier",
+   "desc": "Périmètre accordé, obligations attachées, date de fin et conditions de retrait"
+  },
+  {
+   "num": "12",
+   "title": "Enregistrement au registre des habilitations",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Titulaire, niveau, périmètre, autorité, date d'effet, date de revue et date de fin"
+  },
+  {
+   "num": "13",
+   "title": "Revue périodique des droits",
+   "nature": "Contrôle humain",
+   "desc": "Le besoin d'en connaître est-il toujours celui de la fonction ? Droits accumulés, accès inutilisés, compartiments devenus inutiles"
+  },
+  {
+   "num": "14",
+   "title": "Droits toujours justifiés ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "15A",
+   "title": "Maintien confirmé et tracé",
+   "nature": "Étape métier",
+   "desc": "Revue conclue sans changement, prochaine échéance fixée"
+  },
+  {
+   "num": "15B",
+   "title": "Ajustement, restriction ou retrait partiel",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Droits ramenés au besoin réel, information du titulaire et de son unité"
+  },
+  {
+   "num": "16",
+   "title": "Événement de fin de droits",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Mutation, fin de mission, départ, perte d'habilitation ou décision de l'autorité de sécurité"
+  },
+  {
+   "num": "17",
+   "title": "Retrait des accès et clôture des comptes",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Retrait des droits, invalidation des sessions actives, reprise des terminaux et des caches hors ligne"
+  },
+  {
+   "num": "18",
+   "title": "Contrôle de l'absence d'accès résiduel",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Aucun compte actif sans titulaire en fonction, aucun droit orphelin, aucun accès conservé par un partage ou un automatisme"
+  },
+  {
+   "num": "19",
+   "title": "Conservation de la preuve du cycle de vie",
+   "nature": "Étape métier",
+   "desc": "Décisions, périmètres successifs, revues et retraits conservés pour l'audit et la reconstitution d'un périmètre exposé"
+  },
+  {
+   "num": "20",
+   "title": "Aucun accès sans titulaire identifié et à jour",
+   "nature": "Étape métier",
+   "desc": "Les droits suivent la fonction réellement exercée, et cessent avec elle"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Événement de gestion et besoin d'en connaître — étapes 1 à 5",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Instruction et décision d'habilitation — étapes 6 à 9C",
+   "at": "6",
+   "palette": "decision"
+  },
+  {
+   "label": "Zone 3 · Ouverture des droits et revue périodique — étapes 10 à 15B",
+   "at": "10",
+   "palette": "governance"
+  },
+  {
+   "label": "Zone 4 · Fin de droits, retrait et preuve — étapes 16 à 20",
+   "at": "16",
+   "palette": "governance"
+  }
+ ],
+ "decisions": [
+  {
+   "step": "8",
+   "question": "Décision d'habilitation ?",
+   "issues": [
+    "Accordée",
+    "Complément",
+    "Refusée"
+   ],
+   "branches": [
+    {
+     "label": "Accordée",
+     "to": "9A"
+    },
+    {
+     "label": "Complément",
+     "to": "9B"
+    },
+    {
+     "label": "Refusée",
+     "to": "9C"
+    }
+   ]
+  },
+  {
+   "step": "14",
+   "question": "Droits toujours justifiés ?",
+   "issues": [
+    "Oui",
+    "Non"
+   ],
+   "branches": [
+    {
+     "label": "Oui",
+     "to": "15A"
+    },
+    {
+     "label": "Non",
+     "to": "15B"
+    }
+   ]
+  }
+ ],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8",
+   "label": ""
+  },
+  {
+   "from": "8",
+   "to": "9A",
+   "label": "Accordée"
+  },
+  {
+   "from": "8",
+   "to": "9B",
+   "label": "Complément"
+  },
+  {
+   "from": "8",
+   "to": "9C",
+   "label": "Refusée"
+  },
+  {
+   "from": "9A",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "10",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "11",
+   "to": "12",
+   "label": ""
+  },
+  {
+   "from": "12",
+   "to": "13",
+   "label": ""
+  },
+  {
+   "from": "13",
+   "to": "14",
+   "label": ""
+  },
+  {
+   "from": "14",
+   "to": "15A",
+   "label": "Oui"
+  },
+  {
+   "from": "14",
+   "to": "15B",
+   "label": "Non"
+  },
+  {
+   "from": "15A",
+   "to": "16",
+   "label": ""
+  },
+  {
+   "from": "15B",
+   "to": "16",
+   "label": ""
+  },
+  {
+   "from": "16",
+   "to": "17",
+   "label": ""
+  },
+  {
+   "from": "17",
+   "to": "18",
+   "label": ""
+  },
+  {
+   "from": "18",
+   "to": "19",
+   "label": ""
+  },
+  {
+   "from": "19",
+   "to": "20",
+   "label": ""
+  }
+ ],
+ "governance": [
+  "2",
+  "4",
+  "6",
+  "9A",
+  "9C",
+  "10",
+  "12",
+  "15B",
+  "16",
+  "17",
+  "18"
+ ],
+ "human": [
+  "7",
+  "13"
+ ],
+ "loops": [
+  {
+   "label": "Complément fourni",
+   "from": "9B",
+   "to": "5"
+  },
+  {
+   "label": "Revue suivante",
+   "from": "15A",
+   "to": "13"
+  }
+ ]
+}

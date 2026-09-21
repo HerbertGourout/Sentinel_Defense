@@ -3,7 +3,7 @@
  * SENTINEL DEFENSE — Fiches détaillées de capacité CS01 à CS10 · partie narrative.
  * Tout le reste de chaque fiche (sous-capacités, services habilitants, contrôles, indicateurs,
  * acteurs, produits, dépendances, points ouverts) est assemblé mécaniquement depuis content.js,
- * map_services.js et les exports --dump des 24 workflows.
+ * map_services.js et les exports --dump des 25 workflows.
  *
  * Les sept garanties sont celles exigées par le cadrage : souveraineté, confidentialité, résilience,
  * interopérabilité, auditabilité, sécurité, contrôle humain. Chaque cellule cite l'étape ou le service
@@ -252,7 +252,7 @@ const FICHES = {
       controle_humain: "Validation institutionnelle de toute évolution (retex, étape 6) : aucune modification du système n'échappe au contrôle humain.",
     },
     conditions: [
-      "CS10 ne mesure que ce qui est instrumenté : les 123 indicateurs de pilotage n'ont pas de cible ; leur fixation est un préalable.",
+      "CS10 ne mesure que ce qui est instrumenté : les 129 indicateurs de pilotage n'ont pas de cible ; leur fixation est un préalable.",
       "La boucle d'amélioration continue (retex, 11 → 7) suppose une gouvernance des référentiels — propriétaires, fréquence de révision — qui n'est pas décrite.",
       "Les retours d'expérience intégrés aux autres workflows (alertes 17, incident 18, logistique 16, orientation 18) doivent effectivement alimenter le workflow RETEX ; le mécanisme de consolidation est " + ACONF + ".",
     ],
@@ -351,7 +351,7 @@ const MATURITE = {
     "Rapports de fin de mission archivés, rarement exploités.",
     "Format du retour d'expérience, circuit de validation institutionnelle et indicateurs de pilotage définis.",
     "Collecte des résultats, analyse, validation, évolution des référentiels et diffusion portés par la plateforme (CS10.1 à CS10.6).",
-    "Indicateurs des vingt-quatre workflows exploités systématiquement ; récurrences et faux positifs analysés ; améliorations déployées mesurées.",
+    "Indicateurs des vingt-cinq workflows exploités systématiquement ; récurrences et faux positifs analysés ; améliorations déployées mesurées.",
     "Amélioration continue institutionnalisée : référentiels, règles et modèles nationaux entretenus par l'institution elle-même, sans automatisation incontrôlée.",
   ],
 };

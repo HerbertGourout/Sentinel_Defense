@@ -2,8 +2,8 @@
 # SENTINEL DEFENSE — chaîne de régénération du corpus.
 #
 #   bash build.sh            # dumps + données analytiques + graph (ce dont l'application a besoin)
-#   bash build.sh dumps      # 22 workflows Word (docx/out/) + 22 dumps JSON (dump/)
-#   bash build.sh analytique # analytique_data.json (rattachement des 111 indicateurs) à partir des dumps
+#   bash build.sh dumps      # tous les workflows Word (docx/out/) + leurs dumps JSON (dump/)
+#   bash build.sh analytique # analytique_data.json (rattachement des indicateurs) à partir des dumps
 #   bash build.sh graph      # graph/graph.json à partir des sources
 #   bash build.sh docs       # tous les documents d'architecture (fiches, flux par capacité, et les trois à schéma)
 #   bash build.sh images     # schémas SVG + PNG et les trois documents qui les embarquent
@@ -14,7 +14,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$HERE"
 
-KEYS="orientation collecte qualification offline structuration validation memoire recherche geospatial detection alertes production brq decision execution logistique diffusion acces audit incident ia continuite homologation retex"
+KEYS="orientation collecte qualification offline structuration validation memoire recherche geospatial detection alertes production brq decision execution logistique diffusion acces audit incident ia continuite homologation habilitations retex"
 
 dumps() {
   mkdir -p docx/out dump
@@ -65,7 +65,7 @@ import zipfile, hashlib, subprocess, glob, os, sys, tempfile
 D = os.path.abspath('docx'); tmp = tempfile.mkdtemp()
 ref = {os.path.basename(f): f for f in glob.glob(os.path.join(D, 'ref', '*.docx'))}
 if not ref:
-    print("Aucune référence dans docx/ref/ — déposer les 22 documents Word validés pour activer le contrôle."); sys.exit(0)
+    print("Aucune référence dans docx/ref/ — déposer les documents Word validés pour activer le contrôle."); sys.exit(0)
 core = lambda z: {n: hashlib.md5(z.read(n)).hexdigest() for n in z.namelist() if n != 'docProps/core.xml'}
 # Deux situations distinctes : un ÉCART sur un document qui a une référence validée est une régression
 # (sortie en erreur) ; un document SANS référence est un document nouveau, pas encore validé par

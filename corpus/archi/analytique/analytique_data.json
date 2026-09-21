@@ -1,12 +1,12 @@
 {
- "total": 123,
+ "total": 129,
  "parFamille": {
   "F1": 11,
   "F4": 30,
   "F2": 24,
   "F3": 16,
   "F7": 4,
-  "F5": 27,
+  "F5": 33,
   "F6": 11
  },
  "parMaillon": {
@@ -19,7 +19,7 @@
   "M7": 4,
   "M8": 12,
   "M9": 4,
-  "MT": 38
+  "MT": 44
  },
  "parFamilleNature": {
   "F1": {
@@ -48,9 +48,9 @@
    "Charge": 3
   },
   "F5": {
-   "Délai": 7,
-   "Qualité": 4,
-   "Sécurité": 13,
+   "Délai": 9,
+   "Qualité": 5,
+   "Sécurité": 16,
    "Disponibilité": 3
   },
   "F6": {
@@ -107,7 +107,8 @@
    "incident": 6,
    "ia": 5,
    "continuite": 6,
-   "homologation": 6
+   "homologation": 6,
+   "habilitations": 6
   }
  },
  "indicators": [
@@ -1462,6 +1463,72 @@
    "at": "Étape 16",
    "sens": "À augmenter",
    "familleTB": "F6",
+   "maillon": "MT"
+  },
+  {
+   "k": "habilitations",
+   "doc": "Cycle de vie des habilitations",
+   "cs": "CS09",
+   "famille": "Délai",
+   "label": "Délai demande → décision d'habilitation",
+   "at": "Étape 5 → étape 8",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "habilitations",
+   "doc": "Cycle de vie des habilitations",
+   "cs": "CS09",
+   "famille": "Délai",
+   "label": "Délai prise de fonction → accès ouverts",
+   "at": "Étape 1 → étape 10",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "habilitations",
+   "doc": "Cycle de vie des habilitations",
+   "cs": "CS09",
+   "famille": "Sécurité",
+   "label": "Délai fin de droits → retrait effectif",
+   "at": "Étape 16 → étape 17",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "habilitations",
+   "doc": "Cycle de vie des habilitations",
+   "cs": "CS09",
+   "famille": "Sécurité",
+   "label": "Taux de comptes actifs sans titulaire en fonction",
+   "at": "Étape 18",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "habilitations",
+   "doc": "Cycle de vie des habilitations",
+   "cs": "CS09",
+   "famille": "Sécurité",
+   "label": "Part des droits revus dans la période",
+   "at": "Étape 13",
+   "sens": "À augmenter",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "habilitations",
+   "doc": "Cycle de vie des habilitations",
+   "cs": "CS09",
+   "famille": "Qualité",
+   "label": "Taux de droits ajustés ou retirés à la revue",
+   "at": "Étape 15B · décision 14",
+   "sens": "À réduire",
+   "familleTB": "F5",
    "maillon": "MT"
   }
  ]

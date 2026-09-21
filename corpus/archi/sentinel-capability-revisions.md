@@ -5,6 +5,67 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 21 septembre 2026 (nuit, suite 8) — 25ᵉ workflow `habilitations` : dernier manque de modélisation fermé
+
+Origine : `point:7` — « le workflow acces vérifie les droits ; aucun workflow ne les attribue, ne les
+modifie ni ne les retire. Un compte actif après le départ d'un agent est une vulnérabilité que la carte
+doit nommer. » C'était le dernier manque du registre relevant de la modélisation ; les quatre restants
+relèvent de la doctrine de sécurité.
+
+### Le workflow
+
+`habilitations` — « Cycle de vie des habilitations et des accès ». 23 étapes, 23 services, 2 décisions,
+5 parcours, 2 boucles, 4 zones, 6 indicateurs. Quatre temps : événement de gestion du personnel et
+**besoin d'en connaître instruit** (1 à 5) ; prérequis, instruction par l'autorité et décision
+d'habilitation — accordée, complément demandé, refusée (6 à 9C) ; ouverture des droits, registre et
+**revue périodique** avec maintien ou ajustement (10 à 15B) ; fin de droits, retrait effectif, contrôle
+d'absence d'accès résiduel et preuve du cycle (16 à 20).
+
+**L'étape 18 répond directement à la vulnérabilité que le registre nommait** : le contrôle cherche les
+comptes actifs sans titulaire en fonction, les droits orphelins et les accès conservés par un partage
+ou un automatisme. L'indicateur « taux de comptes actifs sans titulaire en fonction » la mesure.
+
+Deux principes tenus : les droits suivent la fonction réellement exercée et cessent avec elle ; retirer
+un droit devenu inutile n'est pas une sanction, c'est la règle — la revue périodique met en évidence les
+droits accumulés et les accès jamais utilisés.
+
+### Frontière avec `acces`
+
+`habilitations` **attribue, fait évoluer et retire** ; `acces` **vérifie** au moment de chaque demande.
+CS09.1 est désormais réalisée par les deux, dans cet ordre, et son libellé a été réécrit pour le dire.
+La note de légende du document l'énonce également, pour qu'un lecteur ne confonde pas les deux.
+
+### Ce que cela ferme
+
+`point:7` passe de **Manque** à **Décision prise** ; les manques tombent de 5 à **4**. Le tableau de bord
+19 « Sécurité » gagne trois produits (registre, retrait effectif, absence d'accès résiduel) et un
+indicateur. Réserves consignées, hors corpus : les niveaux d'habilitation, les pièces exigées et les
+délais d'effet relèvent de la réglementation de l'institution ; l'articulation avec les systèmes de
+gestion du personnel reste à établir (point 10) ; l'accès d'urgence (« break-glass ») reste à décrire
+avec l'autorité de sécurité.
+
+### Comptes
+
+25 workflows · 412 étapes · 388 services · 129 indicateurs · 1 228 nœuds · 4 129 arêtes · 39 documents
+Word. Deux valeurs avaient été écrites d'après une estimation au lieu de la sortie du build (nombre de
+nœuds et d'arêtes) ; corrigées avant commit. La leçon de l'entrée précédente se confirme : **propager un
+compte à la main est la partie la plus fragile de tout ce travail.**
+
+### Les quatre manques restants — et pourquoi ils ne seront pas écrits de la même façon
+
+`point:8` (CS09.7, sécurisation des secrets — diffuse), `point:13` (import depuis un support physique
+contrôlé), `point:14` (effacement à distance d'un terminal compromis), `point:19` (prévention des
+fuites). Le corpus porte lui-même, pour trois d'entre eux, la mention « à instruire avec l'autorité de
+sécurité ». Décision retenue : **ne pas les pré-écrire en workflows** mais les instruire en fiches de
+décision — ce que le corpus couvre, ce qu'il ne couvre pas, la question posée, qui est compétent, les
+options et leurs conséquences. Écrire de la doctrine de sécurité à la place de l'autorité compétente
+exposerait le dossier à être tamponné sans examen, ou jugé hors périmètre.
+
+### Vérifications
+
+`bash build.sh` ✔ · `build.sh check` : écarts 0, sans référence 2 (habilitations, homologation) ✔ ·
+`build.sh docs` → 39 documents ✔ · `npm test` 187/187 ✔ · `npm run typecheck` ✔.
+
 ## 21 septembre 2026 (nuit, suite 7) — 24ᵉ workflow `homologation` : le cycle de vie des agents n'est plus un manque
 
 Origine : fermeture du deuxième manque de modélisation du registre. `point:16` le désignait lui-même

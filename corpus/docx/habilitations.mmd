@@ -1,0 +1,207 @@
+flowchart TB
+
+%% =====================================================
+%% WORKFLOW METIER CENTRAL
+%% =====================================================
+
+A["1. Événement de gestion du personnel<br/><small>Arrivée, mutation, changement de fonction, montée d'habilitation,<br/>fin de mission ou départ</small>"]
+
+B["2. Qualification de l'événement et de ses effets sur les droits<br/><small>Droits à ouvrir, à modifier, à restreindre ou à retirer,<br/>et délai dans lequel l'effet doit être produit</small>"]
+
+C["3. Identification de la personne et rattachement organisationnel<br/><small>Identité, unité d'affectation, fonction exercée<br/>et autorité hiérarchique de rattachement</small>"]
+
+D["4. Détermination du besoin d'en connaître<br/><small>Périmètre réellement nécessaire à la fonction : zones, missions,<br/>catégories d'information et compartiments</small>"]
+
+E["5. Constitution de la demande d'habilitation<br/><small>Niveau demandé, périmètre, motif, durée souhaitée<br/>et autorité demandeuse</small>"]
+
+F["6. Vérification des prérequis exigés par l'institution<br/><small>Avis de l'autorité de sécurité, engagement de confidentialité<br/>et formation préalable, selon le niveau demandé</small>"]
+
+G["7. Instruction par l'autorité d'habilitation<br/><small>Examen du besoin d'en connaître, du niveau demandé<br/>et de la proportionnalité du périmètre</small>"]
+
+H{"8. Décision<br/>d'habilitation ?" }
+
+I["9A. Habilitation accordée<br/><small>Niveau, périmètre, compartiments et date de fin fixés,<br/>décision tracée avec son autorité</small>"]
+
+J["9B. Complément demandé<br/><small>Dossier incomplet ou périmètre à préciser :<br/>retour au demandeur avant réexamen</small>"]
+
+K["9C. Habilitation refusée ou ajournée<br/><small>Motif journalisé, conditions d'un réexamen,<br/>information de l'autorité demandeuse</small>"]
+
+L["10. Ouverture des accès et attribution des rôles<br/><small>Traduction de l'habilitation en droits effectifs dans la plateforme,<br/>bornés au besoin d'en connaître</small>"]
+
+M["11. Notification à la personne et à son unité<br/><small>Périmètre accordé, obligations attachées,<br/>date de fin et conditions de retrait</small>"]
+
+N["12. Enregistrement au registre des habilitations<br/><small>Titulaire, niveau, périmètre, autorité, date d'effet,<br/>date de revue et date de fin</small>"]
+
+O["13. Revue périodique des droits<br/><small>Le besoin d'en connaître est-il toujours celui de la fonction ?<br/>Droits accumulés, accès inutilisés, compartiments devenus inutiles</small>"]
+
+P{"14. Droits toujours<br/>justifiés ?" }
+
+Q["15A. Maintien confirmé et tracé<br/><small>Revue conclue sans changement,<br/>prochaine échéance fixée</small>"]
+
+R["15B. Ajustement, restriction ou retrait partiel<br/><small>Droits ramenés au besoin réel,<br/>information du titulaire et de son unité</small>"]
+
+S["16. Événement de fin de droits<br/><small>Mutation, fin de mission, départ, perte d'habilitation<br/>ou décision de l'autorité de sécurité</small>"]
+
+T["17. Retrait des accès et clôture des comptes<br/><small>Retrait des droits, invalidation des sessions actives,<br/>reprise des terminaux et des caches hors ligne</small>"]
+
+U["18. Contrôle de l'absence d'accès résiduel<br/><small>Aucun compte actif sans titulaire en fonction, aucun droit orphelin,<br/>aucun accès conservé par un partage ou un automatisme</small>"]
+
+V["19. Conservation de la preuve du cycle de vie<br/><small>Décisions, périmètres successifs, revues et retraits conservés<br/>pour l'audit et la reconstitution d'un périmètre exposé</small>"]
+
+W["20. Aucun accès sans titulaire identifié et à jour<br/><small>Les droits suivent la fonction réellement exercée,<br/>et cessent avec elle</small>"]
+
+%% =====================================================
+%% CAPACITES SENTINEL DEFENSE
+%% =====================================================
+
+SA["SENTINEL DEFENSE<br/><b>Guichet des événements de droits</b><br/><br/>• Arrivée et prise de fonction<br/>• Mutation et changement de périmètre<br/>• Montée ou perte d'habilitation<br/>• Fin de mission et départ<br/><br/><b>Valeur ajoutée</b><br/>Un mouvement de personnel déclenche un traitement<br/>au lieu de dépendre d'un signalement informel"]
+
+SB["SENTINEL DEFENSE<br/><b>Effets d'un événement sur les droits</b><br/><br/>• Droits à ouvrir, modifier, restreindre, retirer<br/>• Délai d'effet attendu selon l'événement<br/>• Urgence particulière des retraits<br/>• Traitement à effet différé programmé<br/><br/><b>Valeur ajoutée</b><br/>Un départ ne se traite pas avec le même délai<br/>qu'une demande d'élargissement"]
+
+SC["SENTINEL DEFENSE<br/><b>Identification et rattachement</b><br/><br/>• Identité de la personne<br/>• Unité d'affectation et fonction<br/>• Autorité hiérarchique de rattachement<br/>• Historique des affectations<br/><br/><b>Valeur ajoutée</b><br/>Chaque droit a un titulaire, une fonction<br/>et une autorité qui en répond"]
+
+SD["SENTINEL DEFENSE<br/><b>Cadrage du besoin d'en connaître</b><br/><br/>• Périmètre nécessaire à la fonction<br/>• Zones, missions et catégories d'information<br/>• Compartiments justifiés<br/>• Comparaison aux fonctions équivalentes<br/><br/><b>Valeur ajoutée</b><br/>Le besoin d'en connaître est instruit,<br/>il n'est pas déduit du grade ou de l'usage"]
+
+SE["SENTINEL DEFENSE<br/><b>Demande d'habilitation normalisée</b><br/><br/>• Niveau et périmètre demandés<br/>• Motif et durée souhaitée<br/>• Autorité demandeuse<br/>• Pièces exigées selon le niveau<br/><br/><b>Valeur ajoutée</b><br/>Les autorités instruisent des demandes comparables<br/>au lieu de courriers hétérogènes"]
+
+SF["SENTINEL DEFENSE<br/><b>Contrôle des prérequis</b><br/><br/>• Avis de l'autorité de sécurité<br/>• Engagement de confidentialité<br/>• Formation préalable exigée<br/>• Blocage tant qu'un prérequis manque<br/><br/><b>Valeur ajoutée</b><br/>Un accès ne s'ouvre jamais avant<br/>les conditions qui le rendent légitime"]
+
+SG["SENTINEL DEFENSE<br/><b>Environnement d'instruction</b><br/><br/>• Besoin d'en connaître présenté<br/>• Périmètre demandé et périmètre nécessaire<br/>• Droits déjà détenus par la personne<br/>• Avis et réserves consignés<br/><br/><b>Valeur ajoutée</b><br/>L'autorité voit l'accumulation de droits<br/>avant d'en accorder de nouveaux"]
+
+SH["SENTINEL DEFENSE<br/><b>Règles de décision d'habilitation</b><br/><br/>• Critères par niveau demandé<br/>• Motifs d'ajournement<br/>• Motifs de refus<br/>• Traçabilité de la décision et de son auteur<br/><br/><b>Valeur ajoutée</b><br/>La décision ne dépend pas<br/>de qui a instruit le dossier"]
+
+SI["SENTINEL DEFENSE<br/><b>Habilitation bornée et datée</b><br/><br/>• Niveau et compartiments accordés<br/>• Périmètre d'emploi<br/>• Date d'effet et date de fin<br/>• Conditions de retrait anticipé<br/><br/><b>Valeur ajoutée</b><br/>Une habilitation expire d'elle-même<br/>si personne ne la renouvelle"]
+
+SJ["SENTINEL DEFENSE<br/><b>Suivi des demandes incomplètes</b><br/><br/>• Éléments manquants identifiés<br/>• Retour au demandeur tracé<br/>• Délai de complément attendu<br/>• Conservation de l'instruction en cours<br/><br/><b>Valeur ajoutée</b><br/>Une demande incomplète est relancée<br/>au lieu de rester sans réponse"]
+
+SK["SENTINEL DEFENSE<br/><b>Journal des refus et ajournements</b><br/><br/>• Motif conservé<br/>• Conditions de réexamen<br/>• Information de l'autorité demandeuse<br/>• Comptage par motif et par unité<br/><br/><b>Valeur ajoutée</b><br/>Un refus est explicable et réexaminable,<br/>il ne se perd pas dans une messagerie"]
+
+SL["SENTINEL DEFENSE<br/><b>Traduction en droits effectifs</b><br/><br/>• Rôles attribués dans la plateforme<br/>• Compartiments et restrictions appliqués<br/>• Bornage au besoin d'en connaître<br/>• Effet immédiat et tracé<br/><br/><b>Valeur ajoutée</b><br/>Ce qui a été décidé est exactement<br/>ce qui est ouvert dans le système"]
+
+SM["SENTINEL DEFENSE<br/><b>Notification au titulaire et à l'unité</b><br/><br/>• Périmètre accordé<br/>• Obligations attachées<br/>• Date de fin et date de revue<br/>• Conditions de retrait<br/><br/><b>Valeur ajoutée</b><br/>Le titulaire connaît l'étendue et la limite<br/>de ce qui lui est confié"]
+
+SN["SENTINEL DEFENSE<br/><b>Registre des habilitations</b><br/><br/>• Titulaire, niveau, périmètre<br/>• Autorité et date de décision<br/>• Date de revue et date de fin<br/>• Historique complet des évolutions<br/><br/><b>Valeur ajoutée</b><br/>L'institution sait qui a accès à quoi,<br/>depuis quand et pour combien de temps"]
+
+SO["SENTINEL DEFENSE<br/><b>Revue périodique assistée</b><br/><br/>• Échéances de revue calculées<br/>• Droits accumulés mis en évidence<br/>• Accès jamais utilisés signalés<br/>• Compartiments devenus inutiles<br/>• Comparaison à la fonction exercée<br/><br/><b>Valeur ajoutée</b><br/>La revue porte sur des écarts identifiés,<br/>pas sur une liste à relire en entier"]
+
+SP["SENTINEL DEFENSE<br/><b>Règles de justification des droits</b><br/><br/>• Critères de maintien<br/>• Seuils d'inutilisation<br/>• Motifs d'ajustement ou de restriction<br/>• Autorité compétente pour chaque suite<br/><br/><b>Valeur ajoutée</b><br/>Retirer un droit devenu inutile<br/>n'est pas une sanction, c'est la règle"]
+
+SQ["SENTINEL DEFENSE<br/><b>Clôture de revue tracée</b><br/><br/>• Décision de maintien et son auteur<br/>• Éléments examinés conservés<br/>• Prochaine échéance fixée<br/>• Preuve opposable à l'audit<br/><br/><b>Valeur ajoutée</b><br/>Une revue laisse une trace,<br/>elle ne se résume pas à une absence de changement"]
+
+SR["SENTINEL DEFENSE<br/><b>Ajustement des droits</b><br/><br/>• Retrait ciblé des droits injustifiés<br/>• Restriction de compartiments<br/>• Information du titulaire et de son unité<br/>• Effet immédiat et journalisé<br/><br/><b>Valeur ajoutée</b><br/>Les droits redescendent au besoin réel<br/>au lieu de s'accumuler avec la carrière"]
+
+SS["SENTINEL DEFENSE<br/><b>Déclenchement de la fin de droits</b><br/><br/>• Mutation et fin de mission<br/>• Départ de l'institution<br/>• Perte d'habilitation<br/>• Décision de l'autorité de sécurité<br/>• Déclenchement sans attendre le signalement<br/><br/><b>Valeur ajoutée</b><br/>La fin des droits est un événement traité,<br/>pas un oubli constaté plus tard"]
+
+ST["SENTINEL DEFENSE<br/><b>Retrait effectif des accès</b><br/><br/>• Retrait des droits et des rôles<br/>• Invalidation des sessions actives<br/>• Reprise des terminaux<br/>• Purge des caches hors ligne à la reconnexion<br/>• Horodatage de chaque retrait<br/><br/><b>Valeur ajoutée</b><br/>Le retrait atteint aussi ce qui était<br/>emporté hors du centre"]
+
+SU["SENTINEL DEFENSE<br/><b>Contrôle d'absence d'accès résiduel</b><br/><br/>• Comptes actifs sans titulaire en fonction<br/>• Droits orphelins ou hérités<br/>• Accès conservés par un partage<br/>• Automatismes agissant pour un compte fermé<br/>• Écarts remontés à l'autorité de sécurité<br/><br/><b>Valeur ajoutée</b><br/>La question « reste-t-il un accès ouvert »<br/>reçoit une réponse vérifiée, pas une présomption"]
+
+SV["SENTINEL DEFENSE<br/><b>Preuve du cycle de vie des droits</b><br/><br/>• Décisions et autorités successives<br/>• Périmètres détenus dans le temps<br/>• Revues et ajustements<br/>• Date et preuve du retrait<br/><br/><b>Valeur ajoutée</b><br/>On peut établir qui avait accès à quoi<br/>à une date donnée, des années plus tard"]
+
+SW["SENTINEL DEFENSE<br/><b>Parc de droits à jour</b><br/><br/>• Chaque accès a un titulaire en fonction<br/>• Chaque droit a une justification et une échéance<br/>• Chaque retrait est vérifié<br/>• État présentable à l'autorité de sécurité<br/><br/><b>Valeur ajoutée</b><br/>Le contrôle d'accès s'appuie sur des droits<br/>dont la légitimité est tenue à jour"]
+
+%% =====================================================
+%% FLUX METIER
+%% =====================================================
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+G --> H
+
+H -->|Accordée| I
+H -->|Complément| J
+H -->|Refusée| K
+
+I --> L
+L --> M
+M --> N
+N --> O
+O --> P
+
+P -->|Oui| Q
+P -->|Non| R
+
+Q --> S
+R --> S
+S --> T
+T --> U
+U --> V
+V --> W
+
+J -. Complément fourni .-> E
+Q -. Revue suivante .-> O
+
+%% =====================================================
+%% LIENS VERS LES CAPACITES SENTINEL
+%% =====================================================
+
+A -.-> SA
+B -.-> SB
+C -.-> SC
+D -.-> SD
+E -.-> SE
+F -.-> SF
+G -.-> SG
+H -.-> SH
+I -.-> SI
+J -.-> SJ
+K -.-> SK
+L -.-> SL
+M -.-> SM
+N -.-> SN
+O -.-> SO
+P -.-> SP
+Q -.-> SQ
+R -.-> SR
+S -.-> SS
+T -.-> ST
+U -.-> SU
+V -.-> SV
+W -.-> SW
+
+%% =====================================================
+%% LEGENDE
+%% =====================================================
+
+subgraph LEGEND["LÉGENDE"]
+
+LG1["Étape du processus métier"]
+
+LG2["Capacité apportée par Sentinel Defense"]
+
+LG3["Action, contrôle ou validation humaine"]
+
+LG4["Décision de parcours"]
+
+LG5["Règle de gouvernance ou de sécurité"]
+
+LG6["Lien d'enrichissement fonctionnel"]
+
+end
+
+%% =====================================================
+%% STYLES
+%% =====================================================
+
+classDef business fill:#eef2f5,stroke:#566573,color:#111111,stroke-width:1.5px;
+classDef sentinel fill:#fce5cd,stroke:#b45f06,color:#111111,stroke-width:2px;
+classDef human fill:#d9ead3,stroke:#38761d,color:#111111,stroke-width:2px;
+classDef decision fill:#fff2cc,stroke:#bf9000,color:#111111,stroke-width:2px;
+classDef governance fill:#f4cccc,stroke:#990000,color:#111111,stroke-width:2px;
+
+class A,C,E,J,M,Q,V,W business;
+class G,O human;
+class H,P decision;
+class B,D,F,I,K,L,N,R,S,T,U governance;
+
+class SA,SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SP,SQ,SR,SS,ST,SU,SV,SW sentinel;
+
+class LG1 business;
+class LG2 sentinel;
+class LG3 human;
+class LG4 decision;
+class LG5 governance;

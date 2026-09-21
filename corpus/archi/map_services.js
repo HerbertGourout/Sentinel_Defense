@@ -20,6 +20,7 @@ const DOCS = {
   incident: 'Incident de sécurité', offline: 'Mode déconnecté', ia: 'Assistance IA',
   continuite: 'Continuité et reprise de la plateforme',
   homologation: 'Homologation et cycle de vie des agents',
+  habilitations: 'Cycle de vie des habilitations',
 };
 
 const dumps = {};

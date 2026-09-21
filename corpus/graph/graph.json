@@ -9,11 +9,11 @@
    "Guarantee": 7,
    "Capability": 10,
    "SubCapability": 61,
-   "Workflow": 24,
-   "Phase": 102,
-   "Step": 389,
-   "Service": 365,
-   "Indicator": 123,
+   "Workflow": 25,
+   "Phase": 106,
+   "Step": 412,
+   "Service": 388,
+   "Indicator": 129,
    "Maillon": 10,
    "DashboardFamily": 7,
    "Dashboard": 23,
@@ -26,28 +26,28 @@
    "GUARANTEES": 70,
    "HAS_SUBCAPABILITY": 61,
    "DEPENDS_ON": 35,
-   "REALIZED_BY": 105,
-   "CONTRIBUTES_TO": 42,
-   "ON_MAILLON": 168,
-   "IN_FAMILY": 169,
-   "HAS_PHASE": 102,
-   "HAS_STEP": 389,
-   "FLOWS_TO": 393,
-   "LOOPS_TO": 16,
-   "HAS_SERVICE": 365,
-   "SUPPORTS": 366,
-   "MEASURES": 123,
-   "REALIZES": 396,
-   "ENABLES": 374,
+   "REALIZED_BY": 107,
+   "CONTRIBUTES_TO": 43,
+   "ON_MAILLON": 175,
+   "IN_FAMILY": 176,
+   "HAS_PHASE": 106,
+   "HAS_STEP": 412,
+   "FLOWS_TO": 416,
+   "LOOPS_TO": 18,
+   "HAS_SERVICE": 388,
+   "SUPPORTS": 389,
+   "MEASURES": 129,
+   "REALIZES": 419,
+   "ENABLES": 397,
    "MAILLON_OF": 16,
    "BUILT_ON": 12,
-   "GROUNDED_ON": 640,
+   "GROUNDED_ON": 641,
    "SPANS": 12,
    "RESPONSIBLE_FOR": 10,
-   "CONCERNS": 94
+   "CONCERNS": 97
   },
-  "nodes": 1171,
-  "edges": 3958,
+  "nodes": 1228,
+  "edges": 4129,
   "emptyTypes": [
    "OrganizationUnit",
    "DataAsset",
@@ -1282,8 +1282,8 @@
    "id": "CS09.1",
    "type": "SubCapability",
    "label": "Gérer identités, missions, habilitations et besoin d'en connaître",
-   "desc": "Vérifier identité, mission active, habilitations, besoin d'en connaître, classification et restrictions avant toute décision d'accès ; surveiller en continu et révoquer.",
-   "wf": "acces — étapes 1 à 12",
+   "desc": "Attribuer, faire évoluer et retirer les habilitations au rythme des mouvements de personnel — arrivée, mutation, montée d'habilitation, départ — avec revue périodique et contrôle d'absence d'accès résiduel ; puis vérifier identité, mission active, habilitations, besoin d'en connaître, classification et restrictions avant chaque décision d'accès.",
+   "wf": "habilitations — étapes 1 à 20 ; acces — étapes 1 à 12",
    "capability": "CS09"
   },
   {
@@ -1355,7 +1355,7 @@
     "L'IA progresse sans apprentissage incontrôlé : nouvelles connaissances, exemples, évaluations et prompts sont versionnés et testés avant mise en production."
    ],
    "conditions": [
-    "CS10 ne mesure que ce qui est instrumenté : les 123 indicateurs de pilotage n'ont pas de cible ; leur fixation est un préalable.",
+    "CS10 ne mesure que ce qui est instrumenté : les 129 indicateurs de pilotage n'ont pas de cible ; leur fixation est un préalable.",
     "La boucle d'amélioration continue (retex, 11 → 7) suppose une gouvernance des référentiels — propriétaires, fréquence de révision — qui n'est pas décrite.",
     "Les retours d'expérience intégrés aux autres workflows (alertes 17, incident 18, logistique 16, orientation 18) doivent effectivement alimenter le workflow RETEX ; le mécanisme de consolidation est À confirmer avec les parties prenantes."
    ],
@@ -1384,7 +1384,7 @@
     {
      "niveau": 5,
      "nom": "Automatisé et mesuré",
-     "desc": "Indicateurs des vingt-quatre workflows exploités systématiquement ; récurrences et faux positifs analysés ; améliorations déployées mesurées."
+     "desc": "Indicateurs des vingt-cinq workflows exploités systématiquement ; récurrences et faux positifs analysés ; améliorations déployées mesurées."
     },
     {
      "niveau": 6,
@@ -1395,7 +1395,7 @@
    "slug": "Apprendre_Ameliorer",
    "entree": {
     "titre": "Entrée — les résultats réels des missions, les indicateurs, les corrections humaines et les incidents remontent",
-    "desc": "Rapports de fin de mission, comptes rendus, preuves, indicateurs de pilotage des 24 workflows."
+    "desc": "Rapports de fin de mission, comptes rendus, preuves, indicateurs de pilotage des 25 workflows."
    },
    "effet": {
     "titre": "Effet souverain — chaque mission améliore les suivantes ; référentiels, règles et modèles progressent sans que le système se modifie seul"
@@ -1460,7 +1460,7 @@
    "type": "SubCapability",
    "label": "Mesurer la performance, les faux positifs et les récurrences",
    "desc": "Exploiter les indicateurs de pilotage et les retours d'expérience intégrés aux workflows — délais, qualité, faux positifs, incidents récurrents, pannes répétées.",
-   "wf": "indicateurs des 24 workflows ; alertes — étape 17 ; incident — étape 18 ; logistique — étape 16 ; orientation — étape 18 ; continuite — étape 19",
+   "wf": "indicateurs des 25 workflows ; alertes — étape 17 ; incident — étape 18 ; logistique — étape 16 ; orientation — étape 18 ; continuite — étape 19",
    "capability": "CS10"
   },
   {
@@ -16001,6 +16001,845 @@
    "maillon": "MT"
   },
   {
+   "id": "wf:habilitations",
+   "type": "Workflow",
+   "key": "habilitations",
+   "label": "Cycle de vie des habilitations",
+   "title": "Workflow de cycle de vie des habilitations et des accès",
+   "subtitle": "De l'événement de gestion du personnel au retrait vérifié : besoin d'en connaître instruit, décision d'habilitation bornée et datée, ouverture des droits, revue périodique, retrait effectif et contrôle d'absence d'accès résiduel.",
+   "capability": "CS09",
+   "acteurs": "Autorité d'habilitation ; autorité de sécurité ; unité d'affectation et autorité hiérarchique ; titulaire des droits ; gestion du personnel — désignations à confirmer (point 11).",
+   "produits": "Habilitation accordée, bornée et datée ; droits effectifs ouverts dans la plateforme ; registre des habilitations à jour ; preuve du cycle de vie ; retrait vérifié.",
+   "donnees": "Identités et affectations ; besoin d'en connaître ; niveaux et compartiments ; décisions d'habilitation ; dates de revue et de fin.",
+   "controles": "Gouvernance : étapes 2 (effets sur les droits), 4 (besoin d'en connaître), 6 (prérequis), 9A et 9C (décision, refus), 10 (ouverture), 12 (registre), 15B (ajustement), 16 à 18 (fin de droits, retrait, absence d'accès résiduel). Humain : étapes 7 (instruction) et 13 (revue périodique). Décisions 8 (trois issues) et 14. Boucles 9B → 5 et 15A → 13.",
+   "note": "Ajouté après analyse des manques : acces vérifiait les droits, aucun workflow ne les attribuait ni ne les retirait (point 7). L'étape 18 répond directement à la vulnérabilité que le registre nommait — un compte actif après le départ d'un agent. Les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution : aucune valeur n'est portée par le corpus.",
+   "nSteps": 23,
+   "nServices": 23,
+   "nDecisions": 2,
+   "nBranches": 5,
+   "maillon": "MT",
+   "famille": "F5"
+  },
+  {
+   "id": "zone:habilitations:1",
+   "type": "Phase",
+   "label": "Zone 1 · Événement de gestion et besoin d'en connaître — étapes 1 à 5",
+   "at": "1",
+   "palette": "business",
+   "workflow": "habilitations",
+   "order": 1
+  },
+  {
+   "id": "zone:habilitations:2",
+   "type": "Phase",
+   "label": "Zone 2 · Instruction et décision d'habilitation — étapes 6 à 9C",
+   "at": "6",
+   "palette": "decision",
+   "workflow": "habilitations",
+   "order": 2
+  },
+  {
+   "id": "zone:habilitations:3",
+   "type": "Phase",
+   "label": "Zone 3 · Ouverture des droits et revue périodique — étapes 10 à 15B",
+   "at": "10",
+   "palette": "governance",
+   "workflow": "habilitations",
+   "order": 3
+  },
+  {
+   "id": "zone:habilitations:4",
+   "type": "Phase",
+   "label": "Zone 4 · Fin de droits, retrait et preuve — étapes 16 à 20",
+   "at": "16",
+   "palette": "governance",
+   "workflow": "habilitations",
+   "order": 4
+  },
+  {
+   "id": "step:habilitations:1",
+   "type": "Step",
+   "num": "1",
+   "label": "Événement de gestion du personnel",
+   "desc": "Arrivée, mutation, changement de fonction, montée d'habilitation, fin de mission ou départ",
+   "nature": "Étape métier",
+   "workflow": "habilitations",
+   "order": 1,
+   "zone": "zone:habilitations:1",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:2",
+   "type": "Step",
+   "num": "2",
+   "label": "Qualification de l'événement et de ses effets sur les droits",
+   "desc": "Droits à ouvrir, à modifier, à restreindre ou à retirer, et délai dans lequel l'effet doit être produit",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "habilitations",
+   "order": 2,
+   "zone": "zone:habilitations:1",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:3",
+   "type": "Step",
+   "num": "3",
+   "label": "Identification de la personne et rattachement organisationnel",
+   "desc": "Identité, unité d'affectation, fonction exercée et autorité hiérarchique de rattachement",
+   "nature": "Étape métier",
+   "workflow": "habilitations",
+   "order": 3,
+   "zone": "zone:habilitations:1",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:4",
+   "type": "Step",
+   "num": "4",
+   "label": "Détermination du besoin d'en connaître",
+   "desc": "Périmètre réellement nécessaire à la fonction : zones, missions, catégories d'information et compartiments",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "habilitations",
+   "order": 4,
+   "zone": "zone:habilitations:1",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:5",
+   "type": "Step",
+   "num": "5",
+   "label": "Constitution de la demande d'habilitation",
+   "desc": "Niveau demandé, périmètre, motif, durée souhaitée et autorité demandeuse",
+   "nature": "Étape métier",
+   "workflow": "habilitations",
+   "order": 5,
+   "zone": "zone:habilitations:1",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:6",
+   "type": "Step",
+   "num": "6",
+   "label": "Vérification des prérequis exigés par l'institution",
+   "desc": "Avis de l'autorité de sécurité, engagement de confidentialité et formation préalable, selon le niveau demandé",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "habilitations",
+   "order": 6,
+   "zone": "zone:habilitations:2",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:7",
+   "type": "Step",
+   "num": "7",
+   "label": "Instruction par l'autorité d'habilitation",
+   "desc": "Examen du besoin d'en connaître, du niveau demandé et de la proportionnalité du périmètre",
+   "nature": "Contrôle humain",
+   "workflow": "habilitations",
+   "order": 7,
+   "zone": "zone:habilitations:2",
+   "decision": false,
+   "governance": false,
+   "human": true
+  },
+  {
+   "id": "step:habilitations:8",
+   "type": "Step",
+   "num": "8",
+   "label": "Décision d'habilitation ?",
+   "desc": "",
+   "nature": "Décision",
+   "workflow": "habilitations",
+   "order": 8,
+   "zone": "zone:habilitations:2",
+   "decision": true,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:9A",
+   "type": "Step",
+   "num": "9A",
+   "label": "Habilitation accordée",
+   "desc": "Niveau, périmètre, compartiments et date de fin fixés, décision tracée avec son autorité",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "habilitations",
+   "order": 9,
+   "zone": "zone:habilitations:2",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:9B",
+   "type": "Step",
+   "num": "9B",
+   "label": "Complément demandé",
+   "desc": "Dossier incomplet ou périmètre à préciser : retour au demandeur avant réexamen",
+   "nature": "Étape métier",
+   "workflow": "habilitations",
+   "order": 10,
+   "zone": "zone:habilitations:2",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:9C",
+   "type": "Step",
+   "num": "9C",
+   "label": "Habilitation refusée ou ajournée",
+   "desc": "Motif journalisé, conditions d'un réexamen, information de l'autorité demandeuse",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "habilitations",
+   "order": 11,
+   "zone": "zone:habilitations:2",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:10",
+   "type": "Step",
+   "num": "10",
+   "label": "Ouverture des accès et attribution des rôles",
+   "desc": "Traduction de l'habilitation en droits effectifs dans la plateforme, bornés au besoin d'en connaître",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "habilitations",
+   "order": 12,
+   "zone": "zone:habilitations:3",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:11",
+   "type": "Step",
+   "num": "11",
+   "label": "Notification à la personne et à son unité",
+   "desc": "Périmètre accordé, obligations attachées, date de fin et conditions de retrait",
+   "nature": "Étape métier",
+   "workflow": "habilitations",
+   "order": 13,
+   "zone": "zone:habilitations:3",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:12",
+   "type": "Step",
+   "num": "12",
+   "label": "Enregistrement au registre des habilitations",
+   "desc": "Titulaire, niveau, périmètre, autorité, date d'effet, date de revue et date de fin",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "habilitations",
+   "order": 14,
+   "zone": "zone:habilitations:3",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:13",
+   "type": "Step",
+   "num": "13",
+   "label": "Revue périodique des droits",
+   "desc": "Le besoin d'en connaître est-il toujours celui de la fonction ? Droits accumulés, accès inutilisés, compartiments devenus inutiles",
+   "nature": "Contrôle humain",
+   "workflow": "habilitations",
+   "order": 15,
+   "zone": "zone:habilitations:3",
+   "decision": false,
+   "governance": false,
+   "human": true
+  },
+  {
+   "id": "step:habilitations:14",
+   "type": "Step",
+   "num": "14",
+   "label": "Droits toujours justifiés ?",
+   "desc": "",
+   "nature": "Décision",
+   "workflow": "habilitations",
+   "order": 16,
+   "zone": "zone:habilitations:3",
+   "decision": true,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:15A",
+   "type": "Step",
+   "num": "15A",
+   "label": "Maintien confirmé et tracé",
+   "desc": "Revue conclue sans changement, prochaine échéance fixée",
+   "nature": "Étape métier",
+   "workflow": "habilitations",
+   "order": 17,
+   "zone": "zone:habilitations:3",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:15B",
+   "type": "Step",
+   "num": "15B",
+   "label": "Ajustement, restriction ou retrait partiel",
+   "desc": "Droits ramenés au besoin réel, information du titulaire et de son unité",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "habilitations",
+   "order": 18,
+   "zone": "zone:habilitations:3",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:16",
+   "type": "Step",
+   "num": "16",
+   "label": "Événement de fin de droits",
+   "desc": "Mutation, fin de mission, départ, perte d'habilitation ou décision de l'autorité de sécurité",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "habilitations",
+   "order": 19,
+   "zone": "zone:habilitations:4",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:17",
+   "type": "Step",
+   "num": "17",
+   "label": "Retrait des accès et clôture des comptes",
+   "desc": "Retrait des droits, invalidation des sessions actives, reprise des terminaux et des caches hors ligne",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "habilitations",
+   "order": 20,
+   "zone": "zone:habilitations:4",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:18",
+   "type": "Step",
+   "num": "18",
+   "label": "Contrôle de l'absence d'accès résiduel",
+   "desc": "Aucun compte actif sans titulaire en fonction, aucun droit orphelin, aucun accès conservé par un partage ou un automatisme",
+   "nature": "Gouvernance / sécurité",
+   "workflow": "habilitations",
+   "order": 21,
+   "zone": "zone:habilitations:4",
+   "decision": false,
+   "governance": true,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:19",
+   "type": "Step",
+   "num": "19",
+   "label": "Conservation de la preuve du cycle de vie",
+   "desc": "Décisions, périmètres successifs, revues et retraits conservés pour l'audit et la reconstitution d'un périmètre exposé",
+   "nature": "Étape métier",
+   "workflow": "habilitations",
+   "order": 22,
+   "zone": "zone:habilitations:4",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:habilitations:20",
+   "type": "Step",
+   "num": "20",
+   "label": "Aucun accès sans titulaire identifié et à jour",
+   "desc": "Les droits suivent la fonction réellement exercée, et cessent avec elle",
+   "nature": "Étape métier",
+   "workflow": "habilitations",
+   "order": 23,
+   "zone": "zone:habilitations:4",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "svc:habilitations:C01",
+   "type": "Service",
+   "ref": "C01",
+   "label": "Guichet des événements de droits",
+   "bullets": [
+    "Arrivée et prise de fonction",
+    "Mutation et changement de périmètre",
+    "Montée ou perte d'habilitation",
+    "Fin de mission et départ"
+   ],
+   "valeur": "Un mouvement de personnel déclenche un traitement au lieu de dépendre d'un signalement informel",
+   "workflow": "habilitations",
+   "steps": [
+    "1"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C02",
+   "type": "Service",
+   "ref": "C02",
+   "label": "Effets d'un événement sur les droits",
+   "bullets": [
+    "Droits à ouvrir, modifier, restreindre, retirer",
+    "Délai d'effet attendu selon l'événement",
+    "Urgence particulière des retraits",
+    "Traitement à effet différé programmé"
+   ],
+   "valeur": "Un départ ne se traite pas avec le même délai qu'une demande d'élargissement",
+   "workflow": "habilitations",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C03",
+   "type": "Service",
+   "ref": "C03",
+   "label": "Identification et rattachement",
+   "bullets": [
+    "Identité de la personne",
+    "Unité d'affectation et fonction",
+    "Autorité hiérarchique de rattachement",
+    "Historique des affectations"
+   ],
+   "valeur": "Chaque droit a un titulaire, une fonction et une autorité qui en répond",
+   "workflow": "habilitations",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C04",
+   "type": "Service",
+   "ref": "C04",
+   "label": "Cadrage du besoin d'en connaître",
+   "bullets": [
+    "Périmètre nécessaire à la fonction",
+    "Zones, missions et catégories d'information",
+    "Compartiments justifiés",
+    "Comparaison aux fonctions équivalentes"
+   ],
+   "valeur": "Le besoin d'en connaître est instruit, il n'est pas déduit du grade ou de l'usage",
+   "workflow": "habilitations",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C05",
+   "type": "Service",
+   "ref": "C05",
+   "label": "Demande d'habilitation normalisée",
+   "bullets": [
+    "Niveau et périmètre demandés",
+    "Motif et durée souhaitée",
+    "Autorité demandeuse",
+    "Pièces exigées selon le niveau"
+   ],
+   "valeur": "Les autorités instruisent des demandes comparables au lieu de courriers hétérogènes",
+   "workflow": "habilitations",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C06",
+   "type": "Service",
+   "ref": "C06",
+   "label": "Contrôle des prérequis",
+   "bullets": [
+    "Avis de l'autorité de sécurité",
+    "Engagement de confidentialité",
+    "Formation préalable exigée",
+    "Blocage tant qu'un prérequis manque"
+   ],
+   "valeur": "Un accès ne s'ouvre jamais avant les conditions qui le rendent légitime",
+   "workflow": "habilitations",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C07",
+   "type": "Service",
+   "ref": "C07",
+   "label": "Environnement d'instruction",
+   "bullets": [
+    "Besoin d'en connaître présenté",
+    "Périmètre demandé et périmètre nécessaire",
+    "Droits déjà détenus par la personne",
+    "Avis et réserves consignés"
+   ],
+   "valeur": "L'autorité voit l'accumulation de droits avant d'en accorder de nouveaux",
+   "workflow": "habilitations",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C08",
+   "type": "Service",
+   "ref": "C08",
+   "label": "Règles de décision d'habilitation",
+   "bullets": [
+    "Critères par niveau demandé",
+    "Motifs d'ajournement",
+    "Motifs de refus",
+    "Traçabilité de la décision et de son auteur"
+   ],
+   "valeur": "La décision ne dépend pas de qui a instruit le dossier",
+   "workflow": "habilitations",
+   "steps": [
+    "8"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C09",
+   "type": "Service",
+   "ref": "C09",
+   "label": "Habilitation bornée et datée",
+   "bullets": [
+    "Niveau et compartiments accordés",
+    "Périmètre d'emploi",
+    "Date d'effet et date de fin",
+    "Conditions de retrait anticipé"
+   ],
+   "valeur": "Une habilitation expire d'elle-même si personne ne la renouvelle",
+   "workflow": "habilitations",
+   "steps": [
+    "9A"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C10",
+   "type": "Service",
+   "ref": "C10",
+   "label": "Suivi des demandes incomplètes",
+   "bullets": [
+    "Éléments manquants identifiés",
+    "Retour au demandeur tracé",
+    "Délai de complément attendu",
+    "Conservation de l'instruction en cours"
+   ],
+   "valeur": "Une demande incomplète est relancée au lieu de rester sans réponse",
+   "workflow": "habilitations",
+   "steps": [
+    "9B"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C11",
+   "type": "Service",
+   "ref": "C11",
+   "label": "Journal des refus et ajournements",
+   "bullets": [
+    "Motif conservé",
+    "Conditions de réexamen",
+    "Information de l'autorité demandeuse",
+    "Comptage par motif et par unité"
+   ],
+   "valeur": "Un refus est explicable et réexaminable, il ne se perd pas dans une messagerie",
+   "workflow": "habilitations",
+   "steps": [
+    "9C"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C12",
+   "type": "Service",
+   "ref": "C12",
+   "label": "Traduction en droits effectifs",
+   "bullets": [
+    "Rôles attribués dans la plateforme",
+    "Compartiments et restrictions appliqués",
+    "Bornage au besoin d'en connaître",
+    "Effet immédiat et tracé"
+   ],
+   "valeur": "Ce qui a été décidé est exactement ce qui est ouvert dans le système",
+   "workflow": "habilitations",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C13",
+   "type": "Service",
+   "ref": "C13",
+   "label": "Notification au titulaire et à l'unité",
+   "bullets": [
+    "Périmètre accordé",
+    "Obligations attachées",
+    "Date de fin et date de revue",
+    "Conditions de retrait"
+   ],
+   "valeur": "Le titulaire connaît l'étendue et la limite de ce qui lui est confié",
+   "workflow": "habilitations",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C14",
+   "type": "Service",
+   "ref": "C14",
+   "label": "Registre des habilitations",
+   "bullets": [
+    "Titulaire, niveau, périmètre",
+    "Autorité et date de décision",
+    "Date de revue et date de fin",
+    "Historique complet des évolutions"
+   ],
+   "valeur": "L'institution sait qui a accès à quoi, depuis quand et pour combien de temps",
+   "workflow": "habilitations",
+   "steps": [
+    "12"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C15",
+   "type": "Service",
+   "ref": "C15",
+   "label": "Revue périodique assistée",
+   "bullets": [
+    "Échéances de revue calculées",
+    "Droits accumulés mis en évidence",
+    "Accès jamais utilisés signalés",
+    "Compartiments devenus inutiles",
+    "Comparaison à la fonction exercée"
+   ],
+   "valeur": "La revue porte sur des écarts identifiés, pas sur une liste à relire en entier",
+   "workflow": "habilitations",
+   "steps": [
+    "13"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C16",
+   "type": "Service",
+   "ref": "C16",
+   "label": "Règles de justification des droits",
+   "bullets": [
+    "Critères de maintien",
+    "Seuils d'inutilisation",
+    "Motifs d'ajustement ou de restriction",
+    "Autorité compétente pour chaque suite"
+   ],
+   "valeur": "Retirer un droit devenu inutile n'est pas une sanction, c'est la règle",
+   "workflow": "habilitations",
+   "steps": [
+    "14"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C17",
+   "type": "Service",
+   "ref": "C17",
+   "label": "Clôture de revue tracée",
+   "bullets": [
+    "Décision de maintien et son auteur",
+    "Éléments examinés conservés",
+    "Prochaine échéance fixée",
+    "Preuve opposable à l'audit"
+   ],
+   "valeur": "Une revue laisse une trace, elle ne se résume pas à une absence de changement",
+   "workflow": "habilitations",
+   "steps": [
+    "15A"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C18",
+   "type": "Service",
+   "ref": "C18",
+   "label": "Ajustement des droits",
+   "bullets": [
+    "Retrait ciblé des droits injustifiés",
+    "Restriction de compartiments",
+    "Information du titulaire et de son unité",
+    "Effet immédiat et journalisé"
+   ],
+   "valeur": "Les droits redescendent au besoin réel au lieu de s'accumuler avec la carrière",
+   "workflow": "habilitations",
+   "steps": [
+    "15B"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C19",
+   "type": "Service",
+   "ref": "C19",
+   "label": "Déclenchement de la fin de droits",
+   "bullets": [
+    "Mutation et fin de mission",
+    "Départ de l'institution",
+    "Perte d'habilitation",
+    "Décision de l'autorité de sécurité",
+    "Déclenchement sans attendre le signalement"
+   ],
+   "valeur": "La fin des droits est un événement traité, pas un oubli constaté plus tard",
+   "workflow": "habilitations",
+   "steps": [
+    "16"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C20",
+   "type": "Service",
+   "ref": "C20",
+   "label": "Retrait effectif des accès",
+   "bullets": [
+    "Retrait des droits et des rôles",
+    "Invalidation des sessions actives",
+    "Reprise des terminaux",
+    "Purge des caches hors ligne à la reconnexion",
+    "Horodatage de chaque retrait"
+   ],
+   "valeur": "Le retrait atteint aussi ce qui était emporté hors du centre",
+   "workflow": "habilitations",
+   "steps": [
+    "17"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C21",
+   "type": "Service",
+   "ref": "C21",
+   "label": "Contrôle d'absence d'accès résiduel",
+   "bullets": [
+    "Comptes actifs sans titulaire en fonction",
+    "Droits orphelins ou hérités",
+    "Accès conservés par un partage",
+    "Automatismes agissant pour un compte fermé",
+    "Écarts remontés à l'autorité de sécurité"
+   ],
+   "valeur": "La question « reste-t-il un accès ouvert » reçoit une réponse vérifiée, pas une présomption",
+   "workflow": "habilitations",
+   "steps": [
+    "18"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C22",
+   "type": "Service",
+   "ref": "C22",
+   "label": "Preuve du cycle de vie des droits",
+   "bullets": [
+    "Décisions et autorités successives",
+    "Périmètres détenus dans le temps",
+    "Revues et ajustements",
+    "Date et preuve du retrait"
+   ],
+   "valeur": "On peut établir qui avait accès à quoi à une date donnée, des années plus tard",
+   "workflow": "habilitations",
+   "steps": [
+    "19"
+   ]
+  },
+  {
+   "id": "svc:habilitations:C23",
+   "type": "Service",
+   "ref": "C23",
+   "label": "Parc de droits à jour",
+   "bullets": [
+    "Chaque accès a un titulaire en fonction",
+    "Chaque droit a une justification et une échéance",
+    "Chaque retrait est vérifié",
+    "État présentable à l'autorité de sécurité"
+   ],
+   "valeur": "Le contrôle d'accès s'appuie sur des droits dont la légitimité est tenue à jour",
+   "workflow": "habilitations",
+   "steps": [
+    "20"
+   ]
+  },
+  {
+   "id": "ind:habilitations:1",
+   "type": "Indicator",
+   "label": "Délai demande → décision d'habilitation",
+   "at": "Étape 5 → étape 8",
+   "famille": "Délai",
+   "sens": "À réduire",
+   "workflow": "habilitations",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "id": "ind:habilitations:2",
+   "type": "Indicator",
+   "label": "Délai prise de fonction → accès ouverts",
+   "at": "Étape 1 → étape 10",
+   "famille": "Délai",
+   "sens": "À réduire",
+   "workflow": "habilitations",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "id": "ind:habilitations:3",
+   "type": "Indicator",
+   "label": "Délai fin de droits → retrait effectif",
+   "at": "Étape 16 → étape 17",
+   "famille": "Sécurité",
+   "sens": "À réduire",
+   "workflow": "habilitations",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "id": "ind:habilitations:4",
+   "type": "Indicator",
+   "label": "Taux de comptes actifs sans titulaire en fonction",
+   "at": "Étape 18",
+   "famille": "Sécurité",
+   "sens": "À réduire",
+   "workflow": "habilitations",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "id": "ind:habilitations:5",
+   "type": "Indicator",
+   "label": "Part des droits revus dans la période",
+   "at": "Étape 13",
+   "famille": "Sécurité",
+   "sens": "À augmenter",
+   "workflow": "habilitations",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "id": "ind:habilitations:6",
+   "type": "Indicator",
+   "label": "Taux de droits ajustés ou retirés à la revue",
+   "at": "Étape 15B · décision 14",
+   "famille": "Qualité",
+   "sens": "À réduire",
+   "workflow": "habilitations",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
    "id": "maillon:M1",
    "type": "Maillon",
    "label": "Source et collecte",
@@ -16096,9 +16935,9 @@
    "label": "Gouvernance et sécurité — transverse",
    "question": "Sous quelle confiance",
    "cs": "CS09",
-   "sub": "acces, diffusion, audit, incident, ia, continuite, homologation",
+   "sub": "acces, diffusion, audit, incident, ia, continuite, homologation, habilitations",
    "order": 10,
-   "indicateurs": 38
+   "indicateurs": 44
   },
   {
    "id": "fam:F1",
@@ -16183,11 +17022,11 @@
    "maillons": "MT — transverse",
    "produits": "Audit permanent et surveillance des accès (acces C08–C09) · supervision et contrôle continu de la diffusion (diffusion C14–C15) · exploration et restitution d'audit (audit C08–C09) · guichet, gravité et périmètre exposé des incidents (incident C01, C03, C10)",
    "manques": "Prévention des fuites (point 19). Agents suspendus et outils retirés : portés par homologation C13, C18 et C21 (point 16 fermé).",
-   "indicateurs": 27,
+   "indicateurs": 33,
    "parNature": {
-    "Délai": 7,
-    "Qualité": 4,
-    "Sécurité": 13,
+    "Délai": 9,
+    "Qualité": 5,
+    "Sécurité": 16,
     "Disponibilité": 3
    }
   },
@@ -16418,7 +17257,7 @@
    "label": "Attente humaine (validations en cours)",
    "famille": "transverse",
    "maillon": "tous",
-   "corpus": "Étapes humaines des 24 workflows — validation ét. 8A, 8B, 9, 11A, 11B, 12 · alertes ét. 6, 16 · decision ét. 6, 7, 8 · execution ét. 14 · diffusion ét. 8A, 8B · incident ét. 14, 17 · retex ét. 6 · geospatial ét. 13 · collecte ét. 5 · logistique ét. 9 · ia ét. 7 · structuration ét. 11B · continuite ét. 4, 8, 17A · indicateurs validation (délai d'attente en revue d'expert, recours à l'expertise), structuration (charge de correction humaine), brq (charge de relecture), ia (temps d'analyse humaine)",
+   "corpus": "Étapes humaines des 25 workflows — validation ét. 8A, 8B, 9, 11A, 11B, 12 · alertes ét. 6, 16 · decision ét. 6, 7, 8 · execution ét. 14 · diffusion ét. 8A, 8B · incident ét. 14, 17 · retex ét. 6 · geospatial ét. 13 · collecte ét. 5 · logistique ét. 9 · ia ét. 7 · structuration ét. 11B · continuite ét. 4, 8, 17A · indicateurs validation (délai d'attente en revue d'expert, recours à l'expertise), structuration (charge de correction humaine), brq (charge de relecture), ia (temps d'analyse humaine)",
    "statut": "partiel",
    "note": "Indicateur 2 — temps plateforme contre temps d'attente humaine. Le tableau le plus stratégique pour l'organisation : il montre où l'institution, pas la machine, ralentit — et où l'attente est une garantie voulue.",
    "order": 18
@@ -16429,9 +17268,9 @@
    "label": "Sécurité",
    "famille": "F5",
    "maillon": "MT",
-   "corpus": "acces C08–C09 (audit permanent, surveillance des accès) · diffusion C14–C17 (supervision, contrôle continu, révocation) · incident C01–C22 · indicateurs acces, diffusion, incident (refus, droits expirés non révoqués, anomalies d'accès, révocations, délais de confinement)",
+   "corpus": "acces C08–C09 (audit permanent, surveillance des accès) · diffusion C14–C17 (supervision, contrôle continu, révocation) · incident C01–C22 · habilitations C14 (registre des habilitations), C18 (retrait effectif), C19 (absence d'accès résiduel) · indicateurs acces, diffusion, incident, habilitations (refus, droits expirés non révoqués, anomalies d'accès, révocations, comptes sans titulaire, délais de confinement)",
    "statut": "indicateurs",
-   "note": "Prévention des fuites → point 19 ; agents suspendus, outils bloqués → point 16 ; accès d'urgence (« break-glass ») : à décrire dans le cycle de vie des habilitations (point 7).",
+   "note": "Prévention des fuites → point 19. Agents suspendus et outils retirés : homologation C13, C18, C21 (point 16 fermé). Cycle de vie des habilitations : workflow habilitations (point 7 fermé) ; l'accès d'urgence (« break-glass ») reste à décrire — à instruire avec l'autorité de sécurité.",
    "order": 19
   },
   {
@@ -16772,7 +17611,7 @@
    "type": "PlatformLayer",
    "label": "Observabilité, évaluation et exploitation des agents",
    "contenu": "Traces distribuées, métriques, observabilité des modèles et des agents, plateforme d'évaluation, registre d'audit, contrôle d'exploitation (versions, déploiements, suspension, retour arrière, retrait), coûts et capacité, incidents et anomalies.",
-   "corpus": "Registre d'audit → audit C01–C09 · évaluation → retex C02, C07–C08, ia C04 · incidents et anomalies → incident C01–C07 · métriques → les 123 indicateurs de pilotage.",
+   "corpus": "Registre d'audit → audit C01–C09 · évaluation → retex C02, C07–C08, ia C04 · incidents et anomalies → incident C01–C07 · métriques → les 129 indicateurs de pilotage.",
    "manque": "Contrôle d'exploitation des agents (suspension, retour arrière, retrait) : porté par homologation C18, C20 et C21 (point 16 fermé). Coûts et capacité — point 20. Traces techniques : niveau technique.",
    "niveau": "logique / technique",
    "order": 10
@@ -16844,9 +17683,9 @@
   {
    "id": "point:7",
    "type": "ArchitecturePoint",
-   "label": "CS09.1 — cycle de vie administratif des habilitations non couvert.",
-   "kind": "Manque",
-   "detail": "Le workflow acces vérifie les droits ; aucun workflow ne les attribue, ne les modifie ni ne les retire (arrivée, mutation, montée d'habilitation, départ). Un compte actif après le départ d'un agent est une vulnérabilité que la carte doit nommer.",
+   "label": "CS09.1 — cycle de vie des habilitations : le workflow manquant a été écrit.",
+   "kind": "Décision prise",
+   "detail": "Le manque était réel : acces vérifiait les droits, mais aucun workflow ne les attribuait, ne les modifiait ni ne les retirait. Le workflow habilitations couvre le cycle complet — événement de gestion du personnel, besoin d'en connaître instruit, décision d'habilitation bornée et datée, ouverture des droits, revue périodique, fin de droits et retrait. Son étape 18 répond directement à la vulnérabilité nommée ici : le contrôle d'absence d'accès résiduel cherche les comptes actifs sans titulaire en fonction, les droits orphelins et les accès conservés par un partage ou un automatisme. Deux réserves demeurent, hors corpus : les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution, et l'articulation avec les systèmes de gestion du personnel reste à établir (point 10).",
    "origine": "capacites",
    "order": 7
   },
@@ -16891,7 +17730,7 @@
    "type": "ArchitecturePoint",
    "label": "Numérotation CS01–CS10 distincte des références « Capacité Cnn » des documents de workflow.",
    "kind": "Décision prise",
-   "detail": "Les 365 services habilitants conservent leur référence Cnn propre à chaque document. Les capacités souveraines portent le préfixe CS pour éviter toute collision. Cette convention est à propager dans la documentation du générateur.",
+   "detail": "Les 388 services habilitants conservent leur référence Cnn propre à chaque document. Les capacités souveraines portent le préfixe CS pour éviter toute collision. Cette convention est à propager dans la documentation du générateur.",
    "origine": "capacites",
    "order": 12
   },
@@ -16945,7 +17784,7 @@
    "type": "ArchitecturePoint",
    "label": "Rôle de responsable IA et autorité d'homologation.",
    "kind": "À confirmer",
-   "detail": "Le modèle agentique confie à un responsable IA la suspension ou le retrait d'un agent, et à une autorité l'homologation des agents et des outils. Ni l'un ni l'autre n'apparaissent parmi les acteurs des 24 workflows (acteurs à confirmer : point 11). Leur désignation institutionnelle, leur rattachement (autorité de sécurité ? direction de la transformation ?) et leur articulation avec le contrôle institutionnel de CS10.3 (retex, étape 6) sont à établir.",
+   "detail": "Le modèle agentique confie à un responsable IA la suspension ou le retrait d'un agent, et à une autorité l'homologation des agents et des outils. Ni l'un ni l'autre n'apparaissent parmi les acteurs des 25 workflows (acteurs à confirmer : point 11). Leur désignation institutionnelle, leur rattachement (autorité de sécurité ? direction de la transformation ?) et leur articulation avec le contrôle institutionnel de CS10.3 (retex, étape 6) sont à établir.",
    "origine": "agentique",
    "order": 18
   },
@@ -16963,7 +17802,7 @@
    "type": "ArchitecturePoint",
    "label": "Maîtrise des ressources de calcul, des quotas et des coûts par mission.",
    "kind": "À confirmer",
-   "detail": "Le modèle agentique prévoit des quotas, des budgets, une priorité de mission et une protection contre les boucles d'agents. Le corpus mesure les délais, la qualité et la disponibilité (123 indicateurs) mais jamais la consommation de ressources : sur une infrastructure souveraine et bornée, la capacité de calcul est un bien rare à arbitrer entre missions. Relève de CS09.6 (disponibilité) et de CS10.5 (mesure) ; à établir avec la direction de la transformation.",
+   "detail": "Le modèle agentique prévoit des quotas, des budgets, une priorité de mission et une protection contre les boucles d'agents. Le corpus mesure les délais, la qualité et la disponibilité (129 indicateurs) mais jamais la consommation de ressources : sur une infrastructure souveraine et bornée, la capacité de calcul est un bien rare à arbitrer entre missions. Relève de CS09.6 (disponibilité) et de CS10.5 (mesure) ; à établir avec la direction de la transformation.",
    "origine": "agentique",
    "order": 20
   },
@@ -30065,6 +30904,688 @@
   },
   {
    "type": "REALIZED_BY",
+   "from": "CS09",
+   "to": "wf:habilitations",
+   "primary": true
+  },
+  {
+   "type": "CONTRIBUTES_TO",
+   "from": "wf:habilitations",
+   "to": "CS10"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "wf:habilitations",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "wf:habilitations",
+   "to": "fam:F5"
+  },
+  {
+   "type": "HAS_PHASE",
+   "from": "wf:habilitations",
+   "to": "zone:habilitations:1",
+   "order": 1
+  },
+  {
+   "type": "HAS_PHASE",
+   "from": "wf:habilitations",
+   "to": "zone:habilitations:2",
+   "order": 2
+  },
+  {
+   "type": "HAS_PHASE",
+   "from": "wf:habilitations",
+   "to": "zone:habilitations:3",
+   "order": 3
+  },
+  {
+   "type": "HAS_PHASE",
+   "from": "wf:habilitations",
+   "to": "zone:habilitations:4",
+   "order": 4
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:1",
+   "order": 1
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:2",
+   "order": 2
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:3",
+   "order": 3
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:4",
+   "order": 4
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:5",
+   "order": 5
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:6",
+   "order": 6
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:7",
+   "order": 7
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:8",
+   "order": 8
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:9A",
+   "order": 9
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:9B",
+   "order": 10
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:9C",
+   "order": 11
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:10",
+   "order": 12
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:11",
+   "order": 13
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:12",
+   "order": 14
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:13",
+   "order": 15
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:14",
+   "order": 16
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:15A",
+   "order": 17
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:15B",
+   "order": 18
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:16",
+   "order": 19
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:17",
+   "order": 20
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:18",
+   "order": 21
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:19",
+   "order": 22
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:habilitations",
+   "to": "step:habilitations:20",
+   "order": 23
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:1",
+   "to": "step:habilitations:2",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:2",
+   "to": "step:habilitations:3",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:3",
+   "to": "step:habilitations:4",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:4",
+   "to": "step:habilitations:5",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:5",
+   "to": "step:habilitations:6",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:6",
+   "to": "step:habilitations:7",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:7",
+   "to": "step:habilitations:8",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:8",
+   "to": "step:habilitations:9A",
+   "label": "Accordée",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:8",
+   "to": "step:habilitations:9B",
+   "label": "Complément",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:8",
+   "to": "step:habilitations:9C",
+   "label": "Refusée",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:9A",
+   "to": "step:habilitations:10",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:10",
+   "to": "step:habilitations:11",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:11",
+   "to": "step:habilitations:12",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:12",
+   "to": "step:habilitations:13",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:13",
+   "to": "step:habilitations:14",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:14",
+   "to": "step:habilitations:15A",
+   "label": "Oui",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:14",
+   "to": "step:habilitations:15B",
+   "label": "Non",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:15A",
+   "to": "step:habilitations:16",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:15B",
+   "to": "step:habilitations:16",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:16",
+   "to": "step:habilitations:17",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:17",
+   "to": "step:habilitations:18",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:18",
+   "to": "step:habilitations:19",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:habilitations:19",
+   "to": "step:habilitations:20",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "LOOPS_TO",
+   "from": "step:habilitations:9B",
+   "to": "step:habilitations:5",
+   "label": "Complément fourni"
+  },
+  {
+   "type": "LOOPS_TO",
+   "from": "step:habilitations:15A",
+   "to": "step:habilitations:13",
+   "label": "Revue suivante"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C01"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C01",
+   "to": "step:habilitations:1"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C02"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C02",
+   "to": "step:habilitations:2"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C03"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C03",
+   "to": "step:habilitations:3"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C04"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C04",
+   "to": "step:habilitations:4"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C05"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C05",
+   "to": "step:habilitations:5"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C06"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C06",
+   "to": "step:habilitations:6"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C07"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C07",
+   "to": "step:habilitations:7"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C08"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C08",
+   "to": "step:habilitations:8"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C09"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C09",
+   "to": "step:habilitations:9A"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C10"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C10",
+   "to": "step:habilitations:9B"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C11"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C11",
+   "to": "step:habilitations:9C"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C12"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C12",
+   "to": "step:habilitations:10"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C13"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C13",
+   "to": "step:habilitations:11"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C14"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C14",
+   "to": "step:habilitations:12"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C15"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C15",
+   "to": "step:habilitations:13"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C16"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C16",
+   "to": "step:habilitations:14"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C17"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C17",
+   "to": "step:habilitations:15A"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C18"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C18",
+   "to": "step:habilitations:15B"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C19"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C19",
+   "to": "step:habilitations:16"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C20"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C20",
+   "to": "step:habilitations:17"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C21"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C21",
+   "to": "step:habilitations:18"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C22"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C22",
+   "to": "step:habilitations:19"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:habilitations",
+   "to": "svc:habilitations:C23"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:habilitations:C23",
+   "to": "step:habilitations:20"
+  },
+  {
+   "type": "MEASURES",
+   "from": "ind:habilitations:1",
+   "to": "wf:habilitations",
+   "at": "Étape 5 → étape 8"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "ind:habilitations:1",
+   "to": "fam:F5"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "ind:habilitations:1",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "MEASURES",
+   "from": "ind:habilitations:2",
+   "to": "wf:habilitations",
+   "at": "Étape 1 → étape 10"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "ind:habilitations:2",
+   "to": "fam:F5"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "ind:habilitations:2",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "MEASURES",
+   "from": "ind:habilitations:3",
+   "to": "wf:habilitations",
+   "at": "Étape 16 → étape 17"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "ind:habilitations:3",
+   "to": "fam:F5"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "ind:habilitations:3",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "MEASURES",
+   "from": "ind:habilitations:4",
+   "to": "wf:habilitations",
+   "at": "Étape 18"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "ind:habilitations:4",
+   "to": "fam:F5"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "ind:habilitations:4",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "MEASURES",
+   "from": "ind:habilitations:5",
+   "to": "wf:habilitations",
+   "at": "Étape 13"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "ind:habilitations:5",
+   "to": "fam:F5"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "ind:habilitations:5",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "MEASURES",
+   "from": "ind:habilitations:6",
+   "to": "wf:habilitations",
+   "at": "Étape 15B · décision 14"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "ind:habilitations:6",
+   "to": "fam:F5"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "ind:habilitations:6",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "REALIZED_BY",
    "from": "CS01.1",
    "to": "wf:orientation",
    "spec": "étapes 1 à 8C",
@@ -33308,6 +34829,152 @@
   {
    "type": "REALIZED_BY",
    "from": "CS09.1",
+   "to": "wf:habilitations",
+   "spec": "étapes 1 à 20",
+   "steps": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9A",
+    "9B",
+    "9C",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15A",
+    "15B",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ]
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:1",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:2",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:3",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:4",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:5",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:6",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:7",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:8",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:9A",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:9B",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:9C",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:10",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:11",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:12",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:13",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:14",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:15A",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:15B",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:16",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:17",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:18",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:19",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:habilitations:20",
+   "to": "CS09.1"
+  },
+  {
+   "type": "REALIZED_BY",
+   "from": "CS09.1",
    "to": "wf:acces",
    "spec": "étapes 1 à 12",
    "steps": [
@@ -33389,6 +35056,121 @@
   {
    "type": "REALIZES",
    "from": "step:acces:12",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C01",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C02",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C03",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C04",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C05",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C06",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C07",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C08",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C09",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C10",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C11",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C12",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C13",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C14",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C15",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C16",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C17",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C18",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C19",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C20",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C21",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C22",
+   "to": "CS09.1"
+  },
+  {
+   "type": "ENABLES",
+   "from": "svc:habilitations:C23",
    "to": "CS09.1"
   },
   {
@@ -36217,6 +37999,11 @@
    "to": "svc:incident:C22"
   },
   {
+   "type": "GROUNDED_ON",
+   "from": "dash:19",
+   "to": "svc:habilitations:C14"
+  },
+  {
    "type": "IN_FAMILY",
    "from": "dash:20",
    "to": "fam:F5"
@@ -38765,6 +40552,11 @@
   },
   {
    "type": "CONCERNS",
+   "from": "point:7",
+   "to": "wf:habilitations"
+  },
+  {
+   "type": "CONCERNS",
    "from": "point:8",
    "to": "CS01"
   },
@@ -38812,6 +40604,16 @@
    "type": "CONCERNS",
    "from": "point:10",
    "to": "CS09"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:11",
+   "to": "CS09"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:11",
+   "to": "wf:habilitations"
   },
   {
    "type": "CONCERNS",
