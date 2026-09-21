@@ -1,0 +1,70 @@
+# SENTINEL DEFENSE — Blueprint
+
+Corpus d'architecture d'une plateforme d'intelligence de défense (fiction institutionnelle, en français) et explorateur web de ce corpus. Le dépôt sert de **kit de démarrage** pour développer l'application dans VS Code avec un assistant de codage (Claude Code, Codex, Copilot) : les consignes qu'ils doivent suivre sont dans `CLAUDE.md`, `AGENTS.md` et `.github/copilot-instructions.md`.
+
+```
+sentinel-blueprint/
+├── corpus/                 la source — rien n'est saisi ailleurs
+│   ├── docx/               22 workflows Mermaid (+ config) et le générateur mermaid2docx.js
+│   ├── dump/               22 exports JSON du générateur (--dump)            [dérivé]
+│   ├── archi/              architecture de capacités : content.js, fiches, flux, agentique, analytique, charte
+│   ├── graph/              Blueprint Graph Model V1 : schema.md, build_graph.js, graph.json [dérivé]
+│   ├── build.sh            dumps → analytique → graph → (docs)
+│   └── package.json        docx (documents Word), playwright (images, optionnel)
+├── app/                    explorateur Vite + React + TypeScript + React Flow
+│   ├── src/graph/          couche de données pure : types, index, requêtes, mises en page
+│   ├── src/components/     rendu React Flow, nœuds, panneau de détail, barre d'outils
+│   └── test/               tests sans navigateur (tsx) et aperçus SVG des mises en page
+├── CLAUDE.md · AGENTS.md · .github/copilot-instructions.md
+└── README.md
+```
+
+## Démarrage dans VS Code
+
+Prérequis : Node.js 20 ou plus récent, npm. Python 3 n'est nécessaire que pour les images et le tableau de synthèse (optionnel).
+
+```bash
+# 1. le corpus : dumps + graphe (quelques secondes)
+cd corpus
+npm install
+bash build.sh            # écrit corpus/dump/*.json, analytique_data.json et corpus/graph/graph.json
+
+# 2. l'application
+cd ../app
+npm install
+npm test                 # 81 contrôles de la couche de données, sans navigateur
+npm run dev              # http://localhost:5173
+```
+
+Extensions VS Code utiles : *ESLint* / *Prettier* si vous en avez l'habitude, *Mermaid Preview* pour lire les `.mmd`, et l'assistant de votre choix — il lira automatiquement `CLAUDE.md` (Claude Code), `AGENTS.md` (Codex) ou `.github/copilot-instructions.md` (Copilot).
+
+## Ce que fait l'explorateur (V1)
+
+| Vue | Contenu | Interaction |
+|---|---|---|
+| **Carte des capacités** | dix capacités CS01–CS10 (chaîne cœur de mission, bande habilitante CS03, bandes transverses CS09/CS10) et les flux entre capacités | clic → panneau de détail ; « Ouvrir le focus » |
+| **Focus capacité** | capacité → sous-capacités (ordre de lecture des documents de flux) → workflows → services habilitants de la sous-capacité sélectionnée | clic sur une sous-capacité → ses services ; clic sur un workflow → son flux |
+| **Flux d'un workflow** | étapes dans l'ordre du source, décisions et branches côte à côte, boucles en pointillé, phases en marge | clic sur une étape → ses services habilitants, sa sous-capacité, ses points d'architecture |
+| **Panneau de détail** | texte du corpus du nœud sélectionné et tous ses liens typés (schema.md), navigables | recherche plein texte dans la barre (identifiant, libellé, `brq C05`…) |
+| **Barre d'outils du schéma** | sens de lecture (TB, LR, RL, BT), tracé des liens (droit, arrondi, courbe, angle droit), thème (charte du corpus ou sombre), zoom et export | export **SVG** et **PNG** de la vue courante, dans le thème affiché |
+
+Rien n'est stocké côté application : toute donnée affichée vient de `corpus/graph/graph.json` (1 058 nœuds, 3 612 liens au 21 septembre 2026).
+
+## Régénérer les documents Word
+
+```bash
+cd corpus
+bash build.sh dumps      # 22 workflows Word dans corpus/docx/out/ + dumps
+bash build.sh docs       # fiches (Étape 2), 10 documents de flux par capacité (nécessite les dumps)
+bash build.sh check      # compare les 22 workflows régénérés aux références déposées dans corpus/docx/ref/
+```
+
+Les documents avec image (Étape 1, modèle agentique, architecture analytique) demandent en plus `python3` et `playwright` (`node render_png.js`) ; les scripts sont dans `corpus/archi/` avec leur mode d'emploi en tête de fichier.
+
+## Périmètre et réserves
+
+Le dépôt est générique et non classifié. Les couches réelles — organisation, patrimoine de données, architecture logique et technique, trajectoire — sont prévues dans le schéma du graphe (types vides) et se construisent au ministère, dans un environnement qu'il contrôle, à partir des textes officiels publiés. Aucune donnée réelle, aucun organigramme, aucun nom ne doit entrer dans ce dépôt.
+
+## Journal
+
+Les décisions et révisions du corpus sont consignées dans `corpus/archi/sentinel-capability-revisions.md`.

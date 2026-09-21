@@ -1,0 +1,705 @@
+{
+ "title": "Workflow de gestion logistique et de disponibilité des moyens",
+ "subtitle": "De l'événement logistique à la disponibilité maîtrisée : état consolidé du parc, impact opérationnel, priorisation, arbitrage, affectation, maintenance, approvisionnement, suivi des délais et analyse des récurrences.",
+ "nSteps": 21,
+ "nSen": 21,
+ "nDec": 2,
+ "nBranches": 6,
+ "zones": [
+  "Zone 1 · Événement et identification du moyen — étapes 1 et 2",
+  "Zone 2 · État du parc, disponibilité et impact — étapes 3 à 6",
+  "Zone 3 · Choix de la réponse logistique — étapes 7 et 8",
+  "Zone 4 · Arbitrage, engagement et suivi — étapes 9 à 13",
+  "Zone 5 · Confirmation, mise à jour et récurrences — étapes 14 à 17"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Détection des événements logistiques",
+   "bullets": [
+    "Besoin exprimé par une unité",
+    "Panne ou avarie signalée",
+    "Seuil de stock franchi",
+    "Consommation anormale détectée",
+    "Fin de potentiel approchant"
+   ],
+   "valeur": "La rupture est signalée avant d'être subie sur le terrain",
+   "steps": [
+    "1"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Référentiel unique des moyens",
+   "bullets": [
+    "Identifiant unique par moyen",
+    "Catégorie et caractéristiques",
+    "Unité détentrice et localisation",
+    "Historique d'emploi et d'entretien"
+   ],
+   "valeur": "Un même matériel n'est plus décrit différemment selon l'unité",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Vision consolidée multi-unités",
+   "bullets": [
+    "Parc national en temps réel",
+    "Affectations et réservations en cours",
+    "Immobilisations et maintenances",
+    "Niveaux de stock par site",
+    "Moyens mobilisables par zone"
+   ],
+   "valeur": "Le commandement voit l'ensemble des moyens, pas seulement ceux de son échelon",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Évaluation assistée de la disponibilité",
+   "bullets": [
+    "Disponible immédiatement",
+    "Mobilisable sous délai",
+    "En réparation ou en attente de pièce",
+    "Indisponible durablement",
+    "Délai de remise en service estimé"
+   ],
+   "valeur": "La disponibilité réelle remplace la disponibilité théorique",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Mesure de l'impact opérationnel",
+   "bullets": [
+    "Missions dépendantes du moyen",
+    "Unités et zones affectées",
+    "Capacité dégradée estimée",
+    "Délai de tolérance avant effet",
+    "Alternatives existantes"
+   ],
+   "valeur": "Un problème logistique s'apprécie par ses conséquences opérationnelles",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Priorisation automatique des demandes",
+   "bullets": [
+    "Urgence déclarée et criticité réelle",
+    "Priorité de la mission concernée",
+    "Zone sensible ou isolée",
+    "Arbitrage entre demandes concurrentes",
+    "Proposition de rang de traitement"
+   ],
+   "valeur": "Les moyens rares vont d'abord là où ils manquent le plus",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Aide au choix de la réponse logistique",
+   "bullets": [
+    "Options possibles comparées",
+    "Délai et coût de chaque option",
+    "Précédents comparables",
+    "Conséquences d'un report",
+    "Traçabilité de l'option retenue"
+   ],
+   "valeur": "Le choix logistique est argumenté et non dicté par l'habitude",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Affectation et réservation des moyens",
+   "bullets": [
+    "Réservation immédiate du moyen",
+    "Unité bénéficiaire et durée",
+    "Prévention des doubles affectations",
+    "Conditions de restitution"
+   ],
+   "valeur": "Un même moyen n'est plus promis à deux unités en même temps",
+   "steps": [
+    "8A"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Gestion de la maintenance",
+   "bullets": [
+    "Ordre de travail et atelier destinataire",
+    "Pièces nécessaires et disponibilité",
+    "Durée d'immobilisation prévue",
+    "Historique des interventions",
+    "Maintenance préventive planifiée"
+   ],
+   "valeur": "L'immobilisation est planifiée au lieu d'être subie",
+   "steps": [
+    "8B"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Suivi des approvisionnements",
+   "bullets": [
+    "Demande, commande et dotation",
+    "Transfert entre unités",
+    "Délai fournisseur annoncé",
+    "Étapes d'acheminement",
+    "Alerte en cas de retard"
+   ],
+   "valeur": "L'attente d'un approvisionnement cesse d'être une zone d'ombre",
+   "steps": [
+    "8C"
+   ]
+  },
+  {
+   "ref": "C11",
+   "title": "Solutions de substitution",
+   "bullets": [
+    "Moyens équivalents identifiés",
+    "Mesures palliatives connues",
+    "Limites de la solution dégradée",
+    "Durée maximale acceptable"
+   ],
+   "valeur": "La mission continue pendant que le moyen nominal est rétabli",
+   "steps": [
+    "8D"
+   ]
+  },
+  {
+   "ref": "C12",
+   "title": "Dossier d'arbitrage logistique",
+   "bullets": [
+    "Demande et impact opérationnel",
+    "Options et délais comparés",
+    "Moyens retirés à d'autres emplois",
+    "Risque résiduel accepté"
+   ],
+   "valeur": "L'autorité arbitre sur des éléments complets et comparables",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "ref": "C13",
+   "title": "Ordre logistique numérique",
+   "bullets": [
+    "Instruction complète et datée",
+    "Destinataire et responsable désigné",
+    "Échéance et priorité",
+    "Pièces et références jointes",
+    "Accusé de prise en compte"
+   ],
+   "valeur": "L'ordre logistique est transmis et tracé comme toute autre décision",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "ref": "C14",
+   "title": "Suivi consolidé des actions logistiques",
+   "bullets": [
+    "Tableau des actions en cours",
+    "Avancement et jalons atteints",
+    "Blocages et difficultés signalés",
+    "Délais consommés par action"
+   ],
+   "valeur": "Vision homogène de l'exécution sans comptes rendus informels",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "ref": "C15",
+   "title": "Suivi automatique des délais",
+   "bullets": [
+    "Délai cible par type d'action",
+    "Rappels avant échéance",
+    "Détection des dépassements",
+    "Historique de tenue des délais",
+    "Fournisseurs et ateliers en retard"
+   ],
+   "valeur": "Les retards sont détectés avant d'affecter la mission",
+   "steps": [
+    "12"
+   ]
+  },
+  {
+   "ref": "C16",
+   "title": "Poursuite gouvernée de l'action",
+   "bullets": [
+    "Statut maintenu à jour",
+    "Prochain jalon visible",
+    "Rappels préventifs",
+    "Conservation des preuves d'étape"
+   ],
+   "valeur": "Suivi continu sans surcharge pour les cellules logistiques",
+   "steps": [
+    "13A"
+   ]
+  },
+  {
+   "ref": "C17",
+   "title": "Relance et escalade logistique",
+   "bullets": [
+    "Relance automatique du prestataire",
+    "Recherche d'une solution alternative",
+    "Remontée à l'autorité compétente",
+    "Dossier de blocage complet",
+    "Traçabilité de l'escalade"
+   ],
+   "valeur": "Un blocage logistique remonte avant de devenir une rupture",
+   "steps": [
+    "13B"
+   ]
+  },
+  {
+   "ref": "C18",
+   "title": "Confirmation et contrôle de conformité",
+   "bullets": [
+    "Réception ou remise en service",
+    "Contrôle de conformité",
+    "Réserves éventuelles",
+    "Responsable de la prise en charge",
+    "Preuve de livraison conservée"
+   ],
+   "valeur": "La clôture repose sur une réception constatée et non déclarée",
+   "steps": [
+    "14"
+   ]
+  },
+  {
+   "ref": "C19",
+   "title": "Mise à jour automatique du parc",
+   "bullets": [
+    "Disponibilité et localisation",
+    "Affectation en cours",
+    "Potentiel restant",
+    "Prochaine échéance d'entretien",
+    "Répercussion sur la situation opérationnelle"
+   ],
+   "valeur": "L'état des moyens reflète les mouvements réels, sans ressaisie",
+   "steps": [
+    "15"
+   ]
+  },
+  {
+   "ref": "C20",
+   "title": "Analyse des récurrences logistiques",
+   "bullets": [
+    "Pannes répétées par type de matériel",
+    "Ruptures fréquentes par article",
+    "Fournisseurs et ateliers défaillants",
+    "Consommations anormales par unité",
+    "Ajustement des seuils et des dotations"
+   ],
+   "valeur": "Les causes structurelles sont traitées au lieu d'être compensées sans fin",
+   "steps": [
+    "16"
+   ]
+  },
+  {
+   "ref": "C21",
+   "title": "Pilotage national de la disponibilité",
+   "bullets": [
+    "Taux de disponibilité par catégorie",
+    "Délais moyens de prise en charge",
+    "Ruptures évitées et subies",
+    "Besoins prévisibles à court terme",
+    "Aide à la programmation des dotations"
+   ],
+   "valeur": "La logistique passe de la réaction à la programmation",
+   "steps": [
+    "17"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Taux de disponibilité des moyens",
+   "at": "Étape 3",
+   "famille": "Disponibilité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Délai événement → rétablissement",
+   "at": "Étape 1 → étape 14",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de ruptures constatées",
+   "at": "Étape 1",
+   "famille": "Disponibilité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de recours à la substitution",
+   "at": "Étape 8D · décision 7",
+   "famille": "Disponibilité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de délais tenus",
+   "at": "Étape 13A · décision 12",
+   "famille": "Délai",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux de pannes récurrentes",
+   "at": "Étape 16",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Événement logistique",
+   "nature": "Étape métier",
+   "desc": "Besoin exprimé, panne signalée, rupture constatée, consommation anormale ou fin de potentiel"
+  },
+  {
+   "num": "2",
+   "title": "Identification du moyen concerné",
+   "nature": "Étape métier",
+   "desc": "Véhicule, équipement, matériel, stock, infrastructure ou ressource humaine spécialisée"
+  },
+  {
+   "num": "3",
+   "title": "Consultation de l'état consolidé des moyens",
+   "nature": "Étape métier",
+   "desc": "Parc national, affectations en cours, immobilisations et niveaux de stock"
+  },
+  {
+   "num": "4",
+   "title": "Évaluation de la disponibilité",
+   "nature": "Étape métier",
+   "desc": "Moyens disponibles, mobilisables sous délai, indisponibles ou en cours de réparation"
+  },
+  {
+   "num": "5",
+   "title": "Analyse de l'impact opérationnel",
+   "nature": "Étape métier",
+   "desc": "Missions affectées, unités concernées, capacité dégradée et délai de tolérance"
+  },
+  {
+   "num": "6",
+   "title": "Détermination de la priorité",
+   "nature": "Étape métier",
+   "desc": "Urgence, criticité de la mission, zone concernée et concurrence entre demandes"
+  },
+  {
+   "num": "7",
+   "title": "Nature de la réponse ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "8A",
+   "title": "Affectation d'un moyen disponible",
+   "nature": "Étape métier",
+   "desc": "Un moyen existant est réservé et affecté à la demande"
+  },
+  {
+   "num": "8B",
+   "title": "Mise en maintenance ou réparation",
+   "nature": "Étape métier",
+   "desc": "Le moyen est immobilisé pour remise en condition opérationnelle"
+  },
+  {
+   "num": "8C",
+   "title": "Demande d'approvisionnement",
+   "nature": "Étape métier",
+   "desc": "Aucun moyen disponible : commande, dotation ou transfert requis"
+  },
+  {
+   "num": "8D",
+   "title": "Substitution ou mesure palliative",
+   "nature": "Étape métier",
+   "desc": "Solution dégradée temporaire en attente du moyen nominal"
+  },
+  {
+   "num": "9",
+   "title": "Validation de la réponse",
+   "nature": "Contrôle humain",
+   "desc": "Arbitrage par l'autorité logistique ou le commandement concerné"
+  },
+  {
+   "num": "10",
+   "title": "Engagement de l'action logistique",
+   "nature": "Étape métier",
+   "desc": "Ordre d'affectation, de réparation, de transfert ou d'approvisionnement"
+  },
+  {
+   "num": "11",
+   "title": "Suivi de l'exécution",
+   "nature": "Étape métier",
+   "desc": "Avancement, jalons, difficultés et délais consommés"
+  },
+  {
+   "num": "12",
+   "title": "Délai tenu ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "13A",
+   "title": "Poursuite normale",
+   "nature": "Étape métier",
+   "desc": "L'action logistique se déroule selon les délais annoncés"
+  },
+  {
+   "num": "13B",
+   "title": "Relance ou escalade",
+   "nature": "Étape métier",
+   "desc": "Retard, blocage fournisseur ou indisponibilité prolongée du moyen"
+  },
+  {
+   "num": "14",
+   "title": "Confirmation de la livraison ou du rétablissement",
+   "nature": "Étape métier",
+   "desc": "Réception, remise en service, contrôle de conformité et prise en charge"
+  },
+  {
+   "num": "15",
+   "title": "Mise à jour de l'état des moyens",
+   "nature": "Étape métier",
+   "desc": "Disponibilité, localisation, affectation, potentiel restant et prochaine échéance"
+  },
+  {
+   "num": "16",
+   "title": "Analyse des récurrences",
+   "nature": "Étape métier",
+   "desc": "Pannes répétées, ruptures fréquentes, fournisseurs défaillants et matériels fragiles"
+  },
+  {
+   "num": "17",
+   "title": "Disponibilité opérationnelle maîtrisée",
+   "nature": "Étape métier",
+   "desc": "Les moyens sont connus, suivis et anticipés à l'échelle nationale"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Événement et identification du moyen — étapes 1 et 2",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · État du parc, disponibilité et impact — étapes 3 à 6",
+   "at": "3",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 3 · Choix de la réponse logistique — étapes 7 et 8",
+   "at": "7",
+   "palette": "decision"
+  },
+  {
+   "label": "Zone 4 · Arbitrage, engagement et suivi — étapes 9 à 13",
+   "at": "9",
+   "palette": "human"
+  },
+  {
+   "label": "Zone 5 · Confirmation, mise à jour et récurrences — étapes 14 à 17",
+   "at": "14",
+   "palette": "business"
+  }
+ ],
+ "decisions": [
+  {
+   "step": "7",
+   "question": "Nature de la réponse ?",
+   "issues": [
+    "Affectation",
+    "Réparation",
+    "Approvisionnement",
+    "Substitution"
+   ],
+   "branches": [
+    {
+     "label": "Affectation",
+     "to": "8A"
+    },
+    {
+     "label": "Réparation",
+     "to": "8B"
+    },
+    {
+     "label": "Approvisionnement",
+     "to": "8C"
+    },
+    {
+     "label": "Substitution",
+     "to": "8D"
+    }
+   ]
+  },
+  {
+   "step": "12",
+   "question": "Délai tenu ?",
+   "issues": [
+    "Oui",
+    "Non"
+   ],
+   "branches": [
+    {
+     "label": "Oui",
+     "to": "13A"
+    },
+    {
+     "label": "Non",
+     "to": "13B"
+    }
+   ]
+  }
+ ],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8A",
+   "label": "Affectation"
+  },
+  {
+   "from": "7",
+   "to": "8B",
+   "label": "Réparation"
+  },
+  {
+   "from": "7",
+   "to": "8C",
+   "label": "Approvisionnement"
+  },
+  {
+   "from": "7",
+   "to": "8D",
+   "label": "Substitution"
+  },
+  {
+   "from": "8A",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "8B",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "8C",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "8D",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "10",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "11",
+   "to": "12",
+   "label": ""
+  },
+  {
+   "from": "12",
+   "to": "13A",
+   "label": "Oui"
+  },
+  {
+   "from": "12",
+   "to": "13B",
+   "label": "Non"
+  },
+  {
+   "from": "13A",
+   "to": "14",
+   "label": ""
+  },
+  {
+   "from": "13B",
+   "to": "14",
+   "label": ""
+  },
+  {
+   "from": "14",
+   "to": "15",
+   "label": ""
+  },
+  {
+   "from": "15",
+   "to": "16",
+   "label": ""
+  },
+  {
+   "from": "16",
+   "to": "17",
+   "label": ""
+  }
+ ],
+ "governance": [],
+ "human": [
+  "9"
+ ],
+ "loops": [
+  {
+   "label": "Nouvelle relance",
+   "from": "13B",
+   "to": "11"
+  },
+  {
+   "label": "Ajustement des seuils",
+   "from": "16",
+   "to": "3"
+  }
+ ]
+}

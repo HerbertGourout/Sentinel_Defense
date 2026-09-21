@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# SENTINEL DEFENSE — chaîne de régénération du corpus.
+#
+#   bash build.sh            # dumps + données analytiques + graph (ce dont l'application a besoin)
+#   bash build.sh dumps      # 22 workflows Word (docx/out/) + 22 dumps JSON (dump/)
+#   bash build.sh analytique # analytique_data.json (rattachement des 111 indicateurs) à partir des dumps
+#   bash build.sh graph      # graph/graph.json à partir des sources
+#   bash build.sh docs       # documents d'architecture (fiches, flux par capacité, agentique, analytique)
+#   bash build.sh check      # vérifie que les documents Word des workflows sont inchangés (byte-identiques hors métadonnées)
+#
+# Principe : une seule source (les .mmd + .config.json + les fichiers *content.js) ; tout le reste est dérivé.
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$HERE"
+
+KEYS="orientation collecte qualification offline structuration validation memoire recherche geospatial detection alertes production brq decision execution logistique diffusion acces audit incident ia retex"
+
+dumps() {
+  mkdir -p docx/out dump
+  for k in $KEYS; do
+    # le nom du document Word est porté par le config (title) ; ici on nomme par clé, le dump est l'objet principal
+    node docx/mermaid2docx.js "docx/$k.mmd" "docx/out/$k.docx" "docx/$k.config.json" --dump "dump/$k.json" > /dev/null
+    echo "dump/$k.json"
+  done
+}
+
+# analytique_data.json rattache les 111 indicateurs des dumps à leur famille et à leur maillon ;
+# build_graph.js le lit : il se régénère donc avec les dumps, avant le graphe.
+analytique() {
+  ( cd archi/analytique && node compute_analytique.js )
+}
+
+graph() {
+  node graph/build_graph.js
+}
+
+docs() {
+  analytique
+  ( cd archi/flows && node build_capa_flows.js )
+  ( cd archi && node build_fiches_docx.js )
+  echo "Documents avec image (Étape 1, agentique, analytique) : voir README — nécessitent python3 + playwright pour les PNG."
+}
+
+check() {
+  # PYTHONIOENCODING : la console Windows est en cp1252 et ne peut pas écrire « → » sans cela.
+  PYTHONIOENCODING=utf-8 python3 - <<'PY'
+import zipfile, hashlib, subprocess, glob, os, sys, tempfile
+D = os.path.abspath('docx'); tmp = tempfile.mkdtemp()
+ref = {os.path.basename(f): f for f in glob.glob(os.path.join(D, 'ref', '*.docx'))}
+if not ref:
+    print("Aucune référence dans docx/ref/ — déposer les 22 documents Word validés pour activer le contrôle."); sys.exit(0)
+core = lambda z: {n: hashlib.md5(z.read(n)).hexdigest() for n in z.namelist() if n != 'docProps/core.xml'}
+bad = 0
+for cfg in sorted(glob.glob(os.path.join(D, '*.config.json'))):
+    k = os.path.basename(cfg)[:-12]; out = os.path.join(tmp, k + '.docx')
+    subprocess.run(['node', os.path.join(D, 'mermaid2docx.js'), os.path.join(D, k + '.mmd'), out, cfg], check=True, capture_output=True)
+    hn = core(zipfile.ZipFile(out)); m = None
+    for name, f in ref.items():
+        ze = zipfile.ZipFile(f)
+        if hashlib.md5(ze.read('word/header1.xml')).hexdigest() == hn['word/header1.xml']: m = (name, core(ze)); break
+    if not m: print(f'{k:14s} ?? pas de référence'); bad += 1; continue
+    diff = [n for n in set(hn) | set(m[1]) if hn.get(n) != m[1].get(n)]
+    print(f'{k:14s} → {m[0]:58s} ' + ('IDENTIQUE' if not diff else 'DIFF ' + str(diff)))
+    bad += bool(diff)
+print('écarts :', bad); sys.exit(1 if bad else 0)
+PY
+}
+
+case "${1:-all}" in
+  dumps)      dumps ;;
+  analytique) analytique ;;
+  graph)      graph ;;
+  docs)       docs ;;
+  check)      check ;;
+  all)        dumps; analytique; graph ;;
+  *) echo "usage: build.sh [dumps|analytique|graph|docs|check]"; exit 2 ;;
+esac

@@ -1,0 +1,124 @@
+flowchart TB
+
+%% =====================================================
+%% WORKFLOW METIER CENTRAL
+%% =====================================================
+
+A["1. Demande d'accès<br/><small>Recherche, consultation,<br/>modification ou diffusion</small>"]
+
+B["2. Identification de l'utilisateur<br/><small>Identité, fonction,<br/>grade et unité</small>"]
+
+C["3. Vérification de la mission active<br/><small>Contexte opérationnel,<br/>dossier ou mission en cours</small>"]
+
+D["4. Vérification des habilitations<br/><small>Niveau de sécurité,<br/>autorisation et validité</small>"]
+
+E["5. Vérification du besoin d'en connaître<br/><small>Responsabilité réelle,<br/>zone et mission concernées</small>"]
+
+F["6. Vérification de la classification<br/><small>Document, données,<br/>sources et niveau de sensibilité</small>"]
+
+G["7. Evaluation des restrictions<br/><small>Compartiments,<br/>exceptions et politiques</small>"]
+
+H{"8. Accès autorisé ?"}
+
+I["9A. Autoriser l'accès<br/><small>Version complète ou adaptée</small>"]
+
+J["9B. Refuser ou demander approbation<br/><small>Blocage, justification<br/>ou validation exceptionnelle</small>"]
+
+K["10. Journalisation de l'action<br/><small>Consultation, modification,<br/>diffusion ou refus</small>"]
+
+L["11. Surveillance continue<br/><small>Détection d'anomalies,<br/>expiration des droits et révocation</small>"]
+
+M["12. Accès gouverné et sécurisé<br/><small>Protection permanente<br/>du patrimoine informationnel</small>"]
+
+%% =====================================================
+%% CAPACITES SENTINEL DEFENSE
+%% =====================================================
+
+SB["SENTINEL DEFENSE<br/><b>Identité numérique souveraine</b><br/><br/>• Authentification forte<br/>• Grade et fonction<br/>• Unité d'affectation<br/>• Mission active<br/>• Terminal utilisé<br/><br/><b>Valeur ajoutée</b><br/>Chaque action est liée à une identité<br/>connue et vérifiable"]
+
+SC["SENTINEL DEFENSE<br/><b>Contexte opérationnel dynamique</b><br/><br/>• Mission en cours<br/>• Zone géographique<br/>• Affectation actuelle<br/>• Responsabilités temporaires<br/><br/><b>Valeur ajoutée</b><br/>Les droits évoluent avec la mission<br/>et non uniquement avec le grade"]
+
+SD["SENTINEL DEFENSE<br/><b>Contrôle intelligent des habilitations</b><br/><br/>• Niveau de sécurité<br/>• Validité des autorisations<br/>• Restrictions particulières<br/>• Vérification automatique<br/><br/><b>Valeur ajoutée</b><br/>Suppression des vérifications<br/>manuelles systématiques"]
+
+SE["SENTINEL DEFENSE<br/><b>Besoin d'en connaître</b><br/><br/>• Mission concernée<br/>• Dossier concerné<br/>• Zone concernée<br/>• Fonction concernée<br/><br/><b>Valeur ajoutée</b><br/>Une habilitation élevée n'autorise pas<br/>l'accès à toute l'information"]
+
+SF["SENTINEL DEFENSE<br/><b>Gestion de la classification</b><br/><br/>• Classification documentaire<br/>• Compartiments<br/>• Versions adaptées<br/>• Masquage automatique<br/><br/><b>Valeur ajoutée</b><br/>Chaque utilisateur reçoit uniquement<br/>la partie qu'il est autorisé à consulter"]
+
+SG["SENTINEL DEFENSE<br/><b>Policy Engine Défense</b><br/><br/>• Règles institutionnelles<br/>• Exceptions<br/>• Autorisations temporaires<br/>• Politiques nationales<br/><br/><b>Valeur ajoutée</b><br/>Application homogène des règles<br/>sur tout le territoire"]
+
+SH["SENTINEL DEFENSE<br/><b>Décision d'accès explicable</b><br/><br/>• Autorisé<br/>• Autorisé avec restrictions<br/>• Approbation requise<br/>• Refus motivé<br/><br/><b>Valeur ajoutée</b><br/>Les décisions d'accès sont compréhensibles<br/>et auditables"]
+
+SI["SENTINEL DEFENSE<br/><b>Audit permanent</b><br/><br/>• Consultation<br/>• Modification<br/>• Impression<br/>• Export<br/>• Diffusion<br/><br/><b>Valeur ajoutée</b><br/>Chaque action laisse une preuve"]
+
+SJ["SENTINEL DEFENSE<br/><b>Surveillance des accès</b><br/><br/>• Détection des comportements anormaux<br/>• Révocation automatique<br/>• Alertes sécurité<br/>• Expiration des droits<br/><br/><b>Valeur ajoutée</b><br/>Protection continue du patrimoine<br/>informationnel"]
+
+SK["SENTINEL DEFENSE<br/><b>Gouvernance de la confidentialité</b><br/><br/>• Respect des compartiments<br/>• Protection des sources<br/>• Diffusion maîtrisée<br/>• Traçabilité complète<br/><br/><b>Valeur ajoutée</b><br/>Confiance renforcée dans le système<br/>par les autorités"]
+
+%% =====================================================
+%% FLUX
+%% =====================================================
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+G --> H
+
+H -->|Oui| I
+H -->|Non| J
+
+I --> K
+J --> K
+
+K --> L
+L --> M
+
+%% =====================================================
+%% LIENS
+%% =====================================================
+
+B -.-> SB
+C -.-> SC
+D -.-> SD
+E -.-> SE
+F -.-> SF
+G -.-> SG
+H -.-> SH
+K -.-> SI
+L -.-> SJ
+M -.-> SK
+
+%% =====================================================
+%% LEGENDE
+%% =====================================================
+
+subgraph LEGEND["LÉGENDE"]
+
+LG1["Étape du processus métier"]
+
+LG2["Capacité apportée par Sentinel Defense"]
+
+LG3["Décision de parcours"]
+
+LG4["Lien d'enrichissement fonctionnel"]
+
+end
+
+%% =====================================================
+%% STYLES
+%% =====================================================
+
+classDef business fill:#eef2f5,stroke:#566573,color:#111111,stroke-width:1.5px;
+classDef sentinel fill:#fce5cd,stroke:#b45f06,color:#111111,stroke-width:2px;
+classDef decision fill:#fff2cc,stroke:#bf9000,color:#111111,stroke-width:2px;
+
+class A,B,C,D,E,F,G,I,J,K,L,M business;
+class H decision;
+
+class SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK sentinel;
+
+class LG1 business;
+class LG2 sentinel;
+class LG3 decision;

@@ -1,0 +1,168 @@
+flowchart TB
+
+    %% =====================================================
+    %% WORKFLOW METIER CENTRAL
+    %% =====================================================
+
+    A["1. Contenu qualifié<br/><small>Document imprimé ou manuscrit,<br/>audio, photo, formulaire ou fichier numérique</small>"]
+
+    B["2. Identification du format<br/><small>Type de support, langue,<br/>mise en page et qualité du contenu</small>"]
+
+    C{"3. Nature du contenu"}
+
+    D1["3A. Texte imprimé"]
+    D2["3B. Écriture manuscrite"]
+    D3["3C. Message audio"]
+    D4["3D. Formulaire ou tableau"]
+    D5["3E. Photo ou pièce jointe"]
+    D6["3F. Donnée déjà structurée"]
+
+    E["4. Lecture ou transcription<br/><small>Transformation du contenu<br/>en texte et éléments exploitables</small>"]
+
+    F["5. Extraction des informations clés<br/><small>Faits, dates, heures, lieux, unités,<br/>acteurs, moyens, pertes et besoins</small>"]
+
+    G["6. Normalisation métier<br/><small>Harmonisation du vocabulaire,<br/>des abréviations, unités et toponymes</small>"]
+
+    H["7. Enrichissement contextuel<br/><small>Géolocalisation, rattachement territorial,<br/>mission, unité et domaine métier</small>"]
+
+    I["8. Détection des incohérences<br/><small>Valeurs manquantes, ambiguïtés,<br/>contradictions ou données improbables</small>"]
+
+    J["9. Calcul du niveau de confiance<br/><small>Score global et score<br/>par champ extrait</small>"]
+
+    K{"10. Confiance suffisante ?"}
+
+    L["11A. Prévalidation automatique<br/><small>Les éléments fiables poursuivent<br/>le circuit normal</small>"]
+
+    M["11B. Correction humaine assistée<br/><small>Les éléments incertains sont présentés<br/>à un opérateur ou expert compétent</small>"]
+
+    N["12. Création de la fiche structurée<br/><small>Transformation du document en objet<br/>métier standardisé et exploitable</small>"]
+
+    O["13. Liaison au document original<br/><small>Conservation de la source,<br/>des versions et des preuves</small>"]
+
+    P["14. Information prête<br/><small>Disponible pour validation finale,<br/>indexation, recherche et analyse</small>"]
+
+    %% =====================================================
+    %% CAPACITES SENTINEL DEFENSE
+    %% =====================================================
+
+    SB["SENTINEL DEFENSE<br/><b>Reconnaissance automatique du contenu</b><br/><br/>• Identification du format<br/>• Détection du type de document<br/>• Analyse de la mise en page<br/>• Détection de la langue<br/>• Évaluation de la qualité d'entrée<br/><br/><b>Valeur ajoutée</b><br/>Orientation automatique vers<br/>le traitement le plus adapté"]
+
+    SC["SENTINEL DEFENSE<br/><b>Routage documentaire intelligent</b><br/><br/>• Parcours spécifique au texte imprimé<br/>• Parcours spécifique au manuscrit<br/>• Parcours audio ou formulaire<br/>• Traitement différencié des images<br/>• Réutilisation des données structurées<br/><br/><b>Valeur ajoutée</b><br/>Meilleure précision et réduction<br/>des traitements inutiles"]
+
+    SE["SENTINEL DEFENSE<br/><b>Lecture et transcription assistées par IA</b><br/><br/>• Reconnaissance du texte imprimé<br/>• Reconnaissance de l'écriture manuscrite<br/>• Transcription des messages audio<br/>• Lecture des tableaux et formulaires<br/>• Analyse descriptive des pièces jointes<br/><br/><b>Valeur ajoutée</b><br/>Automatisation de la lecture<br/>et réduction de la ressaisie manuelle"]
+
+    SF["SENTINEL DEFENSE<br/><b>Extraction sémantique des faits</b><br/><br/>• Type d'événement<br/>• Date et heure<br/>• Localité, axe ou secteur<br/>• Unité et acteurs concernés<br/>• Gravité, pertes, moyens et besoins<br/>• Observations et recommandations<br/><br/><b>Valeur ajoutée</b><br/>Le document devient immédiatement<br/>une donnée opérationnelle exploitable"]
+
+    SG["SENTINEL DEFENSE<br/><b>Normalisation du vocabulaire défense</b><br/><br/>• Harmonisation des abréviations<br/>• Correction des variantes orthographiques<br/>• Uniformisation des dates et unités<br/>• Normalisation des noms de lieux<br/>• Rattachement aux référentiels institutionnels<br/><br/><b>Valeur ajoutée</b><br/>Réduction des ambiguïtés<br/>et comparabilité entre services"]
+
+    SH["SENTINEL DEFENSE<br/><b>Enrichissement géospatial et organisationnel</b><br/><br/>• Coordonnées géographiques<br/>• Région, secteur et zone d'intérêt<br/>• Unité de rattachement<br/>• Mission ou opération concernée<br/>• Domaine renseignement, opérations ou logistique<br/><br/><b>Valeur ajoutée</b><br/>Chaque information est replacée<br/>dans son contexte opérationnel"]
+
+    SI["SENTINEL DEFENSE<br/><b>Contrôle de cohérence automatisé</b><br/><br/>• Détection des champs absents<br/>• Identification des valeurs improbables<br/>• Vérification de cohérence temporelle<br/>• Détection de contradictions internes<br/>• Signalement des ambiguïtés<br/><br/><b>Valeur ajoutée</b><br/>Réduction des erreurs avant<br/>l'intégration dans la mémoire nationale"]
+
+    SJ["SENTINEL DEFENSE<br/><b>Mesure explicite de la confiance</b><br/><br/>• Score par champ<br/>• Score global du traitement<br/>• Explication des incertitudes<br/>• Seuils adaptés au type de document<br/>• Identification des éléments à contrôler<br/><br/><b>Valeur ajoutée</b><br/>Priorisation du contrôle humain<br/>sur les éléments réellement sensibles"]
+
+    SK["SENTINEL DEFENSE<br/><b>Décision de parcours automatisée</b><br/><br/>• Prévalidation des champs fiables<br/>• Orientation vers correction si nécessaire<br/>• Application de seuils métier<br/>• Conservation de la justification<br/><br/><b>Valeur ajoutée</b><br/>Traitement plus rapide sans<br/>supprimer la validation humaine"]
+
+    SL["SENTINEL DEFENSE<br/><b>Prévalidation des éléments fiables</b><br/><br/>• Validation des champs à haute confiance<br/>• Conservation des scores<br/>• Passage automatique à l'étape suivante<br/>• Signalement des éléments non vérifiés<br/><br/><b>Valeur ajoutée</b><br/>Réduction du volume de contrôle manuel<br/>et accélération du traitement"]
+
+    SM["SENTINEL DEFENSE<br/><b>Correction humaine assistée</b><br/><br/>• Affichage côte à côte de la source et du résultat<br/>• Mise en évidence des champs incertains<br/>• Suggestions de correction<br/>• Conservation des corrections<br/>• Réutilisation pour améliorer les traitements futurs<br/><br/><b>Valeur ajoutée</b><br/>Correction plus rapide et fiable<br/>avec amélioration continue"]
+
+    SN["SENTINEL DEFENSE<br/><b>Modèle de données défense standardisé</b><br/><br/>• Fiche événement commune<br/>• Champs métiers harmonisés<br/>• Statuts et niveaux de confiance<br/>• Relations avec unités, lieux et missions<br/>• Compatibilité entre domaines fonctionnels<br/><br/><b>Valeur ajoutée</b><br/>Information comparable, consolidable<br/>et réutilisable à l'échelle nationale"]
+
+    SO["SENTINEL DEFENSE<br/><b>Traçabilité entre source et donnée</b><br/><br/>• Lien avec le document original<br/>• Historique des transformations<br/>• Versions et corrections<br/>• Identité des validateurs<br/>• Conservation des preuves<br/><br/><b>Valeur ajoutée</b><br/>Toute donnée peut être vérifiée<br/>et rattachée à sa source"]
+
+    SP["SENTINEL DEFENSE<br/><b>Disponibilité immédiate pour exploitation</b><br/><br/>• Information structurée<br/>• Contexte métier associé<br/>• Niveau de confiance connu<br/>• Source originale accessible<br/>• Donnée prête pour recherche et analyse<br/><br/><b>Valeur ajoutée</b><br/>Passage rapide d'une archive passive<br/>à une connaissance exploitable"]
+
+    %% =====================================================
+    %% FLUX METIER
+    %% =====================================================
+
+    A --> B
+    B --> C
+
+    C --> D1
+    C --> D2
+    C --> D3
+    C --> D4
+    C --> D5
+    C --> D6
+
+    D1 --> E
+    D2 --> E
+    D3 --> E
+    D4 --> E
+    D5 --> E
+    D6 --> E
+
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+
+    K -->|Oui| L
+    K -->|Non| M
+
+    L --> N
+    M --> N
+    N --> O
+    O --> P
+
+    %% =====================================================
+    %% LIENS VERS LES CAPACITES SENTINEL
+    %% =====================================================
+
+    B -.-> SB
+    C -.-> SC
+    E -.-> SE
+    F -.-> SF
+    G -.-> SG
+    H -.-> SH
+    I -.-> SI
+    J -.-> SJ
+    K -.-> SK
+    L -.-> SL
+    M -.-> SM
+    N -.-> SN
+    O -.-> SO
+    P -.-> SP
+
+    %% =====================================================
+    %% LEGENDE
+    %% =====================================================
+
+    subgraph LEGEND["LÉGENDE"]
+        LG1["Étape du processus métier"]
+        LG2["Capacité apportée par Sentinel Defense"]
+        LG3["Contrôle ou correction humaine"]
+        LG4["Décision de parcours"]
+        LG5["Lien d'enrichissement fonctionnel"]
+    end
+
+    %% =====================================================
+    %% STYLES
+    %% =====================================================
+
+    classDef business fill:#eef2f5,stroke:#566573,color:#111111,stroke-width:1.5px;
+    classDef sentinel fill:#fce5cd,stroke:#b45f06,color:#111111,stroke-width:2px;
+    classDef human fill:#d9ead3,stroke:#38761d,color:#111111,stroke-width:2px;
+    classDef decision fill:#fff2cc,stroke:#bf9000,color:#111111,stroke-width:2px;
+    classDef legendBusiness fill:#eef2f5,stroke:#566573,color:#111111;
+    classDef legendSentinel fill:#fce5cd,stroke:#b45f06,color:#111111;
+    classDef legendHuman fill:#d9ead3,stroke:#38761d,color:#111111;
+    classDef legendDecision fill:#fff2cc,stroke:#bf9000,color:#111111;
+    classDef legendLink fill:#d9d2e9,stroke:#674ea7,color:#111111;
+
+    class A,B,D1,D2,D3,D4,D5,D6,E,F,G,H,I,J,N,O,P business;
+    class M human;
+    class C,K decision;
+    class L business;
+
+    class SB,SC,SE,SF,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SP sentinel;
+
+    class LG1 legendBusiness;
+    class LG2 legendSentinel;
+    class LG3 legendHuman;
+    class LG4 legendDecision;
+    class LG5 legendLink;

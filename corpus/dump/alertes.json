@@ -1,0 +1,683 @@
+{
+ "title": "Workflow de gestion des alertes",
+ "subtitle": "Du signal déclencheur à la clôture tracée : qualification, gravité, confiance, confirmation humaine, notification ciblée, suivi des délais, escalade et mesure des faux positifs.",
+ "nSteps": 21,
+ "nSen": 21,
+ "nDec": 2,
+ "nBranches": 5,
+ "zones": [
+  "Zone 1 · Détection et constitution du dossier — étapes 1 et 2",
+  "Zone 2 · Qualification, gravité et confiance — étapes 3 à 5",
+  "Zone 3 · Confirmation humaine et suite à donner — étapes 6 à 8",
+  "Zone 4 · Notification ciblée et prise en compte — étapes 9 à 12",
+  "Zone 5 · Suivi, délais et escalade — étapes 13 à 15",
+  "Zone 6 · Clôture, retour d'expérience et preuve — étapes 16 à 18"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Surveillance continue multi-source",
+   "bullets": [
+    "Seuils paramétrés par domaine",
+    "Détection d'anomalies statistiques",
+    "Repérage des récurrences",
+    "Signalements humains intégrés",
+    "Veille permanente sans interruption"
+   ],
+   "valeur": "Le signal est détecté sans dépendre de la vigilance d'un seul observateur",
+   "steps": [
+    "1"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Dossier d'alerte constitué automatiquement",
+   "bullets": [
+    "Faits déclencheurs et sources",
+    "Localisation et unités concernées",
+    "Événements comparables récents",
+    "Pièces justificatives rattachées"
+   ],
+   "valeur": "L'analyste dispose immédiatement du contexte au lieu de le reconstituer",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Qualification assistée de l'alerte",
+   "bullets": [
+    "Typologie institutionnelle des alertes",
+    "Rattachement au domaine compétent",
+    "Rapprochement avec les cas connus",
+    "Proposition de catégorie"
+   ],
+   "valeur": "Orientation plus rapide vers la bonne chaîne de traitement",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Échelle de gravité normalisée",
+   "bullets": [
+    "Impact potentiel évalué",
+    "Population et moyens exposés",
+    "Cinétique de la menace",
+    "Zone et mission concernées",
+    "Proposition de niveau de gravité"
+   ],
+   "valeur": "Gravité appréciée selon les mêmes critères d'une unité à l'autre",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Évaluation du niveau de confiance",
+   "bullets": [
+    "Fiabilité déclarée des sources",
+    "Convergence des indices",
+    "Contradictions signalées",
+    "Ancienneté des informations"
+   ],
+   "valeur": "La décision distingue le fait établi de l'indice isolé",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Dossier de confirmation pour l'autorité de veille",
+   "bullets": [
+    "Signal et éléments de preuve",
+    "Gravité et confiance proposées",
+    "Précédents comparables",
+    "Conséquences d'une non-prise en compte"
+   ],
+   "valeur": "La confirmation reste humaine, mais documentée et rapide",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Règles de suite à donner",
+   "bullets": [
+    "Critères de confirmation",
+    "Seuils de vérification complémentaire",
+    "Motifs de classement sans suite",
+    "Traçabilité du choix retenu"
+   ],
+   "valeur": "Les alertes ne sont ni écartées ni déclenchées sur appréciation isolée",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Ouverture officielle de l'alerte",
+   "bullets": [
+    "Numéro d'alerte unique",
+    "Horodatage de confirmation",
+    "Autorité confirmante",
+    "Rattachement à la situation en cours"
+   ],
+   "valeur": "Chaque alerte confirmée devient un objet suivi et non un message",
+   "steps": [
+    "8A"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Relance ciblée de vérification",
+   "bullets": [
+    "Éléments manquants identifiés",
+    "Unité ou source sollicitée",
+    "Délai de réponse attendu",
+    "Conservation du dossier initial"
+   ],
+   "valeur": "Le doute déclenche une vérification au lieu d'un abandon silencieux",
+   "steps": [
+    "8B"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Traitement des fausses alertes",
+   "bullets": [
+    "Motif de non-confirmation",
+    "Conservation du signal d'origine",
+    "Comptage par type et par source",
+    "Révision des seuils concernés"
+   ],
+   "valeur": "Les faux positifs sont mesurés au lieu d'être simplement effacés",
+   "steps": [
+    "8C"
+   ]
+  },
+  {
+   "ref": "C11",
+   "title": "Ciblage des destinataires",
+   "bullets": [
+    "Contrôle des habilitations",
+    "Besoin d'en connaître",
+    "Zone de compétence",
+    "Niveau hiérarchique concerné",
+    "Astreintes et permanences en cours"
+   ],
+   "valeur": "L'alerte atteint ceux qui doivent agir, et personne d'autre",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "ref": "C12",
+   "title": "Diffusion sécurisée et graduée",
+   "bullets": [
+    "Canal adapté au degré d'urgence",
+    "Version conforme à l'habilitation",
+    "Chiffrement de bout en bout",
+    "Diffusion différée si hors ligne",
+    "Relance automatique en cas de silence"
+   ],
+   "valeur": "Une alerte urgente ne se perd pas dans un canal inadapté",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "ref": "C13",
+   "title": "Accusé de réception traçable",
+   "bullets": [
+    "Confirmation de réception",
+    "Confirmation de prise en compte",
+    "Identification du destinataire",
+    "Alerte en l'absence de réponse"
+   ],
+   "valeur": "Fin de l'incertitude sur la réception réelle d'une alerte critique",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "ref": "C14",
+   "title": "Affectation et chaîne de responsabilité",
+   "bullets": [
+    "Responsable du traitement",
+    "Contributeurs et appuis",
+    "Autorité de contrôle",
+    "Remplaçant en cas d'indisponibilité"
+   ],
+   "valeur": "Aucune alerte confirmée ne reste sans propriétaire identifié",
+   "steps": [
+    "12"
+   ]
+  },
+  {
+   "ref": "C15",
+   "title": "Supervision consolidée des alertes",
+   "bullets": [
+    "Tableau de suivi national",
+    "Alertes ouvertes par gravité",
+    "Actions engagées et avancement",
+    "Délais consommés",
+    "Risques d'aggravation"
+   ],
+   "valeur": "Le commandement voit l'ensemble des alertes en cours, pas seulement les siennes",
+   "steps": [
+    "13"
+   ]
+  },
+  {
+   "ref": "C16",
+   "title": "Suivi automatique des délais",
+   "bullets": [
+    "Délai cible par niveau de gravité",
+    "Rappels avant échéance",
+    "Détection des dépassements",
+    "Historique des retards par unité"
+   ],
+   "valeur": "Les dépassements sont détectés avant d'être constatés trop tard",
+   "steps": [
+    "14"
+   ]
+  },
+  {
+   "ref": "C17",
+   "title": "Poursuite gouvernée du traitement",
+   "bullets": [
+    "Statut maintenu à jour",
+    "Prochaine échéance visible",
+    "Rappels préventifs",
+    "Conservation des preuves intermédiaires"
+   ],
+   "valeur": "Suivi continu sans surcharge administrative pour le responsable",
+   "steps": [
+    "15A"
+   ]
+  },
+  {
+   "ref": "C18",
+   "title": "Gestion des escalades",
+   "bullets": [
+    "Identification de l'autorité supérieure",
+    "Dossier d'escalade complet",
+    "Motif, impact et urgence",
+    "Options d'arbitrage proposées",
+    "Traçabilité de la remontée"
+   ],
+   "valeur": "Les alertes bloquées remontent au bon niveau avec leur contexte, sans perte de temps",
+   "steps": [
+    "15B"
+   ]
+  },
+  {
+   "ref": "C19",
+   "title": "Clôture officielle et historisée",
+   "bullets": [
+    "Date et responsable de clôture",
+    "Résultat du traitement",
+    "Écarts acceptés",
+    "Risque résiduel",
+    "Preuves conservées"
+   ],
+   "valeur": "Preuve complète que l'alerte a été traitée et contrôlée",
+   "steps": [
+    "16"
+   ]
+  },
+  {
+   "ref": "C20",
+   "title": "Mesure de performance de la veille",
+   "bullets": [
+    "Délai entre signal et confirmation",
+    "Délai entre alerte et traitement",
+    "Taux de faux positifs par source",
+    "Alertes manquées identifiées a posteriori",
+    "Ajustement des seuils"
+   ],
+   "valeur": "La chaîne d'alerte se règle sur ses résultats réels",
+   "steps": [
+    "17"
+   ]
+  },
+  {
+   "ref": "C21",
+   "title": "Continuité complète signal-clôture",
+   "bullets": [
+    "Signal d'origine",
+    "Décisions de qualification",
+    "Destinataires et accusés",
+    "Actions et responsables",
+    "Résultat et enseignements"
+   ],
+   "valeur": "Toute alerte peut être reconstituée de son déclenchement à sa clôture",
+   "steps": [
+    "18"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Délai signal → confirmation",
+   "at": "Étape 1 → étape 8A",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de faux positifs",
+   "at": "Étape 8C · décision 7",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Délai notification → accusé de réception",
+   "at": "Étape 10 → étape 11",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux d'accusés non reçus",
+   "at": "Étape 11",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux d'escalade hiérarchique",
+   "at": "Étape 15B · décision 14",
+   "famille": "Décision",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Délai de clôture d'une alerte",
+   "at": "Étape 8A → étape 16",
+   "famille": "Délai",
+   "sens": "À réduire"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Signal déclencheur",
+   "nature": "Étape métier",
+   "desc": "Dépassement de seuil, anomalie détectée, récurrence observée ou signalement humain"
+  },
+  {
+   "num": "2",
+   "title": "Constitution du dossier d'alerte",
+   "nature": "Étape métier",
+   "desc": "Faits, sources, localisation, unités concernées et historique proche"
+  },
+  {
+   "num": "3",
+   "title": "Qualification de la nature de l'alerte",
+   "nature": "Étape métier",
+   "desc": "Sécurité, logistique, sanitaire, technique, informationnelle ou opérationnelle"
+  },
+  {
+   "num": "4",
+   "title": "Évaluation de la gravité",
+   "nature": "Étape métier",
+   "desc": "Impact potentiel, population exposée, moyens menacés et cinétique"
+  },
+  {
+   "num": "5",
+   "title": "Évaluation du niveau de confiance",
+   "nature": "Étape métier",
+   "desc": "Fiabilité des sources, convergence des indices et contradictions éventuelles"
+  },
+  {
+   "num": "6",
+   "title": "Validation humaine de l'alerte",
+   "nature": "Contrôle humain",
+   "desc": "Contrôle par l'analyste, l'officier de permanence ou l'autorité de veille"
+  },
+  {
+   "num": "7",
+   "title": "Suite à donner ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "8A",
+   "title": "Alerte confirmée",
+   "nature": "Étape métier",
+   "desc": "Le signal est retenu et déclenche une prise en charge"
+  },
+  {
+   "num": "8B",
+   "title": "Complément d'information requis",
+   "nature": "Étape métier",
+   "desc": "Éléments insuffisants pour trancher : vérification ou collecte complémentaire"
+  },
+  {
+   "num": "8C",
+   "title": "Clôture pour fausse alerte",
+   "nature": "Étape métier",
+   "desc": "Signal non confirmé, enregistré pour la mesure des faux positifs"
+  },
+  {
+   "num": "9",
+   "title": "Détermination des destinataires",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Habilitation, besoin d'en connaître, zone de compétence et niveau hiérarchique"
+  },
+  {
+   "num": "10",
+   "title": "Notification ciblée",
+   "nature": "Étape métier",
+   "desc": "Canal adapté au degré d'urgence, version conforme à l'habilitation du destinataire"
+  },
+  {
+   "num": "11",
+   "title": "Accusé de réception",
+   "nature": "Étape métier",
+   "desc": "Confirmation de réception et de prise en compte par le destinataire"
+  },
+  {
+   "num": "12",
+   "title": "Affectation d'un responsable de traitement",
+   "nature": "Étape métier",
+   "desc": "Unité, cellule ou agent chargé de la réponse et de son suivi"
+  },
+  {
+   "num": "13",
+   "title": "Suivi du traitement",
+   "nature": "Étape métier",
+   "desc": "Actions engagées, avancement, difficultés et délais consommés"
+  },
+  {
+   "num": "14",
+   "title": "Délai de traitement respecté ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "15A",
+   "title": "Poursuite du traitement",
+   "nature": "Étape métier",
+   "desc": "La prise en charge se déroule selon les délais attendus"
+  },
+  {
+   "num": "15B",
+   "title": "Escalade hiérarchique",
+   "nature": "Étape métier",
+   "desc": "Dépassement de délai, blocage ou aggravation de la situation"
+  },
+  {
+   "num": "16",
+   "title": "Clôture de l'alerte",
+   "nature": "Contrôle humain",
+   "desc": "Validation du traitement par l'autorité compétente et enregistrement du statut final"
+  },
+  {
+   "num": "17",
+   "title": "Retour d'expérience sur l'alerte",
+   "nature": "Étape métier",
+   "desc": "Délai de détection, pertinence du signal, qualité du traitement et faux positifs"
+  },
+  {
+   "num": "18",
+   "title": "Chaîne d'alerte maîtrisée",
+   "nature": "Étape métier",
+   "desc": "Du signal à la clôture, avec responsables, délais et preuves conservés"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Détection et constitution du dossier — étapes 1 et 2",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Qualification, gravité et confiance — étapes 3 à 5",
+   "at": "3",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 3 · Confirmation humaine et suite à donner — étapes 6 à 8",
+   "at": "6",
+   "palette": "decision"
+  },
+  {
+   "label": "Zone 4 · Notification ciblée et prise en compte — étapes 9 à 12",
+   "at": "9",
+   "palette": "governance"
+  },
+  {
+   "label": "Zone 5 · Suivi, délais et escalade — étapes 13 à 15",
+   "at": "13",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 6 · Clôture, retour d'expérience et preuve — étapes 16 à 18",
+   "at": "16",
+   "palette": "human"
+  }
+ ],
+ "decisions": [
+  {
+   "step": "7",
+   "question": "Suite à donner ?",
+   "issues": [
+    "Alerte confirmée",
+    "Vérification requise",
+    "Fausse alerte"
+   ],
+   "branches": [
+    {
+     "label": "Alerte confirmée",
+     "to": "8A"
+    },
+    {
+     "label": "Vérification requise",
+     "to": "8B"
+    },
+    {
+     "label": "Fausse alerte",
+     "to": "8C"
+    }
+   ]
+  },
+  {
+   "step": "14",
+   "question": "Délai de traitement respecté ?",
+   "issues": [
+    "Oui",
+    "Non"
+   ],
+   "branches": [
+    {
+     "label": "Oui",
+     "to": "15A"
+    },
+    {
+     "label": "Non",
+     "to": "15B"
+    }
+   ]
+  }
+ ],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8A",
+   "label": "Alerte confirmée"
+  },
+  {
+   "from": "7",
+   "to": "8B",
+   "label": "Vérification requise"
+  },
+  {
+   "from": "7",
+   "to": "8C",
+   "label": "Fausse alerte"
+  },
+  {
+   "from": "8A",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "10",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "11",
+   "to": "12",
+   "label": ""
+  },
+  {
+   "from": "12",
+   "to": "13",
+   "label": ""
+  },
+  {
+   "from": "13",
+   "to": "14",
+   "label": ""
+  },
+  {
+   "from": "14",
+   "to": "15A",
+   "label": "Oui"
+  },
+  {
+   "from": "14",
+   "to": "15B",
+   "label": "Non"
+  },
+  {
+   "from": "15A",
+   "to": "16",
+   "label": ""
+  },
+  {
+   "from": "15B",
+   "to": "16",
+   "label": ""
+  },
+  {
+   "from": "16",
+   "to": "17",
+   "label": ""
+  },
+  {
+   "from": "17",
+   "to": "18",
+   "label": ""
+  }
+ ],
+ "governance": [
+  "9"
+ ],
+ "human": [
+  "6",
+  "16"
+ ],
+ "loops": [
+  {
+   "label": "Nouvelle vérification",
+   "from": "8B",
+   "to": "3"
+  }
+ ]
+}

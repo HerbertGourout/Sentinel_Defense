@@ -1,0 +1,53 @@
+{
+  "title": "Workflow de qualification de l'information",
+  "subtitle": "Chaîne de traitement, contrôles et capacités d'automatisation — de la réception brute au statut exploitable.",
+  "version": "v1.0",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Contrôles amont — étapes 1 à 4",
+      "palette": "business"
+    },
+    {
+      "at": "E",
+      "label": "Zone 2 · Contrôles de qualification — étapes 5 à 8",
+      "palette": "business"
+    },
+    {
+      "at": "I",
+      "label": "Zone 3 · Décision et circuits — étape 9 et issues 10A à 10D",
+      "palette": "decision"
+    },
+    {
+      "at": "N",
+      "label": "Zone 4 · Sortie qualifiée — étapes 11 et 12",
+      "palette": "human"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Délai de qualification",
+      "at": "Étape 1 → étape 12",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux d'informations exploitables",
+      "at": "Étape 10A · décision 9",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Taux de doublons détectés",
+      "at": "Étape 6",
+      "sens": "down",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Taux de mise en quarantaine",
+      "at": "Étape 10C · décision 9",
+      "sens": "down",
+      "famille": "Sécurité"
+    }
+  ]
+}

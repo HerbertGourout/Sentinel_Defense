@@ -1,0 +1,382 @@
+{
+ "title": "Workflow de contrôle d'accès et de gouvernance des droits",
+ "subtitle": "De la demande d'accès à la protection permanente : identité, mission active, habilitations, besoin d'en connaître, classification, décision et surveillance continue.",
+ "nSteps": 13,
+ "nSen": 10,
+ "nDec": 1,
+ "nBranches": 2,
+ "zones": [
+  "Zone 1 · Demande et identification — étapes 1 à 3",
+  "Zone 2 · Vérifications de sécurité — étapes 4 à 7",
+  "Zone 3 · Décision d'accès — étapes 8 et 9",
+  "Zone 4 · Journalisation et surveillance — étapes 10 à 12"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Identité numérique souveraine",
+   "bullets": [
+    "Authentification forte",
+    "Grade et fonction",
+    "Unité d'affectation",
+    "Mission active",
+    "Terminal utilisé"
+   ],
+   "valeur": "Chaque action est liée à une identité connue et vérifiable",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Contexte opérationnel dynamique",
+   "bullets": [
+    "Mission en cours",
+    "Zone géographique",
+    "Affectation actuelle",
+    "Responsabilités temporaires"
+   ],
+   "valeur": "Les droits évoluent avec la mission et non uniquement avec le grade",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Contrôle intelligent des habilitations",
+   "bullets": [
+    "Niveau de sécurité",
+    "Validité des autorisations",
+    "Restrictions particulières",
+    "Vérification automatique"
+   ],
+   "valeur": "Suppression des vérifications manuelles systématiques",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Besoin d'en connaître",
+   "bullets": [
+    "Mission concernée",
+    "Dossier concerné",
+    "Zone concernée",
+    "Fonction concernée"
+   ],
+   "valeur": "Une habilitation élevée n'autorise pas l'accès à toute l'information",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Gestion de la classification",
+   "bullets": [
+    "Classification documentaire",
+    "Compartiments",
+    "Versions adaptées",
+    "Masquage automatique"
+   ],
+   "valeur": "Chaque utilisateur reçoit uniquement la partie qu'il est autorisé à consulter",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Policy Engine Défense",
+   "bullets": [
+    "Règles institutionnelles",
+    "Exceptions",
+    "Autorisations temporaires",
+    "Politiques nationales"
+   ],
+   "valeur": "Application homogène des règles sur tout le territoire",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Décision d'accès explicable",
+   "bullets": [
+    "Autorisé",
+    "Autorisé avec restrictions",
+    "Approbation requise",
+    "Refus motivé"
+   ],
+   "valeur": "Les décisions d'accès sont compréhensibles et auditables",
+   "steps": [
+    "8"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Audit permanent",
+   "bullets": [
+    "Consultation",
+    "Modification",
+    "Impression",
+    "Export",
+    "Diffusion"
+   ],
+   "valeur": "Chaque action laisse une preuve",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Surveillance des accès",
+   "bullets": [
+    "Détection des comportements anormaux",
+    "Révocation automatique",
+    "Alertes sécurité",
+    "Expiration des droits"
+   ],
+   "valeur": "Protection continue du patrimoine informationnel",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Gouvernance de la confidentialité",
+   "bullets": [
+    "Respect des compartiments",
+    "Protection des sources",
+    "Diffusion maîtrisée",
+    "Traçabilité complète"
+   ],
+   "valeur": "Confiance renforcée dans le système par les autorités",
+   "steps": [
+    "12"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Temps de réponse à une demande d'accès",
+   "at": "Étape 1 → étape 9A",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de refus d'accès",
+   "at": "Étape 9B · décision 8",
+   "famille": "Sécurité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux d'actions journalisées",
+   "at": "Étape 10",
+   "famille": "Sécurité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux de droits expirés non révoqués",
+   "at": "Étape 11",
+   "famille": "Sécurité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Anomalies d'accès détectées par période",
+   "at": "Étape 11",
+   "famille": "Sécurité",
+   "sens": "À réduire"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Demande d'accès",
+   "nature": "Étape métier",
+   "desc": "Recherche, consultation, modification ou diffusion"
+  },
+  {
+   "num": "2",
+   "title": "Identification de l'utilisateur",
+   "nature": "Étape métier",
+   "desc": "Identité, fonction, grade et unité"
+  },
+  {
+   "num": "3",
+   "title": "Vérification de la mission active",
+   "nature": "Étape métier",
+   "desc": "Contexte opérationnel, dossier ou mission en cours"
+  },
+  {
+   "num": "4",
+   "title": "Vérification des habilitations",
+   "nature": "Étape métier",
+   "desc": "Niveau de sécurité, autorisation et validité"
+  },
+  {
+   "num": "5",
+   "title": "Vérification du besoin d'en connaître",
+   "nature": "Étape métier",
+   "desc": "Responsabilité réelle, zone et mission concernées"
+  },
+  {
+   "num": "6",
+   "title": "Vérification de la classification",
+   "nature": "Étape métier",
+   "desc": "Document, données, sources et niveau de sensibilité"
+  },
+  {
+   "num": "7",
+   "title": "Evaluation des restrictions",
+   "nature": "Étape métier",
+   "desc": "Compartiments, exceptions et politiques"
+  },
+  {
+   "num": "8",
+   "title": "Accès autorisé ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "9A",
+   "title": "Autoriser l'accès",
+   "nature": "Étape métier",
+   "desc": "Version complète ou adaptée"
+  },
+  {
+   "num": "9B",
+   "title": "Refuser ou demander approbation",
+   "nature": "Étape métier",
+   "desc": "Blocage, justification ou validation exceptionnelle"
+  },
+  {
+   "num": "10",
+   "title": "Journalisation de l'action",
+   "nature": "Étape métier",
+   "desc": "Consultation, modification, diffusion ou refus"
+  },
+  {
+   "num": "11",
+   "title": "Surveillance continue",
+   "nature": "Étape métier",
+   "desc": "Détection d'anomalies, expiration des droits et révocation"
+  },
+  {
+   "num": "12",
+   "title": "Accès gouverné et sécurisé",
+   "nature": "Étape métier",
+   "desc": "Protection permanente du patrimoine informationnel"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Demande et identification — étapes 1 à 3",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Vérifications de sécurité — étapes 4 à 7",
+   "at": "4",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 3 · Décision d'accès — étapes 8 et 9",
+   "at": "8",
+   "palette": "decision"
+  },
+  {
+   "label": "Zone 4 · Journalisation et surveillance — étapes 10 à 12",
+   "at": "10",
+   "palette": "business"
+  }
+ ],
+ "decisions": [
+  {
+   "step": "8",
+   "question": "Accès autorisé ?",
+   "issues": [
+    "Oui",
+    "Non"
+   ],
+   "branches": [
+    {
+     "label": "Oui",
+     "to": "9A"
+    },
+    {
+     "label": "Non",
+     "to": "9B"
+    }
+   ]
+  }
+ ],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8",
+   "label": ""
+  },
+  {
+   "from": "8",
+   "to": "9A",
+   "label": "Oui"
+  },
+  {
+   "from": "8",
+   "to": "9B",
+   "label": "Non"
+  },
+  {
+   "from": "9A",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "9B",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "10",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "11",
+   "to": "12",
+   "label": ""
+  }
+ ],
+ "governance": [],
+ "human": [],
+ "loops": []
+}

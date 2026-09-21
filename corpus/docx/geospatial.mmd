@@ -1,0 +1,181 @@
+flowchart TB
+
+%% =====================================================
+%% WORKFLOW METIER CENTRAL
+%% =====================================================
+
+A["1. Besoin d'analyse territoriale<br/><small>Situation de zone, préparation d'opération,<br/>suivi de tension ou demande du commandement</small>"]
+
+B["2. Définition du périmètre géographique et temporel<br/><small>Zone d'intérêt, échelle, période de référence<br/>et période de comparaison</small>"]
+
+C["3. Collecte des informations localisées<br/><small>Événements, rapports, alertes, actions,<br/>moyens et données logistiques du périmètre</small>"]
+
+D["4. Normalisation des lieux<br/><small>Toponymes, orthographes variantes, coordonnées,<br/>points de repère et désignations locales</small>"]
+
+E["5. Rattachement administratif et militaire<br/><small>Département, district, secteur, zone de responsabilité<br/>et unité territorialement compétente</small>"]
+
+F{"6. Qualité de la<br/>localisation ?" }
+
+G["7A. Localisation précise retenue<br/><small>Coordonnées fiables, lieu identifié<br/>et rattachement confirmé</small>"]
+
+H["7B. Reprise de la localisation<br/><small>Toponyme ambigu ou coordonnées douteuses :<br/>correction ou demande de précision</small>"]
+
+I["7C. Rattachement à une zone élargie<br/><small>Localisation approximative : l'information est<br/>rattachée au secteur, avec incertitude signalée</small>"]
+
+J["8. Projection cartographique<br/><small>Report des faits sur le fond de carte<br/>institutionnel à l'échelle retenue</small>"]
+
+K["9. Analyse de concentration<br/><small>Densité des événements, points chauds<br/>et regroupements significatifs</small>"]
+
+L["10. Analyse de proximité et de corridors<br/><small>Voisinage d'infrastructures sensibles, axes empruntés<br/>et couloirs de circulation récurrents</small>"]
+
+M["11. Analyse d'évolution temporelle<br/><small>Comparaison entre périodes, déplacement des foyers<br/>et rythme d'apparition des faits</small>"]
+
+N["12. Identification des zones sensibles<br/><small>Secteurs sous tension, zones de vulnérabilité<br/>et territoires en dégradation</small>"]
+
+O["13. Validation par l'analyste<br/><small>Contrôle de la lecture spatiale, des incertitudes<br/>et des conclusions territoriales</small>"]
+
+P["14. Production de la carte de situation<br/><small>Fond de carte, couches retenues, légende,<br/>période et niveau de confiance</small>"]
+
+Q["15. Adaptation des vues au destinataire<br/><small>Niveau hiérarchique, habilitation, zone de compétence<br/>et masquage des couches non autorisées</small>"]
+
+R["16. Diffusion de la carte de situation<br/><small>Transmission aux échelons concernés,<br/>version datée et traçable</small>"]
+
+S["17. Situation territoriale partagée<br/><small>Une même lecture du terrain pour<br/>le commandement et les unités engagées</small>"]
+
+%% =====================================================
+%% CAPACITES SENTINEL DEFENSE
+%% =====================================================
+
+SA["SENTINEL DEFENSE<br/><b>Déclenchement de l'analyse territoriale</b><br/><br/>• Demande du commandement<br/>• Préparation d'opération<br/>• Alerte confirmée sur une zone<br/>• Échéance de situation périodique<br/><br/><b>Valeur ajoutée</b><br/>L'analyse spatiale devient un réflexe<br/>et non une production exceptionnelle"]
+
+SB["SENTINEL DEFENSE<br/><b>Cadrage géographique et temporel assisté</b><br/><br/>• Zones d'intérêt prédéfinies<br/>• Échelles institutionnelles<br/>• Périodes de référence et de comparaison<br/>• Sauvegarde du périmètre pour réutilisation<br/><br/><b>Valeur ajoutée</b><br/>Deux analyses successives portent<br/>réellement sur le même périmètre"]
+
+SC["SENTINEL DEFENSE<br/><b>Collecte spatiale multi-source</b><br/><br/>• Événements et rapports localisés<br/>• Alertes et actions en cours<br/>• Moyens et flux logistiques<br/>• Historique du secteur<br/>• Filtrage par habilitation<br/><br/><b>Valeur ajoutée</b><br/>Toutes les couches autorisées<br/>sont réunies en une seule requête"]
+
+SD["SENTINEL DEFENSE<br/><b>Normalisation des toponymes</b><br/><br/>• Variantes orthographiques rapprochées<br/>• Référentiel national des lieux<br/>• Désignations locales et usuelles<br/>• Conversion des systèmes de coordonnées<br/>• Signalement des ambiguïtés<br/><br/><b>Valeur ajoutée</b><br/>Un même lieu écrit de cinq façons<br/>ne produit plus cinq points distincts"]
+
+SE["SENTINEL DEFENSE<br/><b>Rattachement territorial automatique</b><br/><br/>• Découpage administratif<br/>• Zones de responsabilité militaire<br/>• Unité territorialement compétente<br/>• Secteurs et sous-secteurs<br/><br/><b>Valeur ajoutée</b><br/>Chaque fait est immédiatement rattaché<br/>à l'échelon qui en répond"]
+
+SF["SENTINEL DEFENSE<br/><b>Contrôle de la qualité de localisation</b><br/><br/>• Précision des coordonnées<br/>• Cohérence lieu / secteur déclaré<br/>• Détection des localisations improbables<br/>• Score de confiance spatiale<br/><br/><b>Valeur ajoutée</b><br/>Une carte fausse est plus dangereuse<br/>qu'une carte incomplète"]
+
+SG["SENTINEL DEFENSE<br/><b>Localisation confirmée et exploitable</b><br/><br/>• Coordonnées validées<br/>• Lieu identifié au référentiel<br/>• Rattachement territorial confirmé<br/>• Traçabilité de la source de position<br/><br/><b>Valeur ajoutée</b><br/>Les analyses spatiales reposent<br/>sur des positions vérifiées"]
+
+SH["SENTINEL DEFENSE<br/><b>Reprise assistée de la localisation</b><br/><br/>• Propositions de lieux voisins<br/>• Rapprochement avec les faits liés<br/>• Demande de précision à la source<br/>• Conservation de la position d'origine<br/><br/><b>Valeur ajoutée</b><br/>L'ambiguïté est levée au lieu<br/>d'être reportée sur la carte"]
+
+SI["SENTINEL DEFENSE<br/><b>Gestion de l'incertitude spatiale</b><br/><br/>• Rattachement au secteur<br/>• Rayon d'incertitude affiché<br/>• Distinction visuelle sur la carte<br/>• Exclusion possible des analyses fines<br/><br/><b>Valeur ajoutée</b><br/>L'approximation est représentée<br/>comme telle et non comme un point exact"]
+
+SJ["SENTINEL DEFENSE<br/><b>Cartographie dynamique</b><br/><br/>• Fonds de carte institutionnels<br/>• Couches activables par thème<br/>• Zoom multi-échelle<br/>• Mode dégradé sans connexion<br/>• Export vers les produits d'intelligence<br/><br/><b>Valeur ajoutée</b><br/>La carte devient un outil d'analyse<br/>et non une simple illustration"]
+
+SK["SENTINEL DEFENSE<br/><b>Analyse de densité et de points chauds</b><br/><br/>• Concentration d'événements<br/>• Seuils de densité paramétrés<br/>• Comparaison avec la moyenne du secteur<br/>• Mise en évidence des foyers<br/><br/><b>Valeur ajoutée</b><br/>Les regroupements significatifs apparaissent<br/>au lieu de se perdre dans le nombre"]
+
+SL["SENTINEL DEFENSE<br/><b>Identification des corridors sensibles</b><br/><br/>• Proximité d'infrastructures critiques<br/>• Axes et itinéraires récurrents<br/>• Enchaînements géographiques de faits<br/>• Points de passage obligés<br/>• Distance aux unités déployées<br/><br/><b>Valeur ajoutée</b><br/>Les logiques de circulation deviennent<br/>lisibles sur le territoire"]
+
+SM["SENTINEL DEFENSE<br/><b>Analyse spatio-temporelle</b><br/><br/>• Comparaison de deux périodes<br/>• Déplacement des foyers dans le temps<br/>• Rythme et saisonnalité<br/>• Zones en amélioration ou en dégradation<br/>• Animation de l'évolution<br/><br/><b>Valeur ajoutée</b><br/>On ne voit plus seulement où,<br/>mais dans quel sens la situation évolue"]
+
+SN["SENTINEL DEFENSE<br/><b>Qualification des zones sensibles</b><br/><br/>• Critères institutionnels de sensibilité<br/>• Croisement densité, gravité et évolution<br/>• Vulnérabilités connues du secteur<br/>• Moyens disponibles sur zone<br/>• Proposition de niveau de tension<br/><br/><b>Valeur ajoutée</b><br/>La priorisation des moyens s'appuie<br/>sur une lecture territoriale argumentée"]
+
+SO["SENTINEL DEFENSE<br/><b>Dossier de validation spatiale</b><br/><br/>• Sources de chaque couche<br/>• Incertitudes de localisation<br/>• Hypothèses de lecture<br/>• Faits contradictoires signalés<br/><br/><b>Valeur ajoutée</b><br/>L'analyste valide une carte<br/>dont il connaît les limites"]
+
+SP["SENTINEL DEFENSE<br/><b>Production normalisée de la carte de situation</b><br/><br/>• Modèles cartographiques institutionnels<br/>• Légende et symbologie normalisées<br/>• Période et date de production<br/>• Niveau de confiance affiché<br/>• Versionnement de la carte<br/><br/><b>Valeur ajoutée</b><br/>Une carte se lit de la même manière<br/>d'une unité à l'autre"]
+
+SQ["SENTINEL DEFENSE<br/><b>Vues adaptées au niveau et à l'habilitation</b><br/><br/>• Couches filtrées par classification<br/>• Zone de compétence du destinataire<br/>• Niveau de détail par échelon<br/>• Masquage des positions protégées<br/>• Version distincte par destinataire<br/><br/><b>Valeur ajoutée</b><br/>Chacun voit le territoire au niveau<br/>de détail qui lui est autorisé"]
+
+SR["SENTINEL DEFENSE<br/><b>Diffusion traçable des cartes</b><br/><br/>• Destinataires et accusés de réception<br/>• Version datée et horodatée<br/>• Retrait des versions périmées<br/>• Consultation hors ligne possible<br/><br/><b>Valeur ajoutée</b><br/>Personne ne travaille sur une carte<br/>dépassée sans le savoir"]
+
+SS["SENTINEL DEFENSE<br/><b>Vision territoriale commune</b><br/><br/>• Même fond de carte pour tous les échelons<br/>• Historique des situations successives<br/>• Rattachement aux décisions prises<br/>• Réutilisation dans les produits d'intelligence<br/><br/><b>Valeur ajoutée</b><br/>Le commandement et le terrain<br/>parlent du même territoire"]
+
+%% =====================================================
+%% FLUX METIER
+%% =====================================================
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+
+F -->|Précise| G
+F -->|À préciser| H
+F -->|Approximative| I
+
+H -. Reprise de la localisation .-> D
+
+G --> J
+I --> J
+
+J --> K
+K --> L
+L --> M
+M --> N
+N --> O
+O --> P
+P --> Q
+Q --> R
+R --> S
+
+%% =====================================================
+%% LIENS CAPACITES SENTINEL
+%% =====================================================
+
+A -.-> SA
+B -.-> SB
+C -.-> SC
+D -.-> SD
+E -.-> SE
+F -.-> SF
+G -.-> SG
+H -.-> SH
+I -.-> SI
+J -.-> SJ
+K -.-> SK
+L -.-> SL
+M -.-> SM
+N -.-> SN
+O -.-> SO
+P -.-> SP
+Q -.-> SQ
+R -.-> SR
+S -.-> SS
+
+%% =====================================================
+%% LEGENDE
+%% =====================================================
+
+subgraph LEGEND["LÉGENDE"]
+
+LG1["Étape du processus métier"]
+
+LG2["Capacité apportée par Sentinel Defense"]
+
+LG3["Action, contrôle ou validation humaine"]
+
+LG4["Décision de parcours"]
+
+LG5["Règle de gouvernance ou de sécurité"]
+
+LG6["Lien d'enrichissement fonctionnel"]
+
+end
+
+%% =====================================================
+%% STYLES
+%% =====================================================
+
+classDef business fill:#eef2f5,stroke:#566573,color:#111111,stroke-width:1.5px;
+classDef sentinel fill:#fce5cd,stroke:#b45f06,color:#111111,stroke-width:2px;
+classDef human fill:#d9ead3,stroke:#38761d,color:#111111,stroke-width:2px;
+classDef decision fill:#fff2cc,stroke:#bf9000,color:#111111,stroke-width:2px;
+classDef governance fill:#f4cccc,stroke:#990000,color:#111111,stroke-width:2px;
+
+class A,B,C,D,E,G,H,I,J,K,L,M,N,P,R,S business;
+class O human;
+class F decision;
+class Q governance;
+
+class SA,SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SP,SQ,SR,SS sentinel;
+
+class LG1 business;
+class LG2 sentinel;
+class LG3 human;
+class LG4 decision;
+class LG5 governance;

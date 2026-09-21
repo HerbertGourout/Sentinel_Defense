@@ -1,0 +1,179 @@
+flowchart TB
+
+%% =====================================================
+%% WORKFLOW METIER CENTRAL
+%% =====================================================
+
+A["1. Information prête à être diffusée<br/><small>Décision, ordre, alerte, BRQ,<br/>rapport, carte ou note validée</small>"]
+
+B["2. Confirmation du niveau de classification<br/><small>Sensibilité, compartiment,<br/>restrictions et durée de protection</small>"]
+
+C["3. Définition du périmètre de diffusion<br/><small>Unités, fonctions, missions,<br/>zones et niveaux hiérarchiques concernés</small>"]
+
+D["4. Identification des destinataires<br/><small>Personnes, cellules, états-majors,<br/>unités ou systèmes autorisés</small>"]
+
+E["5. Vérification des habilitations<br/><small>Identité, fonction, unité,<br/>niveau d'accès et validité de l'habilitation</small>"]
+
+F["6. Vérification du besoin d'en connaître<br/><small>Lien réel avec la mission,<br/>le dossier, la zone ou l'action concernée</small>"]
+
+G{"7. Destinataire<br/>autorisé ?" }
+
+H["8A. Préparation de la version autorisée<br/><small>Version complète, partielle,<br/>masquée ou synthétique</small>"]
+
+I["8B. Refus ou demande d'approbation<br/><small>Accès bloqué, justification enregistrée<br/>ou escalade vers l'autorité compétente</small>"]
+
+J["9. Choix du canal de diffusion<br/><small>Portail sécurisé, mobile, impression,<br/>transmission inter-système ou support contrôlé</small>"]
+
+K["10. Transmission sécurisée<br/><small>Envoi, protection du contenu,<br/>contrôle d'intégrité et suivi du transfert</small>"]
+
+L["11. Accusé de réception<br/><small>Confirmation technique et fonctionnelle<br/>par le destinataire ou son unité</small>"]
+
+M["12. Consultation ou prise en compte<br/><small>Ouverture, lecture, téléchargement,<br/>impression ou affectation à une action</small>"]
+
+N["13. Suivi de la diffusion<br/><small>Destinataires atteints, non-réponses,<br/>retards, erreurs et incidents</small>"]
+
+O{"14. Restriction ou<br/>révocation nécessaire ?" }
+
+P["15A. Maintien de l'accès<br/><small>L'information reste disponible<br/>selon les droits accordés</small>"]
+
+Q["15B. Suspension ou révocation<br/><small>Retrait de l'accès, expiration,<br/>reclassification ou rappel du document</small>"]
+
+R["16. Archivage de la preuve de diffusion<br/><small>Qui a reçu quoi, quand,<br/>par quel canal et sous quelle version</small>"]
+
+S["17. Diffusion maîtrisée<br/><small>Information reçue par les bons acteurs,<br/>dans la bonne version et au bon moment</small>"]
+
+%% =====================================================
+%% CAPACITES SENTINEL DEFENSE
+%% =====================================================
+
+SA["SENTINEL DEFENSE<br/><b>Dossier de diffusion complet</b><br/><br/>• Version validée du contenu<br/>• Propriétaire et autorité de diffusion<br/>• Classification et restrictions<br/>• Destinataires proposés<br/><br/><b>Valeur ajoutée</b><br/>La diffusion commence à partir d'un objet<br/>officiel, identifié et vérifiable"]
+
+SB["SENTINEL DEFENSE<br/><b>Gestion dynamique de la classification</b><br/><br/>• Niveau de sensibilité<br/>• Compartiments applicables<br/>• Restrictions de reproduction<br/>• Durée de protection<br/>• Conditions de déclassification<br/><br/><b>Valeur ajoutée</b><br/>Réduction des erreurs de classement<br/>et protection cohérente de l'information"]
+
+SC["SENTINEL DEFENSE<br/><b>Définition assistée du périmètre</b><br/><br/>• Diffusion par mission<br/>• Diffusion par unité ou fonction<br/>• Diffusion par zone géographique<br/>• Diffusion par niveau hiérarchique<br/><br/><b>Valeur ajoutée</b><br/>Le contenu est orienté vers les acteurs<br/>réellement concernés"]
+
+SD["SENTINEL DEFENSE<br/><b>Identification automatique des destinataires</b><br/><br/>• Annuaire institutionnel<br/>• Groupes opérationnels<br/>• Fonctions et responsabilités<br/>• Listes de diffusion dynamiques<br/><br/><b>Valeur ajoutée</b><br/>Réduction du temps de préparation<br/>et des oublis de destinataires essentiels"]
+
+SE["SENTINEL DEFENSE<br/><b>Contrôle automatisé des habilitations</b><br/><br/>• Niveau d'habilitation<br/>• Validité du compte et de la fonction<br/>• Unité d'affectation<br/>• Statut du terminal utilisé<br/><br/><b>Valeur ajoutée</b><br/>Blocage des destinataires non habilités<br/>avant toute transmission"]
+
+SF["SENTINEL DEFENSE<br/><b>Contrôle du besoin d'en connaître</b><br/><br/>• Mission active<br/>• Lien avec le dossier<br/>• Zone de responsabilité<br/>• Action ou fonction concernée<br/><br/><b>Valeur ajoutée</b><br/>Une habilitation élevée ne donne pas<br/>automatiquement accès à toute information"]
+
+SG["SENTINEL DEFENSE<br/><b>Décision d'accès explicable</b><br/><br/>• Autoriser<br/>• Autoriser sous conditions<br/>• Exiger une approbation<br/>• Refuser avec justification<br/><br/><b>Valeur ajoutée</b><br/>Décisions homogènes, rapides<br/>et entièrement auditables"]
+
+SH["SENTINEL DEFENSE<br/><b>Adaptation du contenu par destinataire</b><br/><br/>• Masquage de certains champs<br/>• Suppression des annexes sensibles<br/>• Version synthétique<br/>• Marquage spécifique du document<br/><br/><b>Valeur ajoutée</b><br/>Partage utile sans exposer<br/>les informations non nécessaires"]
+
+SI["SENTINEL DEFENSE<br/><b>Gestion des exceptions et approbations</b><br/><br/>• Demande d'accès exceptionnelle<br/>• Transmission à l'autorité compétente<br/>• Durée d'accès limitée<br/>• Motif et approbation enregistrés<br/><br/><b>Valeur ajoutée</b><br/>Les situations particulières restent possibles<br/>sans contourner les règles de sécurité"]
+
+SJ["SENTINEL DEFENSE<br/><b>Sélection du canal autorisé</b><br/><br/>• Canal selon la classification<br/>• Compatibilité avec le site destinataire<br/>• Mode connecté ou déconnecté<br/>• Interdiction des canaux non homologués<br/><br/><b>Valeur ajoutée</b><br/>Réduction des transmissions informelles<br/>et des usages de canaux inadaptés"]
+
+SK["SENTINEL DEFENSE<br/><b>Transmission protégée et suivie</b><br/><br/>• Chiffrement<br/>• Contrôle d'intégrité<br/>• Signature de la transmission<br/>• Suivi du statut d'envoi<br/>• Reprise après interruption<br/><br/><b>Valeur ajoutée</b><br/>Réduction des risques de perte,<br/>d'altération ou d'interception"]
+
+SL["SENTINEL DEFENSE<br/><b>Accusé de réception traçable</b><br/><br/>• Confirmation de livraison<br/>• Confirmation de lecture si requise<br/>• Relance automatique<br/>• Escalade en cas de non-réception<br/><br/><b>Valeur ajoutée</b><br/>Fin de l'incertitude sur la réception<br/>d'une information importante"]
+
+SM["SENTINEL DEFENSE<br/><b>Traçabilité de la consultation</b><br/><br/>• Ouverture du document<br/>• Téléchargement ou impression<br/>• Heure et terminal utilisés<br/>• Action déclenchée après consultation<br/><br/><b>Valeur ajoutée</b><br/>Responsabilité claire sur l'utilisation<br/>des informations classifiées"]
+
+SN["SENTINEL DEFENSE<br/><b>Supervision de la diffusion</b><br/><br/>• Destinataires atteints<br/>• Échecs de transmission<br/>• Retards de consultation<br/>• Comportements inhabituels<br/>• Tableau de suivi<br/><br/><b>Valeur ajoutée</b><br/>Visibilité en temps réel sur la circulation<br/>effective de l'information"]
+
+SO["SENTINEL DEFENSE<br/><b>Contrôle continu des droits</b><br/><br/>• Expiration d'une mission<br/>• Changement d'affectation<br/>• Reclassification du document<br/>• Détection d'un incident de sécurité<br/><br/><b>Valeur ajoutée</b><br/>Les droits ne restent pas ouverts<br/>plus longtemps que nécessaire"]
+
+SP["SENTINEL DEFENSE<br/><b>Maintien gouverné de l'accès</b><br/><br/>• Durée contrôlée<br/>• Conditions de consultation conservées<br/>• Réévaluation périodique<br/>• Restrictions toujours applicables<br/><br/><b>Valeur ajoutée</b><br/>Accès stable tant que le besoin<br/>opérationnel demeure valide"]
+
+SQ["SENTINEL DEFENSE<br/><b>Révocation et rappel contrôlés</b><br/><br/>• Suspension immédiate de l'accès<br/>• Retrait des versions disponibles<br/>• Notification des détenteurs<br/>• Conservation des traces antérieures<br/><br/><b>Valeur ajoutée</b><br/>Réaction rapide en cas d'erreur,<br/>de changement de situation ou de compromission"]
+
+SR["SENTINEL DEFENSE<br/><b>Preuve complète de diffusion</b><br/><br/>• Version envoyée<br/>• Destinataire<br/>• Canal utilisé<br/>• Date de réception<br/>• Consultation et révocation éventuelle<br/><br/><b>Valeur ajoutée</b><br/>Reconstitution complète de la circulation<br/>d'une information sensible"]
+
+SS["SENTINEL DEFENSE<br/><b>Diffusion sécurisée et opérationnelle</b><br/><br/>• Bon destinataire<br/>• Bon contenu<br/>• Bon canal<br/>• Bon moment<br/>• Preuve complète<br/><br/><b>Valeur ajoutée</b><br/>Meilleure coordination sans sacrifier<br/>la confidentialité ni la compartimentation"]
+
+%% =====================================================
+%% FLUX METIER
+%% =====================================================
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+
+G -->|Oui| H
+G -->|Non ou sous condition| I
+
+I -. Après approbation .-> H
+
+H --> J
+J --> K
+K --> L
+L --> M
+M --> N
+N --> O
+
+O -->|Non| P
+O -->|Oui| Q
+
+P --> R
+Q --> R
+R --> S
+
+%% =====================================================
+%% LIENS CAPACITES SENTINEL
+%% =====================================================
+
+A -.-> SA
+B -.-> SB
+C -.-> SC
+D -.-> SD
+E -.-> SE
+F -.-> SF
+G -.-> SG
+H -.-> SH
+I -.-> SI
+J -.-> SJ
+K -.-> SK
+L -.-> SL
+M -.-> SM
+N -.-> SN
+O -.-> SO
+P -.-> SP
+Q -.-> SQ
+R -.-> SR
+S -.-> SS
+
+%% =====================================================
+%% LEGENDE
+%% =====================================================
+
+subgraph LEGEND["LÉGENDE"]
+
+LG1["Étape du processus métier"]
+
+LG2["Capacité apportée par Sentinel Defense"]
+
+LG3["Contrôle ou décision humaine"]
+
+LG4["Décision de parcours ou d'accès"]
+
+LG5["Lien d'enrichissement fonctionnel"]
+
+end
+
+%% =====================================================
+%% STYLES
+%% =====================================================
+
+classDef business fill:#eef2f5,stroke:#566573,color:#111111,stroke-width:1.5px;
+classDef sentinel fill:#fce5cd,stroke:#b45f06,color:#111111,stroke-width:2px;
+classDef human fill:#d9ead3,stroke:#38761d,color:#111111,stroke-width:2px;
+classDef decision fill:#fff2cc,stroke:#bf9000,color:#111111,stroke-width:2px;
+classDef security fill:#e6b8af,stroke:#990000,color:#111111,stroke-width:2px;
+
+class A,C,D,J,K,L,M,N,P,Q,R,S business;
+class B,E,F security;
+class H,I human;
+class G,O decision;
+
+class SA,SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SP,SQ,SR,SS sentinel;
+
+class LG1 business;
+class LG2 sentinel;
+class LG3 human;
+class LG4 decision;

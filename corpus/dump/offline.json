@@ -1,0 +1,378 @@
+{
+ "title": "Workflow de continuité opérationnelle en mode déconnecté",
+ "subtitle": "Offline first : consultation et production locales, stockage chiffré, contrôle sur place, puis synchronisation immédiate ou différée au retour du réseau.",
+ "nSteps": 13,
+ "nSen": 10,
+ "nDec": 1,
+ "nBranches": 2,
+ "zones": [
+  "Zone 1 · Travail local sur le terrain — étapes 1 à 5",
+  "Zone 2 · Connectivité et synchronisation — étapes 6 à 9",
+  "Zone 3 · Cohérence et reprise de la mission — étapes 10 à 12"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Fonctionnement Offline First",
+   "bullets": [
+    "Aucun besoin d'une connexion permanente",
+    "Données disponibles localement",
+    "Continuité des missions",
+    "Mode dégradé maîtrisé"
+   ],
+   "valeur": "Les opérations continuent même dans les zones sans réseau",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Cache opérationnel intelligent",
+   "bullets": [
+    "Documents utiles à la mission",
+    "Cartes",
+    "Référentiels",
+    "Historique récent",
+    "Alertes locales"
+   ],
+   "valeur": "Les équipes disposent toujours des informations essentielles",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Collecte autonome",
+   "bullets": [
+    "Rapports",
+    "Photos",
+    "Audio",
+    "Coordonnées GPS",
+    "Formulaires"
+   ],
+   "valeur": "Aucune perte d'information pendant les coupures réseau",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Protection locale des données",
+   "bullets": [
+    "Chiffrement",
+    "Authentification locale",
+    "Journalisation",
+    "Protection contre la perte"
+   ],
+   "valeur": "Les informations restent protégées même sur le terrain",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Contrôle automatique local",
+   "bullets": [
+    "Vérification des champs",
+    "Contrôle qualité",
+    "Horodatage",
+    "Détection des incohérences"
+   ],
+   "valeur": "Les erreurs sont détectées avant la synchronisation",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Détection automatique du réseau",
+   "bullets": [
+    "Reprise transparente",
+    "Choix du meilleur lien disponible",
+    "Gestion des coupures",
+    "Optimisation des échanges"
+   ],
+   "valeur": "L'utilisateur ne gère plus les aspects techniques",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Synchronisation sécurisée",
+   "bullets": [
+    "Transmission chiffrée",
+    "Compression",
+    "Priorisation des données critiques",
+    "Reprise sur interruption"
+   ],
+   "valeur": "Synchronisation fiable même sur des réseaux de faible qualité",
+   "steps": [
+    "7A",
+    "9"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Gestion intelligente des conflits",
+   "bullets": [
+    "Détection des versions concurrentes",
+    "Fusion lorsque possible",
+    "Signalement des conflits",
+    "Validation humaine si nécessaire"
+   ],
+   "valeur": "Préservation de la cohérence nationale des données",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Mise à jour opérationnelle",
+   "bullets": [
+    "Nouveaux ordres",
+    "Cartes",
+    "Alertes",
+    "Référentiels",
+    "Listes d'unités"
+   ],
+   "valeur": "Les équipes retrouvent rapidement une vision commune",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Continuité de service",
+   "bullets": [
+    "Pas d'arrêt de mission",
+    "Pas de ressaisie",
+    "Pas de perte documentaire",
+    "Historique conservé"
+   ],
+   "valeur": "La plateforme s'adapte au terrain, pas l'inverse",
+   "steps": [
+    "12"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Taux de disponibilité des informations hors ligne",
+   "at": "Étape 2",
+   "famille": "Disponibilité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Durée d'autonomie sans synchronisation",
+   "at": "Étape 7B · décision 6",
+   "famille": "Disponibilité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Délai retour réseau → synchronisation",
+   "at": "Étape 8 → étape 9",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de conflits de version à la synchronisation",
+   "at": "Étape 10",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de pertes d'information en mode déconnecté",
+   "at": "Étape 9",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Personnel en opération",
+   "nature": "Étape métier",
+   "desc": "Patrouille, poste isolé, unité mobile, site sans connectivité ou mission extérieure"
+  },
+  {
+   "num": "2",
+   "title": "Consultation des informations locales",
+   "nature": "Étape métier",
+   "desc": "Ordres, cartes, référentiels, documents autorisés et données synchronisées"
+  },
+  {
+   "num": "3",
+   "title": "Production de nouvelles informations",
+   "nature": "Étape métier",
+   "desc": "Rapport, incident, renseignement, photo, audio, formulaire ou position GPS"
+  },
+  {
+   "num": "4",
+   "title": "Stockage sécurisé local",
+   "nature": "Étape métier",
+   "desc": "Conservation chiffrée des données, documents et journaux d'activité"
+  },
+  {
+   "num": "5",
+   "title": "Contrôle de cohérence local",
+   "nature": "Étape métier",
+   "desc": "Complétude, intégrité, horodatage et qualité minimale"
+  },
+  {
+   "num": "6",
+   "title": "Connectivité disponible ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "7A",
+   "title": "Synchronisation immédiate",
+   "nature": "Étape métier",
+   "desc": "Transmission automatique vers le centre national"
+  },
+  {
+   "num": "7B",
+   "title": "Travail autonome",
+   "nature": "Étape métier",
+   "desc": "Poursuite des opérations sans dépendance réseau"
+  },
+  {
+   "num": "8",
+   "title": "Détection du retour réseau",
+   "nature": "Étape métier",
+   "desc": "Connexion satellite, radio IP, fibre, 4G, 5G ou réseau militaire"
+  },
+  {
+   "num": "9",
+   "title": "Synchronisation différée",
+   "nature": "Étape métier",
+   "desc": "Transmission des nouvelles données, des journaux et des pièces jointes"
+  },
+  {
+   "num": "10",
+   "title": "Contrôle d'intégrité",
+   "nature": "Étape métier",
+   "desc": "Validation des données reçues, gestion des conflits et des versions"
+  },
+  {
+   "num": "11",
+   "title": "Mise à jour locale",
+   "nature": "Étape métier",
+   "desc": "Réception des nouvelles cartes, référentiels, ordres et alertes"
+  },
+  {
+   "num": "12",
+   "title": "Continuité de la mission",
+   "nature": "Étape métier",
+   "desc": "Le personnel poursuit son activité sans interruption opérationnelle"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Travail local sur le terrain — étapes 1 à 5",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Connectivité et synchronisation — étapes 6 à 9",
+   "at": "6",
+   "palette": "decision"
+  },
+  {
+   "label": "Zone 3 · Cohérence et reprise de la mission — étapes 10 à 12",
+   "at": "10",
+   "palette": "business"
+  }
+ ],
+ "decisions": [
+  {
+   "step": "6",
+   "question": "Connectivité disponible ?",
+   "issues": [
+    "Oui",
+    "Non"
+   ],
+   "branches": [
+    {
+     "label": "Oui",
+     "to": "7A"
+    },
+    {
+     "label": "Non",
+     "to": "7B"
+    }
+   ]
+  }
+ ],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7A",
+   "label": "Oui"
+  },
+  {
+   "from": "6",
+   "to": "7B",
+   "label": "Non"
+  },
+  {
+   "from": "7B",
+   "to": "8",
+   "label": ""
+  },
+  {
+   "from": "8",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "7A",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "10",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "11",
+   "to": "12",
+   "label": ""
+  }
+ ],
+ "governance": [],
+ "human": [],
+ "loops": []
+}

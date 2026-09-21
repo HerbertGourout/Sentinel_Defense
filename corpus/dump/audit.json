@@ -1,0 +1,300 @@
+{
+ "title": "Workflow d'audit et de traçabilité des actions",
+ "subtitle": "De l'action réalisée à la restitution des preuves : acteur, objet, contexte, versions, conformité et chronologie complète.",
+ "nSteps": 10,
+ "nSen": 9,
+ "nDec": 0,
+ "nBranches": 0,
+ "zones": [
+  "Zone 1 · Qualification de l'action — étapes 1 à 4",
+  "Zone 2 · Enregistrement et historisation — étapes 5 à 7",
+  "Zone 3 · Consolidation et restitution des preuves — étapes 8 à 10"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Chaîne de responsabilité",
+   "bullets": [
+    "auteur",
+    "valideur",
+    "diffuseur",
+    "responsable"
+   ],
+   "valeur": "Chaque action possède un responsable identifié",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Traçabilité complète",
+   "bullets": [
+    "document",
+    "événement",
+    "rapport",
+    "décision"
+   ],
+   "valeur": "Aucune action n'est anonyme",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Contexte complet",
+   "bullets": [
+    "heure",
+    "mission",
+    "terminal",
+    "unité",
+    "localisation"
+   ],
+   "valeur": "Les actions sont replacées dans leur contexte opérationnel",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Journal intelligent",
+   "bullets": [
+    "lecture",
+    "impression",
+    "téléchargement",
+    "modification",
+    "diffusion"
+   ],
+   "valeur": "Historique complet de toutes les opérations",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Versionnement",
+   "bullets": [
+    "avant",
+    "après",
+    "différences",
+    "justification"
+   ],
+   "valeur": "Toutes les versions restent consultables",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Contrôle des politiques",
+   "bullets": [
+    "conformité",
+    "sécurité",
+    "rétention",
+    "diffusion"
+   ],
+   "valeur": "Détection automatique des écarts",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Evidence Ledger",
+   "bullets": [
+    "preuves",
+    "historique",
+    "signatures",
+    "validations"
+   ],
+   "valeur": "Une preuve numérique de toute la vie de l'information",
+   "steps": [
+    "8"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Audit Explorer",
+   "bullets": [
+    "recherche",
+    "filtres",
+    "chronologie",
+    "corrélation"
+   ],
+   "valeur": "Une investigation réalisée en quelques minutes",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Restitution",
+   "bullets": [
+    "qui ?",
+    "quoi ?",
+    "quand ?",
+    "pourquoi ?",
+    "comment ?"
+   ],
+   "valeur": "Responsabilité complète de toutes les décisions",
+   "steps": [
+    "10"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Taux d'actions tracées",
+   "at": "Étape 5",
+   "famille": "Sécurité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Complétude de la chaîne de responsabilité",
+   "at": "Étape 2",
+   "famille": "Sécurité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux d'écarts aux politiques détectés",
+   "at": "Étape 7",
+   "famille": "Sécurité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Temps de restitution d'une chronologie",
+   "at": "Étape 9 → étape 10",
+   "famille": "Délai",
+   "sens": "À réduire"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Action réalisée",
+   "nature": "Étape métier",
+   "desc": "Consultation, création, modification, validation, diffusion ou suppression"
+  },
+  {
+   "num": "2",
+   "title": "Identification de l'acteur",
+   "nature": "Étape métier",
+   "desc": "Utilisateur, unité, fonction et rôle"
+  },
+  {
+   "num": "3",
+   "title": "Identification de l'objet concerné",
+   "nature": "Étape métier",
+   "desc": "Document, événement, rapport, décision ou action"
+  },
+  {
+   "num": "4",
+   "title": "Enregistrement du contexte",
+   "nature": "Étape métier",
+   "desc": "Date, heure, terminal, mission et localisation"
+  },
+  {
+   "num": "5",
+   "title": "Enregistrement de l'action",
+   "nature": "Étape métier",
+   "desc": "Lecture, création, modification, validation ou diffusion"
+  },
+  {
+   "num": "6",
+   "title": "Historisation des versions",
+   "nature": "Étape métier",
+   "desc": "Avant, après, écarts et justification"
+  },
+  {
+   "num": "7",
+   "title": "Vérification des politiques",
+   "nature": "Étape métier",
+   "desc": "Conformité, respect des règles et obligations"
+  },
+  {
+   "num": "8",
+   "title": "Consolidation des traces",
+   "nature": "Étape métier",
+   "desc": "Journal d'audit, preuves et historique"
+  },
+  {
+   "num": "9",
+   "title": "Recherche d'audit",
+   "nature": "Étape métier",
+   "desc": "Consultation, contrôle ou investigation"
+  },
+  {
+   "num": "10",
+   "title": "Restitution des preuves",
+   "nature": "Étape métier",
+   "desc": "Chronologie complète, acteurs, décisions et versions"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Qualification de l'action — étapes 1 à 4",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Enregistrement et historisation — étapes 5 à 7",
+   "at": "5",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 3 · Consolidation et restitution des preuves — étapes 8 à 10",
+   "at": "8",
+   "palette": "business"
+  }
+ ],
+ "decisions": [],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8",
+   "label": ""
+  },
+  {
+   "from": "8",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10",
+   "label": ""
+  }
+ ],
+ "governance": [],
+ "human": [],
+ "loops": []
+}

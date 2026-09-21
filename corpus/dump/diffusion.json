@@ -1,0 +1,614 @@
+{
+ "title": "Workflow de diffusion contrôlée de l'information",
+ "subtitle": "De l'information validée à la diffusion maîtrisée : classification, périmètre, habilitations, besoin d'en connaître, transmission sécurisée, suivi et révocation.",
+ "nSteps": 19,
+ "nSen": 19,
+ "nDec": 2,
+ "nBranches": 4,
+ "zones": [
+  "Zone 1 · Cadrage de la diffusion — étapes 1 à 4",
+  "Zone 2 · Contrôles de sécurité et décision d'accès — étapes 5 à 8",
+  "Zone 3 · Transmission, réception et consultation — étapes 9 à 13",
+  "Zone 4 · Révision des droits, preuve et clôture — étapes 14 à 17"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Dossier de diffusion complet",
+   "bullets": [
+    "Version validée du contenu",
+    "Propriétaire et autorité de diffusion",
+    "Classification et restrictions",
+    "Destinataires proposés"
+   ],
+   "valeur": "La diffusion commence à partir d'un objet officiel, identifié et vérifiable",
+   "steps": [
+    "1"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Gestion dynamique de la classification",
+   "bullets": [
+    "Niveau de sensibilité",
+    "Compartiments applicables",
+    "Restrictions de reproduction",
+    "Durée de protection",
+    "Conditions de déclassification"
+   ],
+   "valeur": "Réduction des erreurs de classement et protection cohérente de l'information",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Définition assistée du périmètre",
+   "bullets": [
+    "Diffusion par mission",
+    "Diffusion par unité ou fonction",
+    "Diffusion par zone géographique",
+    "Diffusion par niveau hiérarchique"
+   ],
+   "valeur": "Le contenu est orienté vers les acteurs réellement concernés",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Identification automatique des destinataires",
+   "bullets": [
+    "Annuaire institutionnel",
+    "Groupes opérationnels",
+    "Fonctions et responsabilités",
+    "Listes de diffusion dynamiques"
+   ],
+   "valeur": "Réduction du temps de préparation et des oublis de destinataires essentiels",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Contrôle automatisé des habilitations",
+   "bullets": [
+    "Niveau d'habilitation",
+    "Validité du compte et de la fonction",
+    "Unité d'affectation",
+    "Statut du terminal utilisé"
+   ],
+   "valeur": "Blocage des destinataires non habilités avant toute transmission",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Contrôle du besoin d'en connaître",
+   "bullets": [
+    "Mission active",
+    "Lien avec le dossier",
+    "Zone de responsabilité",
+    "Action ou fonction concernée"
+   ],
+   "valeur": "Une habilitation élevée ne donne pas automatiquement accès à toute information",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Décision d'accès explicable",
+   "bullets": [
+    "Autoriser",
+    "Autoriser sous conditions",
+    "Exiger une approbation",
+    "Refuser avec justification"
+   ],
+   "valeur": "Décisions homogènes, rapides et entièrement auditables",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Adaptation du contenu par destinataire",
+   "bullets": [
+    "Masquage de certains champs",
+    "Suppression des annexes sensibles",
+    "Version synthétique",
+    "Marquage spécifique du document"
+   ],
+   "valeur": "Partage utile sans exposer les informations non nécessaires",
+   "steps": [
+    "8A"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Gestion des exceptions et approbations",
+   "bullets": [
+    "Demande d'accès exceptionnelle",
+    "Transmission à l'autorité compétente",
+    "Durée d'accès limitée",
+    "Motif et approbation enregistrés"
+   ],
+   "valeur": "Les situations particulières restent possibles sans contourner les règles de sécurité",
+   "steps": [
+    "8B"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Sélection du canal autorisé",
+   "bullets": [
+    "Canal selon la classification",
+    "Compatibilité avec le site destinataire",
+    "Mode connecté ou déconnecté",
+    "Interdiction des canaux non homologués"
+   ],
+   "valeur": "Réduction des transmissions informelles et des usages de canaux inadaptés",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "ref": "C11",
+   "title": "Transmission protégée et suivie",
+   "bullets": [
+    "Chiffrement",
+    "Contrôle d'intégrité",
+    "Signature de la transmission",
+    "Suivi du statut d'envoi",
+    "Reprise après interruption"
+   ],
+   "valeur": "Réduction des risques de perte, d'altération ou d'interception",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "ref": "C12",
+   "title": "Accusé de réception traçable",
+   "bullets": [
+    "Confirmation de livraison",
+    "Confirmation de lecture si requise",
+    "Relance automatique",
+    "Escalade en cas de non-réception"
+   ],
+   "valeur": "Fin de l'incertitude sur la réception d'une information importante",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "ref": "C13",
+   "title": "Traçabilité de la consultation",
+   "bullets": [
+    "Ouverture du document",
+    "Téléchargement ou impression",
+    "Heure et terminal utilisés",
+    "Action déclenchée après consultation"
+   ],
+   "valeur": "Responsabilité claire sur l'utilisation des informations classifiées",
+   "steps": [
+    "12"
+   ]
+  },
+  {
+   "ref": "C14",
+   "title": "Supervision de la diffusion",
+   "bullets": [
+    "Destinataires atteints",
+    "Échecs de transmission",
+    "Retards de consultation",
+    "Comportements inhabituels",
+    "Tableau de suivi"
+   ],
+   "valeur": "Visibilité en temps réel sur la circulation effective de l'information",
+   "steps": [
+    "13"
+   ]
+  },
+  {
+   "ref": "C15",
+   "title": "Contrôle continu des droits",
+   "bullets": [
+    "Expiration d'une mission",
+    "Changement d'affectation",
+    "Reclassification du document",
+    "Détection d'un incident de sécurité"
+   ],
+   "valeur": "Les droits ne restent pas ouverts plus longtemps que nécessaire",
+   "steps": [
+    "14"
+   ]
+  },
+  {
+   "ref": "C16",
+   "title": "Maintien gouverné de l'accès",
+   "bullets": [
+    "Durée contrôlée",
+    "Conditions de consultation conservées",
+    "Réévaluation périodique",
+    "Restrictions toujours applicables"
+   ],
+   "valeur": "Accès stable tant que le besoin opérationnel demeure valide",
+   "steps": [
+    "15A"
+   ]
+  },
+  {
+   "ref": "C17",
+   "title": "Révocation et rappel contrôlés",
+   "bullets": [
+    "Suspension immédiate de l'accès",
+    "Retrait des versions disponibles",
+    "Notification des détenteurs",
+    "Conservation des traces antérieures"
+   ],
+   "valeur": "Réaction rapide en cas d'erreur, de changement de situation ou de compromission",
+   "steps": [
+    "15B"
+   ]
+  },
+  {
+   "ref": "C18",
+   "title": "Preuve complète de diffusion",
+   "bullets": [
+    "Version envoyée",
+    "Destinataire",
+    "Canal utilisé",
+    "Date de réception",
+    "Consultation et révocation éventuelle"
+   ],
+   "valeur": "Reconstitution complète de la circulation d'une information sensible",
+   "steps": [
+    "16"
+   ]
+  },
+  {
+   "ref": "C19",
+   "title": "Diffusion sécurisée et opérationnelle",
+   "bullets": [
+    "Bon destinataire",
+    "Bon contenu",
+    "Bon canal",
+    "Bon moment",
+    "Preuve complète"
+   ],
+   "valeur": "Meilleure coordination sans sacrifier la confidentialité ni la compartimentation",
+   "steps": [
+    "17"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Délai information prête → transmission",
+   "at": "Étape 1 → étape 10",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux d'accusés de réception",
+   "at": "Étape 11",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux de consultations effectives",
+   "at": "Étape 12",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux de refus ou de diffusion conditionnelle",
+   "at": "Étape 8B · décision 7",
+   "famille": "Sécurité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de révocations d'accès",
+   "at": "Étape 15B · décision 14",
+   "famille": "Sécurité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Délai de révocation après décision",
+   "at": "Étape 14 → étape 15B",
+   "famille": "Sécurité",
+   "sens": "À réduire"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Information prête à être diffusée",
+   "nature": "Étape métier",
+   "desc": "Décision, ordre, alerte, BRQ, rapport, carte ou note validée"
+  },
+  {
+   "num": "2",
+   "title": "Confirmation du niveau de classification",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Sensibilité, compartiment, restrictions et durée de protection"
+  },
+  {
+   "num": "3",
+   "title": "Définition du périmètre de diffusion",
+   "nature": "Étape métier",
+   "desc": "Unités, fonctions, missions, zones et niveaux hiérarchiques concernés"
+  },
+  {
+   "num": "4",
+   "title": "Identification des destinataires",
+   "nature": "Étape métier",
+   "desc": "Personnes, cellules, états-majors, unités ou systèmes autorisés"
+  },
+  {
+   "num": "5",
+   "title": "Vérification des habilitations",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Identité, fonction, unité, niveau d'accès et validité de l'habilitation"
+  },
+  {
+   "num": "6",
+   "title": "Vérification du besoin d'en connaître",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Lien réel avec la mission, le dossier, la zone ou l'action concernée"
+  },
+  {
+   "num": "7",
+   "title": "Destinataire autorisé ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "8A",
+   "title": "Préparation de la version autorisée",
+   "nature": "Contrôle humain",
+   "desc": "Version complète, partielle, masquée ou synthétique"
+  },
+  {
+   "num": "8B",
+   "title": "Refus ou demande d'approbation",
+   "nature": "Contrôle humain",
+   "desc": "Accès bloqué, justification enregistrée ou escalade vers l'autorité compétente"
+  },
+  {
+   "num": "9",
+   "title": "Choix du canal de diffusion",
+   "nature": "Étape métier",
+   "desc": "Portail sécurisé, mobile, impression, transmission inter-système ou support contrôlé"
+  },
+  {
+   "num": "10",
+   "title": "Transmission sécurisée",
+   "nature": "Étape métier",
+   "desc": "Envoi, protection du contenu, contrôle d'intégrité et suivi du transfert"
+  },
+  {
+   "num": "11",
+   "title": "Accusé de réception",
+   "nature": "Étape métier",
+   "desc": "Confirmation technique et fonctionnelle par le destinataire ou son unité"
+  },
+  {
+   "num": "12",
+   "title": "Consultation ou prise en compte",
+   "nature": "Étape métier",
+   "desc": "Ouverture, lecture, téléchargement, impression ou affectation à une action"
+  },
+  {
+   "num": "13",
+   "title": "Suivi de la diffusion",
+   "nature": "Étape métier",
+   "desc": "Destinataires atteints, non-réponses, retards, erreurs et incidents"
+  },
+  {
+   "num": "14",
+   "title": "Restriction ou révocation nécessaire ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "15A",
+   "title": "Maintien de l'accès",
+   "nature": "Étape métier",
+   "desc": "L'information reste disponible selon les droits accordés"
+  },
+  {
+   "num": "15B",
+   "title": "Suspension ou révocation",
+   "nature": "Étape métier",
+   "desc": "Retrait de l'accès, expiration, reclassification ou rappel du document"
+  },
+  {
+   "num": "16",
+   "title": "Archivage de la preuve de diffusion",
+   "nature": "Étape métier",
+   "desc": "Qui a reçu quoi, quand, par quel canal et sous quelle version"
+  },
+  {
+   "num": "17",
+   "title": "Diffusion maîtrisée",
+   "nature": "Étape métier",
+   "desc": "Information reçue par les bons acteurs, dans la bonne version et au bon moment"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Cadrage de la diffusion — étapes 1 à 4",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Contrôles de sécurité et décision d'accès — étapes 5 à 8",
+   "at": "5",
+   "palette": "governance"
+  },
+  {
+   "label": "Zone 3 · Transmission, réception et consultation — étapes 9 à 13",
+   "at": "9",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 4 · Révision des droits, preuve et clôture — étapes 14 à 17",
+   "at": "14",
+   "palette": "decision"
+  }
+ ],
+ "decisions": [
+  {
+   "step": "7",
+   "question": "Destinataire autorisé ?",
+   "issues": [
+    "Oui",
+    "Non ou sous condition"
+   ],
+   "branches": [
+    {
+     "label": "Oui",
+     "to": "8A"
+    },
+    {
+     "label": "Non ou sous condition",
+     "to": "8B"
+    }
+   ]
+  },
+  {
+   "step": "14",
+   "question": "Restriction ou révocation nécessaire ?",
+   "issues": [
+    "Non",
+    "Oui"
+   ],
+   "branches": [
+    {
+     "label": "Non",
+     "to": "15A"
+    },
+    {
+     "label": "Oui",
+     "to": "15B"
+    }
+   ]
+  }
+ ],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8A",
+   "label": "Oui"
+  },
+  {
+   "from": "7",
+   "to": "8B",
+   "label": "Non ou sous condition"
+  },
+  {
+   "from": "8A",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "10",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "11",
+   "to": "12",
+   "label": ""
+  },
+  {
+   "from": "12",
+   "to": "13",
+   "label": ""
+  },
+  {
+   "from": "13",
+   "to": "14",
+   "label": ""
+  },
+  {
+   "from": "14",
+   "to": "15A",
+   "label": "Non"
+  },
+  {
+   "from": "14",
+   "to": "15B",
+   "label": "Oui"
+  },
+  {
+   "from": "15A",
+   "to": "16",
+   "label": ""
+  },
+  {
+   "from": "15B",
+   "to": "16",
+   "label": ""
+  },
+  {
+   "from": "16",
+   "to": "17",
+   "label": ""
+  }
+ ],
+ "governance": [
+  "2",
+  "5",
+  "6"
+ ],
+ "human": [
+  "8A",
+  "8B"
+ ],
+ "loops": [
+  {
+   "label": "Après approbation",
+   "from": "8B",
+   "to": "8A"
+  }
+ ]
+}

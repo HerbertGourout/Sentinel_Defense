@@ -1,0 +1,50 @@
+{
+  "title": "Workflow d'audit et de traçabilité des actions",
+  "subtitle": "De l'action réalisée à la restitution des preuves : acteur, objet, contexte, versions, conformité et chronologie complète.",
+  "version": "v1.0",
+  "classification": "DIFFUSION RESTREINTE",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. Ce workflow s'applique à toute action réalisée dans la plateforme, quelle que soit la chaîne métier concernée.",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Qualification de l'action — étapes 1 à 4",
+      "palette": "business"
+    },
+    {
+      "at": "E",
+      "label": "Zone 2 · Enregistrement et historisation — étapes 5 à 7",
+      "palette": "business"
+    },
+    {
+      "at": "H",
+      "label": "Zone 3 · Consolidation et restitution des preuves — étapes 8 à 10",
+      "palette": "business"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Taux d'actions tracées",
+      "at": "Étape 5",
+      "sens": "up",
+      "famille": "Sécurité"
+    },
+    {
+      "label": "Complétude de la chaîne de responsabilité",
+      "at": "Étape 2",
+      "sens": "up",
+      "famille": "Sécurité"
+    },
+    {
+      "label": "Taux d'écarts aux politiques détectés",
+      "at": "Étape 7",
+      "sens": "down",
+      "famille": "Sécurité"
+    },
+    {
+      "label": "Temps de restitution d'une chronologie",
+      "at": "Étape 9 → étape 10",
+      "sens": "down",
+      "famille": "Délai"
+    }
+  ]
+}

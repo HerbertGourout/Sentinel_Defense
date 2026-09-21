@@ -1,0 +1,100 @@
+/**
+ * Rendu SVG d'une mise en page — pur, sans React ni DOM.
+ *
+ * Même fonction pour deux usages : l'export SVG / PNG de la barre d'outils (dans le navigateur) et les
+ * aperçus hors navigateur de test/preview.ts. Le SVG produit est autonome : il ne dépend d'aucune
+ * variable CSS, les couleurs y sont écrites en clair, ce qui le rend lisible dans n'importe quel outil.
+ */
+import type { LNode, Layout } from './layout';
+import type { Colors, Palette } from '../theme';
+import { csPalette } from '../theme';
+
+export const esc = (s: unknown): string =>
+  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+export function wrap(s: string, max: number): string[] {
+  const words = s.split(/\s+/), lines: string[] = [];
+  let cur = '';
+  for (const w of words) {
+    if ((cur + ' ' + w).trim().length > max && cur) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim();
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+const palOf = (n: LNode, c: Colors): Palette => {
+  const d = n.data as Record<string, unknown>;
+  if (n.kind === 'capability' || n.kind === 'band') return csPalette(n.id, c);
+  if (n.kind === 'sub') return csPalette(String(d.sub), c);
+  if (n.kind === 'service') return c.sentinel;
+  if (n.kind === 'workflow') return d.external ? c.link : c.core;
+  if (n.kind === 'step') return d.decision ? c.decision : d.governance ? c.gov : d.human ? c.human : c.core;
+  return c.core;
+};
+const strokeOf = (style: string, c: Colors): string => ({
+  produit: c.core.stroke, socle: c.habil.stroke, retour: c.learn.stroke, orientation: c.link.stroke,
+  transverse: c.gov.stroke, flow: c.ink2, branch: c.decision.stroke, loop: c.link.stroke, link: c.muted2,
+} as Record<string, string>)[style] ?? c.muted2;
+const dashOf = (style: string): string => ({
+  socle: '6 4', retour: '2 4', orientation: '2 4', transverse: '1 4', loop: '5 4',
+} as Record<string, string>)[style] ?? '';
+
+export interface SvgOptions { title: string; colors: Colors }
+
+const PAD = 30, TITLE_H = 30;
+
+/** Encombrement du document SVG produit par `layoutToSvg` (utile pour dimensionner l'export PNG). */
+export function svgSize(l: Layout): { width: number; height: number; minX: number; minY: number } {
+  const minX = Math.min(0, ...l.nodes.map(n => n.x)), minY = Math.min(0, ...l.nodes.map(n => n.y));
+  const maxX = Math.max(...l.nodes.map(n => n.x + n.w)), maxY = Math.max(...l.nodes.map(n => n.y + n.h));
+  return { width: maxX - minX + 2 * PAD, height: maxY - minY + 2 * PAD + TITLE_H, minX, minY };
+}
+
+/** Rend une mise en page en un document SVG complet (chaîne autonome, prête à être écrite ou téléchargée). */
+export function layoutToSvg(l: Layout, { title, colors: c }: SvgOptions): string {
+  const pad = PAD;
+  const { width, height, minX, minY } = svgSize(l);
+  const byId = new Map(l.nodes.map(n => [n.id, n]));
+  const parts: string[] = [];
+  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="Carlito, Calibri, Arial, sans-serif" font-size="11">`);
+  parts.push(`<rect width="100%" height="100%" fill="${c.bg}"/><text x="${pad}" y="22" font-size="14" font-weight="700" fill="${c.ink}">${esc(title)}</text>`);
+  parts.push(`<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c.ink2}"/></marker></defs>`);
+  parts.push(`<g transform="translate(${pad - minX},${pad + TITLE_H - minY})">`);
+  for (const e of l.edges) {
+    const a = byId.get(e.from), b = byId.get(e.to);
+    if (!a || !b) continue;
+    const h = e.orientation === 'h';
+    const x1 = h ? a.x + a.w : a.x + a.w / 2, y1 = h ? a.y + a.h / 2 : a.y + a.h;
+    const x2 = h ? b.x : b.x + b.w / 2, y2 = h ? b.y + b.h / 2 : b.y;
+    const d = h ? `M${x1},${y1} C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2} ${x2},${y2}`
+      : `M${x1},${y1} C${x1},${(y1 + y2) / 2} ${x2},${(y1 + y2) / 2} ${x2},${y2}`;
+    parts.push(`<path d="${d}" fill="none" stroke="${strokeOf(e.style, c)}" stroke-width="1.6" ${dashOf(e.style) ? `stroke-dasharray="${dashOf(e.style)}"` : ''} marker-end="url(#arr)"/>`);
+    if (e.label) parts.push(`<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 4}" font-size="9.5" fill="${c.ink2}" text-anchor="middle" style="paint-order:stroke" stroke="${c.surface}" stroke-width="3">${esc(e.label)}</text>`);
+  }
+  for (const n of l.nodes) {
+    const p = palOf(n, c), d = n.data as Record<string, unknown>;
+    const badge = n.kind === 'capability' || n.kind === 'band' ? n.id
+      : n.kind === 'sub' ? String(d.sub)
+      : n.kind === 'service' ? `${d.workflow} ${d.ref}`
+      : n.kind === 'step' ? (d.decision ? `Décision ${d.num}` : `Étape ${d.num}`)
+      : n.kind === 'workflow' ? 'workflow' : '';
+    const fill = n.kind === 'band' || n.kind === 'phase' ? p.band
+      : n.kind === 'workflow' || (n.kind === 'step' && !d.decision) ? c.surface : p.fill;
+    parts.push(`<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="6" fill="${fill}" stroke="${p.stroke}" stroke-width="${d.selected ? 2.5 : 1.5}" ${n.kind === 'step' && d.decision ? 'stroke-dasharray="5 3"' : ''}/>`);
+    let y = n.y + 16;
+    if (badge) {
+      parts.push(`<rect x="${n.x + 8}" y="${n.y + 7}" width="${badge.length * 6.4 + 10}" height="14" rx="3" fill="${p.badge}"/><text x="${n.x + 13}" y="${n.y + 17.5}" font-size="10" font-weight="700" fill="${c.white}">${esc(badge)}</text>`);
+      y += 14;
+    }
+    for (const line of wrap(String(d.label), Math.floor(n.w / 6.2)).slice(0, 3)) {
+      parts.push(`<text x="${n.x + 10}" y="${y + 2}" font-size="11.5" font-weight="700" fill="${c.ink}">${esc(line)}</text>`);
+      y += 14;
+    }
+    if (n.kind === 'step' && d.desc) for (const line of wrap(String(d.desc), Math.floor(n.w / 5.6)).slice(0, 2)) {
+      parts.push(`<text x="${n.x + 10}" y="${y + 2}" font-size="10" fill="${c.muted}">${esc(line)}</text>`);
+      y += 12;
+    }
+  }
+  parts.push('</g></svg>');
+  return parts.join('\n');
+}

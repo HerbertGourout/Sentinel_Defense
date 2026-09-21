@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+# sorties régénérables (bash corpus/build.sh dumps|docs)
+corpus/docx/out/
+corpus/docx/ref/
+corpus/archi/flows/CS*.mmd
+corpus/archi/flows/CS*.config.json
+corpus/archi/flows/CS*.json
+corpus/archi/**/*.docx
+corpus/archi/**/*.png
+corpus/archi/**/*.svg
+corpus/archi/**/*.zip
+app/test/preview/

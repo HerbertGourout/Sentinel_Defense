@@ -1,0 +1,66 @@
+{
+  "title": "Workflow de validation et d'officialisation de l'information",
+  "subtitle": "Du contrôle du contenu à l'information officielle : vérification, expertise, validation hiérarchique, statut final et archivage.",
+  "version": "v1.0",
+  "classification": "DIFFUSION RESTREINTE",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Contrôle du contenu — étapes 1 à 6",
+      "palette": "business"
+    },
+    {
+      "at": "G",
+      "label": "Zone 2 · Expertise spécialisée — étapes 7 à 9",
+      "palette": "decision"
+    },
+    {
+      "at": "K",
+      "label": "Zone 3 · Validation hiérarchique — étapes 10 à 12",
+      "palette": "human"
+    },
+    {
+      "at": "O",
+      "label": "Zone 4 · Statut final et archivage — étapes 13 à 16",
+      "palette": "business"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Délai de validation",
+      "at": "Étape 1 → étape 16",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux de recours à l'expertise",
+      "at": "Étape 8B · décision 7",
+      "sens": "down",
+      "famille": "Charge"
+    },
+    {
+      "label": "Délai d'attente en revue d'expert",
+      "at": "Étape 8B → étape 9",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux de validation hiérarchique",
+      "at": "Étape 11B · décision 10",
+      "sens": "down",
+      "famille": "Charge"
+    },
+    {
+      "label": "Taux d'informations à corriger",
+      "at": "Étape 14B · décision 13",
+      "sens": "down",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Taux de rejet ou de contestation",
+      "at": "Étape 14C · décision 13",
+      "sens": "down",
+      "famille": "Qualité"
+    }
+  ]
+}

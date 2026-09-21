@@ -1,0 +1,473 @@
+{
+ "title": "Workflow de qualification de l'information",
+ "subtitle": "Chaîne de traitement, contrôles et capacités d'automatisation — de la réception brute au statut exploitable.",
+ "nSteps": 15,
+ "nSen": 14,
+ "nDec": 1,
+ "nBranches": 4,
+ "zones": [
+  "Zone 1 · Contrôles amont — étapes 1 à 4",
+  "Zone 2 · Contrôles de qualification — étapes 5 à 8",
+  "Zone 3 · Décision et circuits — étape 9 et issues 10A à 10D",
+  "Zone 4 · Sortie qualifiée — étapes 11 et 12"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Vérification automatique de la provenance",
+   "bullets": [
+    "Lecture des métadonnées disponibles",
+    "Rattachement à l'auteur et à l'unité",
+    "Vérification du canal de transmission",
+    "Détection des incohérences d'origine"
+   ],
+   "valeur": "Réduction des informations orphelines et meilleure confiance dans la source",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Contrôle automatisé d'intégrité",
+   "bullets": [
+    "Vérification du fichier ou du contenu",
+    "Détection d'altération ou d'incomplétude",
+    "Contrôle des pièces jointes",
+    "Signalement des contenus illisibles"
+   ],
+   "valeur": "Détection précoce des anomalies avant propagation dans la chaîne",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Classification fonctionnelle assistée",
+   "bullets": [
+    "Reconnaissance du type de document",
+    "Identification du domaine métier",
+    "Orientation vers le bon circuit",
+    "Application des règles propres au document"
+   ],
+   "valeur": "Réduction des erreurs d'aiguillage et traitement plus homogène",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Contrôle de complétude intelligent",
+   "bullets": [
+    "Vérification des champs obligatoires",
+    "Détection des informations absentes",
+    "Contrôle des pièces attendues",
+    "Signalement des incohérences internes"
+   ],
+   "valeur": "Moins d'allers-retours manuels et meilleure qualité dès l'entrée",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Détection des doublons et rapprochements",
+   "bullets": [
+    "Comparaison avec les documents existants",
+    "Détection de versions proches",
+    "Repérage de signalements identiques",
+    "Rattachement à un événement déjà connu"
+   ],
+   "valeur": "Réduction des doubles comptages et meilleure consolidation des faits",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Priorisation automatique",
+   "bullets": [
+    "Analyse de la gravité déclarée",
+    "Détection des mots et situations critiques",
+    "Prise en compte de la zone et de la mission",
+    "Proposition de niveau d'urgence"
+   ],
+   "valeur": "Traitement plus rapide des informations critiques et réduction du risque d'alerte tardive",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Classification et compartimentation initiales",
+   "bullets": [
+    "Proposition du niveau de sensibilité",
+    "Application de restrictions par domaine",
+    "Identification des groupes autorisés",
+    "Signalement des règles de diffusion"
+   ],
+   "valeur": "Protection de l'information dès son entrée et réduction des erreurs de diffusion",
+   "steps": [
+    "8"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Moteur de décision de qualification",
+   "bullets": [
+    "Agrégation des contrôles précédents",
+    "Proposition accepter, corriger, isoler ou rejeter",
+    "Justification de la recommandation",
+    "Application de seuils métier configurables"
+   ],
+   "valeur": "Décision plus rapide et homogène sans supprimer le contrôle humain",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Entrée automatique dans le circuit adapté",
+   "bullets": [
+    "Affectation au bon workflow",
+    "Transmission au bon service",
+    "Conservation de la priorité",
+    "Déclenchement du traitement suivant"
+   ],
+   "valeur": "Réduction des délais administratifs et meilleure continuité du traitement",
+   "steps": [
+    "10A"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Correction guidée",
+   "bullets": [
+    "Liste précise des éléments manquants",
+    "Retour au producteur identifié",
+    "Préservation de la version initiale",
+    "Suivi de la correction demandée"
+   ],
+   "valeur": "Correction plus rapide et ciblée sans recommencer tout le document",
+   "steps": [
+    "10B"
+   ]
+  },
+  {
+   "ref": "C11",
+   "title": "Quarantaine contrôlée",
+   "bullets": [
+    "Isolement du contenu suspect",
+    "Blocage de sa diffusion",
+    "Signalement à l'autorité compétente",
+    "Conservation de la preuve et du motif"
+   ],
+   "valeur": "Réduction du risque de contamination, de falsification ou d'exploitation abusive",
+   "steps": [
+    "10C"
+   ]
+  },
+  {
+   "ref": "C12",
+   "title": "Rejet motivé et traçable",
+   "bullets": [
+    "Motif standardisé",
+    "Notification au producteur",
+    "Conservation du rejet",
+    "Possibilité de resoumission corrigée"
+   ],
+   "valeur": "Décisions compréhensibles et auditables au lieu de rejets informels",
+   "steps": [
+    "10D"
+   ]
+  },
+  {
+   "ref": "C13",
+   "title": "Journalisation complète de la qualification",
+   "bullets": [
+    "Résultat de chaque contrôle",
+    "Acteur humain intervenu",
+    "Motif de la décision finale",
+    "Historique des changements de statut"
+   ],
+   "valeur": "Responsabilité claire et audit facilité sur toute la phase de qualification",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "ref": "C14",
+   "title": "Information prête pour le traitement suivant",
+   "bullets": [
+    "Statut explicite",
+    "Niveau d'urgence connu",
+    "Origine vérifiée",
+    "Sensibilité enregistrée",
+    "Circuit de traitement affecté"
+   ],
+   "valeur": "Information immédiatement exploitable sans nouveau tri manuel",
+   "steps": [
+    "12"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Délai de qualification",
+   "at": "Étape 1 → étape 12",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux d'informations exploitables",
+   "at": "Étape 10A · décision 9",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux de doublons détectés",
+   "at": "Étape 6",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de mise en quarantaine",
+   "at": "Étape 10C · décision 9",
+   "famille": "Sécurité",
+   "sens": "À réduire"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Information reçue",
+   "nature": "Étape métier",
+   "desc": "Document, message, photo, audio, formulaire ou donnée issue d'un système"
+  },
+  {
+   "num": "2",
+   "title": "Vérification de l'origine",
+   "nature": "Étape métier",
+   "desc": "Auteur, unité, site, canal et contexte de production"
+  },
+  {
+   "num": "3",
+   "title": "Contrôle d'intégrité",
+   "nature": "Étape métier",
+   "desc": "Document complet, lisible, non altéré et correctement transmis"
+  },
+  {
+   "num": "4",
+   "title": "Identification du type d'information",
+   "nature": "Étape métier",
+   "desc": "Renseignement, opération, logistique, administration, sécurité ou géospatial"
+  },
+  {
+   "num": "5",
+   "title": "Contrôle de complétude",
+   "nature": "Étape métier",
+   "desc": "Présence des champs, pièces, dates, lieux et références attendus"
+  },
+  {
+   "num": "6",
+   "title": "Détection des doublons",
+   "nature": "Étape métier",
+   "desc": "Comparaison avec les informations déjà reçues ou déjà enregistrées"
+  },
+  {
+   "num": "7",
+   "title": "Qualification de l'urgence",
+   "nature": "Étape métier",
+   "desc": "Information courante, prioritaire, critique ou nécessitant une escalade"
+  },
+  {
+   "num": "8",
+   "title": "Classification initiale",
+   "nature": "Étape métier",
+   "desc": "Sensibilité, compartiment, restrictions de diffusion"
+  },
+  {
+   "num": "9",
+   "title": "Information exploitable ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "10A",
+   "title": "Acceptation",
+   "nature": "Étape métier",
+   "desc": "Entrée dans le circuit normal de structuration et d'analyse"
+  },
+  {
+   "num": "10B",
+   "title": "Correction demandée",
+   "nature": "Étape métier",
+   "desc": "Information incomplète ou ambiguë retournée au producteur"
+  },
+  {
+   "num": "10C",
+   "title": "Mise en quarantaine",
+   "nature": "Étape métier",
+   "desc": "Contenu suspect, incohérent ou nécessitant une investigation"
+  },
+  {
+   "num": "10D",
+   "title": "Rejet motivé",
+   "nature": "Étape métier",
+   "desc": "Information non conforme, illisible ou hors périmètre"
+  },
+  {
+   "num": "11",
+   "title": "Journalisation de la décision",
+   "nature": "Étape métier",
+   "desc": "Statut, motif, acteur, date et circuit retenu"
+  },
+  {
+   "num": "12",
+   "title": "Information qualifiée",
+   "nature": "Étape métier",
+   "desc": "Prête à être structurée, corrigée, investiguée ou archivée"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Contrôles amont — étapes 1 à 4",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Contrôles de qualification — étapes 5 à 8",
+   "at": "5",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 3 · Décision et circuits — étape 9 et issues 10A à 10D",
+   "at": "9",
+   "palette": "decision"
+  },
+  {
+   "label": "Zone 4 · Sortie qualifiée — étapes 11 et 12",
+   "at": "11",
+   "palette": "human"
+  }
+ ],
+ "decisions": [
+  {
+   "step": "9",
+   "question": "Information exploitable ?",
+   "issues": [
+    "Oui",
+    "Incomplète",
+    "Suspecte",
+    "Non conforme"
+   ],
+   "branches": [
+    {
+     "label": "Oui",
+     "to": "10A"
+    },
+    {
+     "label": "Incomplète",
+     "to": "10B"
+    },
+    {
+     "label": "Suspecte",
+     "to": "10C"
+    },
+    {
+     "label": "Non conforme",
+     "to": "10D"
+    }
+   ]
+  }
+ ],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8",
+   "label": ""
+  },
+  {
+   "from": "8",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10A",
+   "label": "Oui"
+  },
+  {
+   "from": "9",
+   "to": "10B",
+   "label": "Incomplète"
+  },
+  {
+   "from": "9",
+   "to": "10C",
+   "label": "Suspecte"
+  },
+  {
+   "from": "9",
+   "to": "10D",
+   "label": "Non conforme"
+  },
+  {
+   "from": "10A",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "10B",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "10C",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "10D",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "11",
+   "to": "12",
+   "label": ""
+  }
+ ],
+ "governance": [],
+ "human": [],
+ "loops": []
+}

@@ -1,0 +1,29 @@
+{
+  "name": "sentinel-blueprint-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SENTINEL DEFENSE — explorateur du Blueprint Graph (carte des capacités, focus capacité, flux d'un workflow)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "test": "tsx test/graph.test.ts",
+    "graph": "node ../corpus/graph/build_graph.js"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.8.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.3.0"
+  }
+}

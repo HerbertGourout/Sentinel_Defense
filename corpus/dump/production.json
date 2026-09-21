@@ -1,0 +1,375 @@
+{
+ "title": "Workflow de production des produits d'intelligence",
+ "subtitle": "Du déclenchement du besoin au produit publié : sélection du produit, consolidation, analyse, contrôle, validation hiérarchique et diffusion adaptée.",
+ "nSteps": 12,
+ "nSen": 12,
+ "nDec": 0,
+ "nBranches": 0,
+ "zones": [
+  "Zone 1 · Déclenchement et cadrage du produit — étapes 1 à 3",
+  "Zone 2 · Consolidation et construction analytique — étapes 4 à 8",
+  "Zone 3 · Contrôle, validation et diffusion — étapes 9 à 12"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Déclenchement automatique et événementiel",
+   "bullets": [
+    "Échéances planifiées",
+    "Événements critiques",
+    "Détections confirmées",
+    "Demandes du commandement"
+   ],
+   "valeur": "Réduction des oublis et lancement rapide du bon processus de production",
+   "steps": [
+    "1"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Catalogue institutionnel des produits",
+   "bullets": [
+    "Modèles normalisés",
+    "Rubriques obligatoires",
+    "Circuits de validation",
+    "Règles de diffusion et conservation"
+   ],
+   "valeur": "Homogénéisation nationale des BRQ, notes, alertes et rapports",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Personnalisation par mission et commandement",
+   "bullets": [
+    "Zone et période",
+    "Niveau hiérarchique",
+    "Destinataires",
+    "Profondeur d'analyse"
+   ],
+   "valeur": "Chaque produit répond précisément au besoin de son autorité destinataire",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Consolidation multi-source automatisée",
+   "bullets": [
+    "Documents et événements",
+    "Alertes et analyses",
+    "Données logistiques",
+    "Décisions et actions en cours"
+   ],
+   "valeur": "Réduction du temps passé à rechercher, copier et rapprocher les informations",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Hiérarchisation des faits marquants",
+   "bullets": [
+    "Pertinence",
+    "Nouveauté",
+    "Gravité",
+    "Impact opérationnel",
+    "Niveau de confiance"
+   ],
+   "valeur": "Le produit se concentre sur ce qui exige réellement l'attention du commandement",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Construction analytique assistée",
+   "bullets": [
+    "Résumé exécutif",
+    "Situation par zone",
+    "Tendances et vulnérabilités",
+    "Hypothèses et incertitudes"
+   ],
+   "valeur": "Passage d'une compilation documentaire à une véritable production d'intelligence",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Génération cohérente des visualisations",
+   "bullets": [
+    "Cartes de situation",
+    "Chronologies",
+    "Indicateurs",
+    "Tableaux de suivi"
+   ],
+   "valeur": "Les cartes, chiffres et textes utilisent la même base de données validée",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Génération assistée et multiformat",
+   "bullets": [
+    "Première version du produit",
+    "Harmonisation du style",
+    "Insertion des sources",
+    "Adaptation aux modèles institutionnels"
+   ],
+   "valeur": "Réduction importante du temps de rédaction et de mise en forme répétitive",
+   "steps": [
+    "8"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Contrôle automatique de cohérence",
+   "bullets": [
+    "Dates et chiffres",
+    "Lieux et unités",
+    "Texte et cartes",
+    "Sources et citations",
+    "Rubriques manquantes"
+   ],
+   "valeur": "Une partie des erreurs est détectée avant la validation humaine",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Circuit de validation gouverné",
+   "bullets": [
+    "Relecture analyste",
+    "Avis expert",
+    "Approbation hiérarchique",
+    "Validation sécurité"
+   ],
+   "valeur": "La production est accélérée sans supprimer la responsabilité éditoriale humaine",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "ref": "C11",
+   "title": "Diffusion différenciée et compartimentée",
+   "bullets": [
+    "Version par destinataire",
+    "Masquage des sources sensibles",
+    "Annexes contrôlées",
+    "Restrictions d'impression et d'export"
+   ],
+   "valeur": "Un même produit peut être partagé à plusieurs niveaux sans fuite d'information",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "ref": "C12",
+   "title": "Produit institutionnel traçable et réutilisable",
+   "bullets": [
+    "Version officielle",
+    "Sources et preuves",
+    "Validations",
+    "Destinataires",
+    "Historique des révisions"
+   ],
+   "valeur": "Les produits deviennent vérifiables, comparables et réutilisables dans le temps",
+   "steps": [
+    "12"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Délai de production",
+   "at": "Étape 1 → étape 12",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de produits publiés dans les délais",
+   "at": "Étape 12",
+   "famille": "Délai",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux de faits sourcés et vérifiables",
+   "at": "Étape 9",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux de corrections en relecture",
+   "at": "Étape 10",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Charge de rédaction par produit",
+   "at": "Étape 6 → étape 8",
+   "famille": "Charge",
+   "sens": "À réduire"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Déclenchement du besoin de production",
+   "nature": "Étape métier",
+   "desc": "Échéance, événement critique, alerte, demande hiérarchique ou situation de crise"
+  },
+  {
+   "num": "2",
+   "title": "Sélection du produit institutionnel",
+   "nature": "Étape métier",
+   "desc": "BRQ, alerte, note, rapport, carte, tableau de bord ou dossier"
+  },
+  {
+   "num": "3",
+   "title": "Définition du périmètre du produit",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Zone, période, mission, destinataires, classification et niveau de détail"
+  },
+  {
+   "num": "4",
+   "title": "Consolidation des informations autorisées",
+   "nature": "Étape métier",
+   "desc": "Faits, événements, analyses, alertes, actions, moyens et sources"
+  },
+  {
+   "num": "5",
+   "title": "Sélection des faits significatifs",
+   "nature": "Étape métier",
+   "desc": "Évolutions majeures, incidents critiques, tendances, risques et points de vigilance"
+  },
+  {
+   "num": "6",
+   "title": "Construction de l'analyse",
+   "nature": "Étape métier",
+   "desc": "Contexte, situation, chronologie, hypothèses, risques et incertitudes"
+  },
+  {
+   "num": "7",
+   "title": "Production des cartes et indicateurs",
+   "nature": "Étape métier",
+   "desc": "Localisation, évolution, répartition, criticité et situation des moyens"
+  },
+  {
+   "num": "8",
+   "title": "Génération du projet de produit",
+   "nature": "Étape métier",
+   "desc": "Texte, rubriques, synthèse exécutive, tableaux, annexes et références"
+  },
+  {
+   "num": "9",
+   "title": "Contrôle de cohérence et des sources",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Dates, chiffres, lieux, citations, contradictions et rubriques obligatoires"
+  },
+  {
+   "num": "10",
+   "title": "Relecture et validation hiérarchique",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Analyste, expert, chef de cellule, responsable sécurité et autorité de diffusion"
+  },
+  {
+   "num": "11",
+   "title": "Classification et adaptation aux destinataires",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Version complète, synthétique, expurgée ou limitée par compartiment"
+  },
+  {
+   "num": "12",
+   "title": "Produit d'intelligence publié et archivé",
+   "nature": "Étape métier",
+   "desc": "Alerte, BRQ, carte, rapport ou dossier validé, diffusé, versionné et traçable"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Déclenchement et cadrage du produit — étapes 1 à 3",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Consolidation et construction analytique — étapes 4 à 8",
+   "at": "4",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 3 · Contrôle, validation et diffusion — étapes 9 à 12",
+   "at": "9",
+   "palette": "governance"
+  }
+ ],
+ "decisions": [],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8",
+   "label": ""
+  },
+  {
+   "from": "8",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "10",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "11",
+   "to": "12",
+   "label": ""
+  }
+ ],
+ "governance": [
+  "3",
+  "9",
+  "10",
+  "11"
+ ],
+ "human": [],
+ "loops": []
+}

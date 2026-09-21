@@ -1,0 +1,72 @@
+{
+  "title": "Workflow de traitement d'un incident de sécurité",
+  "subtitle": "De la détection à la posture renforcée : qualification, confinement immédiat, révocation d'urgence, détermination du périmètre exposé à partir du journal d'audit, notification, investigation, remédiation et retour d'expérience.",
+  "version": "v1.0",
+  "classification": "DIFFUSION RESTREINTE",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. Les étapes 6, 7, 8 et 11A relèvent de la gouvernance de sécurité ; les étapes 14 et 17 du contrôle humain. L'étape 8 est le consommateur opérationnel du journal d'audit : c'est elle qui répond à la question « quelles informations ont été exposées, à qui et pendant combien de temps ».",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Détection, qualification et confirmation — étapes 1 à 5",
+      "palette": "decision"
+    },
+    {
+      "at": "H",
+      "label": "Zone 2 · Confinement et périmètre exposé — étapes 6 à 9",
+      "palette": "governance"
+    },
+    {
+      "at": "L",
+      "label": "Zone 3 · Notification aux autorités — étapes 10 et 11",
+      "palette": "governance"
+    },
+    {
+      "at": "O",
+      "label": "Zone 4 · Investigation et remédiation — étapes 12 à 16",
+      "palette": "business"
+    },
+    {
+      "at": "T",
+      "label": "Zone 5 · Clôture et enseignements — étapes 17 à 19",
+      "palette": "human"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Délai détection → mesures conservatoires",
+      "at": "Étape 1 → étape 6",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Délai confirmation → révocation des accès",
+      "at": "Étape 5A → étape 7",
+      "sens": "down",
+      "famille": "Sécurité"
+    },
+    {
+      "label": "Délai de détermination du périmètre exposé",
+      "at": "Étape 8",
+      "sens": "down",
+      "famille": "Sécurité"
+    },
+    {
+      "label": "Taux d'incidents confirmés",
+      "at": "Étape 5A · décision 4",
+      "sens": "down",
+      "famille": "Sécurité"
+    },
+    {
+      "label": "Délai incident → clôture",
+      "at": "Étape 1 → étape 17",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux d'incidents récurrents après remédiation",
+      "at": "Étape 18",
+      "sens": "down",
+      "famille": "Qualité"
+    }
+  ]
+}

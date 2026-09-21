@@ -1,0 +1,71 @@
+{
+  "title": "Workflow de structuration de l'information",
+  "subtitle": "Lecture, extraction, normalisation et enrichissement — du contenu qualifié à l'information prête pour exploitation.",
+  "version": "v1.0",
+  "classification": "DIFFUSION RESTREINTE",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Réception et identification — étapes 1 à 3",
+      "palette": "business"
+    },
+    {
+      "at": "E",
+      "label": "Zone 2 · Lecture et extraction — étapes 4 et 5",
+      "palette": "business"
+    },
+    {
+      "at": "G",
+      "label": "Zone 3 · Normalisation et enrichissement — étapes 6 et 7",
+      "palette": "business"
+    },
+    {
+      "at": "I",
+      "label": "Zone 4 · Contrôle et confiance — étapes 8 à 11",
+      "palette": "decision"
+    },
+    {
+      "at": "N",
+      "label": "Zone 5 · Structuration et mise à disposition — étapes 12 à 14",
+      "palette": "human"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Délai de structuration",
+      "at": "Étape 1 → étape 14",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Niveau de confiance moyen",
+      "at": "Étape 9",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Taux de prévalidation automatique",
+      "at": "Étape 11A · décision 10",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Taux d'incohérences détectées",
+      "at": "Étape 8",
+      "sens": "down",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Charge de correction humaine",
+      "at": "Étape 11B · décision 10",
+      "sens": "down",
+      "famille": "Charge"
+    },
+    {
+      "label": "Taux d'erreur résiduel après correction",
+      "at": "Étape 12",
+      "sens": "down",
+      "famille": "Qualité"
+    }
+  ]
+}

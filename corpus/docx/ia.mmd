@@ -1,0 +1,229 @@
+flowchart TB
+
+%% =====================================================
+%% WORKFLOW METIER CENTRAL
+%% =====================================================
+
+A["1. Demande d'assistance<br/><small>Recherche, rédaction, analyse,<br/>comparaison ou synthèse</small>"]
+
+B["2. Vérification des droits<br/><small>Utilisateur, mission,<br/>habilitation et périmètre</small>"]
+
+C["3. Constitution du contexte<br/><small>Documents autorisés,<br/>événements, historique et cartes</small>"]
+
+D["4. Assistance IA<br/><small>Recherche, analyse,<br/>rédaction ou synthèse</small>"]
+
+E["5. Vérification automatique<br/><small>Sources, cohérence,<br/>niveau de confiance et règles</small>"]
+
+F["6. Présentation du résultat<br/><small>Réponse, preuves,<br/>sources et limites</small>"]
+
+G["7. Analyse humaine<br/><small>Contrôle, interprétation,<br/>compléments éventuels</small>"]
+
+H{"8. Résultat<br/>acceptable ?"}
+
+I["9A. Validation humaine"]
+
+J["9B. Correction ou nouvelle demande"]
+
+K["10. Utilisation opérationnelle<br/><small>Rapport, alerte,<br/>analyse ou décision</small>"]
+
+%% =====================================================
+%% CAPACITES SENTINEL DEFENSE
+%% =====================================================
+
+SB["SENTINEL DEFENSE
+
+Contrôle d'accès IA
+
+• habilitations
+
+• mission
+
+• besoin d'en connaître
+
+• contexte
+
+Valeur ajoutée
+
+L'IA ne voit jamais
+plus que l'utilisateur"]
+
+SC["SENTINEL DEFENSE
+
+Construction automatique
+du contexte
+
+• documents
+
+• événements
+
+• historique
+
+• cartes
+
+• décisions
+
+Valeur ajoutée
+
+L'IA travaille sur
+le bon contexte"]
+
+SD["SENTINEL DEFENSE
+
+Assistance intelligente
+
+• recherche
+
+• résumé
+
+• rédaction
+
+• comparaison
+
+• traduction
+
+• analyse
+
+Valeur ajoutée
+
+Automatisation des tâches
+à faible valeur ajoutée"]
+
+SE["SENTINEL DEFENSE
+
+Contrôle qualité IA
+
+• citations
+
+• sources
+
+• contradictions
+
+• confiance
+
+• hallucinations
+
+Valeur ajoutée
+
+Les résultats sont
+contrôlés avant affichage"]
+
+SF["SENTINEL DEFENSE
+
+Explicabilité
+
+• pourquoi ?
+
+• quelles sources ?
+
+• quelles limites ?
+
+• quel niveau de confiance ?
+
+Valeur ajoutée
+
+L'utilisateur comprend
+comment la réponse
+a été construite"]
+
+SG["SENTINEL DEFENSE
+
+Validation humaine
+
+• vérification
+
+• correction
+
+• enrichissement
+
+• approbation
+
+Valeur ajoutée
+
+L'autorité humaine
+reste responsable"]
+
+SH["SENTINEL DEFENSE
+
+Apprentissage contrôlé
+
+• retours utilisateurs
+
+• corrections
+
+• amélioration
+
+• nouvelles règles
+
+Valeur ajoutée
+
+L'IA progresse sans
+modifier seule le système"]
+
+%% =====================================================
+%% FLUX
+%% =====================================================
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+G --> H
+
+H -->|Oui| I
+H -->|Non| J
+
+J -. Nouvelle demande .-> D
+
+I --> K
+
+%% =====================================================
+%% LIENS
+%% =====================================================
+
+B -.-> SB
+C -.-> SC
+D -.-> SD
+E -.-> SE
+F -.-> SF
+G -.-> SG
+K -.-> SH
+
+%% =====================================================
+%% LEGENDE
+%% =====================================================
+
+subgraph LEGEND["LÉGENDE"]
+
+LG1["Étape métier"]
+
+LG2["Capacité Sentinel"]
+
+LG3["Contrôle humain"]
+
+LG4["Décision"]
+
+LG5["Lien d'enrichissement"]
+
+end
+
+%% =====================================================
+%% STYLES
+%% =====================================================
+
+classDef business fill:#eef2f5,stroke:#566573,color:#111111,stroke-width:1.5px;
+classDef sentinel fill:#fce5cd,stroke:#b45f06,color:#111111,stroke-width:2px;
+classDef human fill:#d9ead3,stroke:#38761d,color:#111111,stroke-width:2px;
+classDef decision fill:#fff2cc,stroke:#bf9000,color:#111111,stroke-width:2px;
+
+class A,B,C,D,E,F,K business;
+class G human;
+class H decision;
+
+class SB,SC,SD,SE,SF,SG,SH sentinel;
+
+class LG1 business;
+class LG2 sentinel;
+class LG3 human;
+class LG4 decision;

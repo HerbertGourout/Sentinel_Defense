@@ -1,0 +1,123 @@
+flowchart TB
+
+    %% =====================================================
+    %% WORKFLOW METIER CENTRAL
+    %% =====================================================
+
+    A["1. Définition du périmètre de surveillance<br/><small>Zone, mission, unité, menace,<br/>infrastructure ou domaine fonctionnel</small>"]
+
+    B["2. Constitution de la situation de référence<br/><small>Historique, fréquence habituelle,<br/>saisonnalité et comportements connus</small>"]
+
+    C["3. Collecte continue des nouveaux signaux<br/><small>Événements, rapports, alertes,<br/>données logistiques et remontées terrain</small>"]
+
+    D["4. Contrôle de qualité et de fraîcheur<br/><small>Provenance, complétude, date,<br/>fiabilité et cohérence des sources</small>"]
+
+    E["5. Analyse temporelle<br/><small>Fréquence, accélération, répétition,<br/>durée et évolution de gravité</small>"]
+
+    F["6. Analyse géographique<br/><small>Concentration, propagation, proximité,<br/>axes, zones et infrastructures</small>"]
+
+    G["7. Détection des récurrences et anomalies<br/><small>Ruptures de tendance, comportements rares,<br/>combinaisons inhabituelles et écarts</small>"]
+
+    H["8. Corrélation multi-source<br/><small>Temps, lieux, unités, personnes,<br/>équipements, événements et modes opératoires</small>"]
+
+    I["9. Construction des hypothèses<br/><small>Éléments favorables, contradictoires,<br/>lacunes et explications possibles</small>"]
+
+    J["10. Évaluation de la criticité<br/><small>Probabilité, gravité, urgence,<br/>impact, confiance et risque d'escalade</small>"]
+
+    K["11. Validation humaine et orientation<br/><small>Surveillance, investigation, collecte,<br/>alerte, synthèse ou absence d'action</small>"]
+
+    L["12. Menace ou vulnérabilité qualifiée<br/><small>Détection documentée, priorisée,<br/>traçable et réévaluable</small>"]
+
+    %% =====================================================
+    %% CAPACITES SENTINEL DEFENSE
+    %% =====================================================
+
+    SA["SENTINEL DEFENSE<br/><b>Surveillance orientée par la mission</b><br/><br/>• Périmètre configurable<br/>• Zone, période et unité<br/>• Typologie de menace<br/>• Niveau de sensibilité<br/><br/><b>Valeur ajoutée</b><br/>La surveillance se concentre sur les priorités<br/>réelles du commandement"]
+
+    SB["SENTINEL DEFENSE<br/><b>Construction automatique d'une référence</b><br/><br/>• Historique de la zone<br/>• Fréquences normales<br/>• Saisonnalité<br/>• Modes opératoires connus<br/><br/><b>Valeur ajoutée</b><br/>Une anomalie est mesurée par rapport<br/>à un comportement documenté"]
+
+    SC["SENTINEL DEFENSE<br/><b>Surveillance continue multi-source</b><br/><br/>• Nouveaux documents<br/>• Événements structurés<br/>• Alertes et actions<br/>• Données opérationnelles et logistiques<br/><br/><b>Valeur ajoutée</b><br/>Les signaux dispersés sont suivis<br/>dans une même vision nationale"]
+
+    SD["SENTINEL DEFENSE<br/><b>Qualification automatique des données entrantes</b><br/><br/>• Contrôle de provenance<br/>• Détection des doublons<br/>• Vérification de fraîcheur<br/>• Score de fiabilité<br/><br/><b>Valeur ajoutée</b><br/>Réduction du risque d'analyser des données<br/>anciennes, incomplètes ou dupliquées"]
+
+    SE["SENTINEL DEFENSE<br/><b>Analyse dynamique des évolutions temporelles</b><br/><br/>• Détection des accélérations<br/>• Mesure des récurrences<br/>• Séquences inhabituelles<br/>• Persistance des vulnérabilités<br/><br/><b>Valeur ajoutée</b><br/>Identification précoce des changements<br/>qui échappent à la lecture rapport par rapport"]
+
+    SF["SENTINEL DEFENSE<br/><b>Détection des dynamiques territoriales</b><br/><br/>• Concentration géographique<br/>• Propagation<br/>• Déplacement d'activité<br/>• Pression autour d'une infrastructure<br/><br/><b>Valeur ajoutée</b><br/>Distinction entre incident isolé<br/>et phénomène territorial émergent"]
+
+    SG["SENTINEL DEFENSE<br/><b>Détection automatisée des anomalies</b><br/><br/>• Ruptures de tendance<br/>• Événements rares<br/>• Combinaisons atypiques<br/>• Absence anormale de remontée<br/><br/><b>Valeur ajoutée</b><br/>Les analystes concentrent leur attention<br/>sur les situations les plus significatives"]
+
+    SH["SENTINEL DEFENSE<br/><b>Corrélation souveraine multi-source</b><br/><br/>• Rapprochement temporel et spatial<br/>• Similarité de modes opératoires<br/>• Convergence de sources<br/>• Relations entre événements et acteurs<br/><br/><b>Valeur ajoutée</b><br/>Des faits isolés deviennent un schéma<br/>analytique explicable"]
+
+    SI["SENTINEL DEFENSE<br/><b>Gestion structurée des hypothèses</b><br/><br/>• Hypothèses concurrentes<br/>• Éléments confirmants<br/>• Éléments contradictoires<br/>• Questions encore ouvertes<br/><br/><b>Valeur ajoutée</b><br/>Réduction du biais de confirmation<br/>et conservation des alternatives"]
+
+    SJ["SENTINEL DEFENSE<br/><b>Évaluation explicable de la criticité</b><br/><br/>• Probabilité<br/>• Gravité<br/>• Urgence<br/>• Impact potentiel<br/>• Niveau de confiance<br/><br/><b>Valeur ajoutée</b><br/>Les priorités reposent sur des critères<br/>communs et compréhensibles"]
+
+    SK["SENTINEL DEFENSE<br/><b>Validation humaine et réponse proportionnée</b><br/><br/>• Revue analyste<br/>• Qualification métier<br/>• Choix du traitement<br/>• Escalade selon la criticité<br/><br/><b>Valeur ajoutée</b><br/>Toutes les détections ne deviennent pas<br/>automatiquement des alertes"]
+
+    SL["SENTINEL DEFENSE<br/><b>Détection précoce et réévaluable</b><br/><br/>• Sources et preuves<br/>• Hypothèses<br/>• Niveau de confiance<br/>• Historique des révisions<br/><br/><b>Valeur ajoutée</b><br/>Passage d'une posture réactive<br/>à une vigilance continue et explicable"]
+
+    %% =====================================================
+    %% FLUX METIER
+    %% =====================================================
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+
+    %% =====================================================
+    %% LIENS VERS LES CAPACITES SENTINEL
+    %% =====================================================
+
+    A -.-> SA
+    B -.-> SB
+    C -.-> SC
+    D -.-> SD
+    E -.-> SE
+    F -.-> SF
+    G -.-> SG
+    H -.-> SH
+    I -.-> SI
+    J -.-> SJ
+    K -.-> SK
+    L -.-> SL
+
+    %% =====================================================
+    %% LEGENDE
+    %% =====================================================
+
+    subgraph LEGEND["LÉGENDE"]
+        LG1["Étape du processus métier"]
+        LG2["Capacité apportée par Sentinel Defense"]
+        LG3["Règle de gouvernance ou de sécurité"]
+        LG4["Lien d'enrichissement fonctionnel"]
+    end
+
+    %% =====================================================
+    %% STYLES
+    %% =====================================================
+
+    classDef business fill:#eef2f5,stroke:#566573,color:#111111,stroke-width:1.5px;
+    classDef sentinel fill:#fce5cd,stroke:#b45f06,color:#111111,stroke-width:2px;
+    classDef governance fill:#e6b8af,stroke:#990000,color:#111111,stroke-width:2px;
+    classDef legendBusiness fill:#eef2f5,stroke:#566573,color:#111111;
+    classDef legendSentinel fill:#fce5cd,stroke:#b45f06,color:#111111;
+    classDef legendGovernance fill:#e6b8af,stroke:#990000,color:#111111;
+    classDef legendLink fill:#d9d2e9,stroke:#674ea7,color:#111111;
+
+    class A,B,C,E,F,G,H,I,L business;
+    class D,J,K governance;
+
+    class SA,SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK,SL sentinel;
+
+    class LG1 legendBusiness;
+    class LG2 legendSentinel;
+    class LG3 legendGovernance;
+    class LG4 legendLink;

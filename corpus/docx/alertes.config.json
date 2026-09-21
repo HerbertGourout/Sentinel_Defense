@@ -1,0 +1,77 @@
+{
+  "title": "Workflow de gestion des alertes",
+  "subtitle": "Du signal déclencheur à la clôture tracée : qualification, gravité, confiance, confirmation humaine, notification ciblée, suivi des délais, escalade et mesure des faux positifs.",
+  "version": "v1.0",
+  "classification": "DIFFUSION RESTREINTE",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. Les étapes 6 et 16 relèvent du contrôle humain : aucune alerte n'est confirmée ni clôturée automatiquement. L'étape 9 applique les règles d'habilitation et de besoin d'en connaître.",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Détection et constitution du dossier — étapes 1 et 2",
+      "palette": "business"
+    },
+    {
+      "at": "C",
+      "label": "Zone 2 · Qualification, gravité et confiance — étapes 3 à 5",
+      "palette": "business"
+    },
+    {
+      "at": "F",
+      "label": "Zone 3 · Confirmation humaine et suite à donner — étapes 6 à 8",
+      "palette": "decision"
+    },
+    {
+      "at": "K",
+      "label": "Zone 4 · Notification ciblée et prise en compte — étapes 9 à 12",
+      "palette": "governance"
+    },
+    {
+      "at": "O",
+      "label": "Zone 5 · Suivi, délais et escalade — étapes 13 à 15",
+      "palette": "business"
+    },
+    {
+      "at": "S",
+      "label": "Zone 6 · Clôture, retour d'expérience et preuve — étapes 16 à 18",
+      "palette": "human"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Délai signal → confirmation",
+      "at": "Étape 1 → étape 8A",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux de faux positifs",
+      "at": "Étape 8C · décision 7",
+      "sens": "down",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Délai notification → accusé de réception",
+      "at": "Étape 10 → étape 11",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux d'accusés non reçus",
+      "at": "Étape 11",
+      "sens": "down",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Taux d'escalade hiérarchique",
+      "at": "Étape 15B · décision 14",
+      "sens": "down",
+      "famille": "Décision"
+    },
+    {
+      "label": "Délai de clôture d'une alerte",
+      "at": "Étape 8A → étape 16",
+      "sens": "down",
+      "famille": "Délai"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Workflow d'exécution et de suivi des décisions",
+  "subtitle": "De la décision validée à l'exécution capitalisée : décomposition en actions, affectation, transmission, contrôle, validation du résultat et compte rendu.",
+  "version": "v1.0",
+  "classification": "DIFFUSION RESTREINTE",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. L'étape 14 relève de la validation humaine : aucun résultat n'est clôturé sur simple déclaration.",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · De la décision au plan d'action — étapes 1 à 6",
+      "palette": "business"
+    },
+    {
+      "at": "G",
+      "label": "Zone 2 · Transmission, exécution et contrôle — étapes 7 à 11",
+      "palette": "business"
+    },
+    {
+      "at": "L",
+      "label": "Zone 3 · Écarts et mesures correctives — étapes 12 et 13",
+      "palette": "decision"
+    },
+    {
+      "at": "P",
+      "label": "Zone 4 · Validation du résultat et clôture — étapes 14 à 16",
+      "palette": "human"
+    },
+    {
+      "at": "T",
+      "label": "Zone 5 · Compte rendu et capitalisation — étapes 17 à 19",
+      "palette": "business"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Délai décision → clôture de l'action",
+      "at": "Étape 1 → étape 16A",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux d'accusés de prise en compte",
+      "at": "Étape 8",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Délai de remontée d'avancement",
+      "at": "Étape 10",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux d'actions conformes et dans les délais",
+      "at": "Étape 13A · décision 12",
+      "sens": "up",
+      "famille": "Décision"
+    },
+    {
+      "label": "Taux d'escalade hiérarchique",
+      "at": "Étape 13C · décision 12",
+      "sens": "down",
+      "famille": "Décision"
+    },
+    {
+      "label": "Taux de reprise après validation",
+      "at": "Étape 16B · décision 15",
+      "sens": "down",
+      "famille": "Qualité"
+    }
+  ]
+}

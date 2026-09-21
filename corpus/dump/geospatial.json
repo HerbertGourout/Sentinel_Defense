@@ -1,0 +1,601 @@
+{
+ "title": "Workflow d'analyse géospatiale et de situation territoriale",
+ "subtitle": "Du besoin d'analyse à la situation partagée : normalisation des lieux, rattachement territorial, concentration, corridors, évolution temporelle, zones sensibles et cartes adaptées à chaque échelon.",
+ "nSteps": 19,
+ "nSen": 19,
+ "nDec": 1,
+ "nBranches": 3,
+ "zones": [
+  "Zone 1 · Cadrage du besoin et du périmètre — étapes 1 à 3",
+  "Zone 2 · Normalisation et rattachement territorial — étapes 4 à 7",
+  "Zone 3 · Analyses spatiales et temporelles — étapes 8 à 12",
+  "Zone 4 · Validation et production de la carte — étapes 13 et 14",
+  "Zone 5 · Adaptation, diffusion et partage — étapes 15 à 17"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Déclenchement de l'analyse territoriale",
+   "bullets": [
+    "Demande du commandement",
+    "Préparation d'opération",
+    "Alerte confirmée sur une zone",
+    "Échéance de situation périodique"
+   ],
+   "valeur": "L'analyse spatiale devient un réflexe et non une production exceptionnelle",
+   "steps": [
+    "1"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Cadrage géographique et temporel assisté",
+   "bullets": [
+    "Zones d'intérêt prédéfinies",
+    "Échelles institutionnelles",
+    "Périodes de référence et de comparaison",
+    "Sauvegarde du périmètre pour réutilisation"
+   ],
+   "valeur": "Deux analyses successives portent réellement sur le même périmètre",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Collecte spatiale multi-source",
+   "bullets": [
+    "Événements et rapports localisés",
+    "Alertes et actions en cours",
+    "Moyens et flux logistiques",
+    "Historique du secteur",
+    "Filtrage par habilitation"
+   ],
+   "valeur": "Toutes les couches autorisées sont réunies en une seule requête",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Normalisation des toponymes",
+   "bullets": [
+    "Variantes orthographiques rapprochées",
+    "Référentiel national des lieux",
+    "Désignations locales et usuelles",
+    "Conversion des systèmes de coordonnées",
+    "Signalement des ambiguïtés"
+   ],
+   "valeur": "Un même lieu écrit de cinq façons ne produit plus cinq points distincts",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Rattachement territorial automatique",
+   "bullets": [
+    "Découpage administratif",
+    "Zones de responsabilité militaire",
+    "Unité territorialement compétente",
+    "Secteurs et sous-secteurs"
+   ],
+   "valeur": "Chaque fait est immédiatement rattaché à l'échelon qui en répond",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Contrôle de la qualité de localisation",
+   "bullets": [
+    "Précision des coordonnées",
+    "Cohérence lieu / secteur déclaré",
+    "Détection des localisations improbables",
+    "Score de confiance spatiale"
+   ],
+   "valeur": "Une carte fausse est plus dangereuse qu'une carte incomplète",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Localisation confirmée et exploitable",
+   "bullets": [
+    "Coordonnées validées",
+    "Lieu identifié au référentiel",
+    "Rattachement territorial confirmé",
+    "Traçabilité de la source de position"
+   ],
+   "valeur": "Les analyses spatiales reposent sur des positions vérifiées",
+   "steps": [
+    "7A"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Reprise assistée de la localisation",
+   "bullets": [
+    "Propositions de lieux voisins",
+    "Rapprochement avec les faits liés",
+    "Demande de précision à la source",
+    "Conservation de la position d'origine"
+   ],
+   "valeur": "L'ambiguïté est levée au lieu d'être reportée sur la carte",
+   "steps": [
+    "7B"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Gestion de l'incertitude spatiale",
+   "bullets": [
+    "Rattachement au secteur",
+    "Rayon d'incertitude affiché",
+    "Distinction visuelle sur la carte",
+    "Exclusion possible des analyses fines"
+   ],
+   "valeur": "L'approximation est représentée comme telle et non comme un point exact",
+   "steps": [
+    "7C"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Cartographie dynamique",
+   "bullets": [
+    "Fonds de carte institutionnels",
+    "Couches activables par thème",
+    "Zoom multi-échelle",
+    "Mode dégradé sans connexion",
+    "Export vers les produits d'intelligence"
+   ],
+   "valeur": "La carte devient un outil d'analyse et non une simple illustration",
+   "steps": [
+    "8"
+   ]
+  },
+  {
+   "ref": "C11",
+   "title": "Analyse de densité et de points chauds",
+   "bullets": [
+    "Concentration d'événements",
+    "Seuils de densité paramétrés",
+    "Comparaison avec la moyenne du secteur",
+    "Mise en évidence des foyers"
+   ],
+   "valeur": "Les regroupements significatifs apparaissent au lieu de se perdre dans le nombre",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "ref": "C12",
+   "title": "Identification des corridors sensibles",
+   "bullets": [
+    "Proximité d'infrastructures critiques",
+    "Axes et itinéraires récurrents",
+    "Enchaînements géographiques de faits",
+    "Points de passage obligés",
+    "Distance aux unités déployées"
+   ],
+   "valeur": "Les logiques de circulation deviennent lisibles sur le territoire",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "ref": "C13",
+   "title": "Analyse spatio-temporelle",
+   "bullets": [
+    "Comparaison de deux périodes",
+    "Déplacement des foyers dans le temps",
+    "Rythme et saisonnalité",
+    "Zones en amélioration ou en dégradation",
+    "Animation de l'évolution"
+   ],
+   "valeur": "On ne voit plus seulement où, mais dans quel sens la situation évolue",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "ref": "C14",
+   "title": "Qualification des zones sensibles",
+   "bullets": [
+    "Critères institutionnels de sensibilité",
+    "Croisement densité, gravité et évolution",
+    "Vulnérabilités connues du secteur",
+    "Moyens disponibles sur zone",
+    "Proposition de niveau de tension"
+   ],
+   "valeur": "La priorisation des moyens s'appuie sur une lecture territoriale argumentée",
+   "steps": [
+    "12"
+   ]
+  },
+  {
+   "ref": "C15",
+   "title": "Dossier de validation spatiale",
+   "bullets": [
+    "Sources de chaque couche",
+    "Incertitudes de localisation",
+    "Hypothèses de lecture",
+    "Faits contradictoires signalés"
+   ],
+   "valeur": "L'analyste valide une carte dont il connaît les limites",
+   "steps": [
+    "13"
+   ]
+  },
+  {
+   "ref": "C16",
+   "title": "Production normalisée de la carte de situation",
+   "bullets": [
+    "Modèles cartographiques institutionnels",
+    "Légende et symbologie normalisées",
+    "Période et date de production",
+    "Niveau de confiance affiché",
+    "Versionnement de la carte"
+   ],
+   "valeur": "Une carte se lit de la même manière d'une unité à l'autre",
+   "steps": [
+    "14"
+   ]
+  },
+  {
+   "ref": "C17",
+   "title": "Vues adaptées au niveau et à l'habilitation",
+   "bullets": [
+    "Couches filtrées par classification",
+    "Zone de compétence du destinataire",
+    "Niveau de détail par échelon",
+    "Masquage des positions protégées",
+    "Version distincte par destinataire"
+   ],
+   "valeur": "Chacun voit le territoire au niveau de détail qui lui est autorisé",
+   "steps": [
+    "15"
+   ]
+  },
+  {
+   "ref": "C18",
+   "title": "Diffusion traçable des cartes",
+   "bullets": [
+    "Destinataires et accusés de réception",
+    "Version datée et horodatée",
+    "Retrait des versions périmées",
+    "Consultation hors ligne possible"
+   ],
+   "valeur": "Personne ne travaille sur une carte dépassée sans le savoir",
+   "steps": [
+    "16"
+   ]
+  },
+  {
+   "ref": "C19",
+   "title": "Vision territoriale commune",
+   "bullets": [
+    "Même fond de carte pour tous les échelons",
+    "Historique des situations successives",
+    "Rattachement aux décisions prises",
+    "Réutilisation dans les produits d'intelligence"
+   ],
+   "valeur": "Le commandement et le terrain parlent du même territoire",
+   "steps": [
+    "17"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Délai besoin → carte diffusée",
+   "at": "Étape 1 → étape 16",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de localisations précises",
+   "at": "Étape 7A · décision 6",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux de reprise de localisation",
+   "at": "Étape 7B · décision 6",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de toponymes normalisés automatiquement",
+   "at": "Étape 4",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Fraîcheur de la carte de situation diffusée",
+   "at": "Étape 16",
+   "famille": "Disponibilité",
+   "sens": "À augmenter"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Besoin d'analyse territoriale",
+   "nature": "Étape métier",
+   "desc": "Situation de zone, préparation d'opération, suivi de tension ou demande du commandement"
+  },
+  {
+   "num": "2",
+   "title": "Définition du périmètre géographique et temporel",
+   "nature": "Étape métier",
+   "desc": "Zone d'intérêt, échelle, période de référence et période de comparaison"
+  },
+  {
+   "num": "3",
+   "title": "Collecte des informations localisées",
+   "nature": "Étape métier",
+   "desc": "Événements, rapports, alertes, actions, moyens et données logistiques du périmètre"
+  },
+  {
+   "num": "4",
+   "title": "Normalisation des lieux",
+   "nature": "Étape métier",
+   "desc": "Toponymes, orthographes variantes, coordonnées, points de repère et désignations locales"
+  },
+  {
+   "num": "5",
+   "title": "Rattachement administratif et militaire",
+   "nature": "Étape métier",
+   "desc": "Département, district, secteur, zone de responsabilité et unité territorialement compétente"
+  },
+  {
+   "num": "6",
+   "title": "Qualité de la localisation ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "7A",
+   "title": "Localisation précise retenue",
+   "nature": "Étape métier",
+   "desc": "Coordonnées fiables, lieu identifié et rattachement confirmé"
+  },
+  {
+   "num": "7B",
+   "title": "Reprise de la localisation",
+   "nature": "Étape métier",
+   "desc": "Toponyme ambigu ou coordonnées douteuses : correction ou demande de précision"
+  },
+  {
+   "num": "7C",
+   "title": "Rattachement à une zone élargie",
+   "nature": "Étape métier",
+   "desc": "Localisation approximative : l'information est rattachée au secteur, avec incertitude signalée"
+  },
+  {
+   "num": "8",
+   "title": "Projection cartographique",
+   "nature": "Étape métier",
+   "desc": "Report des faits sur le fond de carte institutionnel à l'échelle retenue"
+  },
+  {
+   "num": "9",
+   "title": "Analyse de concentration",
+   "nature": "Étape métier",
+   "desc": "Densité des événements, points chauds et regroupements significatifs"
+  },
+  {
+   "num": "10",
+   "title": "Analyse de proximité et de corridors",
+   "nature": "Étape métier",
+   "desc": "Voisinage d'infrastructures sensibles, axes empruntés et couloirs de circulation récurrents"
+  },
+  {
+   "num": "11",
+   "title": "Analyse d'évolution temporelle",
+   "nature": "Étape métier",
+   "desc": "Comparaison entre périodes, déplacement des foyers et rythme d'apparition des faits"
+  },
+  {
+   "num": "12",
+   "title": "Identification des zones sensibles",
+   "nature": "Étape métier",
+   "desc": "Secteurs sous tension, zones de vulnérabilité et territoires en dégradation"
+  },
+  {
+   "num": "13",
+   "title": "Validation par l'analyste",
+   "nature": "Contrôle humain",
+   "desc": "Contrôle de la lecture spatiale, des incertitudes et des conclusions territoriales"
+  },
+  {
+   "num": "14",
+   "title": "Production de la carte de situation",
+   "nature": "Étape métier",
+   "desc": "Fond de carte, couches retenues, légende, période et niveau de confiance"
+  },
+  {
+   "num": "15",
+   "title": "Adaptation des vues au destinataire",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Niveau hiérarchique, habilitation, zone de compétence et masquage des couches non autorisées"
+  },
+  {
+   "num": "16",
+   "title": "Diffusion de la carte de situation",
+   "nature": "Étape métier",
+   "desc": "Transmission aux échelons concernés, version datée et traçable"
+  },
+  {
+   "num": "17",
+   "title": "Situation territoriale partagée",
+   "nature": "Étape métier",
+   "desc": "Une même lecture du terrain pour le commandement et les unités engagées"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Cadrage du besoin et du périmètre — étapes 1 à 3",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Normalisation et rattachement territorial — étapes 4 à 7",
+   "at": "4",
+   "palette": "decision"
+  },
+  {
+   "label": "Zone 3 · Analyses spatiales et temporelles — étapes 8 à 12",
+   "at": "8",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 4 · Validation et production de la carte — étapes 13 et 14",
+   "at": "13",
+   "palette": "human"
+  },
+  {
+   "label": "Zone 5 · Adaptation, diffusion et partage — étapes 15 à 17",
+   "at": "15",
+   "palette": "governance"
+  }
+ ],
+ "decisions": [
+  {
+   "step": "6",
+   "question": "Qualité de la localisation ?",
+   "issues": [
+    "Précise",
+    "À préciser",
+    "Approximative"
+   ],
+   "branches": [
+    {
+     "label": "Précise",
+     "to": "7A"
+    },
+    {
+     "label": "À préciser",
+     "to": "7B"
+    },
+    {
+     "label": "Approximative",
+     "to": "7C"
+    }
+   ]
+  }
+ ],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7A",
+   "label": "Précise"
+  },
+  {
+   "from": "6",
+   "to": "7B",
+   "label": "À préciser"
+  },
+  {
+   "from": "6",
+   "to": "7C",
+   "label": "Approximative"
+  },
+  {
+   "from": "7A",
+   "to": "8",
+   "label": ""
+  },
+  {
+   "from": "7C",
+   "to": "8",
+   "label": ""
+  },
+  {
+   "from": "8",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "10",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "11",
+   "to": "12",
+   "label": ""
+  },
+  {
+   "from": "12",
+   "to": "13",
+   "label": ""
+  },
+  {
+   "from": "13",
+   "to": "14",
+   "label": ""
+  },
+  {
+   "from": "14",
+   "to": "15",
+   "label": ""
+  },
+  {
+   "from": "15",
+   "to": "16",
+   "label": ""
+  },
+  {
+   "from": "16",
+   "to": "17",
+   "label": ""
+  }
+ ],
+ "governance": [
+  "15"
+ ],
+ "human": [
+  "13"
+ ],
+ "loops": [
+  {
+   "label": "Reprise de la localisation",
+   "from": "7B",
+   "to": "4"
+  }
+ ]
+}

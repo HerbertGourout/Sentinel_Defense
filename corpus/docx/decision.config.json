@@ -1,0 +1,55 @@
+{
+  "title": "Workflow d'aide à la décision et de commandement",
+  "subtitle": "De la situation opérationnelle à la décision exécutable : consolidation, évaluation, scénarios, arbitrage du commandement et diffusion contrôlée.",
+  "version": "v1.0",
+  "classification": "DIFFUSION RESTREINTE",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. Les étapes 6, 7 et 8 relèvent de l'analyse et de la décision humaines : la plateforme prépare l'arbitrage, elle ne le rend pas.",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Consolidation et évaluation de la situation — étapes 1 à 3",
+      "palette": "business"
+    },
+    {
+      "at": "D",
+      "label": "Zone 2 · Scénarios et dossier d'aide à la décision — étapes 4 et 5",
+      "palette": "business"
+    },
+    {
+      "at": "F",
+      "label": "Zone 3 · Analyse, arbitrage et décision — étapes 6 à 8",
+      "palette": "human"
+    },
+    {
+      "at": "I",
+      "label": "Zone 4 · Diffusion et mise en exécution — étapes 9 et 10",
+      "palette": "business"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Délai situation → décision officielle",
+      "at": "Étape 1 → étape 8",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Nombre de scénarios comparés par décision",
+      "at": "Étape 4",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Taux de décisions appuyées sur un dossier complet",
+      "at": "Étape 5",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Délai décision → diffusion",
+      "at": "Étape 8 → étape 9",
+      "sens": "down",
+      "famille": "Délai"
+    }
+  ]
+}

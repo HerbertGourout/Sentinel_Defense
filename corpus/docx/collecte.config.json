@@ -1,0 +1,59 @@
+{
+  "title": "Workflow de collecte et transmission de l'information",
+  "subtitle": "Continuité opérationnelle, traçabilité et fonctionnement hors ligne — de l'apparition du fait à l'information disponible.",
+  "version": "v1.0",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Production et enregistrement — étapes 1 à 4",
+      "palette": "business"
+    },
+    {
+      "at": "E",
+      "label": "Zone 2 · Contrôle local et préparation — étapes 5 et 6",
+      "palette": "human"
+    },
+    {
+      "at": "G",
+      "label": "Zone 3 · Transmission et connectivité — étape 7 et parcours 8A / 8B",
+      "palette": "decision"
+    },
+    {
+      "at": "K",
+      "label": "Zone 4 · Réception et mise à disposition — étapes 10 à 12",
+      "palette": "business"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Délai production → réception",
+      "at": "Étape 2 → étape 10",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux de rejets au contrôle local",
+      "at": "Étape 5",
+      "sens": "down",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Part transmise hors ligne",
+      "at": "Étape 8B · décision 7",
+      "sens": "down",
+      "famille": "Disponibilité"
+    },
+    {
+      "label": "Délai de synchronisation différée",
+      "at": "Étape 8B → étape 9",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux d'accusés de réception obtenus",
+      "at": "Étape 11",
+      "sens": "up",
+      "famille": "Qualité"
+    }
+  ]
+}

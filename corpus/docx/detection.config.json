@@ -1,0 +1,61 @@
+{
+  "title": "Workflow de détection précoce des menaces et vulnérabilités",
+  "subtitle": "Du périmètre de surveillance à la menace qualifiée : situation de référence, collecte continue, analyses temporelle et géographique, corrélation, hypothèses et validation humaine.",
+  "version": "v1.0",
+  "classification": "DIFFUSION RESTREINTE",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. Les étapes 4, 10 et 11 relèvent de la gouvernance : elles conditionnent ce qui entre dans l'analyse, la priorité qui lui est donnée et la suite qui lui est réservée.",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Cadrage et situation de référence — étapes 1 et 2",
+      "palette": "business"
+    },
+    {
+      "at": "C",
+      "label": "Zone 2 · Collecte continue et qualité des signaux — étapes 3 et 4",
+      "palette": "business"
+    },
+    {
+      "at": "E",
+      "label": "Zone 3 · Analyse, détection et corrélation — étapes 5 à 9",
+      "palette": "business"
+    },
+    {
+      "at": "J",
+      "label": "Zone 4 · Criticité, validation et qualification — étapes 10 à 12",
+      "palette": "governance"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Délai signal → menace qualifiée",
+      "at": "Étape 3 → étape 12",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Fraîcheur des données analysées",
+      "at": "Étape 4",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Taux d'anomalies confirmées après validation",
+      "at": "Étape 11",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Taux de corrélations multi-source abouties",
+      "at": "Étape 8",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Délai de réévaluation d'une hypothèse",
+      "at": "Étape 9",
+      "sens": "down",
+      "famille": "Délai"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "title": "Workflow de contrôle d'accès et de gouvernance des droits",
+  "subtitle": "De la demande d'accès à la protection permanente : identité, mission active, habilitations, besoin d'en connaître, classification, décision et surveillance continue.",
+  "version": "v1.0",
+  "classification": "DIFFUSION RESTREINTE",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. Les étapes 2 à 7 forment la chaîne de vérification préalable à toute décision d'accès.",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Demande et identification — étapes 1 à 3",
+      "palette": "business"
+    },
+    {
+      "at": "D",
+      "label": "Zone 2 · Vérifications de sécurité — étapes 4 à 7",
+      "palette": "business"
+    },
+    {
+      "at": "H",
+      "label": "Zone 3 · Décision d'accès — étapes 8 et 9",
+      "palette": "decision"
+    },
+    {
+      "at": "K",
+      "label": "Zone 4 · Journalisation et surveillance — étapes 10 à 12",
+      "palette": "business"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Temps de réponse à une demande d'accès",
+      "at": "Étape 1 → étape 9A",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux de refus d'accès",
+      "at": "Étape 9B · décision 8",
+      "sens": "down",
+      "famille": "Sécurité"
+    },
+    {
+      "label": "Taux d'actions journalisées",
+      "at": "Étape 10",
+      "sens": "up",
+      "famille": "Sécurité"
+    },
+    {
+      "label": "Taux de droits expirés non révoqués",
+      "at": "Étape 11",
+      "sens": "down",
+      "famille": "Sécurité"
+    },
+    {
+      "label": "Anomalies d'accès détectées par période",
+      "at": "Étape 11",
+      "sens": "down",
+      "famille": "Sécurité"
+    }
+  ]
+}

@@ -1,0 +1,1332 @@
+{
+ "total": 111,
+ "parFamille": {
+  "F1": 11,
+  "F4": 30,
+  "F2": 24,
+  "F3": 16,
+  "F7": 4,
+  "F5": 21,
+  "F6": 5
+ },
+ "parMaillon": {
+  "M1": 15,
+  "M2": 4,
+  "M3": 16,
+  "M4": 10,
+  "M5": 11,
+  "M6": 9,
+  "M7": 4,
+  "M8": 12,
+  "M9": 4,
+  "MT": 26
+ },
+ "parFamilleNature": {
+  "F1": {
+   "Délai": 5,
+   "Qualité": 4,
+   "Charge": 1,
+   "Décision": 1
+  },
+  "F2": {
+   "Délai": 8,
+   "Qualité": 13,
+   "Disponibilité": 1,
+   "Charge": 2
+  },
+  "F3": {
+   "Délai": 6,
+   "Qualité": 5,
+   "Décision": 2,
+   "Disponibilité": 3
+  },
+  "F4": {
+   "Délai": 8,
+   "Qualité": 14,
+   "Disponibilité": 3,
+   "Sécurité": 2,
+   "Charge": 3
+  },
+  "F5": {
+   "Délai": 5,
+   "Qualité": 3,
+   "Sécurité": 13
+  },
+  "F6": {
+   "Délai": 1,
+   "Qualité": 3,
+   "Charge": 1
+  },
+  "F7": {
+   "Délai": 1,
+   "Qualité": 3
+  }
+ },
+ "parMaillonWf": {
+  "M1": {
+   "orientation": 5,
+   "collecte": 5,
+   "offline": 5
+  },
+  "M2": {
+   "qualification": 4
+  },
+  "M3": {
+   "structuration": 6,
+   "validation": 6,
+   "memoire": 4
+  },
+  "M4": {
+   "recherche": 5,
+   "geospatial": 5
+  },
+  "M5": {
+   "detection": 5,
+   "alertes": 6
+  },
+  "M6": {
+   "production": 5,
+   "brq": 4
+  },
+  "M7": {
+   "decision": 4
+  },
+  "M8": {
+   "execution": 6,
+   "logistique": 6
+  },
+  "M9": {
+   "retex": 4
+  },
+  "MT": {
+   "diffusion": 6,
+   "acces": 5,
+   "audit": 4,
+   "incident": 6,
+   "ia": 5
+  }
+ },
+ "indicators": [
+  {
+   "k": "orientation",
+   "doc": "Orientation et plan de recherche",
+   "cs": "CS01",
+   "famille": "Délai",
+   "label": "Délai besoin → restitution",
+   "at": "Étape 1 → étape 17",
+   "sens": "À réduire",
+   "familleTB": "F1",
+   "maillon": "M1"
+  },
+  {
+   "k": "orientation",
+   "doc": "Orientation et plan de recherche",
+   "cs": "CS01",
+   "famille": "Qualité",
+   "label": "Taux de besoins satisfaits",
+   "at": "Étape 16A · décision 15",
+   "sens": "À augmenter",
+   "familleTB": "F1",
+   "maillon": "M1"
+  },
+  {
+   "k": "orientation",
+   "doc": "Orientation et plan de recherche",
+   "cs": "CS01",
+   "famille": "Charge",
+   "label": "Part des besoins couverts par le fonds existant",
+   "at": "Étape 8B · décision 7",
+   "sens": "À augmenter",
+   "familleTB": "F1",
+   "maillon": "M1"
+  },
+  {
+   "k": "orientation",
+   "doc": "Orientation et plan de recherche",
+   "cs": "CS01",
+   "famille": "Délai",
+   "label": "Délai ordre de recherche → première réponse",
+   "at": "Étape 10 → étape 13",
+   "sens": "À réduire",
+   "familleTB": "F1",
+   "maillon": "M1"
+  },
+  {
+   "k": "orientation",
+   "doc": "Orientation et plan de recherche",
+   "cs": "CS01",
+   "famille": "Qualité",
+   "label": "Taux de relances ou de réorientations",
+   "at": "Étape 16B · décision 15",
+   "sens": "À réduire",
+   "familleTB": "F1",
+   "maillon": "M1"
+  },
+  {
+   "k": "collecte",
+   "doc": "Collecte et transmission",
+   "cs": "CS01",
+   "famille": "Délai",
+   "label": "Délai production → réception",
+   "at": "Étape 2 → étape 10",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M1"
+  },
+  {
+   "k": "collecte",
+   "doc": "Collecte et transmission",
+   "cs": "CS01",
+   "famille": "Qualité",
+   "label": "Taux de rejets au contrôle local",
+   "at": "Étape 5",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M1"
+  },
+  {
+   "k": "collecte",
+   "doc": "Collecte et transmission",
+   "cs": "CS01",
+   "famille": "Disponibilité",
+   "label": "Part transmise hors ligne",
+   "at": "Étape 8B · décision 7",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M1"
+  },
+  {
+   "k": "collecte",
+   "doc": "Collecte et transmission",
+   "cs": "CS01",
+   "famille": "Délai",
+   "label": "Délai de synchronisation différée",
+   "at": "Étape 8B → étape 9",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M1"
+  },
+  {
+   "k": "collecte",
+   "doc": "Collecte et transmission",
+   "cs": "CS01",
+   "famille": "Qualité",
+   "label": "Taux d'accusés de réception obtenus",
+   "at": "Étape 11",
+   "sens": "À augmenter",
+   "familleTB": "F4",
+   "maillon": "M1"
+  },
+  {
+   "k": "qualification",
+   "doc": "Qualification",
+   "cs": "CS01",
+   "famille": "Délai",
+   "label": "Délai de qualification",
+   "at": "Étape 1 → étape 12",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M2"
+  },
+  {
+   "k": "qualification",
+   "doc": "Qualification",
+   "cs": "CS01",
+   "famille": "Qualité",
+   "label": "Taux d'informations exploitables",
+   "at": "Étape 10A · décision 9",
+   "sens": "À augmenter",
+   "familleTB": "F4",
+   "maillon": "M2"
+  },
+  {
+   "k": "qualification",
+   "doc": "Qualification",
+   "cs": "CS01",
+   "famille": "Qualité",
+   "label": "Taux de doublons détectés",
+   "at": "Étape 6",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M2"
+  },
+  {
+   "k": "qualification",
+   "doc": "Qualification",
+   "cs": "CS01",
+   "famille": "Sécurité",
+   "label": "Taux de mise en quarantaine",
+   "at": "Étape 10C · décision 9",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M2"
+  },
+  {
+   "k": "structuration",
+   "doc": "Structuration",
+   "cs": "CS02",
+   "famille": "Délai",
+   "label": "Délai de structuration",
+   "at": "Étape 1 → étape 14",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M3"
+  },
+  {
+   "k": "structuration",
+   "doc": "Structuration",
+   "cs": "CS02",
+   "famille": "Qualité",
+   "label": "Niveau de confiance moyen",
+   "at": "Étape 9",
+   "sens": "À augmenter",
+   "familleTB": "F4",
+   "maillon": "M3"
+  },
+  {
+   "k": "structuration",
+   "doc": "Structuration",
+   "cs": "CS02",
+   "famille": "Qualité",
+   "label": "Taux de prévalidation automatique",
+   "at": "Étape 11A · décision 10",
+   "sens": "À augmenter",
+   "familleTB": "F4",
+   "maillon": "M3"
+  },
+  {
+   "k": "structuration",
+   "doc": "Structuration",
+   "cs": "CS02",
+   "famille": "Qualité",
+   "label": "Taux d'incohérences détectées",
+   "at": "Étape 8",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M3"
+  },
+  {
+   "k": "structuration",
+   "doc": "Structuration",
+   "cs": "CS02",
+   "famille": "Charge",
+   "label": "Charge de correction humaine",
+   "at": "Étape 11B · décision 10",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M3"
+  },
+  {
+   "k": "structuration",
+   "doc": "Structuration",
+   "cs": "CS02",
+   "famille": "Qualité",
+   "label": "Taux d'erreur résiduel après correction",
+   "at": "Étape 12",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M3"
+  },
+  {
+   "k": "validation",
+   "doc": "Validation et officialisation",
+   "cs": "CS02",
+   "famille": "Délai",
+   "label": "Délai de validation",
+   "at": "Étape 1 → étape 16",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M3"
+  },
+  {
+   "k": "validation",
+   "doc": "Validation et officialisation",
+   "cs": "CS02",
+   "famille": "Charge",
+   "label": "Taux de recours à l'expertise",
+   "at": "Étape 8B · décision 7",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M3"
+  },
+  {
+   "k": "validation",
+   "doc": "Validation et officialisation",
+   "cs": "CS02",
+   "famille": "Délai",
+   "label": "Délai d'attente en revue d'expert",
+   "at": "Étape 8B → étape 9",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M3"
+  },
+  {
+   "k": "validation",
+   "doc": "Validation et officialisation",
+   "cs": "CS02",
+   "famille": "Charge",
+   "label": "Taux de validation hiérarchique",
+   "at": "Étape 11B · décision 10",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M3"
+  },
+  {
+   "k": "validation",
+   "doc": "Validation et officialisation",
+   "cs": "CS02",
+   "famille": "Qualité",
+   "label": "Taux d'informations à corriger",
+   "at": "Étape 14B · décision 13",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M3"
+  },
+  {
+   "k": "validation",
+   "doc": "Validation et officialisation",
+   "cs": "CS02",
+   "famille": "Qualité",
+   "label": "Taux de rejet ou de contestation",
+   "at": "Étape 14C · décision 13",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M3"
+  },
+  {
+   "k": "memoire",
+   "doc": "Mémoire nationale",
+   "cs": "CS03",
+   "famille": "Délai",
+   "label": "Délai validation → mise à disposition",
+   "at": "Étape 1 → étape 11",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M3"
+  },
+  {
+   "k": "memoire",
+   "doc": "Mémoire nationale",
+   "cs": "CS03",
+   "famille": "Qualité",
+   "label": "Taux d'objets rattachés à leurs preuves",
+   "at": "Étape 5",
+   "sens": "À augmenter",
+   "familleTB": "F4",
+   "maillon": "M3"
+  },
+  {
+   "k": "memoire",
+   "doc": "Mémoire nationale",
+   "cs": "CS03",
+   "famille": "Qualité",
+   "label": "Taux d'entités correctement liées",
+   "at": "Étape 6",
+   "sens": "À augmenter",
+   "familleTB": "F4",
+   "maillon": "M3"
+  },
+  {
+   "k": "memoire",
+   "doc": "Mémoire nationale",
+   "cs": "CS03",
+   "famille": "Sécurité",
+   "label": "Volume conservé hors échéance de rétention",
+   "at": "Étape 9",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M3"
+  },
+  {
+   "k": "recherche",
+   "doc": "Recherche et compréhension de situation",
+   "cs": "CS04",
+   "famille": "Délai",
+   "label": "Temps de réponse à une recherche",
+   "at": "Étape 1 → étape 12",
+   "sens": "À réduire",
+   "familleTB": "F2",
+   "maillon": "M4"
+  },
+  {
+   "k": "recherche",
+   "doc": "Recherche et compréhension de situation",
+   "cs": "CS04",
+   "famille": "Qualité",
+   "label": "Taux de besoins opérationnels satisfaits",
+   "at": "Étape 12",
+   "sens": "À augmenter",
+   "familleTB": "F2",
+   "maillon": "M4"
+  },
+  {
+   "k": "recherche",
+   "doc": "Recherche et compréhension de situation",
+   "cs": "CS04",
+   "famille": "Qualité",
+   "label": "Nombre de sources mobilisées par recherche",
+   "at": "Étape 4",
+   "sens": "À augmenter",
+   "familleTB": "F2",
+   "maillon": "M4"
+  },
+  {
+   "k": "recherche",
+   "doc": "Recherche et compréhension de situation",
+   "cs": "CS04",
+   "famille": "Qualité",
+   "label": "Part de faits confirmés dans la restitution",
+   "at": "Étape 10",
+   "sens": "À augmenter",
+   "familleTB": "F2",
+   "maillon": "M4"
+  },
+  {
+   "k": "recherche",
+   "doc": "Recherche et compréhension de situation",
+   "cs": "CS04",
+   "famille": "Qualité",
+   "label": "Taux de contradictions signalées",
+   "at": "Étape 9",
+   "sens": "À réduire",
+   "familleTB": "F2",
+   "maillon": "M4"
+  },
+  {
+   "k": "detection",
+   "doc": "Détection précoce",
+   "cs": "CS05",
+   "famille": "Délai",
+   "label": "Délai signal → menace qualifiée",
+   "at": "Étape 3 → étape 12",
+   "sens": "À réduire",
+   "familleTB": "F2",
+   "maillon": "M5"
+  },
+  {
+   "k": "detection",
+   "doc": "Détection précoce",
+   "cs": "CS05",
+   "famille": "Qualité",
+   "label": "Fraîcheur des données analysées",
+   "at": "Étape 4",
+   "sens": "À augmenter",
+   "familleTB": "F2",
+   "maillon": "M5"
+  },
+  {
+   "k": "detection",
+   "doc": "Détection précoce",
+   "cs": "CS05",
+   "famille": "Qualité",
+   "label": "Taux d'anomalies confirmées après validation",
+   "at": "Étape 11",
+   "sens": "À augmenter",
+   "familleTB": "F2",
+   "maillon": "M5"
+  },
+  {
+   "k": "detection",
+   "doc": "Détection précoce",
+   "cs": "CS05",
+   "famille": "Qualité",
+   "label": "Taux de corrélations multi-source abouties",
+   "at": "Étape 8",
+   "sens": "À augmenter",
+   "familleTB": "F2",
+   "maillon": "M5"
+  },
+  {
+   "k": "detection",
+   "doc": "Détection précoce",
+   "cs": "CS05",
+   "famille": "Délai",
+   "label": "Délai de réévaluation d'une hypothèse",
+   "at": "Étape 9",
+   "sens": "À réduire",
+   "familleTB": "F2",
+   "maillon": "M5"
+  },
+  {
+   "k": "alertes",
+   "doc": "Gestion des alertes",
+   "cs": "CS05",
+   "famille": "Délai",
+   "label": "Délai signal → confirmation",
+   "at": "Étape 1 → étape 8A",
+   "sens": "À réduire",
+   "familleTB": "F1",
+   "maillon": "M5"
+  },
+  {
+   "k": "alertes",
+   "doc": "Gestion des alertes",
+   "cs": "CS05",
+   "famille": "Qualité",
+   "label": "Taux de faux positifs",
+   "at": "Étape 8C · décision 7",
+   "sens": "À réduire",
+   "familleTB": "F1",
+   "maillon": "M5"
+  },
+  {
+   "k": "alertes",
+   "doc": "Gestion des alertes",
+   "cs": "CS05",
+   "famille": "Délai",
+   "label": "Délai notification → accusé de réception",
+   "at": "Étape 10 → étape 11",
+   "sens": "À réduire",
+   "familleTB": "F1",
+   "maillon": "M5"
+  },
+  {
+   "k": "alertes",
+   "doc": "Gestion des alertes",
+   "cs": "CS05",
+   "famille": "Qualité",
+   "label": "Taux d'accusés non reçus",
+   "at": "Étape 11",
+   "sens": "À réduire",
+   "familleTB": "F1",
+   "maillon": "M5"
+  },
+  {
+   "k": "alertes",
+   "doc": "Gestion des alertes",
+   "cs": "CS05",
+   "famille": "Décision",
+   "label": "Taux d'escalade hiérarchique",
+   "at": "Étape 15B · décision 14",
+   "sens": "À réduire",
+   "familleTB": "F1",
+   "maillon": "M5"
+  },
+  {
+   "k": "alertes",
+   "doc": "Gestion des alertes",
+   "cs": "CS05",
+   "famille": "Délai",
+   "label": "Délai de clôture d'une alerte",
+   "at": "Étape 8A → étape 16",
+   "sens": "À réduire",
+   "familleTB": "F1",
+   "maillon": "M5"
+  },
+  {
+   "k": "geospatial",
+   "doc": "Analyse géospatiale",
+   "cs": "CS04",
+   "famille": "Délai",
+   "label": "Délai besoin → carte diffusée",
+   "at": "Étape 1 → étape 16",
+   "sens": "À réduire",
+   "familleTB": "F2",
+   "maillon": "M4"
+  },
+  {
+   "k": "geospatial",
+   "doc": "Analyse géospatiale",
+   "cs": "CS04",
+   "famille": "Qualité",
+   "label": "Taux de localisations précises",
+   "at": "Étape 7A · décision 6",
+   "sens": "À augmenter",
+   "familleTB": "F2",
+   "maillon": "M4"
+  },
+  {
+   "k": "geospatial",
+   "doc": "Analyse géospatiale",
+   "cs": "CS04",
+   "famille": "Qualité",
+   "label": "Taux de reprise de localisation",
+   "at": "Étape 7B · décision 6",
+   "sens": "À réduire",
+   "familleTB": "F2",
+   "maillon": "M4"
+  },
+  {
+   "k": "geospatial",
+   "doc": "Analyse géospatiale",
+   "cs": "CS04",
+   "famille": "Qualité",
+   "label": "Taux de toponymes normalisés automatiquement",
+   "at": "Étape 4",
+   "sens": "À augmenter",
+   "familleTB": "F2",
+   "maillon": "M4"
+  },
+  {
+   "k": "geospatial",
+   "doc": "Analyse géospatiale",
+   "cs": "CS04",
+   "famille": "Disponibilité",
+   "label": "Fraîcheur de la carte de situation diffusée",
+   "at": "Étape 16",
+   "sens": "À augmenter",
+   "familleTB": "F2",
+   "maillon": "M4"
+  },
+  {
+   "k": "production",
+   "doc": "Production des produits d'intelligence",
+   "cs": "CS06",
+   "famille": "Délai",
+   "label": "Délai de production",
+   "at": "Étape 1 → étape 12",
+   "sens": "À réduire",
+   "familleTB": "F2",
+   "maillon": "M6"
+  },
+  {
+   "k": "production",
+   "doc": "Production des produits d'intelligence",
+   "cs": "CS06",
+   "famille": "Délai",
+   "label": "Taux de produits publiés dans les délais",
+   "at": "Étape 12",
+   "sens": "À augmenter",
+   "familleTB": "F2",
+   "maillon": "M6"
+  },
+  {
+   "k": "production",
+   "doc": "Production des produits d'intelligence",
+   "cs": "CS06",
+   "famille": "Qualité",
+   "label": "Taux de faits sourcés et vérifiables",
+   "at": "Étape 9",
+   "sens": "À augmenter",
+   "familleTB": "F2",
+   "maillon": "M6"
+  },
+  {
+   "k": "production",
+   "doc": "Production des produits d'intelligence",
+   "cs": "CS06",
+   "famille": "Qualité",
+   "label": "Taux de corrections en relecture",
+   "at": "Étape 10",
+   "sens": "À réduire",
+   "familleTB": "F2",
+   "maillon": "M6"
+  },
+  {
+   "k": "production",
+   "doc": "Production des produits d'intelligence",
+   "cs": "CS06",
+   "famille": "Charge",
+   "label": "Charge de rédaction par produit",
+   "at": "Étape 6 → étape 8",
+   "sens": "À réduire",
+   "familleTB": "F2",
+   "maillon": "M6"
+  },
+  {
+   "k": "brq",
+   "doc": "BRQ",
+   "cs": "CS06",
+   "famille": "Délai",
+   "label": "Délai de production du BRQ",
+   "at": "Étape 1 → étape 13",
+   "sens": "À réduire",
+   "familleTB": "F2",
+   "maillon": "M6"
+  },
+  {
+   "k": "brq",
+   "doc": "BRQ",
+   "cs": "CS06",
+   "famille": "Délai",
+   "label": "Taux de publication à l'heure",
+   "at": "Étape 13",
+   "sens": "À augmenter",
+   "familleTB": "F2",
+   "maillon": "M6"
+  },
+  {
+   "k": "brq",
+   "doc": "BRQ",
+   "cs": "CS06",
+   "famille": "Qualité",
+   "label": "Taux d'incohérences détectées au contrôle",
+   "at": "Étape 9",
+   "sens": "À réduire",
+   "familleTB": "F2",
+   "maillon": "M6"
+  },
+  {
+   "k": "brq",
+   "doc": "BRQ",
+   "cs": "CS06",
+   "famille": "Charge",
+   "label": "Charge de relecture humaine",
+   "at": "Étape 10",
+   "sens": "À réduire",
+   "familleTB": "F2",
+   "maillon": "M6"
+  },
+  {
+   "k": "decision",
+   "doc": "Aide à la décision",
+   "cs": "CS07",
+   "famille": "Délai",
+   "label": "Délai situation → décision officielle",
+   "at": "Étape 1 → étape 8",
+   "sens": "À réduire",
+   "familleTB": "F3",
+   "maillon": "M7"
+  },
+  {
+   "k": "decision",
+   "doc": "Aide à la décision",
+   "cs": "CS07",
+   "famille": "Qualité",
+   "label": "Nombre de scénarios comparés par décision",
+   "at": "Étape 4",
+   "sens": "À augmenter",
+   "familleTB": "F3",
+   "maillon": "M7"
+  },
+  {
+   "k": "decision",
+   "doc": "Aide à la décision",
+   "cs": "CS07",
+   "famille": "Qualité",
+   "label": "Taux de décisions appuyées sur un dossier complet",
+   "at": "Étape 5",
+   "sens": "À augmenter",
+   "familleTB": "F3",
+   "maillon": "M7"
+  },
+  {
+   "k": "decision",
+   "doc": "Aide à la décision",
+   "cs": "CS07",
+   "famille": "Délai",
+   "label": "Délai décision → diffusion",
+   "at": "Étape 8 → étape 9",
+   "sens": "À réduire",
+   "familleTB": "F3",
+   "maillon": "M7"
+  },
+  {
+   "k": "execution",
+   "doc": "Exécution et suivi des décisions",
+   "cs": "CS08",
+   "famille": "Délai",
+   "label": "Délai décision → clôture de l'action",
+   "at": "Étape 1 → étape 16A",
+   "sens": "À réduire",
+   "familleTB": "F3",
+   "maillon": "M8"
+  },
+  {
+   "k": "execution",
+   "doc": "Exécution et suivi des décisions",
+   "cs": "CS08",
+   "famille": "Qualité",
+   "label": "Taux d'accusés de prise en compte",
+   "at": "Étape 8",
+   "sens": "À augmenter",
+   "familleTB": "F3",
+   "maillon": "M8"
+  },
+  {
+   "k": "execution",
+   "doc": "Exécution et suivi des décisions",
+   "cs": "CS08",
+   "famille": "Délai",
+   "label": "Délai de remontée d'avancement",
+   "at": "Étape 10",
+   "sens": "À réduire",
+   "familleTB": "F3",
+   "maillon": "M8"
+  },
+  {
+   "k": "execution",
+   "doc": "Exécution et suivi des décisions",
+   "cs": "CS08",
+   "famille": "Décision",
+   "label": "Taux d'actions conformes et dans les délais",
+   "at": "Étape 13A · décision 12",
+   "sens": "À augmenter",
+   "familleTB": "F3",
+   "maillon": "M8"
+  },
+  {
+   "k": "execution",
+   "doc": "Exécution et suivi des décisions",
+   "cs": "CS08",
+   "famille": "Décision",
+   "label": "Taux d'escalade hiérarchique",
+   "at": "Étape 13C · décision 12",
+   "sens": "À réduire",
+   "familleTB": "F3",
+   "maillon": "M8"
+  },
+  {
+   "k": "execution",
+   "doc": "Exécution et suivi des décisions",
+   "cs": "CS08",
+   "famille": "Qualité",
+   "label": "Taux de reprise après validation",
+   "at": "Étape 16B · décision 15",
+   "sens": "À réduire",
+   "familleTB": "F3",
+   "maillon": "M8"
+  },
+  {
+   "k": "logistique",
+   "doc": "Gestion logistique",
+   "cs": "CS08",
+   "famille": "Disponibilité",
+   "label": "Taux de disponibilité des moyens",
+   "at": "Étape 3",
+   "sens": "À augmenter",
+   "familleTB": "F3",
+   "maillon": "M8"
+  },
+  {
+   "k": "logistique",
+   "doc": "Gestion logistique",
+   "cs": "CS08",
+   "famille": "Délai",
+   "label": "Délai événement → rétablissement",
+   "at": "Étape 1 → étape 14",
+   "sens": "À réduire",
+   "familleTB": "F3",
+   "maillon": "M8"
+  },
+  {
+   "k": "logistique",
+   "doc": "Gestion logistique",
+   "cs": "CS08",
+   "famille": "Disponibilité",
+   "label": "Taux de ruptures constatées",
+   "at": "Étape 1",
+   "sens": "À réduire",
+   "familleTB": "F3",
+   "maillon": "M8"
+  },
+  {
+   "k": "logistique",
+   "doc": "Gestion logistique",
+   "cs": "CS08",
+   "famille": "Disponibilité",
+   "label": "Taux de recours à la substitution",
+   "at": "Étape 8D · décision 7",
+   "sens": "À réduire",
+   "familleTB": "F3",
+   "maillon": "M8"
+  },
+  {
+   "k": "logistique",
+   "doc": "Gestion logistique",
+   "cs": "CS08",
+   "famille": "Délai",
+   "label": "Taux de délais tenus",
+   "at": "Étape 13A · décision 12",
+   "sens": "À augmenter",
+   "familleTB": "F3",
+   "maillon": "M8"
+  },
+  {
+   "k": "logistique",
+   "doc": "Gestion logistique",
+   "cs": "CS08",
+   "famille": "Qualité",
+   "label": "Taux de pannes récurrentes",
+   "at": "Étape 16",
+   "sens": "À réduire",
+   "familleTB": "F3",
+   "maillon": "M8"
+  },
+  {
+   "k": "retex",
+   "doc": "Retour d'expérience",
+   "cs": "CS10",
+   "famille": "Délai",
+   "label": "Délai fin de mission → enseignements diffusés",
+   "at": "Étape 1 → étape 10",
+   "sens": "À réduire",
+   "familleTB": "F7",
+   "maillon": "M9"
+  },
+  {
+   "k": "retex",
+   "doc": "Retour d'expérience",
+   "cs": "CS10",
+   "famille": "Qualité",
+   "label": "Taux de missions ayant donné lieu à un RETEX",
+   "at": "Étape 2",
+   "sens": "À augmenter",
+   "familleTB": "F7",
+   "maillon": "M9"
+  },
+  {
+   "k": "retex",
+   "doc": "Retour d'expérience",
+   "cs": "CS10",
+   "famille": "Qualité",
+   "label": "Écart moyen entre objectifs et résultats",
+   "at": "Étape 3",
+   "sens": "À réduire",
+   "familleTB": "F7",
+   "maillon": "M9"
+  },
+  {
+   "k": "retex",
+   "doc": "Retour d'expérience",
+   "cs": "CS10",
+   "famille": "Qualité",
+   "label": "Taux d'améliorations effectivement déployées",
+   "at": "Étape 5 → étape 7",
+   "sens": "À augmenter",
+   "familleTB": "F7",
+   "maillon": "M9"
+  },
+  {
+   "k": "diffusion",
+   "doc": "Diffusion contrôlée",
+   "cs": "CS09",
+   "famille": "Délai",
+   "label": "Délai information prête → transmission",
+   "at": "Étape 1 → étape 10",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "diffusion",
+   "doc": "Diffusion contrôlée",
+   "cs": "CS09",
+   "famille": "Qualité",
+   "label": "Taux d'accusés de réception",
+   "at": "Étape 11",
+   "sens": "À augmenter",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "diffusion",
+   "doc": "Diffusion contrôlée",
+   "cs": "CS09",
+   "famille": "Qualité",
+   "label": "Taux de consultations effectives",
+   "at": "Étape 12",
+   "sens": "À augmenter",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "diffusion",
+   "doc": "Diffusion contrôlée",
+   "cs": "CS09",
+   "famille": "Sécurité",
+   "label": "Taux de refus ou de diffusion conditionnelle",
+   "at": "Étape 8B · décision 7",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "diffusion",
+   "doc": "Diffusion contrôlée",
+   "cs": "CS09",
+   "famille": "Sécurité",
+   "label": "Taux de révocations d'accès",
+   "at": "Étape 15B · décision 14",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "diffusion",
+   "doc": "Diffusion contrôlée",
+   "cs": "CS09",
+   "famille": "Sécurité",
+   "label": "Délai de révocation après décision",
+   "at": "Étape 14 → étape 15B",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "acces",
+   "doc": "Contrôle d'accès",
+   "cs": "CS09",
+   "famille": "Délai",
+   "label": "Temps de réponse à une demande d'accès",
+   "at": "Étape 1 → étape 9A",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "acces",
+   "doc": "Contrôle d'accès",
+   "cs": "CS09",
+   "famille": "Sécurité",
+   "label": "Taux de refus d'accès",
+   "at": "Étape 9B · décision 8",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "acces",
+   "doc": "Contrôle d'accès",
+   "cs": "CS09",
+   "famille": "Sécurité",
+   "label": "Taux d'actions journalisées",
+   "at": "Étape 10",
+   "sens": "À augmenter",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "acces",
+   "doc": "Contrôle d'accès",
+   "cs": "CS09",
+   "famille": "Sécurité",
+   "label": "Taux de droits expirés non révoqués",
+   "at": "Étape 11",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "acces",
+   "doc": "Contrôle d'accès",
+   "cs": "CS09",
+   "famille": "Sécurité",
+   "label": "Anomalies d'accès détectées par période",
+   "at": "Étape 11",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "audit",
+   "doc": "Audit et traçabilité",
+   "cs": "CS09",
+   "famille": "Sécurité",
+   "label": "Taux d'actions tracées",
+   "at": "Étape 5",
+   "sens": "À augmenter",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "audit",
+   "doc": "Audit et traçabilité",
+   "cs": "CS09",
+   "famille": "Sécurité",
+   "label": "Complétude de la chaîne de responsabilité",
+   "at": "Étape 2",
+   "sens": "À augmenter",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "audit",
+   "doc": "Audit et traçabilité",
+   "cs": "CS09",
+   "famille": "Sécurité",
+   "label": "Taux d'écarts aux politiques détectés",
+   "at": "Étape 7",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "audit",
+   "doc": "Audit et traçabilité",
+   "cs": "CS09",
+   "famille": "Délai",
+   "label": "Temps de restitution d'une chronologie",
+   "at": "Étape 9 → étape 10",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "incident",
+   "doc": "Incident de sécurité",
+   "cs": "CS09",
+   "famille": "Délai",
+   "label": "Délai détection → mesures conservatoires",
+   "at": "Étape 1 → étape 6",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "incident",
+   "doc": "Incident de sécurité",
+   "cs": "CS09",
+   "famille": "Sécurité",
+   "label": "Délai confirmation → révocation des accès",
+   "at": "Étape 5A → étape 7",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "incident",
+   "doc": "Incident de sécurité",
+   "cs": "CS09",
+   "famille": "Sécurité",
+   "label": "Délai de détermination du périmètre exposé",
+   "at": "Étape 8",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "incident",
+   "doc": "Incident de sécurité",
+   "cs": "CS09",
+   "famille": "Sécurité",
+   "label": "Taux d'incidents confirmés",
+   "at": "Étape 5A · décision 4",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "incident",
+   "doc": "Incident de sécurité",
+   "cs": "CS09",
+   "famille": "Délai",
+   "label": "Délai incident → clôture",
+   "at": "Étape 1 → étape 17",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "incident",
+   "doc": "Incident de sécurité",
+   "cs": "CS09",
+   "famille": "Qualité",
+   "label": "Taux d'incidents récurrents après remédiation",
+   "at": "Étape 18",
+   "sens": "À réduire",
+   "familleTB": "F5",
+   "maillon": "MT"
+  },
+  {
+   "k": "offline",
+   "doc": "Mode déconnecté",
+   "cs": "CS01",
+   "famille": "Disponibilité",
+   "label": "Taux de disponibilité des informations hors ligne",
+   "at": "Étape 2",
+   "sens": "À augmenter",
+   "familleTB": "F4",
+   "maillon": "M1"
+  },
+  {
+   "k": "offline",
+   "doc": "Mode déconnecté",
+   "cs": "CS01",
+   "famille": "Disponibilité",
+   "label": "Durée d'autonomie sans synchronisation",
+   "at": "Étape 7B · décision 6",
+   "sens": "À augmenter",
+   "familleTB": "F4",
+   "maillon": "M1"
+  },
+  {
+   "k": "offline",
+   "doc": "Mode déconnecté",
+   "cs": "CS01",
+   "famille": "Délai",
+   "label": "Délai retour réseau → synchronisation",
+   "at": "Étape 8 → étape 9",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M1"
+  },
+  {
+   "k": "offline",
+   "doc": "Mode déconnecté",
+   "cs": "CS01",
+   "famille": "Qualité",
+   "label": "Taux de conflits de version à la synchronisation",
+   "at": "Étape 10",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M1"
+  },
+  {
+   "k": "offline",
+   "doc": "Mode déconnecté",
+   "cs": "CS01",
+   "famille": "Qualité",
+   "label": "Taux de pertes d'information en mode déconnecté",
+   "at": "Étape 9",
+   "sens": "À réduire",
+   "familleTB": "F4",
+   "maillon": "M1"
+  },
+  {
+   "k": "ia",
+   "doc": "Assistance IA",
+   "cs": "CS09",
+   "famille": "Délai",
+   "label": "Temps de réponse de l'assistance",
+   "at": "Étape 1 → étape 6",
+   "sens": "À réduire",
+   "familleTB": "F6",
+   "maillon": "MT"
+  },
+  {
+   "k": "ia",
+   "doc": "Assistance IA",
+   "cs": "CS09",
+   "famille": "Qualité",
+   "label": "Taux de résultats acceptés",
+   "at": "Étape 9A · décision 8",
+   "sens": "À augmenter",
+   "familleTB": "F6",
+   "maillon": "MT"
+  },
+  {
+   "k": "ia",
+   "doc": "Assistance IA",
+   "cs": "CS09",
+   "famille": "Qualité",
+   "label": "Taux de résultats corrigés ou repris",
+   "at": "Étape 9B · décision 8",
+   "sens": "À réduire",
+   "familleTB": "F6",
+   "maillon": "MT"
+  },
+  {
+   "k": "ia",
+   "doc": "Assistance IA",
+   "cs": "CS09",
+   "famille": "Qualité",
+   "label": "Taux d'affirmations sans source détectées",
+   "at": "Étape 5",
+   "sens": "À réduire",
+   "familleTB": "F6",
+   "maillon": "MT"
+  },
+  {
+   "k": "ia",
+   "doc": "Assistance IA",
+   "cs": "CS09",
+   "famille": "Charge",
+   "label": "Temps d'analyse humaine par réponse",
+   "at": "Étape 7",
+   "sens": "À réduire",
+   "familleTB": "F6",
+   "maillon": "MT"
+  }
+ ]
+}

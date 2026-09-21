@@ -1,0 +1,134 @@
+flowchart TB
+
+%% =====================================================
+%% WORKFLOW METIER CENTRAL
+%% =====================================================
+
+A["1. Personnel en opération<br/><small>Patrouille, poste isolé, unité mobile,<br/>site sans connectivité ou mission extérieure</small>"]
+
+B["2. Consultation des informations locales<br/><small>Ordres, cartes, référentiels,<br/>documents autorisés et données synchronisées</small>"]
+
+C["3. Production de nouvelles informations<br/><small>Rapport, incident, renseignement,<br/>photo, audio, formulaire ou position GPS</small>"]
+
+D["4. Stockage sécurisé local<br/><small>Conservation chiffrée des données,<br/>documents et journaux d'activité</small>"]
+
+E["5. Contrôle de cohérence local<br/><small>Complétude, intégrité,<br/>horodatage et qualité minimale</small>"]
+
+F{"6. Connectivité<br/>disponible ?"}
+
+G["7A. Synchronisation immédiate<br/><small>Transmission automatique<br/>vers le centre national</small>"]
+
+H["7B. Travail autonome<br/><small>Poursuite des opérations<br/>sans dépendance réseau</small>"]
+
+I["8. Détection du retour réseau<br/><small>Connexion satellite, radio IP,<br/>fibre, 4G, 5G ou réseau militaire</small>"]
+
+J["9. Synchronisation différée<br/><small>Transmission des nouvelles données,<br/>des journaux et des pièces jointes</small>"]
+
+K["10. Contrôle d'intégrité<br/><small>Validation des données reçues,<br/>gestion des conflits et des versions</small>"]
+
+L["11. Mise à jour locale<br/><small>Réception des nouvelles cartes,<br/>référentiels, ordres et alertes</small>"]
+
+M["12. Continuité de la mission<br/><small>Le personnel poursuit son activité<br/>sans interruption opérationnelle</small>"]
+
+%% =====================================================
+%% CAPACITES SENTINEL DEFENSE
+%% =====================================================
+
+SB["SENTINEL DEFENSE<br/><b>Fonctionnement Offline First</b><br/><br/>• Aucun besoin d'une connexion permanente<br/>• Données disponibles localement<br/>• Continuité des missions<br/>• Mode dégradé maîtrisé<br/><br/><b>Valeur ajoutée</b><br/>Les opérations continuent même<br/>dans les zones sans réseau"]
+
+SC["SENTINEL DEFENSE<br/><b>Cache opérationnel intelligent</b><br/><br/>• Documents utiles à la mission<br/>• Cartes<br/>• Référentiels<br/>• Historique récent<br/>• Alertes locales<br/><br/><b>Valeur ajoutée</b><br/>Les équipes disposent toujours<br/>des informations essentielles"]
+
+SD["SENTINEL DEFENSE<br/><b>Collecte autonome</b><br/><br/>• Rapports<br/>• Photos<br/>• Audio<br/>• Coordonnées GPS<br/>• Formulaires<br/><br/><b>Valeur ajoutée</b><br/>Aucune perte d'information<br/>pendant les coupures réseau"]
+
+SE["SENTINEL DEFENSE<br/><b>Protection locale des données</b><br/><br/>• Chiffrement<br/>• Authentification locale<br/>• Journalisation<br/>• Protection contre la perte<br/><br/><b>Valeur ajoutée</b><br/>Les informations restent protégées<br/>même sur le terrain"]
+
+SF["SENTINEL DEFENSE<br/><b>Contrôle automatique local</b><br/><br/>• Vérification des champs<br/>• Contrôle qualité<br/>• Horodatage<br/>• Détection des incohérences<br/><br/><b>Valeur ajoutée</b><br/>Les erreurs sont détectées<br/>avant la synchronisation"]
+
+SG["SENTINEL DEFENSE<br/><b>Détection automatique du réseau</b><br/><br/>• Reprise transparente<br/>• Choix du meilleur lien disponible<br/>• Gestion des coupures<br/>• Optimisation des échanges<br/><br/><b>Valeur ajoutée</b><br/>L'utilisateur ne gère plus<br/>les aspects techniques"]
+
+SH["SENTINEL DEFENSE<br/><b>Synchronisation sécurisée</b><br/><br/>• Transmission chiffrée<br/>• Compression<br/>• Priorisation des données critiques<br/>• Reprise sur interruption<br/><br/><b>Valeur ajoutée</b><br/>Synchronisation fiable même<br/>sur des réseaux de faible qualité"]
+
+SI["SENTINEL DEFENSE<br/><b>Gestion intelligente des conflits</b><br/><br/>• Détection des versions concurrentes<br/>• Fusion lorsque possible<br/>• Signalement des conflits<br/>• Validation humaine si nécessaire<br/><br/><b>Valeur ajoutée</b><br/>Préservation de la cohérence nationale<br/>des données"]
+
+SJ["SENTINEL DEFENSE<br/><b>Mise à jour opérationnelle</b><br/><br/>• Nouveaux ordres<br/>• Cartes<br/>• Alertes<br/>• Référentiels<br/>• Listes d'unités<br/><br/><b>Valeur ajoutée</b><br/>Les équipes retrouvent rapidement<br/>une vision commune"]
+
+SK["SENTINEL DEFENSE<br/><b>Continuité de service</b><br/><br/>• Pas d'arrêt de mission<br/>• Pas de ressaisie<br/>• Pas de perte documentaire<br/>• Historique conservé<br/><br/><b>Valeur ajoutée</b><br/>La plateforme s'adapte au terrain,<br/>pas l'inverse"]
+
+%% =====================================================
+%% FLUX
+%% =====================================================
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+
+F -->|Oui| G
+F -->|Non| H
+
+H --> I
+I --> J
+
+G --> K
+J --> K
+
+K --> L
+L --> M
+
+%% =====================================================
+%% LIENS CAPACITES
+%% =====================================================
+
+B -.-> SB
+B -.-> SC
+
+C -.-> SD
+
+D -.-> SE
+
+E -.-> SF
+
+F -.-> SG
+
+G -.-> SH
+J -.-> SH
+
+K -.-> SI
+
+L -.-> SJ
+
+M -.-> SK
+
+%% =====================================================
+%% LEGENDE
+%% =====================================================
+
+subgraph LEGEND["LÉGENDE"]
+
+LG1["Étape du processus métier"]
+
+LG2["Capacité apportée par Sentinel Defense"]
+
+LG3["Décision de parcours"]
+
+LG4["Lien d'enrichissement fonctionnel"]
+
+end
+
+%% =====================================================
+%% STYLES
+%% =====================================================
+
+classDef business fill:#eef2f5,stroke:#566573,color:#111111,stroke-width:1.5px;
+classDef sentinel fill:#fce5cd,stroke:#b45f06,color:#111111,stroke-width:2px;
+classDef decision fill:#fff2cc,stroke:#bf9000,color:#111111,stroke-width:2px;
+
+class A,B,C,D,E,G,H,I,J,K,L,M business;
+class F decision;
+
+class SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK sentinel;
+
+class LG1 business;
+class LG2 sentinel;
+class LG3 decision;

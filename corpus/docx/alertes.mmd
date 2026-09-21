@@ -1,0 +1,195 @@
+flowchart TB
+
+%% =====================================================
+%% WORKFLOW METIER CENTRAL
+%% =====================================================
+
+A["1. Signal déclencheur<br/><small>Dépassement de seuil, anomalie détectée,<br/>récurrence observée ou signalement humain</small>"]
+
+B["2. Constitution du dossier d'alerte<br/><small>Faits, sources, localisation,<br/>unités concernées et historique proche</small>"]
+
+C["3. Qualification de la nature de l'alerte<br/><small>Sécurité, logistique, sanitaire,<br/>technique, informationnelle ou opérationnelle</small>"]
+
+D["4. Évaluation de la gravité<br/><small>Impact potentiel, population exposée,<br/>moyens menacés et cinétique</small>"]
+
+E["5. Évaluation du niveau de confiance<br/><small>Fiabilité des sources, convergence des indices<br/>et contradictions éventuelles</small>"]
+
+F["6. Validation humaine de l'alerte<br/><small>Contrôle par l'analyste, l'officier de permanence<br/>ou l'autorité de veille</small>"]
+
+G{"7. Suite à donner ?" }
+
+H["8A. Alerte confirmée<br/><small>Le signal est retenu et<br/>déclenche une prise en charge</small>"]
+
+I["8B. Complément d'information requis<br/><small>Éléments insuffisants pour trancher :<br/>vérification ou collecte complémentaire</small>"]
+
+J["8C. Clôture pour fausse alerte<br/><small>Signal non confirmé, enregistré<br/>pour la mesure des faux positifs</small>"]
+
+K["9. Détermination des destinataires<br/><small>Habilitation, besoin d'en connaître,<br/>zone de compétence et niveau hiérarchique</small>"]
+
+L["10. Notification ciblée<br/><small>Canal adapté au degré d'urgence,<br/>version conforme à l'habilitation du destinataire</small>"]
+
+M["11. Accusé de réception<br/><small>Confirmation de réception et<br/>de prise en compte par le destinataire</small>"]
+
+N["12. Affectation d'un responsable de traitement<br/><small>Unité, cellule ou agent chargé<br/>de la réponse et de son suivi</small>"]
+
+O["13. Suivi du traitement<br/><small>Actions engagées, avancement,<br/>difficultés et délais consommés</small>"]
+
+P{"14. Délai de traitement<br/>respecté ?" }
+
+Q["15A. Poursuite du traitement<br/><small>La prise en charge se déroule<br/>selon les délais attendus</small>"]
+
+R["15B. Escalade hiérarchique<br/><small>Dépassement de délai, blocage<br/>ou aggravation de la situation</small>"]
+
+S["16. Clôture de l'alerte<br/><small>Validation du traitement par l'autorité<br/>compétente et enregistrement du statut final</small>"]
+
+T["17. Retour d'expérience sur l'alerte<br/><small>Délai de détection, pertinence du signal,<br/>qualité du traitement et faux positifs</small>"]
+
+U["18. Chaîne d'alerte maîtrisée<br/><small>Du signal à la clôture, avec responsables,<br/>délais et preuves conservés</small>"]
+
+%% =====================================================
+%% CAPACITES SENTINEL DEFENSE
+%% =====================================================
+
+SA["SENTINEL DEFENSE<br/><b>Surveillance continue multi-source</b><br/><br/>• Seuils paramétrés par domaine<br/>• Détection d'anomalies statistiques<br/>• Repérage des récurrences<br/>• Signalements humains intégrés<br/>• Veille permanente sans interruption<br/><br/><b>Valeur ajoutée</b><br/>Le signal est détecté sans dépendre<br/>de la vigilance d'un seul observateur"]
+
+SB["SENTINEL DEFENSE<br/><b>Dossier d'alerte constitué automatiquement</b><br/><br/>• Faits déclencheurs et sources<br/>• Localisation et unités concernées<br/>• Événements comparables récents<br/>• Pièces justificatives rattachées<br/><br/><b>Valeur ajoutée</b><br/>L'analyste dispose immédiatement<br/>du contexte au lieu de le reconstituer"]
+
+SC["SENTINEL DEFENSE<br/><b>Qualification assistée de l'alerte</b><br/><br/>• Typologie institutionnelle des alertes<br/>• Rattachement au domaine compétent<br/>• Rapprochement avec les cas connus<br/>• Proposition de catégorie<br/><br/><b>Valeur ajoutée</b><br/>Orientation plus rapide vers<br/>la bonne chaîne de traitement"]
+
+SD["SENTINEL DEFENSE<br/><b>Échelle de gravité normalisée</b><br/><br/>• Impact potentiel évalué<br/>• Population et moyens exposés<br/>• Cinétique de la menace<br/>• Zone et mission concernées<br/>• Proposition de niveau de gravité<br/><br/><b>Valeur ajoutée</b><br/>Gravité appréciée selon les mêmes critères<br/>d'une unité à l'autre"]
+
+SE["SENTINEL DEFENSE<br/><b>Évaluation du niveau de confiance</b><br/><br/>• Fiabilité déclarée des sources<br/>• Convergence des indices<br/>• Contradictions signalées<br/>• Ancienneté des informations<br/><br/><b>Valeur ajoutée</b><br/>La décision distingue le fait établi<br/>de l'indice isolé"]
+
+SF["SENTINEL DEFENSE<br/><b>Dossier de confirmation pour l'autorité de veille</b><br/><br/>• Signal et éléments de preuve<br/>• Gravité et confiance proposées<br/>• Précédents comparables<br/>• Conséquences d'une non-prise en compte<br/><br/><b>Valeur ajoutée</b><br/>La confirmation reste humaine,<br/>mais documentée et rapide"]
+
+SG["SENTINEL DEFENSE<br/><b>Règles de suite à donner</b><br/><br/>• Critères de confirmation<br/>• Seuils de vérification complémentaire<br/>• Motifs de classement sans suite<br/>• Traçabilité du choix retenu<br/><br/><b>Valeur ajoutée</b><br/>Les alertes ne sont ni écartées<br/>ni déclenchées sur appréciation isolée"]
+
+SH["SENTINEL DEFENSE<br/><b>Ouverture officielle de l'alerte</b><br/><br/>• Numéro d'alerte unique<br/>• Horodatage de confirmation<br/>• Autorité confirmante<br/>• Rattachement à la situation en cours<br/><br/><b>Valeur ajoutée</b><br/>Chaque alerte confirmée devient<br/>un objet suivi et non un message"]
+
+SI["SENTINEL DEFENSE<br/><b>Relance ciblée de vérification</b><br/><br/>• Éléments manquants identifiés<br/>• Unité ou source sollicitée<br/>• Délai de réponse attendu<br/>• Conservation du dossier initial<br/><br/><b>Valeur ajoutée</b><br/>Le doute déclenche une vérification<br/>au lieu d'un abandon silencieux"]
+
+SJ["SENTINEL DEFENSE<br/><b>Traitement des fausses alertes</b><br/><br/>• Motif de non-confirmation<br/>• Conservation du signal d'origine<br/>• Comptage par type et par source<br/>• Révision des seuils concernés<br/><br/><b>Valeur ajoutée</b><br/>Les faux positifs sont mesurés<br/>au lieu d'être simplement effacés"]
+
+SK["SENTINEL DEFENSE<br/><b>Ciblage des destinataires</b><br/><br/>• Contrôle des habilitations<br/>• Besoin d'en connaître<br/>• Zone de compétence<br/>• Niveau hiérarchique concerné<br/>• Astreintes et permanences en cours<br/><br/><b>Valeur ajoutée</b><br/>L'alerte atteint ceux qui doivent agir,<br/>et personne d'autre"]
+
+SL["SENTINEL DEFENSE<br/><b>Diffusion sécurisée et graduée</b><br/><br/>• Canal adapté au degré d'urgence<br/>• Version conforme à l'habilitation<br/>• Chiffrement de bout en bout<br/>• Diffusion différée si hors ligne<br/>• Relance automatique en cas de silence<br/><br/><b>Valeur ajoutée</b><br/>Une alerte urgente ne se perd pas<br/>dans un canal inadapté"]
+
+SM["SENTINEL DEFENSE<br/><b>Accusé de réception traçable</b><br/><br/>• Confirmation de réception<br/>• Confirmation de prise en compte<br/>• Identification du destinataire<br/>• Alerte en l'absence de réponse<br/><br/><b>Valeur ajoutée</b><br/>Fin de l'incertitude sur la réception<br/>réelle d'une alerte critique"]
+
+SN["SENTINEL DEFENSE<br/><b>Affectation et chaîne de responsabilité</b><br/><br/>• Responsable du traitement<br/>• Contributeurs et appuis<br/>• Autorité de contrôle<br/>• Remplaçant en cas d'indisponibilité<br/><br/><b>Valeur ajoutée</b><br/>Aucune alerte confirmée ne reste<br/>sans propriétaire identifié"]
+
+SO["SENTINEL DEFENSE<br/><b>Supervision consolidée des alertes</b><br/><br/>• Tableau de suivi national<br/>• Alertes ouvertes par gravité<br/>• Actions engagées et avancement<br/>• Délais consommés<br/>• Risques d'aggravation<br/><br/><b>Valeur ajoutée</b><br/>Le commandement voit l'ensemble<br/>des alertes en cours, pas seulement les siennes"]
+
+SP["SENTINEL DEFENSE<br/><b>Suivi automatique des délais</b><br/><br/>• Délai cible par niveau de gravité<br/>• Rappels avant échéance<br/>• Détection des dépassements<br/>• Historique des retards par unité<br/><br/><b>Valeur ajoutée</b><br/>Les dépassements sont détectés<br/>avant d'être constatés trop tard"]
+
+SQ["SENTINEL DEFENSE<br/><b>Poursuite gouvernée du traitement</b><br/><br/>• Statut maintenu à jour<br/>• Prochaine échéance visible<br/>• Rappels préventifs<br/>• Conservation des preuves intermédiaires<br/><br/><b>Valeur ajoutée</b><br/>Suivi continu sans surcharge<br/>administrative pour le responsable"]
+
+SR["SENTINEL DEFENSE<br/><b>Gestion des escalades</b><br/><br/>• Identification de l'autorité supérieure<br/>• Dossier d'escalade complet<br/>• Motif, impact et urgence<br/>• Options d'arbitrage proposées<br/>• Traçabilité de la remontée<br/><br/><b>Valeur ajoutée</b><br/>Les alertes bloquées remontent au bon niveau<br/>avec leur contexte, sans perte de temps"]
+
+SS["SENTINEL DEFENSE<br/><b>Clôture officielle et historisée</b><br/><br/>• Date et responsable de clôture<br/>• Résultat du traitement<br/>• Écarts acceptés<br/>• Risque résiduel<br/>• Preuves conservées<br/><br/><b>Valeur ajoutée</b><br/>Preuve complète que l'alerte<br/>a été traitée et contrôlée"]
+
+ST["SENTINEL DEFENSE<br/><b>Mesure de performance de la veille</b><br/><br/>• Délai entre signal et confirmation<br/>• Délai entre alerte et traitement<br/>• Taux de faux positifs par source<br/>• Alertes manquées identifiées a posteriori<br/>• Ajustement des seuils<br/><br/><b>Valeur ajoutée</b><br/>La chaîne d'alerte se règle<br/>sur ses résultats réels"]
+
+SU["SENTINEL DEFENSE<br/><b>Continuité complète signal-clôture</b><br/><br/>• Signal d'origine<br/>• Décisions de qualification<br/>• Destinataires et accusés<br/>• Actions et responsables<br/>• Résultat et enseignements<br/><br/><b>Valeur ajoutée</b><br/>Toute alerte peut être reconstituée<br/>de son déclenchement à sa clôture"]
+
+%% =====================================================
+%% FLUX METIER
+%% =====================================================
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+
+G -->|Alerte confirmée| H
+G -->|Vérification requise| I
+G -->|Fausse alerte| J
+
+I -. Nouvelle vérification .-> C
+
+H --> K
+K --> L
+L --> M
+M --> N
+N --> O
+O --> P
+
+P -->|Oui| Q
+P -->|Non| R
+
+Q --> S
+R --> S
+
+S --> T
+T --> U
+
+%% =====================================================
+%% LIENS CAPACITES SENTINEL
+%% =====================================================
+
+A -.-> SA
+B -.-> SB
+C -.-> SC
+D -.-> SD
+E -.-> SE
+F -.-> SF
+G -.-> SG
+H -.-> SH
+I -.-> SI
+J -.-> SJ
+K -.-> SK
+L -.-> SL
+M -.-> SM
+N -.-> SN
+O -.-> SO
+P -.-> SP
+Q -.-> SQ
+R -.-> SR
+S -.-> SS
+T -.-> ST
+U -.-> SU
+
+%% =====================================================
+%% LEGENDE
+%% =====================================================
+
+subgraph LEGEND["LÉGENDE"]
+
+LG1["Étape du processus métier"]
+
+LG2["Capacité apportée par Sentinel Defense"]
+
+LG3["Action, contrôle ou validation humaine"]
+
+LG4["Décision de parcours"]
+
+LG5["Règle de gouvernance ou de sécurité"]
+
+LG6["Lien d'enrichissement fonctionnel"]
+
+end
+
+%% =====================================================
+%% STYLES
+%% =====================================================
+
+classDef business fill:#eef2f5,stroke:#566573,color:#111111,stroke-width:1.5px;
+classDef sentinel fill:#fce5cd,stroke:#b45f06,color:#111111,stroke-width:2px;
+classDef human fill:#d9ead3,stroke:#38761d,color:#111111,stroke-width:2px;
+classDef decision fill:#fff2cc,stroke:#bf9000,color:#111111,stroke-width:2px;
+classDef governance fill:#f4cccc,stroke:#990000,color:#111111,stroke-width:2px;
+
+class A,B,C,D,E,H,I,J,L,M,N,O,Q,R,T,U business;
+class F,S human;
+class G,P decision;
+class K governance;
+
+class SA,SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SP,SQ,SR,SS,ST,SU sentinel;
+
+class LG1 business;
+class LG2 sentinel;
+class LG3 human;
+class LG4 decision;
+class LG5 governance;

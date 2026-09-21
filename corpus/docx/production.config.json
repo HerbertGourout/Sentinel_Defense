@@ -1,0 +1,56 @@
+{
+  "title": "Workflow de production des produits d'intelligence",
+  "subtitle": "Du déclenchement du besoin au produit publié : sélection du produit, consolidation, analyse, contrôle, validation hiérarchique et diffusion adaptée.",
+  "version": "v1.0",
+  "classification": "DIFFUSION RESTREINTE",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. Les étapes 3, 9, 10 et 11 relèvent de la gouvernance : périmètre, vérifiabilité, responsabilité éditoriale et conditions de diffusion.",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Déclenchement et cadrage du produit — étapes 1 à 3",
+      "palette": "business"
+    },
+    {
+      "at": "D",
+      "label": "Zone 2 · Consolidation et construction analytique — étapes 4 à 8",
+      "palette": "business"
+    },
+    {
+      "at": "I",
+      "label": "Zone 3 · Contrôle, validation et diffusion — étapes 9 à 12",
+      "palette": "governance"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Délai de production",
+      "at": "Étape 1 → étape 12",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux de produits publiés dans les délais",
+      "at": "Étape 12",
+      "sens": "up",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux de faits sourcés et vérifiables",
+      "at": "Étape 9",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Taux de corrections en relecture",
+      "at": "Étape 10",
+      "sens": "down",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Charge de rédaction par produit",
+      "at": "Étape 6 → étape 8",
+      "sens": "down",
+      "famille": "Charge"
+    }
+  ]
+}

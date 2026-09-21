@@ -1,0 +1,125 @@
+flowchart TB
+
+    %% =====================================================
+    %% WORKFLOW METIER CENTRAL
+    %% =====================================================
+
+    A["1. Information reçue<br/><small>Document, message, photo, audio,<br/>formulaire ou donnée issue d'un système</small>"]
+
+    B["2. Vérification de l'origine<br/><small>Auteur, unité, site, canal<br/>et contexte de production</small>"]
+
+    C["3. Contrôle d'intégrité<br/><small>Document complet, lisible,<br/>non altéré et correctement transmis</small>"]
+
+    D["4. Identification du type d'information<br/><small>Renseignement, opération, logistique,<br/>administration, sécurité ou géospatial</small>"]
+
+    E["5. Contrôle de complétude<br/><small>Présence des champs, pièces,<br/>dates, lieux et références attendus</small>"]
+
+    F["6. Détection des doublons<br/><small>Comparaison avec les informations<br/>déjà reçues ou déjà enregistrées</small>"]
+
+    G["7. Qualification de l'urgence<br/><small>Information courante, prioritaire,<br/>critique ou nécessitant une escalade</small>"]
+
+    H["8. Classification initiale<br/><small>Sensibilité, compartiment,<br/>restrictions de diffusion</small>"]
+
+    I{"9. Information<br/>exploitable ?" }
+
+    J["10A. Acceptation<br/><small>Entrée dans le circuit normal<br/>de structuration et d'analyse</small>"]
+
+    K["10B. Correction demandée<br/><small>Information incomplète ou ambiguë<br/>retournée au producteur</small>"]
+
+    L["10C. Mise en quarantaine<br/><small>Contenu suspect, incohérent<br/>ou nécessitant une investigation</small>"]
+
+    M["10D. Rejet motivé<br/><small>Information non conforme,<br/>illisible ou hors périmètre</small>"]
+
+    N["11. Journalisation de la décision<br/><small>Statut, motif, acteur,<br/>date et circuit retenu</small>"]
+
+    O["12. Information qualifiée<br/><small>Prête à être structurée,<br/>corrigée, investiguée ou archivée</small>"]
+
+    %% =====================================================
+    %% CAPACITES SENTINEL DEFENSE
+    %% =====================================================
+
+    SB["SENTINEL DEFENSE<br/><b>Vérification automatique de la provenance</b><br/><br/>• Lecture des métadonnées disponibles<br/>• Rattachement à l'auteur et à l'unité<br/>• Vérification du canal de transmission<br/>• Détection des incohérences d'origine<br/><br/><b>Valeur ajoutée</b><br/>Réduction des informations orphelines<br/>et meilleure confiance dans la source"]
+
+    SC["SENTINEL DEFENSE<br/><b>Contrôle automatisé d'intégrité</b><br/><br/>• Vérification du fichier ou du contenu<br/>• Détection d'altération ou d'incomplétude<br/>• Contrôle des pièces jointes<br/>• Signalement des contenus illisibles<br/><br/><b>Valeur ajoutée</b><br/>Détection précoce des anomalies<br/>avant propagation dans la chaîne"]
+
+    SD["SENTINEL DEFENSE<br/><b>Classification fonctionnelle assistée</b><br/><br/>• Reconnaissance du type de document<br/>• Identification du domaine métier<br/>• Orientation vers le bon circuit<br/>• Application des règles propres au document<br/><br/><b>Valeur ajoutée</b><br/>Réduction des erreurs d'aiguillage<br/>et traitement plus homogène"]
+
+    SE["SENTINEL DEFENSE<br/><b>Contrôle de complétude intelligent</b><br/><br/>• Vérification des champs obligatoires<br/>• Détection des informations absentes<br/>• Contrôle des pièces attendues<br/>• Signalement des incohérences internes<br/><br/><b>Valeur ajoutée</b><br/>Moins d'allers-retours manuels<br/>et meilleure qualité dès l'entrée"]
+
+    SF["SENTINEL DEFENSE<br/><b>Détection des doublons et rapprochements</b><br/><br/>• Comparaison avec les documents existants<br/>• Détection de versions proches<br/>• Repérage de signalements identiques<br/>• Rattachement à un événement déjà connu<br/><br/><b>Valeur ajoutée</b><br/>Réduction des doubles comptages<br/>et meilleure consolidation des faits"]
+
+    SG["SENTINEL DEFENSE<br/><b>Priorisation automatique</b><br/><br/>• Analyse de la gravité déclarée<br/>• Détection des mots et situations critiques<br/>• Prise en compte de la zone et de la mission<br/>• Proposition de niveau d'urgence<br/><br/><b>Valeur ajoutée</b><br/>Traitement plus rapide des informations critiques<br/>et réduction du risque d'alerte tardive"]
+
+    SH["SENTINEL DEFENSE<br/><b>Classification et compartimentation initiales</b><br/><br/>• Proposition du niveau de sensibilité<br/>• Application de restrictions par domaine<br/>• Identification des groupes autorisés<br/>• Signalement des règles de diffusion<br/><br/><b>Valeur ajoutée</b><br/>Protection de l'information dès son entrée<br/>et réduction des erreurs de diffusion"]
+
+    SI["SENTINEL DEFENSE<br/><b>Moteur de décision de qualification</b><br/><br/>• Agrégation des contrôles précédents<br/>• Proposition accepter, corriger, isoler ou rejeter<br/>• Justification de la recommandation<br/>• Application de seuils métier configurables<br/><br/><b>Valeur ajoutée</b><br/>Décision plus rapide et homogène<br/>sans supprimer le contrôle humain"]
+
+    SJ["SENTINEL DEFENSE<br/><b>Entrée automatique dans le circuit adapté</b><br/><br/>• Affectation au bon workflow<br/>• Transmission au bon service<br/>• Conservation de la priorité<br/>• Déclenchement du traitement suivant<br/><br/><b>Valeur ajoutée</b><br/>Réduction des délais administratifs<br/>et meilleure continuité du traitement"]
+
+    SK["SENTINEL DEFENSE<br/><b>Correction guidée</b><br/><br/>• Liste précise des éléments manquants<br/>• Retour au producteur identifié<br/>• Préservation de la version initiale<br/>• Suivi de la correction demandée<br/><br/><b>Valeur ajoutée</b><br/>Correction plus rapide et ciblée<br/>sans recommencer tout le document"]
+
+    SL["SENTINEL DEFENSE<br/><b>Quarantaine contrôlée</b><br/><br/>• Isolement du contenu suspect<br/>• Blocage de sa diffusion<br/>• Signalement à l'autorité compétente<br/>• Conservation de la preuve et du motif<br/><br/><b>Valeur ajoutée</b><br/>Réduction du risque de contamination,<br/>de falsification ou d'exploitation abusive"]
+
+    SM["SENTINEL DEFENSE<br/><b>Rejet motivé et traçable</b><br/><br/>• Motif standardisé<br/>• Notification au producteur<br/>• Conservation du rejet<br/>• Possibilité de resoumission corrigée<br/><br/><b>Valeur ajoutée</b><br/>Décisions compréhensibles et auditables<br/>au lieu de rejets informels"]
+
+    SN["SENTINEL DEFENSE<br/><b>Journalisation complète de la qualification</b><br/><br/>• Résultat de chaque contrôle<br/>• Acteur humain intervenu<br/>• Motif de la décision finale<br/>• Historique des changements de statut<br/><br/><b>Valeur ajoutée</b><br/>Responsabilité claire et audit facilité<br/>sur toute la phase de qualification"]
+
+    SO["SENTINEL DEFENSE<br/><b>Information prête pour le traitement suivant</b><br/><br/>• Statut explicite<br/>• Niveau d'urgence connu<br/>• Origine vérifiée<br/>• Sensibilité enregistrée<br/>• Circuit de traitement affecté<br/><br/><b>Valeur ajoutée</b><br/>Information immédiatement exploitable<br/>sans nouveau tri manuel"]
+
+    %% =====================================================
+    %% FLUX METIER
+    %% =====================================================
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+
+    I -->|Oui| J
+    I -->|Incomplète| K
+    I -->|Suspecte| L
+    I -->|Non conforme| M
+
+    J --> N
+    K --> N
+    L --> N
+    M --> N
+
+    N --> O
+
+    %% =====================================================
+    %% LIENS VERS LES CAPACITES SENTINEL
+    %% =====================================================
+
+    B -.-> SB
+    C -.-> SC
+    D -.-> SD
+    E -.-> SE
+    F -.-> SF
+    G -.-> SG
+    H -.-> SH
+    I -.-> SI
+    J -.-> SJ
+    K -.-> SK
+    L -.-> SL
+    M -.-> SM
+    N -.-> SN
+    O -.-> SO
+
+    %% =====================================================
+    %% STYLES
+    %% =====================================================
+
+    classDef business fill:#F1F5F9,stroke:#475569,color:#0F172A,stroke-width:1.5px;
+    classDef sentinel fill:#FFF3E4,stroke:#B45309,color:#111111,stroke-width:1.5px;
+    classDef decision fill:#FEF3C7,stroke:#A16207,color:#111111,stroke-width:2px;
+
+    class A,B,C,D,E,F,G,H,J,K,L,M,N,O business;
+    class I decision;
+    class SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK,SL,SM,SN,SO sentinel;
+
+    linkStyle 15,16,17,18,19,20,21,22,23,24,25,26,27 stroke:#B45309,stroke-dasharray: 5 5, stroke-width:1.5px;

@@ -1,0 +1,61 @@
+{
+  "title": "Workflow de recherche et de compréhension de situation",
+  "subtitle": "Du besoin opérationnel à la situation comprise : cadrage, recherche gouvernée, contextualisation, qualification des incertitudes et restitution adaptée.",
+  "version": "v1.0",
+  "classification": "DIFFUSION RESTREINTE",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. Les étapes 3 et 10 relèvent de la gouvernance : la première borne ce qui peut être consulté, la seconde ce qui peut être affirmé.",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Cadrage du besoin et du périmètre autorisé — étapes 1 à 3",
+      "palette": "business"
+    },
+    {
+      "at": "D",
+      "label": "Zone 2 · Recherche et sélection — étapes 4 et 5",
+      "palette": "business"
+    },
+    {
+      "at": "F",
+      "label": "Zone 3 · Contextualisation et mise en relation — étapes 6 à 9",
+      "palette": "business"
+    },
+    {
+      "at": "J",
+      "label": "Zone 4 · Qualification et restitution — étapes 10 à 12",
+      "palette": "business"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Temps de réponse à une recherche",
+      "at": "Étape 1 → étape 12",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux de besoins opérationnels satisfaits",
+      "at": "Étape 12",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Nombre de sources mobilisées par recherche",
+      "at": "Étape 4",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Part de faits confirmés dans la restitution",
+      "at": "Étape 10",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Taux de contradictions signalées",
+      "at": "Étape 9",
+      "sens": "down",
+      "famille": "Qualité"
+    }
+  ]
+}

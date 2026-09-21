@@ -1,0 +1,669 @@
+{
+ "title": "Workflow de validation et d'officialisation de l'information",
+ "subtitle": "Du contrôle du contenu à l'information officielle : vérification, expertise, validation hiérarchique, statut final et archivage.",
+ "nSteps": 20,
+ "nSen": 20,
+ "nDec": 3,
+ "nBranches": 7,
+ "zones": [
+  "Zone 1 · Contrôle du contenu — étapes 1 à 6",
+  "Zone 2 · Expertise spécialisée — étapes 7 à 9",
+  "Zone 3 · Validation hiérarchique — étapes 10 à 12",
+  "Zone 4 · Statut final et archivage — étapes 13 à 16"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Dossier de validation complet",
+   "bullets": [
+    "Document original accessible",
+    "Champs proposés et scores de confiance",
+    "Anomalies et incohérences signalées",
+    "Historique des transformations"
+   ],
+   "valeur": "Le contrôleur dispose immédiatement de tous les éléments nécessaires",
+   "steps": [
+    "1"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Interface de comparaison assistée",
+   "bullets": [
+    "Source et résultat côte à côte",
+    "Champs incertains surlignés",
+    "Navigation vers le passage d'origine",
+    "Suggestions de correction"
+   ],
+   "valeur": "Réduction du temps de vérification et meilleure précision des corrections",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Contrôle ciblé des données sensibles",
+   "bullets": [
+    "Priorisation des champs critiques",
+    "Vérification des données à faible confiance",
+    "Contrôles adaptés au type de document",
+    "Signalement des valeurs improbables"
+   ],
+   "valeur": "L'effort humain se concentre sur les éléments réellement importants",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Correction guidée et traçable",
+   "bullets": [
+    "Suggestions issues des référentiels",
+    "Historique avant et après correction",
+    "Identification du correcteur",
+    "Conservation de la justification"
+   ],
+   "valeur": "Correction plus rapide, cohérente et entièrement auditée",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Assistance à la qualification métier",
+   "bullets": [
+    "Proposition du domaine fonctionnel",
+    "Suggestion du niveau de gravité",
+    "Statut confirmé, probable ou contesté",
+    "Vérification des règles métier"
+   ],
+   "valeur": "Qualification plus homogène entre unités et services",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Contrôle de classification assisté",
+   "bullets": [
+    "Proposition du niveau de sensibilité",
+    "Règles de compartimentation",
+    "Restrictions de diffusion",
+    "Signalement des incohérences d'accès"
+   ],
+   "valeur": "Réduction du risque de sous-classification, de surclassification ou de mauvaise diffusion",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Routage automatique vers l'expertise",
+   "bullets": [
+    "Identification de la spécialité requise",
+    "Sélection des experts habilités",
+    "Prise en compte de la mission et de la zone",
+    "Gestion des délais de traitement"
+   ],
+   "valeur": "Moins de temps perdu à rechercher le bon interlocuteur",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Validation dans le périmètre d'autorité",
+   "bullets": [
+    "Vérification des droits du valideur",
+    "Confirmation de sa compétence",
+    "Signature de l'action de validation",
+    "Enregistrement de la date et du contexte"
+   ],
+   "valeur": "Responsabilité claire et non-répudiation renforcée",
+   "steps": [
+    "8A"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Workflow d'expertise spécialisé",
+   "bullets": [
+    "Affectation automatique de la tâche",
+    "Accès aux documents connexes",
+    "Historique et événements comparables",
+    "Commentaires et demandes de précision"
+   ],
+   "valeur": "Expertise plus rapide et mieux documentée",
+   "steps": [
+    "8B"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Assistance à la revue métier",
+   "bullets": [
+    "Présentation des sources associées",
+    "Signalement des contradictions",
+    "Comparaison avec l'historique",
+    "Accès aux référentiels pertinents"
+   ],
+   "valeur": "Décision d'expert plus robuste et plus facilement justifiable",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "ref": "C11",
+   "title": "Détermination du niveau de validation",
+   "bullets": [
+    "Règles selon la sensibilité",
+    "Règles selon la gravité",
+    "Règles selon le type de document",
+    "Règles selon la portée institutionnelle"
+   ],
+   "valeur": "Le niveau de contrôle est proportionné à l'importance de l'information",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "ref": "C12",
+   "title": "Validation fonctionnelle sécurisée",
+   "bullets": [
+    "Statut officiel attribué",
+    "Version figée",
+    "Signature du valideur",
+    "Accès limité au périmètre autorisé"
+   ],
+   "valeur": "Information exploitable rapidement sans validation excessive",
+   "steps": [
+    "11A"
+   ]
+  },
+  {
+   "ref": "C13",
+   "title": "Escalade hiérarchique contrôlée",
+   "bullets": [
+    "Transmission à l'autorité compétente",
+    "Conservation du dossier complet",
+    "Notification et délai de traitement",
+    "Relance en cas de retard"
+   ],
+   "valeur": "Respect de la chaîne hiérarchique sans perte d'information ni rupture de suivi",
+   "steps": [
+    "11B"
+   ]
+  },
+  {
+   "ref": "C14",
+   "title": "Support à la décision de validation",
+   "bullets": [
+    "Présentation des corrections",
+    "Synthèse des avis précédents",
+    "Sources, preuves et contradictions",
+    "Options approuver, corriger ou rejeter"
+   ],
+   "valeur": "Décision plus rapide, documentée et explicable",
+   "steps": [
+    "12"
+   ]
+  },
+  {
+   "ref": "C15",
+   "title": "Gestion formelle des statuts",
+   "bullets": [
+    "Validée",
+    "À corriger",
+    "Contestée",
+    "Rejetée",
+    "En attente d'information"
+   ],
+   "valeur": "Aucune information ne reste dans un état ambigu ou informel",
+   "steps": [
+    "13"
+   ]
+  },
+  {
+   "ref": "C16",
+   "title": "Officialisation automatique",
+   "bullets": [
+    "Attribution du statut officiel",
+    "Gel de la version validée",
+    "Association aux validateurs",
+    "Préparation pour indexation et analyse"
+   ],
+   "valeur": "Mise à disposition immédiate d'une information fiable et reconnue",
+   "steps": [
+    "14A"
+   ]
+  },
+  {
+   "ref": "C17",
+   "title": "Boucle de correction maîtrisée",
+   "bullets": [
+    "Motif précis de la correction",
+    "Affectation au bon acteur",
+    "Conservation de la version précédente",
+    "Suivi jusqu'à nouvelle soumission"
+   ],
+   "valeur": "Réduction des échanges informels et accélération des corrections",
+   "steps": [
+    "14B"
+   ]
+  },
+  {
+   "ref": "C18",
+   "title": "Gestion des informations contestées",
+   "bullets": [
+    "Conservation de la source",
+    "Motif du rejet ou de la contestation",
+    "Liens avec les contradictions observées",
+    "Possibilité de réévaluation ultérieure"
+   ],
+   "valeur": "Une information rejetée n'est pas perdue et peut soutenir une analyse future",
+   "steps": [
+    "14C"
+   ]
+  },
+  {
+   "ref": "C19",
+   "title": "Preuve d'officialisation",
+   "bullets": [
+    "Version officielle",
+    "Date et heure",
+    "Identité des valideurs",
+    "Historique complet",
+    "Classification et restrictions"
+   ],
+   "valeur": "Audit complet de la chaîne ayant conduit au statut officiel",
+   "steps": [
+    "15"
+   ]
+  },
+  {
+   "ref": "C20",
+   "title": "Disponibilité contrôlée pour exploitation",
+   "bullets": [
+    "Intégration dans la mémoire nationale",
+    "Recherche selon habilitation",
+    "Utilisation dans les analyses",
+    "Exploitation dans rapports et alertes"
+   ],
+   "valeur": "Une information validée devient immédiatement utile aux acteurs autorisés",
+   "steps": [
+    "16"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Délai de validation",
+   "at": "Étape 1 → étape 16",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de recours à l'expertise",
+   "at": "Étape 8B · décision 7",
+   "famille": "Charge",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Délai d'attente en revue d'expert",
+   "at": "Étape 8B → étape 9",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de validation hiérarchique",
+   "at": "Étape 11B · décision 10",
+   "famille": "Charge",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux d'informations à corriger",
+   "at": "Étape 14B · décision 13",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de rejet ou de contestation",
+   "at": "Étape 14C · décision 13",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Information structurée proposée",
+   "nature": "Étape métier",
+   "desc": "Document original, champs extraits, contexte, score de confiance et anomalies détectées"
+  },
+  {
+   "num": "2",
+   "title": "Présentation au contrôleur",
+   "nature": "Étape métier",
+   "desc": "Affichage de la source et des données proposées avec mise en évidence des éléments incertains"
+  },
+  {
+   "num": "3",
+   "title": "Vérification des champs critiques",
+   "nature": "Étape métier",
+   "desc": "Date, lieu, unité, type d'événement, gravité, pertes, moyens et besoins"
+  },
+  {
+   "num": "4",
+   "title": "Correction ou enrichissement",
+   "nature": "Étape métier",
+   "desc": "Modification des erreurs, ajout des informations manquantes"
+  },
+  {
+   "num": "5",
+   "title": "Qualification métier",
+   "nature": "Étape métier",
+   "desc": "Confirmation du domaine, du statut, de la fiabilité et de la criticité"
+  },
+  {
+   "num": "6",
+   "title": "Vérification de la sensibilité",
+   "nature": "Étape métier",
+   "desc": "Niveau de classification, compartiment, restrictions et besoin d'en connaître"
+  },
+  {
+   "num": "7",
+   "title": "Expertise spécialisée requise ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "8A",
+   "title": "Validation par l'opérateur habilité",
+   "nature": "Contrôle humain",
+   "desc": "Information suffisamment claire et conforme au niveau de responsabilité"
+  },
+  {
+   "num": "8B",
+   "title": "Transmission à un expert métier",
+   "nature": "Contrôle humain",
+   "desc": "Renseignement, opérations, logistique, géospatial, sécurité ou autre spécialité"
+  },
+  {
+   "num": "10",
+   "title": "Validation hiérarchique requise ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "9",
+   "title": "Revue de l'expert",
+   "nature": "Contrôle humain",
+   "desc": "Vérification de la cohérence métier, des sources et de l'interprétation"
+  },
+  {
+   "num": "11A",
+   "title": "Validation fonctionnelle finale",
+   "nature": "Contrôle humain",
+   "desc": "Information officiellement reconnue dans le périmètre autorisé"
+  },
+  {
+   "num": "11B",
+   "title": "Transmission à l'autorité compétente",
+   "nature": "Contrôle humain",
+   "desc": "Chef de cellule, responsable de service, commandement local ou niveau supérieur"
+  },
+  {
+   "num": "13",
+   "title": "Statut final",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "12",
+   "title": "Décision de l'autorité",
+   "nature": "Contrôle humain",
+   "desc": "Approuver, corriger, requalifier, retourner ou rejeter"
+  },
+  {
+   "num": "14A",
+   "title": "Information validée",
+   "nature": "Étape métier",
+   "desc": "Version officielle disponible pour recherche, analyse et exploitation"
+  },
+  {
+   "num": "14B",
+   "title": "Information à corriger",
+   "nature": "Étape métier",
+   "desc": "Retour vers le producteur, l'opérateur ou l'expert concerné"
+  },
+  {
+   "num": "14C",
+   "title": "Information rejetée ou contestée",
+   "nature": "Étape métier",
+   "desc": "Conservation du motif, du statut et des éléments de preuve"
+  },
+  {
+   "num": "15",
+   "title": "Officialisation et archivage",
+   "nature": "Étape métier",
+   "desc": "Version, auteur, validateurs, date, statut et restrictions enregistrés"
+  },
+  {
+   "num": "16",
+   "title": "Information officielle disponible",
+   "nature": "Étape métier",
+   "desc": "Intégration dans la mémoire nationale, les recherches, analyses et produits d'intelligence"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Contrôle du contenu — étapes 1 à 6",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Expertise spécialisée — étapes 7 à 9",
+   "at": "7",
+   "palette": "decision"
+  },
+  {
+   "label": "Zone 3 · Validation hiérarchique — étapes 10 à 12",
+   "at": "10",
+   "palette": "human"
+  },
+  {
+   "label": "Zone 4 · Statut final et archivage — étapes 13 à 16",
+   "at": "13",
+   "palette": "business"
+  }
+ ],
+ "decisions": [
+  {
+   "step": "7",
+   "question": "Expertise spécialisée requise ?",
+   "issues": [
+    "Non",
+    "Oui"
+   ],
+   "branches": [
+    {
+     "label": "Non",
+     "to": "8A"
+    },
+    {
+     "label": "Oui",
+     "to": "8B"
+    }
+   ]
+  },
+  {
+   "step": "10",
+   "question": "Validation hiérarchique requise ?",
+   "issues": [
+    "Non",
+    "Oui"
+   ],
+   "branches": [
+    {
+     "label": "Non",
+     "to": "11A"
+    },
+    {
+     "label": "Oui",
+     "to": "11B"
+    }
+   ]
+  },
+  {
+   "step": "13",
+   "question": "Statut final",
+   "issues": [
+    "Validée",
+    "À corriger",
+    "Rejetée ou contestée"
+   ],
+   "branches": [
+    {
+     "label": "Validée",
+     "to": "14A"
+    },
+    {
+     "label": "À corriger",
+     "to": "14B"
+    },
+    {
+     "label": "Rejetée ou contestée",
+     "to": "14C"
+    }
+   ]
+  }
+ ],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8A",
+   "label": "Non"
+  },
+  {
+   "from": "7",
+   "to": "8B",
+   "label": "Oui"
+  },
+  {
+   "from": "8A",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "8B",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "10",
+   "to": "11A",
+   "label": "Non"
+  },
+  {
+   "from": "10",
+   "to": "11B",
+   "label": "Oui"
+  },
+  {
+   "from": "11A",
+   "to": "13",
+   "label": ""
+  },
+  {
+   "from": "11B",
+   "to": "12",
+   "label": ""
+  },
+  {
+   "from": "12",
+   "to": "13",
+   "label": ""
+  },
+  {
+   "from": "13",
+   "to": "14A",
+   "label": "Validée"
+  },
+  {
+   "from": "13",
+   "to": "14B",
+   "label": "À corriger"
+  },
+  {
+   "from": "13",
+   "to": "14C",
+   "label": "Rejetée ou contestée"
+  },
+  {
+   "from": "14A",
+   "to": "15",
+   "label": ""
+  },
+  {
+   "from": "14C",
+   "to": "15",
+   "label": ""
+  },
+  {
+   "from": "15",
+   "to": "16",
+   "label": ""
+  }
+ ],
+ "governance": [],
+ "human": [
+  "8A",
+  "8B",
+  "9",
+  "11A",
+  "11B",
+  "12"
+ ],
+ "loops": [
+  {
+   "label": "Nouvelle soumission",
+   "from": "14B",
+   "to": "2"
+  }
+ ]
+}

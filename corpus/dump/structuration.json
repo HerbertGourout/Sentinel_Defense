@@ -1,0 +1,614 @@
+{
+ "title": "Workflow de structuration de l'information",
+ "subtitle": "Lecture, extraction, normalisation et enrichissement — du contenu qualifié à l'information prête pour exploitation.",
+ "nSteps": 21,
+ "nSen": 14,
+ "nDec": 2,
+ "nBranches": 8,
+ "zones": [
+  "Zone 1 · Réception et identification — étapes 1 à 3",
+  "Zone 2 · Lecture et extraction — étapes 4 et 5",
+  "Zone 3 · Normalisation et enrichissement — étapes 6 et 7",
+  "Zone 4 · Contrôle et confiance — étapes 8 à 11",
+  "Zone 5 · Structuration et mise à disposition — étapes 12 à 14"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Reconnaissance automatique du contenu",
+   "bullets": [
+    "Identification du format",
+    "Détection du type de document",
+    "Analyse de la mise en page",
+    "Détection de la langue",
+    "Évaluation de la qualité d'entrée"
+   ],
+   "valeur": "Orientation automatique vers le traitement le plus adapté",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Routage documentaire intelligent",
+   "bullets": [
+    "Parcours spécifique au texte imprimé",
+    "Parcours spécifique au manuscrit",
+    "Parcours audio ou formulaire",
+    "Traitement différencié des images",
+    "Réutilisation des données structurées"
+   ],
+   "valeur": "Meilleure précision et réduction des traitements inutiles",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Lecture et transcription assistées par IA",
+   "bullets": [
+    "Reconnaissance du texte imprimé",
+    "Reconnaissance de l'écriture manuscrite",
+    "Transcription des messages audio",
+    "Lecture des tableaux et formulaires",
+    "Analyse descriptive des pièces jointes"
+   ],
+   "valeur": "Automatisation de la lecture et réduction de la ressaisie manuelle",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Extraction sémantique des faits",
+   "bullets": [
+    "Type d'événement",
+    "Date et heure",
+    "Localité, axe ou secteur",
+    "Unité et acteurs concernés",
+    "Gravité, pertes, moyens et besoins",
+    "Observations et recommandations"
+   ],
+   "valeur": "Le document devient immédiatement une donnée opérationnelle exploitable",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Normalisation du vocabulaire défense",
+   "bullets": [
+    "Harmonisation des abréviations",
+    "Correction des variantes orthographiques",
+    "Uniformisation des dates et unités",
+    "Normalisation des noms de lieux",
+    "Rattachement aux référentiels institutionnels"
+   ],
+   "valeur": "Réduction des ambiguïtés et comparabilité entre services",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Enrichissement géospatial et organisationnel",
+   "bullets": [
+    "Coordonnées géographiques",
+    "Région, secteur et zone d'intérêt",
+    "Unité de rattachement",
+    "Mission ou opération concernée",
+    "Domaine renseignement, opérations ou logistique"
+   ],
+   "valeur": "Chaque information est replacée dans son contexte opérationnel",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Contrôle de cohérence automatisé",
+   "bullets": [
+    "Détection des champs absents",
+    "Identification des valeurs improbables",
+    "Vérification de cohérence temporelle",
+    "Détection de contradictions internes",
+    "Signalement des ambiguïtés"
+   ],
+   "valeur": "Réduction des erreurs avant l'intégration dans la mémoire nationale",
+   "steps": [
+    "8"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Mesure explicite de la confiance",
+   "bullets": [
+    "Score par champ",
+    "Score global du traitement",
+    "Explication des incertitudes",
+    "Seuils adaptés au type de document",
+    "Identification des éléments à contrôler"
+   ],
+   "valeur": "Priorisation du contrôle humain sur les éléments réellement sensibles",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Décision de parcours automatisée",
+   "bullets": [
+    "Prévalidation des champs fiables",
+    "Orientation vers correction si nécessaire",
+    "Application de seuils métier",
+    "Conservation de la justification"
+   ],
+   "valeur": "Traitement plus rapide sans supprimer la validation humaine",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Prévalidation des éléments fiables",
+   "bullets": [
+    "Validation des champs à haute confiance",
+    "Conservation des scores",
+    "Passage automatique à l'étape suivante",
+    "Signalement des éléments non vérifiés"
+   ],
+   "valeur": "Réduction du volume de contrôle manuel et accélération du traitement",
+   "steps": [
+    "11A"
+   ]
+  },
+  {
+   "ref": "C11",
+   "title": "Correction humaine assistée",
+   "bullets": [
+    "Affichage côte à côte de la source et du résultat",
+    "Mise en évidence des champs incertains",
+    "Suggestions de correction",
+    "Conservation des corrections",
+    "Réutilisation pour améliorer les traitements futurs"
+   ],
+   "valeur": "Correction plus rapide et fiable avec amélioration continue",
+   "steps": [
+    "11B"
+   ]
+  },
+  {
+   "ref": "C12",
+   "title": "Modèle de données défense standardisé",
+   "bullets": [
+    "Fiche événement commune",
+    "Champs métiers harmonisés",
+    "Statuts et niveaux de confiance",
+    "Relations avec unités, lieux et missions",
+    "Compatibilité entre domaines fonctionnels"
+   ],
+   "valeur": "Information comparable, consolidable et réutilisable à l'échelle nationale",
+   "steps": [
+    "12"
+   ]
+  },
+  {
+   "ref": "C13",
+   "title": "Traçabilité entre source et donnée",
+   "bullets": [
+    "Lien avec le document original",
+    "Historique des transformations",
+    "Versions et corrections",
+    "Identité des validateurs",
+    "Conservation des preuves"
+   ],
+   "valeur": "Toute donnée peut être vérifiée et rattachée à sa source",
+   "steps": [
+    "13"
+   ]
+  },
+  {
+   "ref": "C14",
+   "title": "Disponibilité immédiate pour exploitation",
+   "bullets": [
+    "Information structurée",
+    "Contexte métier associé",
+    "Niveau de confiance connu",
+    "Source originale accessible",
+    "Donnée prête pour recherche et analyse"
+   ],
+   "valeur": "Passage rapide d'une archive passive à une connaissance exploitable",
+   "steps": [
+    "14"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Délai de structuration",
+   "at": "Étape 1 → étape 14",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Niveau de confiance moyen",
+   "at": "Étape 9",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux de prévalidation automatique",
+   "at": "Étape 11A · décision 10",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux d'incohérences détectées",
+   "at": "Étape 8",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Charge de correction humaine",
+   "at": "Étape 11B · décision 10",
+   "famille": "Charge",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux d'erreur résiduel après correction",
+   "at": "Étape 12",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Contenu qualifié",
+   "nature": "Étape métier",
+   "desc": "Document imprimé ou manuscrit, audio, photo, formulaire ou fichier numérique"
+  },
+  {
+   "num": "2",
+   "title": "Identification du format",
+   "nature": "Étape métier",
+   "desc": "Type de support, langue, mise en page et qualité du contenu"
+  },
+  {
+   "num": "3",
+   "title": "Nature du contenu",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "3A",
+   "title": "Texte imprimé",
+   "nature": "Étape métier",
+   "desc": ""
+  },
+  {
+   "num": "3B",
+   "title": "Écriture manuscrite",
+   "nature": "Étape métier",
+   "desc": ""
+  },
+  {
+   "num": "3C",
+   "title": "Message audio",
+   "nature": "Étape métier",
+   "desc": ""
+  },
+  {
+   "num": "3D",
+   "title": "Formulaire ou tableau",
+   "nature": "Étape métier",
+   "desc": ""
+  },
+  {
+   "num": "3E",
+   "title": "Photo ou pièce jointe",
+   "nature": "Étape métier",
+   "desc": ""
+  },
+  {
+   "num": "3F",
+   "title": "Donnée déjà structurée",
+   "nature": "Étape métier",
+   "desc": ""
+  },
+  {
+   "num": "4",
+   "title": "Lecture ou transcription",
+   "nature": "Étape métier",
+   "desc": "Transformation du contenu en texte et éléments exploitables"
+  },
+  {
+   "num": "5",
+   "title": "Extraction des informations clés",
+   "nature": "Étape métier",
+   "desc": "Faits, dates, heures, lieux, unités, acteurs, moyens, pertes et besoins"
+  },
+  {
+   "num": "6",
+   "title": "Normalisation métier",
+   "nature": "Étape métier",
+   "desc": "Harmonisation du vocabulaire, des abréviations, unités et toponymes"
+  },
+  {
+   "num": "7",
+   "title": "Enrichissement contextuel",
+   "nature": "Étape métier",
+   "desc": "Géolocalisation, rattachement territorial, mission, unité et domaine métier"
+  },
+  {
+   "num": "8",
+   "title": "Détection des incohérences",
+   "nature": "Étape métier",
+   "desc": "Valeurs manquantes, ambiguïtés, contradictions ou données improbables"
+  },
+  {
+   "num": "9",
+   "title": "Calcul du niveau de confiance",
+   "nature": "Étape métier",
+   "desc": "Score global et score par champ extrait"
+  },
+  {
+   "num": "10",
+   "title": "Confiance suffisante ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "11A",
+   "title": "Prévalidation automatique",
+   "nature": "Étape métier",
+   "desc": "Les éléments fiables poursuivent le circuit normal"
+  },
+  {
+   "num": "11B",
+   "title": "Correction humaine assistée",
+   "nature": "Contrôle humain",
+   "desc": "Les éléments incertains sont présentés à un opérateur ou expert compétent"
+  },
+  {
+   "num": "12",
+   "title": "Création de la fiche structurée",
+   "nature": "Étape métier",
+   "desc": "Transformation du document en objet métier standardisé et exploitable"
+  },
+  {
+   "num": "13",
+   "title": "Liaison au document original",
+   "nature": "Étape métier",
+   "desc": "Conservation de la source, des versions et des preuves"
+  },
+  {
+   "num": "14",
+   "title": "Information prête",
+   "nature": "Étape métier",
+   "desc": "Disponible pour validation finale, indexation, recherche et analyse"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Réception et identification — étapes 1 à 3",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Lecture et extraction — étapes 4 et 5",
+   "at": "4",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 3 · Normalisation et enrichissement — étapes 6 et 7",
+   "at": "6",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 4 · Contrôle et confiance — étapes 8 à 11",
+   "at": "8",
+   "palette": "decision"
+  },
+  {
+   "label": "Zone 5 · Structuration et mise à disposition — étapes 12 à 14",
+   "at": "12",
+   "palette": "human"
+  }
+ ],
+ "decisions": [
+  {
+   "step": "3",
+   "question": "Nature du contenu",
+   "issues": [
+    "→ 3A",
+    "→ 3B",
+    "→ 3C",
+    "→ 3D",
+    "→ 3E",
+    "→ 3F"
+   ],
+   "branches": [
+    {
+     "label": "",
+     "to": "3A"
+    },
+    {
+     "label": "",
+     "to": "3B"
+    },
+    {
+     "label": "",
+     "to": "3C"
+    },
+    {
+     "label": "",
+     "to": "3D"
+    },
+    {
+     "label": "",
+     "to": "3E"
+    },
+    {
+     "label": "",
+     "to": "3F"
+    }
+   ]
+  },
+  {
+   "step": "10",
+   "question": "Confiance suffisante ?",
+   "issues": [
+    "Oui",
+    "Non"
+   ],
+   "branches": [
+    {
+     "label": "Oui",
+     "to": "11A"
+    },
+    {
+     "label": "Non",
+     "to": "11B"
+    }
+   ]
+  }
+ ],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "3A",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "3B",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "3C",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "3D",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "3E",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "3F",
+   "label": ""
+  },
+  {
+   "from": "3A",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "3B",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "3C",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "3D",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "3E",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "3F",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8",
+   "label": ""
+  },
+  {
+   "from": "8",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "10",
+   "to": "11A",
+   "label": "Oui"
+  },
+  {
+   "from": "10",
+   "to": "11B",
+   "label": "Non"
+  },
+  {
+   "from": "11A",
+   "to": "12",
+   "label": ""
+  },
+  {
+   "from": "11B",
+   "to": "12",
+   "label": ""
+  },
+  {
+   "from": "12",
+   "to": "13",
+   "label": ""
+  },
+  {
+   "from": "13",
+   "to": "14",
+   "label": ""
+  }
+ ],
+ "governance": [],
+ "human": [
+  "11B"
+ ],
+ "loops": []
+}

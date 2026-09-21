@@ -1,0 +1,170 @@
+/**
+ * Mises en page déterministes (pures, sans dépendance à React ni à une bibliothèque de layout).
+ * Chaque vue reçoit des positions calculées : le rendu est stable d'une ouverture à l'autre,
+ * et testable en dehors du navigateur (test/graph.test.ts).
+ */
+import type { Capability, GraphEdge, GraphIndex, Service, Step, SubCapability, Workflow } from './types';
+import type { Direction } from './viewOptions';
+import { capabilities, dependencies, flowsOf, servicesOfSub, stepsOf, subCapabilities, workflowsOf, workflowsOfSub } from './queries';
+
+export type LayoutKind = 'capability' | 'sub' | 'workflow' | 'service' | 'step' | 'phase' | 'band';
+export interface LNode { id: string; kind: LayoutKind; x: number; y: number; w: number; h: number; data: Record<string, unknown> }
+export interface LEdge {
+  id: string; from: string; to: string; label?: string;
+  style: 'produit' | 'socle' | 'retour' | 'orientation' | 'transverse' | 'flow' | 'branch' | 'loop' | 'link';
+  orientation: 'h' | 'v';
+}
+/** `direction` : le sens dans lequel la vue est dessinée ; `orient()` (viewOptions.ts) permet d'en changer. */
+export interface Layout { nodes: LNode[]; edges: LEdge[]; direction: Direction }
+
+const CAP_W = 250, CAP_H = 120, GAP_X = 70, GAP_Y = 60;
+
+// ---------------------------------------------------------------------------------------------
+// Vue 1 — carte des capacités : chaîne cœur de mission, bande habilitante, bandes transverses
+// ---------------------------------------------------------------------------------------------
+export function capabilityMapLayout(ix: GraphIndex): Layout {
+  const all = capabilities(ix);
+  const core = all.filter(c => c.kind === 'Cœur de mission');
+  const habil = all.filter(c => c.kind === 'Habilitante');
+  const trans = all.filter(c => c.kind === 'Transverse');
+
+  // colonnes de la chaîne : les capacités qui partagent le même rang sont empilées (CS04 / CS05)
+  const rank = new Map<string, number>();
+  const stackOf = new Map<number, string[]>();
+  let r = 0;
+  for (const c of core) {
+    // un rang est partagé si la capacité ne dépend d'aucune autre capacité du même rang précédent… règle simple :
+    // deux capacités consécutives qui ont exactement les mêmes dépendances « produit » sortantes sont empilées.
+    const prev = core[core.indexOf(c) - 1];
+    const sameTargets = prev && JSON.stringify(dependencies(ix, prev.id).filter(d => d.edge.nature === 'produit').map(d => d.to.id).sort())
+      === JSON.stringify(dependencies(ix, c.id).filter(d => d.edge.nature === 'produit').map(d => d.to.id).sort());
+    if (!(prev && sameTargets)) r += 1;
+    rank.set(c.id, r);
+    (stackOf.get(r) ?? stackOf.set(r, []).get(r)!).push(c.id);
+  }
+  const nCols = r;
+  const rowH = Math.max(...[...stackOf.values()].map(s => s.length)) * (CAP_H + GAP_Y) - GAP_Y;
+  const totalW = nCols * CAP_W + (nCols - 1) * GAP_X;
+
+  const nodes: LNode[] = [];
+  for (const c of core) {
+    const col = rank.get(c.id)!, stack = stackOf.get(col)!;
+    const i = stack.indexOf(c.id);
+    const stackH = stack.length * (CAP_H + GAP_Y) - GAP_Y;
+    nodes.push({ id: c.id, kind: 'capability', x: (col - 1) * (CAP_W + GAP_X), y: (rowH - stackH) / 2 + i * (CAP_H + GAP_Y), w: CAP_W, h: CAP_H, data: cap(c) });
+  }
+  let y = rowH + GAP_Y + 20;
+  for (const c of habil) { nodes.push({ id: c.id, kind: 'band', x: 0, y, w: totalW, h: 74, data: cap(c) }); y += 74 + GAP_Y / 2; }
+  const tw = (totalW - GAP_X * (trans.length - 1)) / Math.max(1, trans.length);
+  trans.forEach((c, i) => nodes.push({ id: c.id, kind: 'band', x: i * (tw + GAP_X), y, w: tw, h: 74, data: cap(c) }));
+
+  const edges: LEdge[] = [];
+  for (const c of all) for (const d of dependencies(ix, c.id)) {
+    if (d.edge.all) continue; // « toutes » : lisible dans le panneau, illisible sur la carte
+    // seul le flux « produit » (la chaîne principale) porte son libellé sur la carte ; le reste se lit dans le panneau
+    edges.push({ id: `${c.id}>${d.to.id}:${d.edge.nature}`, from: c.id, to: d.to.id, label: d.edge.nature === 'produit' ? d.edge.quoi : undefined, style: styleOfNature(d.edge.nature), orientation: 'h' });
+  }
+  return { nodes, edges, direction: 'LR' };
+}
+
+const styleOfNature = (n?: string): LEdge['style'] =>
+  n === 'socle' ? 'socle' : n === 'retour' ? 'retour' : n === 'orientation' ? 'orientation' : n === 'transverse' ? 'transverse' : 'produit';
+const cap = (c: Capability) => ({ label: c.label, kind: c.kind, objectif: c.objectif, nSub: c.ordreLecture.length });
+
+// ---------------------------------------------------------------------------------------------
+// Vue 2 — focus sur une capacité : capacité → sous-capacités → workflows → services (de la sous-capacité choisie)
+// ---------------------------------------------------------------------------------------------
+const SUB_W = 300, SUB_H = 92, WF_W = 260, WF_H = 78, SVC_W = 300, SVC_H = 70, COL_GAP = 110;
+
+export function focusLayout(ix: GraphIndex, csId: string, selectedSub?: string): Layout & { selectedSub: string } {
+  const cs = ix.byId.get(csId) as Capability;
+  const subs = subCapabilities(ix, csId);
+  const sel = selectedSub && subs.some(s => s.id === selectedSub) ? selectedSub : subs[0]?.id ?? '';
+  const wfs = workflowsOf(ix, csId);
+  // workflows d'autres capacités appelés par une sous-capacité (ex. CS02.4 → qualification) : ajoutés après, marqués « externe »
+  const extra = new Map<string, Workflow>();
+  for (const s of subs) for (const { wf } of workflowsOfSub(ix, s.id)) if (!wfs.some(w => w.id === wf.id)) extra.set(wf.id, wf);
+  const wfList = [...wfs, ...extra.values()];
+  const services = sel ? servicesOfSub(ix, sel) : [];
+
+  const nodes: LNode[] = [];
+  const colSubH = subs.length * (SUB_H + 24) - 24;
+  const colWfH = wfList.length * (WF_H + 24) - 24;
+  const colSvcH = services.length * (SVC_H + 14) - 14;
+  const H = Math.max(colSubH, colWfH, colSvcH, CAP_H);
+
+  nodes.push({ id: cs.id, kind: 'capability', x: 0, y: (H - CAP_H) / 2, w: CAP_W, h: CAP_H, data: cap(cs) });
+  const xSub = CAP_W + COL_GAP, xWf = xSub + SUB_W + COL_GAP, xSvc = xWf + WF_W + COL_GAP;
+  subs.forEach((s, i) => nodes.push({ id: s.id, kind: 'sub', x: xSub, y: (H - colSubH) / 2 + i * (SUB_H + 24), w: SUB_W, h: SUB_H, data: { label: s.label, sub: s.id, selected: s.id === sel } }));
+  wfList.forEach((w, i) => nodes.push({ id: w.id, kind: 'workflow', x: xWf, y: (H - colWfH) / 2 + i * (WF_H + 24), w: WF_W, h: WF_H, data: { label: w.label, key: w.key, nSteps: w.nSteps, nServices: w.nServices, external: extra.has(w.id) } }));
+  services.forEach((sv, i) => nodes.push({ id: sv.id, kind: 'service', x: xSvc, y: (H - colSvcH) / 2 + i * (SVC_H + 14), w: SVC_W, h: SVC_H, data: { label: sv.label, ref: sv.ref, workflow: sv.workflow, valeur: sv.valeur } }));
+
+  const edges: LEdge[] = [];
+  for (const s of subs) edges.push({ id: `${cs.id}>${s.id}`, from: cs.id, to: s.id, style: 'link', orientation: 'h' });
+  for (const s of subs) for (const { wf, spec } of workflowsOfSub(ix, s.id)) {
+    edges.push({ id: `${s.id}>${wf.id}`, from: s.id, to: wf.id, label: s.id === sel ? spec : undefined, style: s.id === sel ? 'flow' : 'link', orientation: 'h' });
+  }
+  for (const sv of services) edges.push({ id: `wf:${sv.workflow}>${sv.id}`, from: `wf:${sv.workflow}`, to: sv.id, style: 'flow', orientation: 'h' });
+  return { nodes, edges, direction: 'LR', selectedSub: sel };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Vue 3 — flux d'un workflow : une ligne par numéro d'étape, branches côte à côte, boucles en pointillé
+// ---------------------------------------------------------------------------------------------
+const STEP_W = 320, STEP_H = 96, STEP_GAP_X = 40, STEP_GAP_Y = 56, PHASE_W = 220;
+
+export function workflowLayout(ix: GraphIndex, wfId: string): Layout {
+  const steps = stepsOf(ix, wfId);
+  const { flow, loops } = flowsOf(ix, wfId);
+  // une ligne par groupe numérique (8A, 8B, 8C → ligne « 8 »), dans l'ordre d'apparition
+  const rows: string[][] = [];
+  const rowOf = new Map<string, number>();
+  for (const s of steps) {
+    const key = s.num.replace(/[A-Za-z]$/, '');
+    const last = rows.length ? rows[rows.length - 1] : undefined;
+    const lastKey = last ? (ix.byId.get(last[0]) as Step).num.replace(/[A-Za-z]$/, '') : '';
+    if (last && lastKey === key) { last.push(s.id); rowOf.set(s.id, rows.length - 1); }
+    else { rows.push([s.id]); rowOf.set(s.id, rows.length - 1); }
+  }
+  const maxCols = Math.max(...rows.map(r => r.length));
+  const totalW = maxCols * STEP_W + (maxCols - 1) * STEP_GAP_X;
+  const nodes: LNode[] = [];
+  rows.forEach((row, ri) => {
+    const rowW = row.length * STEP_W + (row.length - 1) * STEP_GAP_X;
+    row.forEach((id, ci) => {
+      const s = ix.byId.get(id) as Step;
+      nodes.push({
+        id, kind: 'step', x: PHASE_W + (totalW - rowW) / 2 + ci * (STEP_W + STEP_GAP_X), y: ri * (STEP_H + STEP_GAP_Y), w: STEP_W, h: STEP_H,
+        data: { num: s.num, label: s.label, desc: s.desc, decision: s.decision, governance: s.governance, human: s.human, nature: s.nature },
+      });
+    });
+  });
+  // phases : une étiquette à gauche de la ligne d'ancrage
+  for (const e of ix.out.get(wfId) ?? []) {
+    if (e.type !== 'HAS_PHASE') continue;
+    const ph = ix.byId.get(e.to);
+    if (!ph || ph.type !== 'Phase') continue;
+    const anchor = steps.find(s => s.num === ph.at);
+    if (!anchor) continue;
+    const ri = rowOf.get(anchor.id)!;
+    nodes.push({ id: ph.id, kind: 'phase', x: 0, y: ri * (STEP_H + STEP_GAP_Y), w: PHASE_W - 30, h: STEP_H, data: { label: ph.label, palette: ph.palette } });
+  }
+  const edges: LEdge[] = [];
+  for (const e of flow) edges.push({ id: `${e.from}>${e.to}`, from: e.from, to: e.to, label: e.label || undefined, style: e.decision ? 'branch' : 'flow', orientation: 'v' });
+  for (const e of loops) edges.push({ id: `loop:${e.from}>${e.to}`, from: e.from, to: e.to, label: e.label || undefined, style: 'loop', orientation: 'v' });
+  return { nodes, edges, direction: 'TB' };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Contrôles utilisés par les tests : aucun chevauchement entre nœuds d'une même mise en page
+// ---------------------------------------------------------------------------------------------
+export function overlaps(nodes: LNode[]): [string, string][] {
+  const bad: [string, string][] = [];
+  for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+    const a = nodes[i], b = nodes[j];
+    if (a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) bad.push([a.id, b.id]);
+  }
+  return bad;
+}
+
+export type { GraphEdge, Service, SubCapability };

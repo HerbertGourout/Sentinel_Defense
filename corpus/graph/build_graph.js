@@ -1,0 +1,281 @@
+#!/usr/bin/env node
+/**
+ * SENTINEL DEFENSE — Blueprint Graph Model V1 : export mécanique du corpus en un graphe typé.
+ *
+ *   node build_graph.js            → écrit graph.json à côté de ce script
+ *   node build_graph.js --check    → vérifie seulement (références, intégrité), n'écrit rien
+ *
+ * Sources (une seule vérité, rien n'est ressaisi ici) :
+ *   ../archi/content.js                  L1 (capacités), L2 (sous-capacités), MATRIX (workflows), DEPS, POINTS
+ *   ../archi/map_services.js             rattachement services → sous-capacités (parseWf / build)
+ *   ../dump/<workflow>.json              étapes, flux, décisions, boucles, services, indicateurs, zones (mermaid2docx --dump)
+ *   ../archi/fiches_content.js           garanties transverses, niveaux de maturité
+ *   ../archi/flows/flows_design.js       ordre et phases de lecture par capacité
+ *   ../archi/agentique/agentique_content.js   équipes d'agents, couches de plateforme
+ *   ../archi/analytique/analytique_content.js maillons, familles de tableaux de bord, tableaux de bord, indicateurs de bout en bout
+ *   ../archi/analytique/analytique_data.json  rattachement indicateur → famille / maillon (compute_analytique.js)
+ *
+ * Le schéma (types de nœuds et d'arêtes, conventions d'identifiants) est décrit dans schema.md.
+ * Toute référence « <workflow> Cnn » citée dans les textes est résolue contre les dumps ; une référence
+ * non résolue fait échouer l'export : le graphe ne contient jamais de lien inventé.
+ */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+const CT = require(path.join(ROOT, 'archi/content.js'));
+const MS = require(path.join(ROOT, 'archi/map_services.js'));
+const FI = require(path.join(ROOT, 'archi/fiches_content.js'));
+const FD = require(path.join(ROOT, 'archi/flows/flows_design.js'));
+const AG = require(path.join(ROOT, 'archi/agentique/agentique_content.js'));
+const AN = require(path.join(ROOT, 'archi/analytique/analytique_content.js'));
+const ANDATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'archi/analytique/analytique_data.json'), 'utf8'));
+
+const CHECK_ONLY = process.argv.includes('--check');
+const OUT = path.join(__dirname, 'graph.json');
+
+const WF_KEYS = Object.keys(MS.DOCS);
+const dumps = {};
+for (const k of WF_KEYS) dumps[k] = JSON.parse(fs.readFileSync(path.join(ROOT, 'dump', k + '.json'), 'utf8'));
+
+// ---------------------------------------------------------------------------
+// Graphe : nœuds et arêtes typés, identifiants stables et lisibles
+// ---------------------------------------------------------------------------
+const nodes = new Map();
+const edges = [];
+const problems = [];
+
+function node(id, type, props) {
+  if (nodes.has(id)) { problems.push(`nœud dupliqué : ${id}`); return nodes.get(id); }
+  const n = { id, type, ...props };
+  nodes.set(id, n);
+  return n;
+}
+function edge(type, from, to, props = {}) {
+  edges.push({ type, from, to, ...props });
+}
+
+// Identifiants
+const ID = {
+  cs: (id) => id,                                  // CS01
+  sub: (id) => id,                                 // CS01.1
+  wf: (k) => `wf:${k}`,                            // wf:orientation
+  step: (k, num) => `step:${k}:${num}`,            // step:orientation:8A
+  svc: (k, ref) => `svc:${k}:${ref}`,              // svc:orientation:C01
+  ind: (k, i) => `ind:${k}:${i + 1}`,              // ind:orientation:1
+  zone: (k, i) => `zone:${k}:${i + 1}`,            // zone:orientation:1
+  e2e: (n) => `e2e:${n}`,                          // e2e:1
+  team: (id) => `team:${id}`,                      // team:T1
+  layer: (n) => `layer:${n}`,                      // layer:1
+  fam: (id) => `fam:${id}`,                        // fam:F1
+  dash: (n) => `dash:${n}`,                        // dash:1
+  maillon: (id) => `maillon:${id}`,                // maillon:M1
+  point: (n) => `point:${n}`,                      // point:1
+  gar: (key) => `gar:${key}`,                      // gar:souverainete
+};
+
+// ---------------------------------------------------------------------------
+// Résolution des références textuelles « <workflow> Cnn[–Cmm][, Cnn…] »
+// ---------------------------------------------------------------------------
+const REF_RE = new RegExp(`\\b(${WF_KEYS.join('|')})\\s+(C\\d\\d(?:\\s*[–-]\\s*C\\d\\d)?(?:\\s*,\\s*C\\d\\d(?:\\s*[–-]\\s*C\\d\\d)?)*)`, 'g');
+function serviceRefs(text, where) {
+  const out = [];
+  for (const m of (text || '').matchAll(REF_RE)) {
+    const k = m[1];
+    for (const part of m[2].split(/\s*,\s*/)) {
+      const r = part.match(/^C(\d\d)\s*(?:[–-]\s*C(\d\d))?$/);
+      if (!r) continue;
+      const a = +r[1], b = r[2] ? +r[2] : a;
+      for (let n = a; n <= b; n++) {
+        const ref = 'C' + String(n).padStart(2, '0');
+        if (dumps[k].services.some(s => s.ref === ref)) out.push(ID.svc(k, ref));
+        else problems.push(`${where} : référence inconnue ${k} ${ref}`);
+      }
+    }
+  }
+  return [...new Set(out)];
+}
+const csRefs = (text) => [...new Set([...(text || '').matchAll(/\bCS\d\d(?:\.\d)?\b/g)].map(m => m[0]))];
+const maillonRefs = (text) => [...new Set([...(text || '').matchAll(/\bM(?:\d|T)\b/g)].map(m => m[0]))];
+
+// ---------------------------------------------------------------------------
+// Niveau 1 et 2 : capacités, sous-capacités, dépendances, garanties, maturité
+// ---------------------------------------------------------------------------
+for (const [key, label] of FI.GARANTIES) node(ID.gar(key), 'Guarantee', { label });
+
+for (const cs of CT.L1) {
+  const fiche = FI.FICHES[cs.id] || {};
+  const design = FD[cs.id] || {};
+  node(ID.cs(cs.id), 'Capability', {
+    label: cs.nom, kind: cs.type, objectif: cs.objectif, beneficiaires: cs.beneficiaires, effets: cs.effets,
+    enonce: fiche.enonce || '', apport: fiche.apport || [], conditions: fiche.conditions || [], hypothese: fiche.hypothese || '',
+    maturite: (FI.MATURITE[cs.id] || []).map((desc, i) => ({ niveau: i + 1, nom: FI.NIVEAUX[i], desc })),
+    slug: design.slug || '', entree: design.entree || null, effet: design.effet || null,
+    ordreLecture: design.ordre || CT.L2[cs.id].map(s => s.id),
+    phases: (design.zones || []).map(z => ({ at: z.at, label: z.label })),
+  });
+  for (const key of Object.keys(fiche.garanties || {})) {
+    if (!nodes.has(ID.gar(key))) { problems.push(`${cs.id} : garantie inconnue ${key}`); continue; }
+    edge('GUARANTEES', ID.cs(cs.id), ID.gar(key), { text: fiche.garanties[key] });
+  }
+  for (const sub of CT.L2[cs.id]) {
+    node(ID.sub(sub.id), 'SubCapability', { label: sub.nom, desc: sub.desc, wf: sub.wf, capability: cs.id });
+    edge('HAS_SUBCAPABILITY', ID.cs(cs.id), ID.sub(sub.id), { order: CT.L2[cs.id].indexOf(sub) + 1 });
+  }
+}
+// « toutes » = les dix capacités ; « CS07 · CS05 » = plusieurs sources
+const ALL_CS = CT.L1.map(c => c.id);
+const csList = (text) => /\btoutes\b/i.test(text) ? ALL_CS : csRefs(text);
+for (const d of CT.DEPS) {
+  for (const from of csList(d.de)) for (const to of csList(d.vers)) {
+    if (from !== to) edge('DEPENDS_ON', ID.cs(from), ID.cs(to), { quoi: d.quoi, nature: d.nature, all: /\btoutes\b/i.test(d.de + ' ' + d.vers) });
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Niveau 3 et 4 : workflows, étapes, flux, décisions, boucles, zones, services, indicateurs
+// ---------------------------------------------------------------------------
+const matrixOf = {}; for (const m of CT.MATRIX) matrixOf[m.wf] = m;
+for (const k of WF_KEYS) {
+  const d = dumps[k], m = matrixOf[k] || {};
+  node(ID.wf(k), 'Workflow', {
+    key: k, label: MS.DOCS[k], title: d.title, subtitle: d.subtitle, capability: m.cs || '',
+    acteurs: m.acteurs || '', produits: m.produits || '', donnees: m.donnees || '', controles: m.controles || '', note: m.note || '',
+    nSteps: d.nSteps, nServices: d.nSen, nDecisions: d.nDec, nBranches: d.nBranches,
+    maillon: AN.WF_MAILLON[k] || '', famille: AN.WF_FAMILLE[k] || '',
+  });
+  if (m.cs) edge('REALIZED_BY', ID.cs(m.cs), ID.wf(k), { primary: true });
+  for (const c of csRefs(m.contrib)) edge('CONTRIBUTES_TO', ID.wf(k), ID.cs(c));
+  if (AN.WF_MAILLON[k]) edge('ON_MAILLON', ID.wf(k), ID.maillon(AN.WF_MAILLON[k]));
+  if (AN.WF_FAMILLE[k]) edge('IN_FAMILY', ID.wf(k), ID.fam(AN.WF_FAMILLE[k]));
+
+  // zones → phases ; chaque étape reçoit la zone dont l'ancre la précède
+  const zoneIdx = {};
+  d.zonesAt.forEach((z, i) => { node(ID.zone(k, i), 'Phase', { label: z.label, at: z.at, palette: z.palette, workflow: k, order: i + 1 }); zoneIdx[z.at] = ID.zone(k, i); edge('HAS_PHASE', ID.wf(k), ID.zone(k, i), { order: i + 1 }); });
+  const decisions = new Set(d.decisions.map(x => x.step));
+  const isGov = new Set(d.governance), isHuman = new Set(d.human);
+  let current = '';
+  d.steps.forEach((s, i) => {
+    if (zoneIdx[s.num]) current = zoneIdx[s.num];
+    node(ID.step(k, s.num), 'Step', {
+      num: s.num, label: s.title, desc: s.desc, nature: s.nature, workflow: k, order: i + 1, zone: current,
+      decision: decisions.has(s.num), governance: isGov.has(s.num), human: isHuman.has(s.num),
+    });
+    edge('HAS_STEP', ID.wf(k), ID.step(k, s.num), { order: i + 1 });
+  });
+  for (const f of d.flow) edge('FLOWS_TO', ID.step(k, f.from), ID.step(k, f.to), { label: f.label, decision: decisions.has(f.from) });
+  for (const l of d.loops) edge('LOOPS_TO', ID.step(k, l.from), ID.step(k, l.to), { label: l.label });
+  for (const s of d.services) {
+    node(ID.svc(k, s.ref), 'Service', { ref: s.ref, label: s.title, bullets: s.bullets, valeur: s.valeur, workflow: k, steps: s.steps });
+    edge('HAS_SERVICE', ID.wf(k), ID.svc(k, s.ref));
+    for (const st of s.steps) edge('SUPPORTS', ID.svc(k, s.ref), ID.step(k, st));
+  }
+  d.indicators.forEach((ind, i) => {
+    // analytique_data.json est dérivé des mêmes dumps : un indicateur introuvable signale un export
+    // analytique périmé (indicateur ajouté ou renommé depuis) — on le dit plutôt que de le rattacher à vide.
+    const an = ANDATA.indicators.find(x => x.k === k && x.label === ind.label);
+    if (!an) problems.push(`indicateur ${k} « ${ind.label} » absent de analytique_data.json — relancer « bash build.sh analytique »`);
+    node(ID.ind(k, i), 'Indicator', { label: ind.label, at: ind.at, famille: ind.famille, sens: ind.sens, workflow: k, familleTB: (an || {}).familleTB || '', maillon: (an || {}).maillon || '' });
+    edge('MEASURES', ID.ind(k, i), ID.wf(k), { at: ind.at });
+    if (an && an.familleTB) edge('IN_FAMILY', ID.ind(k, i), ID.fam(an.familleTB));
+    if (an && an.maillon) edge('ON_MAILLON', ID.ind(k, i), ID.maillon(an.maillon));
+  });
+}
+
+// sous-capacités ↔ workflows (plages d'étapes) et services habilitants ↔ sous-capacités
+const built = MS.build();
+for (const cs of CT.L1) {
+  for (const sub of CT.L2[cs.id]) {
+    for (const seg of MS.parseWf(sub.wf)) {
+      const steps = [...seg.steps];
+      edge('REALIZED_BY', ID.sub(sub.id), ID.wf(seg.k), { spec: seg.spec, steps });
+      for (const st of steps) edge('REALIZES', ID.step(seg.k, st), ID.sub(sub.id));
+    }
+    for (const sv of built.byCS[cs.id][sub.id]) edge('ENABLES', ID.svc(sv.k, sv.ref), ID.sub(sub.id));
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Chaîne analytique : maillons, familles, tableaux de bord, indicateurs de bout en bout
+// ---------------------------------------------------------------------------
+for (const m of AN.MAILLONS) {
+  node(ID.maillon(m.id), 'Maillon', { label: m.nom, question: m.q, cs: m.cs, sub: m.sub || '', order: AN.MAILLONS.indexOf(m) + 1, indicateurs: ANDATA.parMaillon[m.id] || 0 });
+  for (const c of csRefs(m.cs)) edge('MAILLON_OF', ID.maillon(m.id), c);
+  for (const c of csRefs(m.sub)) if (nodes.has(c)) edge('MAILLON_OF', ID.maillon(m.id), c, { detail: true });
+}
+for (const f of AN.FAMILLES) {
+  node(ID.fam(f.id), 'DashboardFamily', { label: f.nom, orig: f.orig, roles: f.roles, pal: f.pal, maillons: f.maillons, produits: f.produits, manques: f.manques, indicateurs: ANDATA.parFamille[f.id] || 0, parNature: ANDATA.parFamilleNature[f.id] || {} });
+  for (const m of maillonRefs(f.maillons)) edge('BUILT_ON', ID.fam(f.id), ID.maillon(m));
+  for (const s of serviceRefs(f.produits, `famille ${f.id}`)) edge('GROUNDED_ON', ID.fam(f.id), s);
+}
+for (const d of AN.DASHBOARDS) {
+  node(ID.dash(d.n), 'Dashboard', { label: d.nom, famille: d.fam, maillon: d.m, corpus: d.corpus, statut: d.statut, note: d.note, order: d.n });
+  if (/^F\d$/.test(d.fam)) edge('IN_FAMILY', ID.dash(d.n), ID.fam(d.fam));
+  for (const m of maillonRefs(d.m)) edge('ON_MAILLON', ID.dash(d.n), ID.maillon(m));
+  for (const s of serviceRefs(d.corpus, `tableau de bord ${d.n}`)) edge('GROUNDED_ON', ID.dash(d.n), s);
+}
+for (const e of AN.BOUT_EN_BOUT) {
+  node(ID.e2e(e.n), 'E2EIndicator', { label: e.nom, def: e.def, de: e.de, a: e.a, donnees: e.donnees, famille: e.famille, sens: e.sens === 'up' ? 'À augmenter' : 'À réduire', pourquoi: e.pourquoi, order: e.n });
+  edge('SPANS', ID.e2e(e.n), ID.maillon(e.de), { role: 'de' });
+  edge('SPANS', ID.e2e(e.n), ID.maillon(e.a), { role: 'à' });
+  for (const s of serviceRefs(e.donnees, `indicateur de bout en bout ${e.n}`)) edge('GROUNDED_ON', ID.e2e(e.n), s);
+}
+
+// ---------------------------------------------------------------------------
+// Modèle d'exploitation agentique : équipes, couches de plateforme (option de réalisation)
+// ---------------------------------------------------------------------------
+for (const t of AG.TEAMS) {
+  node(ID.team(t.id), 'AgentTeam', { label: t.nom, orig: t.orig, cs: t.cs, pal: t.pal, perimetre: t.perimetre, agents: t.agents, ecart: t.ecart });
+  for (const c of csRefs(t.cs)) edge('RESPONSIBLE_FOR', ID.team(t.id), c);
+  for (const s of serviceRefs(t.agents + ' ' + t.perimetre, `équipe ${t.id}`)) edge('GROUNDED_ON', ID.team(t.id), s);
+}
+for (const l of AG.PLATFORM) {
+  node(ID.layer(l.n), 'PlatformLayer', { label: l.couche, contenu: l.contenu, corpus: l.corpus, manque: l.manque, niveau: l.niveau, order: l.n });
+  for (const s of serviceRefs(l.corpus, `couche ${l.n}`)) edge('GROUNDED_ON', ID.layer(l.n), s);
+}
+
+// ---------------------------------------------------------------------------
+// Points d'architecture (registre unique) — même règle de rattachement que les fiches
+// ---------------------------------------------------------------------------
+CT.POINTS.forEach((pt, i) => {
+  const n = i + 1, text = pt.titre + ' ' + pt.detail;
+  node(ID.point(n), 'ArchitecturePoint', { label: pt.titre, kind: pt.kind, detail: pt.detail, origine: pt.origine || 'capacites', order: n });
+  for (const cs of CT.L1) {
+    if (text.includes(cs.id) || cs.workflows.some(w => new RegExp('\\b' + w + '\\b', 'i').test(text))) edge('CONCERNS', ID.point(n), cs.id);
+  }
+  for (const k of WF_KEYS) if (new RegExp('\\b' + k + '\\b', 'i').test(text)) edge('CONCERNS', ID.point(n), ID.wf(k));
+  for (const s of serviceRefs(text, `point ${n}`)) edge('CONCERNS', ID.point(n), s);
+});
+
+// ---------------------------------------------------------------------------
+// Intégrité : toute arête pointe vers deux nœuds existants ; aucune référence non résolue
+// ---------------------------------------------------------------------------
+for (const e of edges) {
+  if (!nodes.has(e.from)) problems.push(`arête ${e.type} : source inconnue ${e.from}`);
+  if (!nodes.has(e.to)) problems.push(`arête ${e.type} : cible inconnue ${e.to}`);
+}
+const count = (arr, key) => arr.reduce((a, x) => { a[x[key]] = (a[x[key]] || 0) + 1; return a; }, {});
+const graph = {
+  meta: {
+    name: 'SENTINEL DEFENSE — Blueprint Graph Model', version: '1.0', corpus: '21 septembre 2026',
+    generator: 'corpus/graph/build_graph.js', schema: 'corpus/graph/schema.md',
+    nodeTypes: count([...nodes.values()], 'type'), edgeTypes: count(edges, 'type'),
+    nodes: nodes.size, edges: edges.length,
+    emptyTypes: ['OrganizationUnit', 'DataAsset', 'LogicalService', 'Technology', 'RoadmapItem'],
+  },
+  nodes: [...nodes.values()],
+  edges,
+};
+if (problems.length) {
+  console.error(`✗ ${problems.length} problème(s) :`);
+  for (const p of problems.slice(0, 50)) console.error('  - ' + p);
+  process.exit(1);
+}
+console.log(`${nodes.size} nœuds · ${edges.length} arêtes`);
+console.log('  nœuds :', Object.entries(graph.meta.nodeTypes).map(([k, v]) => `${k} ${v}`).join(' · '));
+console.log('  arêtes :', Object.entries(graph.meta.edgeTypes).map(([k, v]) => `${k} ${v}`).join(' · '));
+if (!CHECK_ONLY) {
+  fs.writeFileSync(OUT, JSON.stringify(graph, null, 1), 'utf8');
+  console.log('→ ' + path.relative(process.cwd(), OUT) + ` (${Math.round(fs.statSync(OUT).size / 1024)} Ko)`);
+}

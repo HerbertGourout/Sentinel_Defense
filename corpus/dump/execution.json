@@ -1,0 +1,713 @@
+{
+ "title": "Workflow d'exécution et de suivi des décisions",
+ "subtitle": "De la décision validée à l'exécution capitalisée : décomposition en actions, affectation, transmission, contrôle, validation du résultat et compte rendu.",
+ "nSteps": 22,
+ "nSen": 22,
+ "nDec": 2,
+ "nBranches": 5,
+ "zones": [
+  "Zone 1 · De la décision au plan d'action — étapes 1 à 6",
+  "Zone 2 · Transmission, exécution et contrôle — étapes 7 à 11",
+  "Zone 3 · Écarts et mesures correctives — étapes 12 et 13",
+  "Zone 4 · Validation du résultat et clôture — étapes 14 à 16",
+  "Zone 5 · Compte rendu et capitalisation — étapes 17 à 19"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Enregistrement structuré de la décision",
+   "bullets": [
+    "Décision officielle et version validée",
+    "Autorité décisionnaire",
+    "Motifs, sources et restrictions",
+    "Périmètre d'application"
+   ],
+   "valeur": "L'exécution part d'une décision claire, officielle et vérifiable",
+   "steps": [
+    "1"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Transformation de la décision en plan d'action",
+   "bullets": [
+    "Décomposition en tâches",
+    "Résultats attendus",
+    "Ordre de priorité",
+    "Conditions de réussite",
+    "Critères d'acceptation"
+   ],
+   "valeur": "Réduction des interprétations divergentes et passage plus rapide à l'action",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Identification assistée des unités compétentes",
+   "bullets": [
+    "Fonctions et responsabilités institutionnelles",
+    "Zone de compétence",
+    "Mission en cours",
+    "Disponibilité connue",
+    "Habilitation requise"
+   ],
+   "valeur": "Affectation plus rapide au bon échelon et réduction des erreurs d'orientation",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Matrice claire de responsabilité",
+   "bullets": [
+    "Responsable de l'action",
+    "Contributeurs",
+    "Autorité de contrôle",
+    "Valideur du résultat",
+    "Remplaçants prévus"
+   ],
+   "valeur": "Chaque action possède un propriétaire et une chaîne de responsabilité explicite",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Planification et gestion des délais",
+   "bullets": [
+    "Échéances principales",
+    "Jalons intermédiaires",
+    "Niveau d'urgence",
+    "Délais réglementaires ou opérationnels",
+    "Alertes avant dépassement"
+   ],
+   "valeur": "Meilleure maîtrise des délais et détection précoce des retards",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Cartographie des moyens et dépendances",
+   "bullets": [
+    "Ressources nécessaires",
+    "Documents et autorisations",
+    "Actions préalables",
+    "Dépendances entre unités",
+    "Risques de blocage"
+   ],
+   "valeur": "Identification anticipée des contraintes qui pourraient empêcher l'exécution",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Ordre de tâche numérique et sécurisé",
+   "bullets": [
+    "Instructions complètes",
+    "Sources et pièces utiles",
+    "Priorité et échéance",
+    "Version adaptée au destinataire",
+    "Canal autorisé"
+   ],
+   "valeur": "Transmission plus rapide et plus précise des consignes d'exécution",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Accusé de prise en compte traçable",
+   "bullets": [
+    "Confirmation de réception",
+    "Confirmation de compréhension",
+    "Identification du responsable",
+    "Alerte en cas de non-réponse"
+   ],
+   "valeur": "Fin de l'incertitude sur la prise en compte réelle d'une décision ou d'un ordre",
+   "steps": [
+    "8"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Dossier d'exécution contextualisé",
+   "bullets": [
+    "Action à réaliser",
+    "Documents associés",
+    "Situation locale disponible",
+    "Restrictions et habilitations",
+    "Historique utile"
+   ],
+   "valeur": "L'unité dispose immédiatement du contexte nécessaire à l'action",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Remontée d'avancement standardisée",
+   "bullets": [
+    "Non démarré, en cours, bloqué ou terminé",
+    "Pourcentage ou jalon atteint",
+    "Difficultés et besoins",
+    "Résultats partiels",
+    "Pièces justificatives"
+   ],
+   "valeur": "Vision homogène de l'avancement sans multiplier les comptes rendus informels",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "ref": "C11",
+   "title": "Supervision continue de l'exécution",
+   "bullets": [
+    "Tableau de suivi consolidé",
+    "Retards et blocages",
+    "Conformité au résultat attendu",
+    "Écarts entre planifié et réalisé",
+    "Risques émergents"
+   ],
+   "valeur": "Le commandement dispose d'une vision actualisée de l'exécution des décisions",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "ref": "C12",
+   "title": "Détection automatique des écarts",
+   "bullets": [
+    "Échéance dépassée",
+    "Absence de prise en compte",
+    "Résultat incomplet",
+    "Dépendance bloquée",
+    "Écart critique signalé"
+   ],
+   "valeur": "Les difficultés sont détectées avant qu'elles ne deviennent irréversibles",
+   "steps": [
+    "12"
+   ]
+  },
+  {
+   "ref": "C13",
+   "title": "Poursuite gouvernée de l'action",
+   "bullets": [
+    "Statut maintenu à jour",
+    "Prochain jalon visible",
+    "Rappels préventifs",
+    "Conservation des preuves intermédiaires"
+   ],
+   "valeur": "Suivi continu sans surcharge administrative pour les responsables",
+   "steps": [
+    "13A"
+   ]
+  },
+  {
+   "ref": "C14",
+   "title": "Gestion assistée des mesures correctives",
+   "bullets": [
+    "Relance automatique",
+    "Demande de complément",
+    "Réaffectation possible",
+    "Ajustement de l'échéance",
+    "Ajout de moyens"
+   ],
+   "valeur": "Correction plus rapide des écarts et réduction des retards persistants",
+   "steps": [
+    "13B"
+   ]
+  },
+  {
+   "ref": "C15",
+   "title": "Escalade hiérarchique contrôlée",
+   "bullets": [
+    "Identification de l'autorité compétente",
+    "Dossier de blocage complet",
+    "Impact et urgence",
+    "Options d'arbitrage",
+    "Traçabilité de l'escalade"
+   ],
+   "valeur": "Les blocages critiques remontent au bon niveau avec leur contexte complet",
+   "steps": [
+    "13C"
+   ]
+  },
+  {
+   "ref": "C16",
+   "title": "Dossier de validation du résultat",
+   "bullets": [
+    "Résultat déclaré",
+    "Critères d'acceptation",
+    "Preuves d'exécution",
+    "Écarts éventuels",
+    "Avis des responsables"
+   ],
+   "valeur": "La clôture repose sur des éléments vérifiables et non sur une simple déclaration",
+   "steps": [
+    "14"
+   ]
+  },
+  {
+   "ref": "C17",
+   "title": "Décision formelle d'acceptation",
+   "bullets": [
+    "Accepter",
+    "Accepter sous réserve",
+    "Reprendre",
+    "Compléter",
+    "Rejeter le résultat"
+   ],
+   "valeur": "Statut final clair et cohérent pour toutes les actions",
+   "steps": [
+    "15"
+   ]
+  },
+  {
+   "ref": "C18",
+   "title": "Clôture officielle et historisée",
+   "bullets": [
+    "Date et responsable de clôture",
+    "Résultat final",
+    "Documents justificatifs",
+    "Écarts acceptés",
+    "Risque résiduel"
+   ],
+   "valeur": "Preuve complète que la décision a été exécutée et contrôlée",
+   "steps": [
+    "16A"
+   ]
+  },
+  {
+   "ref": "C19",
+   "title": "Boucle de reprise maîtrisée",
+   "bullets": [
+    "Nouvelle tâche ou sous-action",
+    "Motif de reprise",
+    "Responsable et échéance",
+    "Conservation des tentatives précédentes"
+   ],
+   "valeur": "Les actions incomplètes restent suivies jusqu'à résolution réelle",
+   "steps": [
+    "16B"
+   ]
+  },
+  {
+   "ref": "C20",
+   "title": "Génération assistée du compte rendu",
+   "bullets": [
+    "Résultats obtenus",
+    "Écarts et difficultés",
+    "Chronologie",
+    "Moyens engagés",
+    "Enseignements et preuves"
+   ],
+   "valeur": "Réduction du temps de compte rendu et amélioration de sa qualité",
+   "steps": [
+    "17"
+   ]
+  },
+  {
+   "ref": "C21",
+   "title": "Mise à jour automatique de la situation",
+   "bullets": [
+    "Intégration des résultats",
+    "Mise à jour des risques",
+    "Mise à jour des moyens disponibles",
+    "Nouveaux besoins ou vulnérabilités",
+    "Déclenchement éventuel d'une nouvelle analyse"
+   ],
+   "valeur": "La situation opérationnelle reflète les effets réels des décisions exécutées",
+   "steps": [
+    "18"
+   ]
+  },
+  {
+   "ref": "C22",
+   "title": "Continuité complète décision-exécution",
+   "bullets": [
+    "Décision d'origine",
+    "Actions engagées",
+    "Responsables",
+    "Résultats",
+    "Écarts et enseignements"
+   ],
+   "valeur": "Le commandement peut suivre une décision depuis son origine jusqu'à son effet réel",
+   "steps": [
+    "19"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Délai décision → clôture de l'action",
+   "at": "Étape 1 → étape 16A",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux d'accusés de prise en compte",
+   "at": "Étape 8",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Délai de remontée d'avancement",
+   "at": "Étape 10",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux d'actions conformes et dans les délais",
+   "at": "Étape 13A · décision 12",
+   "famille": "Décision",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux d'escalade hiérarchique",
+   "at": "Étape 13C · décision 12",
+   "famille": "Décision",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de reprise après validation",
+   "at": "Étape 16B · décision 15",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Décision ou orientation validée",
+   "nature": "Étape métier",
+   "desc": "Ordre, instruction, mesure corrective, action logistique ou demande d'investigation"
+  },
+  {
+   "num": "2",
+   "title": "Décomposition en actions opérationnelles",
+   "nature": "Étape métier",
+   "desc": "Tâches, résultats attendus, priorités et conditions d'exécution"
+  },
+  {
+   "num": "3",
+   "title": "Identification des unités compétentes",
+   "nature": "Étape métier",
+   "desc": "Force, direction, cellule, site ou équipe responsable"
+  },
+  {
+   "num": "4",
+   "title": "Affectation des responsabilités",
+   "nature": "Étape métier",
+   "desc": "Responsable principal, contributeurs, autorité de contrôle et valideur"
+  },
+  {
+   "num": "5",
+   "title": "Définition des échéances",
+   "nature": "Étape métier",
+   "desc": "Date de début, date cible, jalons et délais critiques"
+  },
+  {
+   "num": "6",
+   "title": "Identification des moyens et dépendances",
+   "nature": "Étape métier",
+   "desc": "Personnel, équipement, information, autorisation, logistique et actions préalables"
+  },
+  {
+   "num": "7",
+   "title": "Transmission de l'action",
+   "nature": "Étape métier",
+   "desc": "Ordre de tâche, consignes, priorité et éléments justificatifs"
+  },
+  {
+   "num": "8",
+   "title": "Accusé de prise en compte",
+   "nature": "Étape métier",
+   "desc": "Confirmation par l'unité, le responsable ou le service concerné"
+  },
+  {
+   "num": "9",
+   "title": "Exécution de l'action",
+   "nature": "Étape métier",
+   "desc": "Réalisation sur le terrain, dans un service ou par une unité spécialisée"
+  },
+  {
+   "num": "10",
+   "title": "Remontée de l'avancement",
+   "nature": "Étape métier",
+   "desc": "Statut, difficultés, résultats partiels, besoins et incidents rencontrés"
+  },
+  {
+   "num": "11",
+   "title": "Contrôle de l'exécution",
+   "nature": "Étape métier",
+   "desc": "Respect des délais, conformité, qualité et atteinte du résultat attendu"
+  },
+  {
+   "num": "12",
+   "title": "Action conforme et dans les délais ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "13A",
+   "title": "Poursuite normale",
+   "nature": "Étape métier",
+   "desc": "L'action continue selon le plan et les échéances validés"
+  },
+  {
+   "num": "13B",
+   "title": "Relance ou mesure corrective",
+   "nature": "Étape métier",
+   "desc": "Correction d'un retard, complément de moyens ou réaffectation"
+  },
+  {
+   "num": "13C",
+   "title": "Escalade hiérarchique",
+   "nature": "Étape métier",
+   "desc": "Blocage critique, risque majeur, dépassement de mandat ou arbitrage requis"
+  },
+  {
+   "num": "14",
+   "title": "Validation du résultat",
+   "nature": "Contrôle humain",
+   "desc": "Contrôle par le responsable, l'expert ou l'autorité compétente"
+  },
+  {
+   "num": "15",
+   "title": "Résultat accepté ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "16A",
+   "title": "Clôture de l'action",
+   "nature": "Étape métier",
+   "desc": "Résultat validé, statut final et date de clôture enregistrés"
+  },
+  {
+   "num": "16B",
+   "title": "Reprise ou action complémentaire",
+   "nature": "Étape métier",
+   "desc": "Correction, nouvelle tâche, investigation ou prolongation"
+  },
+  {
+   "num": "17",
+   "title": "Compte rendu d'exécution",
+   "nature": "Étape métier",
+   "desc": "Résultats, écarts, difficultés, preuves et enseignements"
+  },
+  {
+   "num": "18",
+   "title": "Mise à jour de la situation opérationnelle",
+   "nature": "Étape métier",
+   "desc": "Impacts observés, risque résiduel, nouveaux besoins et décisions éventuelles"
+  },
+  {
+   "num": "19",
+   "title": "Exécution maîtrisée et capitalisée",
+   "nature": "Étape métier",
+   "desc": "Décision suivie jusqu'au résultat, avec responsabilités et preuves"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · De la décision au plan d'action — étapes 1 à 6",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Transmission, exécution et contrôle — étapes 7 à 11",
+   "at": "7",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 3 · Écarts et mesures correctives — étapes 12 et 13",
+   "at": "12",
+   "palette": "decision"
+  },
+  {
+   "label": "Zone 4 · Validation du résultat et clôture — étapes 14 à 16",
+   "at": "14",
+   "palette": "human"
+  },
+  {
+   "label": "Zone 5 · Compte rendu et capitalisation — étapes 17 à 19",
+   "at": "17",
+   "palette": "business"
+  }
+ ],
+ "decisions": [
+  {
+   "step": "12",
+   "question": "Action conforme et dans les délais ?",
+   "issues": [
+    "Oui",
+    "Écart corrigible",
+    "Blocage critique"
+   ],
+   "branches": [
+    {
+     "label": "Oui",
+     "to": "13A"
+    },
+    {
+     "label": "Écart corrigible",
+     "to": "13B"
+    },
+    {
+     "label": "Blocage critique",
+     "to": "13C"
+    }
+   ]
+  },
+  {
+   "step": "15",
+   "question": "Résultat accepté ?",
+   "issues": [
+    "Oui",
+    "Non"
+   ],
+   "branches": [
+    {
+     "label": "Oui",
+     "to": "16A"
+    },
+    {
+     "label": "Non",
+     "to": "16B"
+    }
+   ]
+  }
+ ],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8",
+   "label": ""
+  },
+  {
+   "from": "8",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "10",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "11",
+   "to": "12",
+   "label": ""
+  },
+  {
+   "from": "12",
+   "to": "13A",
+   "label": "Oui"
+  },
+  {
+   "from": "12",
+   "to": "13B",
+   "label": "Écart corrigible"
+  },
+  {
+   "from": "12",
+   "to": "13C",
+   "label": "Blocage critique"
+  },
+  {
+   "from": "13A",
+   "to": "14",
+   "label": ""
+  },
+  {
+   "from": "13B",
+   "to": "14",
+   "label": ""
+  },
+  {
+   "from": "13C",
+   "to": "14",
+   "label": ""
+  },
+  {
+   "from": "14",
+   "to": "15",
+   "label": ""
+  },
+  {
+   "from": "15",
+   "to": "16A",
+   "label": "Oui"
+  },
+  {
+   "from": "15",
+   "to": "16B",
+   "label": "Non"
+  },
+  {
+   "from": "16A",
+   "to": "17",
+   "label": ""
+  },
+  {
+   "from": "17",
+   "to": "18",
+   "label": ""
+  },
+  {
+   "from": "18",
+   "to": "19",
+   "label": ""
+  }
+ ],
+ "governance": [],
+ "human": [
+  "14"
+ ],
+ "loops": [
+  {
+   "label": "Nouvelle exécution",
+   "from": "16B",
+   "to": "9"
+  }
+ ]
+}

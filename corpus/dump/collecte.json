@@ -1,0 +1,412 @@
+{
+ "title": "Workflow de collecte et transmission de l'information",
+ "subtitle": "Continuité opérationnelle, traçabilité et fonctionnement hors ligne — de l'apparition du fait à l'information disponible.",
+ "nSteps": 13,
+ "nSen": 12,
+ "nDec": 1,
+ "nBranches": 2,
+ "zones": [
+  "Zone 1 · Production et enregistrement — étapes 1 à 4",
+  "Zone 2 · Contrôle local et préparation — étapes 5 et 6",
+  "Zone 3 · Transmission et connectivité — étape 7 et parcours 8A / 8B",
+  "Zone 4 · Réception et mise à disposition — étapes 10 à 12"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Acquisition multiformat",
+   "bullets": [
+    "Papier, scan et photographie",
+    "Saisie web et mobile",
+    "Audio et documents bureautiques",
+    "Connexion aux systèmes existants"
+   ],
+   "valeur": "Un point d'entrée commun pour des sources aujourd'hui dispersées",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Orientation intelligente du canal",
+   "bullets": [
+    "Reconnaissance du type de contenu",
+    "Sélection du parcours adapté",
+    "Prise en compte de l'urgence",
+    "Compatibilité avec les pratiques papier"
+   ],
+   "valeur": "Réduction des erreurs d'aiguillage et continuité avec les usages existants",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Identification et traçabilité initiales",
+   "bullets": [
+    "Identifiant unique",
+    "Horodatage",
+    "Auteur, unité et site d'origine",
+    "Mission ou dossier associé",
+    "Statut du document"
+   ],
+   "valeur": "Chaque information devient identifiable, suivable et difficile à perdre",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Contrôle assisté avant transmission",
+   "bullets": [
+    "Vérification des champs obligatoires",
+    "Détection d'éléments manquants",
+    "Signalement des doublons possibles",
+    "Priorisation des informations urgentes"
+   ],
+   "valeur": "Amélioration de la qualité dès la source et réduction des retours pour correction",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Sécurisation de la transmission",
+   "bullets": [
+    "Chiffrement de l'information",
+    "Contrôle d'intégrité",
+    "Protection des pièces jointes",
+    "Classification initiale",
+    "Journalisation du transfert"
+   ],
+   "valeur": "Réduction des risques de perte, d'altération et de diffusion non maîtrisée",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Gestion automatique de la connectivité",
+   "bullets": [
+    "Détection de l'état du réseau",
+    "Choix entre envoi immédiat et attente",
+    "Reprise après interruption",
+    "Préservation de l'ordre des transmissions"
+   ],
+   "valeur": "Le fonctionnement ne dépend plus d'une connexion permanente",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Transmission sécurisée et suivie",
+   "bullets": [
+    "Routage vers l'échelon autorisé",
+    "Suivi de progression",
+    "Gestion des erreurs d'envoi",
+    "Confirmation technique de réception"
+   ],
+   "valeur": "Réduction du délai de transmission et visibilité sur le statut réel",
+   "steps": [
+    "8A"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Mode hors ligne opérationnel",
+   "bullets": [
+    "Stockage local chiffré",
+    "File d'attente sécurisée",
+    "Consultation des éléments disponibles",
+    "Protection contre la perte de données"
+   ],
+   "valeur": "Continuité de la collecte dans les zones isolées ou à connectivité instable",
+   "steps": [
+    "8B"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Synchronisation différée",
+   "bullets": [
+    "Reprise automatique des transmissions",
+    "Contrôle d'intégrité avant envoi",
+    "Détection des conflits",
+    "Gestion des nouvelles versions"
+   ],
+   "valeur": "Suppression des ressaisies après coupure et réduction du risque de perte",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Réception et intégration contrôlées",
+   "bullets": [
+    "Vérification du destinataire",
+    "Contrôle de l'intégrité reçue",
+    "Enregistrement du statut de réception",
+    "Mise à disposition du circuit suivant"
+   ],
+   "valeur": "Le document entre immédiatement dans un processus maîtrisé et traçable",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "ref": "C11",
+   "title": "Accusé de réception fonctionnel",
+   "bullets": [
+    "Confirmation au producteur",
+    "Statut envoyé, reçu ou en erreur",
+    "Alerte en cas d'échec",
+    "Historique de transmission"
+   ],
+   "valeur": "Fin de l'incertitude sur la bonne réception et meilleure discipline de remontée",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "ref": "C12",
+   "title": "Disponibilité immédiate pour traitement",
+   "bullets": [
+    "Dossier d'entrée complet",
+    "Source et chaîne de transmission connues",
+    "Statut et priorité enregistrés",
+    "Pièces jointes rattachées"
+   ],
+   "valeur": "Passage rapide de l'information brute à une information prête à être exploitée",
+   "steps": [
+    "12"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Délai production → réception",
+   "at": "Étape 2 → étape 10",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de rejets au contrôle local",
+   "at": "Étape 5",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Part transmise hors ligne",
+   "at": "Étape 8B · décision 7",
+   "famille": "Disponibilité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Délai de synchronisation différée",
+   "at": "Étape 8B → étape 9",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux d'accusés de réception obtenus",
+   "at": "Étape 11",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Apparition d'une information",
+   "nature": "Étape métier",
+   "desc": "Événement, incident, observation, besoin logistique ou fait de renseignement"
+  },
+  {
+   "num": "2",
+   "title": "Production du compte rendu",
+   "nature": "Étape métier",
+   "desc": "Rapport papier, note libre, BRQ, audio, photo, formulaire ou message"
+  },
+  {
+   "num": "3",
+   "title": "Identification du canal de collecte",
+   "nature": "Étape métier",
+   "desc": "Mobile, web, scanner, import, système existant ou support physique"
+  },
+  {
+   "num": "4",
+   "title": "Enregistrement de l'information",
+   "nature": "Étape métier",
+   "desc": "Création du dossier d'entrée et rattachement à l'unité productrice"
+  },
+  {
+   "num": "5",
+   "title": "Contrôle local initial",
+   "nature": "Contrôle humain",
+   "desc": "Vérification de la complétude, de l'urgence et de la destination"
+  },
+  {
+   "num": "6",
+   "title": "Préparation de la transmission",
+   "nature": "Étape métier",
+   "desc": "Protection, mise en file et choix du mode d'envoi"
+  },
+  {
+   "num": "7",
+   "title": "Connectivité disponible ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "8A",
+   "title": "Transmission immédiate",
+   "nature": "Étape métier",
+   "desc": "Envoi sécurisé vers l'échelon autorisé"
+  },
+  {
+   "num": "8B",
+   "title": "Conservation locale temporaire",
+   "nature": "Étape métier",
+   "desc": "Travail hors ligne et mise en attente"
+  },
+  {
+   "num": "9",
+   "title": "Synchronisation différée",
+   "nature": "Étape métier",
+   "desc": "Reprise automatique lorsque la connectivité revient"
+  },
+  {
+   "num": "10",
+   "title": "Réception par l'échelon destinataire",
+   "nature": "Étape métier",
+   "desc": "Contrôle de réception et intégration dans le circuit de traitement"
+  },
+  {
+   "num": "11",
+   "title": "Accusé de réception",
+   "nature": "Étape métier",
+   "desc": "Confirmation au producteur et mise à jour du statut"
+  },
+  {
+   "num": "12",
+   "title": "Information disponible",
+   "nature": "Étape métier",
+   "desc": "Prête pour qualification, structuration et exploitation"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Production et enregistrement — étapes 1 à 4",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Contrôle local et préparation — étapes 5 et 6",
+   "at": "5",
+   "palette": "human"
+  },
+  {
+   "label": "Zone 3 · Transmission et connectivité — étape 7 et parcours 8A / 8B",
+   "at": "7",
+   "palette": "decision"
+  },
+  {
+   "label": "Zone 4 · Réception et mise à disposition — étapes 10 à 12",
+   "at": "10",
+   "palette": "business"
+  }
+ ],
+ "decisions": [
+  {
+   "step": "7",
+   "question": "Connectivité disponible ?",
+   "issues": [
+    "Oui",
+    "Non"
+   ],
+   "branches": [
+    {
+     "label": "Oui",
+     "to": "8A"
+    },
+    {
+     "label": "Non",
+     "to": "8B"
+    }
+   ]
+  }
+ ],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8A",
+   "label": "Oui"
+  },
+  {
+   "from": "7",
+   "to": "8B",
+   "label": "Non"
+  },
+  {
+   "from": "8B",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "8A",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "10",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "11",
+   "to": "12",
+   "label": ""
+  }
+ ],
+ "governance": [],
+ "human": [
+  "5"
+ ],
+ "loops": []
+}

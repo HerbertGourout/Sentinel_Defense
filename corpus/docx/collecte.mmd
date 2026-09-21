@@ -1,0 +1,111 @@
+flowchart TB
+
+    A["1. Apparition d'une information<br/><small>Événement, incident, observation,<br/>besoin logistique ou fait de renseignement</small>"]
+
+    B["2. Production du compte rendu<br/><small>Rapport papier, note libre, BRQ,<br/>audio, photo, formulaire ou message</small>"]
+
+    C["3. Identification du canal de collecte<br/><small>Mobile, web, scanner, import,<br/>système existant ou support physique</small>"]
+
+    D["4. Enregistrement de l'information<br/><small>Création du dossier d'entrée<br/>et rattachement à l'unité productrice</small>"]
+
+    E["5. Contrôle local initial<br/><small>Vérification de la complétude,<br/>de l'urgence et de la destination</small>"]
+
+    F["6. Préparation de la transmission<br/><small>Protection, mise en file<br/>et choix du mode d'envoi</small>"]
+
+    G{"7. Connectivité<br/>disponible ?" }
+
+    H["8A. Transmission immédiate<br/><small>Envoi sécurisé vers l'échelon autorisé</small>"]
+
+    I["8B. Conservation locale temporaire<br/><small>Travail hors ligne et mise en attente</small>"]
+
+    J["9. Synchronisation différée<br/><small>Reprise automatique lorsque<br/>la connectivité revient</small>"]
+
+    K["10. Réception par l'échelon destinataire<br/><small>Contrôle de réception et intégration<br/>dans le circuit de traitement</small>"]
+
+    L["11. Accusé de réception<br/><small>Confirmation au producteur<br/>et mise à jour du statut</small>"]
+
+    M["12. Information disponible<br/><small>Prête pour qualification,<br/>structuration et exploitation</small>"]
+
+    SB["SENTINEL DEFENSE<br/><b>Acquisition multiformat</b><br/><br/>• Papier, scan et photographie<br/>• Saisie web et mobile<br/>• Audio et documents bureautiques<br/>• Connexion aux systèmes existants<br/><br/><b>Valeur ajoutée</b><br/>Un point d'entrée commun pour<br/>des sources aujourd'hui dispersées"]
+
+    SC["SENTINEL DEFENSE<br/><b>Orientation intelligente du canal</b><br/><br/>• Reconnaissance du type de contenu<br/>• Sélection du parcours adapté<br/>• Prise en compte de l'urgence<br/>• Compatibilité avec les pratiques papier<br/><br/><b>Valeur ajoutée</b><br/>Réduction des erreurs d'aiguillage<br/>et continuité avec les usages existants"]
+
+    SD["SENTINEL DEFENSE<br/><b>Identification et traçabilité initiales</b><br/><br/>• Identifiant unique<br/>• Horodatage<br/>• Auteur, unité et site d'origine<br/>• Mission ou dossier associé<br/>• Statut du document<br/><br/><b>Valeur ajoutée</b><br/>Chaque information devient identifiable,<br/>suivable et difficile à perdre"]
+
+    SE["SENTINEL DEFENSE<br/><b>Contrôle assisté avant transmission</b><br/><br/>• Vérification des champs obligatoires<br/>• Détection d'éléments manquants<br/>• Signalement des doublons possibles<br/>• Priorisation des informations urgentes<br/><br/><b>Valeur ajoutée</b><br/>Amélioration de la qualité dès la source<br/>et réduction des retours pour correction"]
+
+    SF["SENTINEL DEFENSE<br/><b>Sécurisation de la transmission</b><br/><br/>• Chiffrement de l'information<br/>• Contrôle d'intégrité<br/>• Protection des pièces jointes<br/>• Classification initiale<br/>• Journalisation du transfert<br/><br/><b>Valeur ajoutée</b><br/>Réduction des risques de perte,<br/>d'altération et de diffusion non maîtrisée"]
+
+    SG["SENTINEL DEFENSE<br/><b>Gestion automatique de la connectivité</b><br/><br/>• Détection de l'état du réseau<br/>• Choix entre envoi immédiat et attente<br/>• Reprise après interruption<br/>• Préservation de l'ordre des transmissions<br/><br/><b>Valeur ajoutée</b><br/>Le fonctionnement ne dépend plus<br/>d'une connexion permanente"]
+
+    SH["SENTINEL DEFENSE<br/><b>Transmission sécurisée et suivie</b><br/><br/>• Routage vers l'échelon autorisé<br/>• Suivi de progression<br/>• Gestion des erreurs d'envoi<br/>• Confirmation technique de réception<br/><br/><b>Valeur ajoutée</b><br/>Réduction du délai de transmission<br/>et visibilité sur le statut réel"]
+
+    SI["SENTINEL DEFENSE<br/><b>Mode hors ligne opérationnel</b><br/><br/>• Stockage local chiffré<br/>• File d'attente sécurisée<br/>• Consultation des éléments disponibles<br/>• Protection contre la perte de données<br/><br/><b>Valeur ajoutée</b><br/>Continuité de la collecte dans les zones<br/>isolées ou à connectivité instable"]
+
+    SJ["SENTINEL DEFENSE<br/><b>Synchronisation différée</b><br/><br/>• Reprise automatique des transmissions<br/>• Contrôle d'intégrité avant envoi<br/>• Détection des conflits<br/>• Gestion des nouvelles versions<br/><br/><b>Valeur ajoutée</b><br/>Suppression des ressaisies après coupure<br/>et réduction du risque de perte"]
+
+    SK["SENTINEL DEFENSE<br/><b>Réception et intégration contrôlées</b><br/><br/>• Vérification du destinataire<br/>• Contrôle de l'intégrité reçue<br/>• Enregistrement du statut de réception<br/>• Mise à disposition du circuit suivant<br/><br/><b>Valeur ajoutée</b><br/>Le document entre immédiatement dans<br/>un processus maîtrisé et traçable"]
+
+    SL["SENTINEL DEFENSE<br/><b>Accusé de réception fonctionnel</b><br/><br/>• Confirmation au producteur<br/>• Statut envoyé, reçu ou en erreur<br/>• Alerte en cas d'échec<br/>• Historique de transmission<br/><br/><b>Valeur ajoutée</b><br/>Fin de l'incertitude sur la bonne réception<br/>et meilleure discipline de remontée"]
+
+    SM["SENTINEL DEFENSE<br/><b>Disponibilité immédiate pour traitement</b><br/><br/>• Dossier d'entrée complet<br/>• Source et chaîne de transmission connues<br/>• Statut et priorité enregistrés<br/>• Pièces jointes rattachées<br/><br/><b>Valeur ajoutée</b><br/>Passage rapide de l'information brute<br/>à une information prête à être exploitée"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+
+    G -->|Oui| H
+    G -->|Non| I
+
+    I --> J
+    J --> K
+    H --> K
+
+    K --> L
+    L --> M
+
+    B -.-> SB
+    C -.-> SC
+    D -.-> SD
+    E -.-> SE
+    F -.-> SF
+    G -.-> SG
+    H -.-> SH
+    I -.-> SI
+    J -.-> SJ
+    K -.-> SK
+    L -.-> SL
+    M -.-> SM
+
+    subgraph LEGEND["LÉGENDE"]
+        LG1["Étape du processus métier"]
+        LG2["Capacité apportée par Sentinel Defense"]
+        LG3["Contrôle humain ou organisationnel"]
+        LG4["Décision de parcours"]
+        LG5["Lien d'enrichissement fonctionnel"]
+    end
+
+    classDef business fill:#eef2f5,stroke:#566573,color:#111111,stroke-width:1.5px;
+    classDef sentinel fill:#fce5cd,stroke:#b45f06,color:#111111,stroke-width:2px;
+    classDef human fill:#d9ead3,stroke:#38761d,color:#111111,stroke-width:2px;
+    classDef decision fill:#fff2cc,stroke:#bf9000,color:#111111,stroke-width:2px;
+    classDef legendBusiness fill:#eef2f5,stroke:#566573,color:#111111;
+    classDef legendSentinel fill:#fce5cd,stroke:#b45f06,color:#111111;
+    classDef legendHuman fill:#d9ead3,stroke:#38761d,color:#111111;
+    classDef legendDecision fill:#fff2cc,stroke:#bf9000,color:#111111;
+    classDef legendLink fill:#d9d2e9,stroke:#674ea7,color:#111111;
+
+    class A,B,C,D,F,H,I,J,K,L,M business;
+    class E human;
+    class G decision;
+
+    class SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK,SL,SM sentinel;
+
+    class LG1 legendBusiness;
+    class LG2 legendSentinel;
+    class LG3 legendHuman;
+    class LG4 legendDecision;
+    class LG5 legendLink;

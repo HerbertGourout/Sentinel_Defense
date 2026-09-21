@@ -1,0 +1,55 @@
+{
+  "title": "Workflow de capitalisation et de mémoire nationale",
+  "subtitle": "De l'information validée à la connaissance institutionnelle : conservation, modélisation, mise en relation, gouvernance et accès contrôlé.",
+  "version": "v1.0",
+  "classification": "DIFFUSION RESTREINTE",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. Les étapes 9 et 10 relèvent de la gouvernance : elles conditionnent la conservation et l'accès à l'ensemble de la mémoire nationale.",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Enregistrement et modélisation — étapes 1 à 3",
+      "palette": "business"
+    },
+    {
+      "at": "D",
+      "label": "Zone 2 · Contexte, preuves et relations — étapes 4 à 8",
+      "palette": "business"
+    },
+    {
+      "at": "I",
+      "label": "Zone 3 · Gouvernance et sécurité — étapes 9 et 10",
+      "palette": "governance"
+    },
+    {
+      "at": "K",
+      "label": "Zone 4 · Accès et exploitation — étapes 11 et 12",
+      "palette": "business"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Délai validation → mise à disposition",
+      "at": "Étape 1 → étape 11",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux d'objets rattachés à leurs preuves",
+      "at": "Étape 5",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Taux d'entités correctement liées",
+      "at": "Étape 6",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Volume conservé hors échéance de rétention",
+      "at": "Étape 9",
+      "sens": "down",
+      "famille": "Sécurité"
+    }
+  ]
+}

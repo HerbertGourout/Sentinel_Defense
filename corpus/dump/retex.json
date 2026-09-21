@@ -1,0 +1,335 @@
+{
+ "title": "Workflow de retour d'expérience et d'amélioration continue",
+ "subtitle": "De la mission terminée à la mémoire nationale enrichie : collecte des résultats, analyse des écarts et des causes, validation institutionnelle et mise à jour des référentiels.",
+ "nSteps": 11,
+ "nSen": 10,
+ "nDec": 0,
+ "nBranches": 0,
+ "zones": [
+  "Zone 1 · Collecte et analyse des résultats — étapes 1 à 4",
+  "Zone 2 · Améliorations et validation institutionnelle — étapes 5 et 6",
+  "Zone 3 · Mise à jour des référentiels et des assistants — étapes 7 à 9",
+  "Zone 4 · Diffusion et capitalisation — étapes 10 et 11"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Capitalisation nationale",
+   "bullets": [
+    "rapports",
+    "décisions",
+    "résultats",
+    "preuves"
+   ],
+   "valeur": "Aucun enseignement n'est perdu",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Analyse comparative",
+   "bullets": [
+    "objectifs",
+    "résultats",
+    "écarts",
+    "indicateurs"
+   ],
+   "valeur": "Mesure réelle de la performance",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Analyse des causes",
+   "bullets": [
+    "facteurs de succès",
+    "difficultés",
+    "contraintes",
+    "risques"
+   ],
+   "valeur": "Compréhension des causes profondes",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Gestion des enseignements",
+   "bullets": [
+    "doctrine",
+    "procédures",
+    "référentiels",
+    "connaissances"
+   ],
+   "valeur": "Le système évolue avec les opérations",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Validation institutionnelle",
+   "bullets": [
+    "experts",
+    "états-majors",
+    "autorités",
+    "gouvernance"
+   ],
+   "valeur": "Les évolutions restent sous contrôle humain",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Knowledge Evolution",
+   "bullets": [
+    "mémoire nationale",
+    "connaissances",
+    "référentiels",
+    "graphes"
+   ],
+   "valeur": "La mémoire devient de plus en plus riche",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Amélioration des analyses",
+   "bullets": [
+    "nouvelles règles",
+    "nouveaux indicateurs",
+    "nouvelles corrélations"
+   ],
+   "valeur": "Les futures analyses deviennent plus pertinentes",
+   "steps": [
+    "8"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Amélioration des assistants IA",
+   "bullets": [
+    "nouvelles connaissances",
+    "nouveaux exemples",
+    "nouvelles évaluations",
+    "nouveaux prompts"
+   ],
+   "valeur": "Une IA qui progresse sans apprentissage incontrôlé",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Diffusion des RETEX",
+   "bullets": [
+    "doctrine",
+    "formation",
+    "procédures",
+    "guides"
+   ],
+   "valeur": "Les enseignements profitent à toutes les unités",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Apprentissage national",
+   "bullets": [
+    "amélioration continue",
+    "capitalisation",
+    "souveraineté",
+    "mémoire"
+   ],
+   "valeur": "Chaque mission améliore les suivantes",
+   "steps": [
+    "11"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Délai fin de mission → enseignements diffusés",
+   "at": "Étape 1 → étape 10",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de missions ayant donné lieu à un RETEX",
+   "at": "Étape 2",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Écart moyen entre objectifs et résultats",
+   "at": "Étape 3",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux d'améliorations effectivement déployées",
+   "at": "Étape 5 → étape 7",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Mission ou opération terminée",
+   "nature": "Étape métier",
+   "desc": "Incident, intervention, mission, action logistique ou décision exécutée"
+  },
+  {
+   "num": "2",
+   "title": "Collecte des résultats",
+   "nature": "Étape métier",
+   "desc": "Rapports de fin de mission, compte rendu, observations et preuves"
+  },
+  {
+   "num": "3",
+   "title": "Comparaison avec les objectifs",
+   "nature": "Étape métier",
+   "desc": "Résultats attendus, résultats obtenus et écarts"
+  },
+  {
+   "num": "4",
+   "title": "Analyse des enseignements",
+   "nature": "Étape métier",
+   "desc": "Succès, difficultés, causes et facteurs déterminants"
+  },
+  {
+   "num": "5",
+   "title": "Identification des améliorations",
+   "nature": "Étape métier",
+   "desc": "Organisation, procédures, référentiels et connaissances"
+  },
+  {
+   "num": "6",
+   "title": "Validation institutionnelle",
+   "nature": "Contrôle humain",
+   "desc": "Experts, analystes, commandement et autorités concernées"
+  },
+  {
+   "num": "7",
+   "title": "Mise à jour des référentiels",
+   "nature": "Étape métier",
+   "desc": "Doctrine, règles métier, bases de connaissances et modèles"
+  },
+  {
+   "num": "8",
+   "title": "Mise à jour des analyses",
+   "nature": "Étape métier",
+   "desc": "Règles d'analyse, détection et recommandations"
+  },
+  {
+   "num": "9",
+   "title": "Mise à jour des assistants IA",
+   "nature": "Étape métier",
+   "desc": "Connaissances, prompts, exemples et jeux d'évaluation"
+  },
+  {
+   "num": "10",
+   "title": "Diffusion des enseignements",
+   "nature": "Étape métier",
+   "desc": "Formation, doctrine, bonnes pratiques et retours d'expérience"
+  },
+  {
+   "num": "11",
+   "title": "Mémoire nationale enrichie",
+   "nature": "Étape métier",
+   "desc": "La plateforme devient plus pertinente pour les opérations futures"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Collecte et analyse des résultats — étapes 1 à 4",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Améliorations et validation institutionnelle — étapes 5 et 6",
+   "at": "5",
+   "palette": "human"
+  },
+  {
+   "label": "Zone 3 · Mise à jour des référentiels et des assistants — étapes 7 à 9",
+   "at": "7",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 4 · Diffusion et capitalisation — étapes 10 et 11",
+   "at": "10",
+   "palette": "business"
+  }
+ ],
+ "decisions": [],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8",
+   "label": ""
+  },
+  {
+   "from": "8",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "10",
+   "to": "11",
+   "label": ""
+  }
+ ],
+ "governance": [],
+ "human": [
+  "6"
+ ],
+ "loops": [
+  {
+   "label": "amélioration continue",
+   "from": "11",
+   "to": "7"
+  }
+ ]
+}

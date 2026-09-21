@@ -1,0 +1,264 @@
+flowchart TB
+
+%% =====================================================
+%% WORKFLOW METIER CENTRAL
+%% =====================================================
+
+A["1. Mission ou opération terminée<br/><small>Incident, intervention, mission,<br/>action logistique ou décision exécutée</small>"]
+
+B["2. Collecte des résultats<br/><small>Rapports de fin de mission,<br/>compte rendu, observations et preuves</small>"]
+
+C["3. Comparaison avec les objectifs<br/><small>Résultats attendus,<br/>résultats obtenus et écarts</small>"]
+
+D["4. Analyse des enseignements<br/><small>Succès, difficultés,<br/>causes et facteurs déterminants</small>"]
+
+E["5. Identification des améliorations<br/><small>Organisation, procédures,<br/>référentiels et connaissances</small>"]
+
+F["6. Validation institutionnelle<br/><small>Experts, analystes,<br/>commandement et autorités concernées</small>"]
+
+G["7. Mise à jour des référentiels<br/><small>Doctrine, règles métier,<br/>bases de connaissances et modèles</small>"]
+
+H["8. Mise à jour des analyses<br/><small>Règles d'analyse,<br/>détection et recommandations</small>"]
+
+I["9. Mise à jour des assistants IA<br/><small>Connaissances, prompts,<br/>exemples et jeux d'évaluation</small>"]
+
+J["10. Diffusion des enseignements<br/><small>Formation, doctrine,<br/>bonnes pratiques et retours d'expérience</small>"]
+
+K["11. Mémoire nationale enrichie<br/><small>La plateforme devient plus pertinente<br/>pour les opérations futures</small>"]
+
+%% =====================================================
+%% CAPACITES SENTINEL
+%% =====================================================
+
+SB["SENTINEL DEFENSE
+
+Capitalisation nationale
+
+• rapports
+
+• décisions
+
+• résultats
+
+• preuves
+
+Valeur ajoutée
+
+Aucun enseignement
+n'est perdu"]
+
+SC["SENTINEL DEFENSE
+
+Analyse comparative
+
+• objectifs
+
+• résultats
+
+• écarts
+
+• indicateurs
+
+Valeur ajoutée
+
+Mesure réelle
+de la performance"]
+
+SD["SENTINEL DEFENSE
+
+Analyse des causes
+
+• facteurs de succès
+
+• difficultés
+
+• contraintes
+
+• risques
+
+Valeur ajoutée
+
+Compréhension des
+causes profondes"]
+
+SE["SENTINEL DEFENSE
+
+Gestion des enseignements
+
+• doctrine
+
+• procédures
+
+• référentiels
+
+• connaissances
+
+Valeur ajoutée
+
+Le système évolue
+avec les opérations"]
+
+SF["SENTINEL DEFENSE
+
+Validation institutionnelle
+
+• experts
+
+• états-majors
+
+• autorités
+
+• gouvernance
+
+Valeur ajoutée
+
+Les évolutions restent
+sous contrôle humain"]
+
+SG["SENTINEL DEFENSE
+
+Knowledge Evolution
+
+• mémoire nationale
+
+• connaissances
+
+• référentiels
+
+• graphes
+
+Valeur ajoutée
+
+La mémoire devient
+de plus en plus riche"]
+
+SH["SENTINEL DEFENSE
+
+Amélioration des analyses
+
+• nouvelles règles
+
+• nouveaux indicateurs
+
+• nouvelles corrélations
+
+Valeur ajoutée
+
+Les futures analyses
+deviennent plus pertinentes"]
+
+SI["SENTINEL DEFENSE
+
+Amélioration des assistants IA
+
+• nouvelles connaissances
+
+• nouveaux exemples
+
+• nouvelles évaluations
+
+• nouveaux prompts
+
+Valeur ajoutée
+
+Une IA qui progresse
+sans apprentissage incontrôlé"]
+
+SJ["SENTINEL DEFENSE
+
+Diffusion des RETEX
+
+• doctrine
+
+• formation
+
+• procédures
+
+• guides
+
+Valeur ajoutée
+
+Les enseignements
+profitent à toutes les unités"]
+
+SK["SENTINEL DEFENSE
+
+Apprentissage national
+
+• amélioration continue
+
+• capitalisation
+
+• souveraineté
+
+• mémoire
+
+Valeur ajoutée
+
+Chaque mission améliore
+les suivantes"]
+
+%% =====================================================
+%% FLUX
+%% =====================================================
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+G --> H
+H --> I
+I --> J
+J --> K
+
+K -. amélioration continue .-> G
+
+%% =====================================================
+%% LIENS
+%% =====================================================
+
+B -.-> SB
+C -.-> SC
+D -.-> SD
+E -.-> SE
+F -.-> SF
+G -.-> SG
+H -.-> SH
+I -.-> SI
+J -.-> SJ
+K -.-> SK
+
+%% =====================================================
+%% LEGENDE
+%% =====================================================
+
+subgraph LEGEND["LÉGENDE"]
+
+LG1["Étape métier"]
+
+LG2["Capacité Sentinel Defense"]
+
+LG3["Validation humaine"]
+
+LG4["Lien d'enrichissement fonctionnel"]
+
+end
+
+%% =====================================================
+%% STYLES
+%% =====================================================
+
+classDef business fill:#eef2f5,stroke:#566573,color:#111111,stroke-width:1.5px;
+classDef sentinel fill:#fce5cd,stroke:#b45f06,color:#111111,stroke-width:2px;
+classDef human fill:#d9ead3,stroke:#38761d,color:#111111,stroke-width:2px;
+
+class A,B,C,D,E,G,H,I,J,K business;
+class F human;
+
+class SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK sentinel;
+
+class LG1 business;
+class LG2 sentinel;
+class LG3 human;

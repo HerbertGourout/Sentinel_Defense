@@ -1,0 +1,245 @@
+flowchart TB
+
+%% =====================================================
+%% WORKFLOW METIER CENTRAL
+%% =====================================================
+
+A["1. Action réalisée<br/><small>Consultation, création, modification,<br/>validation, diffusion ou suppression</small>"]
+
+B["2. Identification de l'acteur<br/><small>Utilisateur, unité,<br/>fonction et rôle</small>"]
+
+C["3. Identification de l'objet concerné<br/><small>Document, événement,<br/>rapport, décision ou action</small>"]
+
+D["4. Enregistrement du contexte<br/><small>Date, heure, terminal,<br/>mission et localisation</small>"]
+
+E["5. Enregistrement de l'action<br/><small>Lecture, création,<br/>modification, validation ou diffusion</small>"]
+
+F["6. Historisation des versions<br/><small>Avant, après,<br/>écarts et justification</small>"]
+
+G["7. Vérification des politiques<br/><small>Conformité,<br/>respect des règles et obligations</small>"]
+
+H["8. Consolidation des traces<br/><small>Journal d'audit,<br/>preuves et historique</small>"]
+
+I["9. Recherche d'audit<br/><small>Consultation,<br/>contrôle ou investigation</small>"]
+
+J["10. Restitution des preuves<br/><small>Chronologie complète,<br/>acteurs, décisions et versions</small>"]
+
+%% =====================================================
+%% CAPACITES SENTINEL
+%% =====================================================
+
+SB["SENTINEL DEFENSE
+
+Chaîne de responsabilité
+
+• auteur
+
+• valideur
+
+• diffuseur
+
+• responsable
+
+Valeur ajoutée
+
+Chaque action possède
+un responsable identifié"]
+
+SC["SENTINEL DEFENSE
+
+Traçabilité complète
+
+• document
+
+• événement
+
+• rapport
+
+• décision
+
+Valeur ajoutée
+
+Aucune action
+n'est anonyme"]
+
+SD["SENTINEL DEFENSE
+
+Contexte complet
+
+• heure
+
+• mission
+
+• terminal
+
+• unité
+
+• localisation
+
+Valeur ajoutée
+
+Les actions sont replacées
+dans leur contexte opérationnel"]
+
+SE["SENTINEL DEFENSE
+
+Journal intelligent
+
+• lecture
+
+• impression
+
+• téléchargement
+
+• modification
+
+• diffusion
+
+Valeur ajoutée
+
+Historique complet
+de toutes les opérations"]
+
+SF["SENTINEL DEFENSE
+
+Versionnement
+
+• avant
+
+• après
+
+• différences
+
+• justification
+
+Valeur ajoutée
+
+Toutes les versions
+restent consultables"]
+
+SG["SENTINEL DEFENSE
+
+Contrôle des politiques
+
+• conformité
+
+• sécurité
+
+• rétention
+
+• diffusion
+
+Valeur ajoutée
+
+Détection automatique
+des écarts"]
+
+SH["SENTINEL DEFENSE
+
+Evidence Ledger
+
+• preuves
+
+• historique
+
+• signatures
+
+• validations
+
+Valeur ajoutée
+
+Une preuve numérique
+de toute la vie
+de l'information"]
+
+SI["SENTINEL DEFENSE
+
+Audit Explorer
+
+• recherche
+
+• filtres
+
+• chronologie
+
+• corrélation
+
+Valeur ajoutée
+
+Une investigation
+réalisée en quelques minutes"]
+
+SJ["SENTINEL DEFENSE
+
+Restitution
+
+• qui ?
+
+• quoi ?
+
+• quand ?
+
+• pourquoi ?
+
+• comment ?
+
+Valeur ajoutée
+
+Responsabilité complète
+de toutes les décisions"]
+
+%% =====================================================
+%% FLUX
+%% =====================================================
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+G --> H
+H --> I
+I --> J
+
+%% =====================================================
+%% LIENS
+%% =====================================================
+
+B -.-> SB
+C -.-> SC
+D -.-> SD
+E -.-> SE
+F -.-> SF
+G -.-> SG
+H -.-> SH
+I -.-> SI
+J -.-> SJ
+
+%% =====================================================
+%% LEGENDE
+%% =====================================================
+
+subgraph LEGEND["LÉGENDE"]
+
+LG1["Étape métier"]
+
+LG2["Capacité Sentinel"]
+
+LG3["Lien d'enrichissement"]
+
+end
+
+%% =====================================================
+%% STYLES
+%% =====================================================
+
+classDef business fill:#eef2f5,stroke:#566573,color:#111111,stroke-width:1.5px;
+classDef sentinel fill:#fce5cd,stroke:#b45f06,color:#111111,stroke-width:2px;
+
+class A,B,C,D,E,F,G,H,I,J business;
+
+class SB,SC,SD,SE,SF,SG,SH,SI,SJ sentinel;
+
+class LG1 business;
+class LG2 sentinel;

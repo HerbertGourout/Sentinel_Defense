@@ -1,0 +1,377 @@
+{
+ "title": "Workflow de recherche et de compréhension de situation",
+ "subtitle": "Du besoin opérationnel à la situation comprise : cadrage, recherche gouvernée, contextualisation, qualification des incertitudes et restitution adaptée.",
+ "nSteps": 12,
+ "nSen": 12,
+ "nDec": 0,
+ "nBranches": 0,
+ "zones": [
+  "Zone 1 · Cadrage du besoin et du périmètre autorisé — étapes 1 à 3",
+  "Zone 2 · Recherche et sélection — étapes 4 et 5",
+  "Zone 3 · Contextualisation et mise en relation — étapes 6 à 9",
+  "Zone 4 · Qualification et restitution — étapes 10 à 12"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Compréhension de l'intention opérationnelle",
+   "bullets": [
+    "Interprétation de la question",
+    "Identification du résultat attendu",
+    "Reconnaissance du contexte métier",
+    "Prise en compte du niveau de commandement"
+   ],
+   "valeur": "La plateforme traite un besoin opérationnel, et non une simple suite de mots-clés",
+   "steps": [
+    "1"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Construction automatique du contexte de mission",
+   "bullets": [
+    "Identification de l'utilisateur",
+    "Rattachement à l'unité et à la mission",
+    "Prise en compte de la zone",
+    "Adaptation au rôle opérationnel"
+   ],
+   "valeur": "La recherche est immédiatement adaptée à la responsabilité réelle de l'utilisateur",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Recherche gouvernée par les habilitations",
+   "bullets": [
+    "Besoin d'en connaître",
+    "Classification",
+    "Compartimentation",
+    "Masquage des données non autorisées"
+   ],
+   "valeur": "Une recherche transverse devient possible sans ouvrir l'ensemble du patrimoine",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Recherche fédérée et multimodale",
+   "bullets": [
+    "Recherche textuelle",
+    "Recherche sémantique",
+    "Recherche événementielle",
+    "Recherche dans cartes, audios et pièces jointes"
+   ],
+   "valeur": "L'utilisateur ne doit plus consulter séparément chaque application ou service",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Classement intelligent des résultats",
+   "bullets": [
+    "Pertinence métier",
+    "Priorité de mission",
+    "Fraîcheur de l'information",
+    "Fiabilité de la source"
+   ],
+   "valeur": "Réduction du bruit et accès direct aux éléments réellement utiles",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Reconstruction automatique des antécédents",
+   "bullets": [
+    "Recherche des cas similaires",
+    "Décisions antérieures",
+    "Mesures déjà appliquées",
+    "Résultats et enseignements disponibles"
+   ],
+   "valeur": "L'analyse ne repart plus de zéro à chaque nouvel événement",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Contextualisation géospatiale",
+   "bullets": [
+    "Géolocalisation des faits",
+    "Rattachement aux zones militaires",
+    "Analyse de proximité",
+    "Visualisation des dynamiques territoriales"
+   ],
+   "valeur": "Les informations textuelles deviennent une situation territoriale exploitable",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Construction dynamique des chronologies",
+   "bullets": [
+    "Ordonnancement temporel",
+    "Détection des séquences",
+    "Mesure des délais",
+    "Comparaison entre versions"
+   ],
+   "valeur": "Le commandement comprend rapidement comment la situation s'est développée",
+   "steps": [
+    "8"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Exploration des relations et contradictions",
+   "bullets": [
+    "Graphe des acteurs et événements",
+    "Rapprochement multi-source",
+    "Détection des versions divergentes",
+    "Mise en évidence des incohérences"
+   ],
+   "valeur": "Les liens invisibles dans des documents isolés deviennent directement perceptibles",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Séparation entre faits, hypothèses et lacunes",
+   "bullets": [
+    "Statut de chaque information",
+    "Niveau de confiance",
+    "Sources confirmantes ou contradictoires",
+    "Informations encore manquantes"
+   ],
+   "valeur": "La plateforme évite de présenter une interprétation comme une certitude",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "ref": "C11",
+   "title": "Restitution multimodale et adaptée",
+   "bullets": [
+    "Synthèse textuelle",
+    "Carte",
+    "Chronologie",
+    "Graphe de relations",
+    "Dossier détaillé avec preuves"
+   ],
+   "valeur": "Chaque niveau de commandement reçoit la représentation la plus utile",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "ref": "C12",
+   "title": "Situation opérationnelle consolidée",
+   "bullets": [
+    "Vision commune",
+    "Sources vérifiables",
+    "Contexte historique et géographique",
+    "Incertitudes explicites"
+   ],
+   "valeur": "Passage d'une recherche documentaire à une compréhension opérationnelle complète",
+   "steps": [
+    "12"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Temps de réponse à une recherche",
+   "at": "Étape 1 → étape 12",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de besoins opérationnels satisfaits",
+   "at": "Étape 12",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Nombre de sources mobilisées par recherche",
+   "at": "Étape 4",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Part de faits confirmés dans la restitution",
+   "at": "Étape 10",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux de contradictions signalées",
+   "at": "Étape 9",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Expression du besoin opérationnel",
+   "nature": "Étape métier",
+   "desc": "Question, incident, zone, mission, événement ou dossier à comprendre"
+  },
+  {
+   "num": "2",
+   "title": "Identification du contexte de la demande",
+   "nature": "Étape métier",
+   "desc": "Autorité, utilisateur, unité, mission, zone et période"
+  },
+  {
+   "num": "3",
+   "title": "Définition du périmètre autorisé",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Sources, classifications, compartiments, domaines et profondeur historique"
+  },
+  {
+   "num": "4",
+   "title": "Recherche dans les informations disponibles",
+   "nature": "Étape métier",
+   "desc": "Documents, événements, rapports, alertes, décisions et actions"
+  },
+  {
+   "num": "5",
+   "title": "Sélection des éléments pertinents",
+   "nature": "Étape métier",
+   "desc": "Passages, faits, entités, sources et événements significatifs"
+  },
+  {
+   "num": "6",
+   "title": "Contextualisation historique",
+   "nature": "Étape métier",
+   "desc": "Antécédents, événements similaires, décisions et résultats passés"
+  },
+  {
+   "num": "7",
+   "title": "Contextualisation géographique",
+   "nature": "Étape métier",
+   "desc": "Zones, axes, infrastructures, unités et événements voisins"
+  },
+  {
+   "num": "8",
+   "title": "Construction de la chronologie",
+   "nature": "Étape métier",
+   "desc": "Enchaînement des faits, alertes, décisions et actions"
+  },
+  {
+   "num": "9",
+   "title": "Identification des relations et contradictions",
+   "nature": "Étape métier",
+   "desc": "Acteurs, unités, équipements, sources divergentes et incohérences"
+  },
+  {
+   "num": "10",
+   "title": "Qualification des faits et incertitudes",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Faits confirmés, hypothèses, lacunes et niveaux de confiance"
+  },
+  {
+   "num": "11",
+   "title": "Validation et restitution adaptée",
+   "nature": "Étape métier",
+   "desc": "Synthèse, carte, chronologie, tableau ou dossier de situation"
+  },
+  {
+   "num": "12",
+   "title": "Situation opérationnelle comprise",
+   "nature": "Étape métier",
+   "desc": "Vision consolidée, contextualisée, sourcée et exploitable"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Cadrage du besoin et du périmètre autorisé — étapes 1 à 3",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Recherche et sélection — étapes 4 et 5",
+   "at": "4",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 3 · Contextualisation et mise en relation — étapes 6 à 9",
+   "at": "6",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 4 · Qualification et restitution — étapes 10 à 12",
+   "at": "10",
+   "palette": "business"
+  }
+ ],
+ "decisions": [],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8",
+   "label": ""
+  },
+  {
+   "from": "8",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "10",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "11",
+   "to": "12",
+   "label": ""
+  }
+ ],
+ "governance": [
+  "3",
+  "10"
+ ],
+ "human": [],
+ "loops": []
+}

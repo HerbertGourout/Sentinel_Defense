@@ -1,0 +1,196 @@
+flowchart TB
+
+%% =====================================================
+%% WORKFLOW METIER CENTRAL
+%% =====================================================
+
+A["1. Événement logistique<br/><small>Besoin exprimé, panne signalée, rupture constatée,<br/>consommation anormale ou fin de potentiel</small>"]
+
+B["2. Identification du moyen concerné<br/><small>Véhicule, équipement, matériel, stock,<br/>infrastructure ou ressource humaine spécialisée</small>"]
+
+C["3. Consultation de l'état consolidé des moyens<br/><small>Parc national, affectations en cours,<br/>immobilisations et niveaux de stock</small>"]
+
+D["4. Évaluation de la disponibilité<br/><small>Moyens disponibles, mobilisables sous délai,<br/>indisponibles ou en cours de réparation</small>"]
+
+E["5. Analyse de l'impact opérationnel<br/><small>Missions affectées, unités concernées,<br/>capacité dégradée et délai de tolérance</small>"]
+
+F["6. Détermination de la priorité<br/><small>Urgence, criticité de la mission, zone concernée<br/>et concurrence entre demandes</small>"]
+
+G{"7. Nature de la<br/>réponse ?" }
+
+H["8A. Affectation d'un moyen disponible<br/><small>Un moyen existant est réservé<br/>et affecté à la demande</small>"]
+
+I["8B. Mise en maintenance ou réparation<br/><small>Le moyen est immobilisé pour<br/>remise en condition opérationnelle</small>"]
+
+J["8C. Demande d'approvisionnement<br/><small>Aucun moyen disponible :<br/>commande, dotation ou transfert requis</small>"]
+
+K["8D. Substitution ou mesure palliative<br/><small>Solution dégradée temporaire<br/>en attente du moyen nominal</small>"]
+
+L["9. Validation de la réponse<br/><small>Arbitrage par l'autorité logistique<br/>ou le commandement concerné</small>"]
+
+M["10. Engagement de l'action logistique<br/><small>Ordre d'affectation, de réparation,<br/>de transfert ou d'approvisionnement</small>"]
+
+N["11. Suivi de l'exécution<br/><small>Avancement, jalons, difficultés<br/>et délais consommés</small>"]
+
+O{"12. Délai tenu ?" }
+
+P["13A. Poursuite normale<br/><small>L'action logistique se déroule<br/>selon les délais annoncés</small>"]
+
+Q["13B. Relance ou escalade<br/><small>Retard, blocage fournisseur ou<br/>indisponibilité prolongée du moyen</small>"]
+
+R["14. Confirmation de la livraison ou du rétablissement<br/><small>Réception, remise en service,<br/>contrôle de conformité et prise en charge</small>"]
+
+S["15. Mise à jour de l'état des moyens<br/><small>Disponibilité, localisation, affectation,<br/>potentiel restant et prochaine échéance</small>"]
+
+T["16. Analyse des récurrences<br/><small>Pannes répétées, ruptures fréquentes,<br/>fournisseurs défaillants et matériels fragiles</small>"]
+
+U["17. Disponibilité opérationnelle maîtrisée<br/><small>Les moyens sont connus, suivis et anticipés<br/>à l'échelle nationale</small>"]
+
+%% =====================================================
+%% CAPACITES SENTINEL DEFENSE
+%% =====================================================
+
+SA["SENTINEL DEFENSE<br/><b>Détection des événements logistiques</b><br/><br/>• Besoin exprimé par une unité<br/>• Panne ou avarie signalée<br/>• Seuil de stock franchi<br/>• Consommation anormale détectée<br/>• Fin de potentiel approchant<br/><br/><b>Valeur ajoutée</b><br/>La rupture est signalée avant<br/>d'être subie sur le terrain"]
+
+SB["SENTINEL DEFENSE<br/><b>Référentiel unique des moyens</b><br/><br/>• Identifiant unique par moyen<br/>• Catégorie et caractéristiques<br/>• Unité détentrice et localisation<br/>• Historique d'emploi et d'entretien<br/><br/><b>Valeur ajoutée</b><br/>Un même matériel n'est plus décrit<br/>différemment selon l'unité"]
+
+SC["SENTINEL DEFENSE<br/><b>Vision consolidée multi-unités</b><br/><br/>• Parc national en temps réel<br/>• Affectations et réservations en cours<br/>• Immobilisations et maintenances<br/>• Niveaux de stock par site<br/>• Moyens mobilisables par zone<br/><br/><b>Valeur ajoutée</b><br/>Le commandement voit l'ensemble des moyens,<br/>pas seulement ceux de son échelon"]
+
+SD["SENTINEL DEFENSE<br/><b>Évaluation assistée de la disponibilité</b><br/><br/>• Disponible immédiatement<br/>• Mobilisable sous délai<br/>• En réparation ou en attente de pièce<br/>• Indisponible durablement<br/>• Délai de remise en service estimé<br/><br/><b>Valeur ajoutée</b><br/>La disponibilité réelle remplace<br/>la disponibilité théorique"]
+
+SE["SENTINEL DEFENSE<br/><b>Mesure de l'impact opérationnel</b><br/><br/>• Missions dépendantes du moyen<br/>• Unités et zones affectées<br/>• Capacité dégradée estimée<br/>• Délai de tolérance avant effet<br/>• Alternatives existantes<br/><br/><b>Valeur ajoutée</b><br/>Un problème logistique s'apprécie<br/>par ses conséquences opérationnelles"]
+
+SF["SENTINEL DEFENSE<br/><b>Priorisation automatique des demandes</b><br/><br/>• Urgence déclarée et criticité réelle<br/>• Priorité de la mission concernée<br/>• Zone sensible ou isolée<br/>• Arbitrage entre demandes concurrentes<br/>• Proposition de rang de traitement<br/><br/><b>Valeur ajoutée</b><br/>Les moyens rares vont d'abord<br/>là où ils manquent le plus"]
+
+SG["SENTINEL DEFENSE<br/><b>Aide au choix de la réponse logistique</b><br/><br/>• Options possibles comparées<br/>• Délai et coût de chaque option<br/>• Précédents comparables<br/>• Conséquences d'un report<br/>• Traçabilité de l'option retenue<br/><br/><b>Valeur ajoutée</b><br/>Le choix logistique est argumenté<br/>et non dicté par l'habitude"]
+
+SH["SENTINEL DEFENSE<br/><b>Affectation et réservation des moyens</b><br/><br/>• Réservation immédiate du moyen<br/>• Unité bénéficiaire et durée<br/>• Prévention des doubles affectations<br/>• Conditions de restitution<br/><br/><b>Valeur ajoutée</b><br/>Un même moyen n'est plus promis<br/>à deux unités en même temps"]
+
+SI["SENTINEL DEFENSE<br/><b>Gestion de la maintenance</b><br/><br/>• Ordre de travail et atelier destinataire<br/>• Pièces nécessaires et disponibilité<br/>• Durée d'immobilisation prévue<br/>• Historique des interventions<br/>• Maintenance préventive planifiée<br/><br/><b>Valeur ajoutée</b><br/>L'immobilisation est planifiée<br/>au lieu d'être subie"]
+
+SJ["SENTINEL DEFENSE<br/><b>Suivi des approvisionnements</b><br/><br/>• Demande, commande et dotation<br/>• Transfert entre unités<br/>• Délai fournisseur annoncé<br/>• Étapes d'acheminement<br/>• Alerte en cas de retard<br/><br/><b>Valeur ajoutée</b><br/>L'attente d'un approvisionnement<br/>cesse d'être une zone d'ombre"]
+
+SK["SENTINEL DEFENSE<br/><b>Solutions de substitution</b><br/><br/>• Moyens équivalents identifiés<br/>• Mesures palliatives connues<br/>• Limites de la solution dégradée<br/>• Durée maximale acceptable<br/><br/><b>Valeur ajoutée</b><br/>La mission continue pendant<br/>que le moyen nominal est rétabli"]
+
+SL["SENTINEL DEFENSE<br/><b>Dossier d'arbitrage logistique</b><br/><br/>• Demande et impact opérationnel<br/>• Options et délais comparés<br/>• Moyens retirés à d'autres emplois<br/>• Risque résiduel accepté<br/><br/><b>Valeur ajoutée</b><br/>L'autorité arbitre sur des éléments<br/>complets et comparables"]
+
+SM["SENTINEL DEFENSE<br/><b>Ordre logistique numérique</b><br/><br/>• Instruction complète et datée<br/>• Destinataire et responsable désigné<br/>• Échéance et priorité<br/>• Pièces et références jointes<br/>• Accusé de prise en compte<br/><br/><b>Valeur ajoutée</b><br/>L'ordre logistique est transmis<br/>et tracé comme toute autre décision"]
+
+SN["SENTINEL DEFENSE<br/><b>Suivi consolidé des actions logistiques</b><br/><br/>• Tableau des actions en cours<br/>• Avancement et jalons atteints<br/>• Blocages et difficultés signalés<br/>• Délais consommés par action<br/><br/><b>Valeur ajoutée</b><br/>Vision homogène de l'exécution<br/>sans comptes rendus informels"]
+
+SO["SENTINEL DEFENSE<br/><b>Suivi automatique des délais</b><br/><br/>• Délai cible par type d'action<br/>• Rappels avant échéance<br/>• Détection des dépassements<br/>• Historique de tenue des délais<br/>• Fournisseurs et ateliers en retard<br/><br/><b>Valeur ajoutée</b><br/>Les retards sont détectés avant<br/>d'affecter la mission"]
+
+SP["SENTINEL DEFENSE<br/><b>Poursuite gouvernée de l'action</b><br/><br/>• Statut maintenu à jour<br/>• Prochain jalon visible<br/>• Rappels préventifs<br/>• Conservation des preuves d'étape<br/><br/><b>Valeur ajoutée</b><br/>Suivi continu sans surcharge<br/>pour les cellules logistiques"]
+
+SQ["SENTINEL DEFENSE<br/><b>Relance et escalade logistique</b><br/><br/>• Relance automatique du prestataire<br/>• Recherche d'une solution alternative<br/>• Remontée à l'autorité compétente<br/>• Dossier de blocage complet<br/>• Traçabilité de l'escalade<br/><br/><b>Valeur ajoutée</b><br/>Un blocage logistique remonte<br/>avant de devenir une rupture"]
+
+SR["SENTINEL DEFENSE<br/><b>Confirmation et contrôle de conformité</b><br/><br/>• Réception ou remise en service<br/>• Contrôle de conformité<br/>• Réserves éventuelles<br/>• Responsable de la prise en charge<br/>• Preuve de livraison conservée<br/><br/><b>Valeur ajoutée</b><br/>La clôture repose sur une réception<br/>constatée et non déclarée"]
+
+SS["SENTINEL DEFENSE<br/><b>Mise à jour automatique du parc</b><br/><br/>• Disponibilité et localisation<br/>• Affectation en cours<br/>• Potentiel restant<br/>• Prochaine échéance d'entretien<br/>• Répercussion sur la situation opérationnelle<br/><br/><b>Valeur ajoutée</b><br/>L'état des moyens reflète<br/>les mouvements réels, sans ressaisie"]
+
+ST["SENTINEL DEFENSE<br/><b>Analyse des récurrences logistiques</b><br/><br/>• Pannes répétées par type de matériel<br/>• Ruptures fréquentes par article<br/>• Fournisseurs et ateliers défaillants<br/>• Consommations anormales par unité<br/>• Ajustement des seuils et des dotations<br/><br/><b>Valeur ajoutée</b><br/>Les causes structurelles sont traitées<br/>au lieu d'être compensées sans fin"]
+
+SU["SENTINEL DEFENSE<br/><b>Pilotage national de la disponibilité</b><br/><br/>• Taux de disponibilité par catégorie<br/>• Délais moyens de prise en charge<br/>• Ruptures évitées et subies<br/>• Besoins prévisibles à court terme<br/>• Aide à la programmation des dotations<br/><br/><b>Valeur ajoutée</b><br/>La logistique passe de la réaction<br/>à la programmation"]
+
+%% =====================================================
+%% FLUX METIER
+%% =====================================================
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+
+G -->|Affectation| H
+G -->|Réparation| I
+G -->|Approvisionnement| J
+G -->|Substitution| K
+
+H --> L
+I --> L
+J --> L
+K --> L
+
+L --> M
+M --> N
+N --> O
+
+O -->|Oui| P
+O -->|Non| Q
+
+Q -. Nouvelle relance .-> N
+
+P --> R
+Q --> R
+
+R --> S
+S --> T
+T --> U
+
+T -. Ajustement des seuils .-> C
+
+%% =====================================================
+%% LIENS CAPACITES SENTINEL
+%% =====================================================
+
+A -.-> SA
+B -.-> SB
+C -.-> SC
+D -.-> SD
+E -.-> SE
+F -.-> SF
+G -.-> SG
+H -.-> SH
+I -.-> SI
+J -.-> SJ
+K -.-> SK
+L -.-> SL
+M -.-> SM
+N -.-> SN
+O -.-> SO
+P -.-> SP
+Q -.-> SQ
+R -.-> SR
+S -.-> SS
+T -.-> ST
+U -.-> SU
+
+%% =====================================================
+%% LEGENDE
+%% =====================================================
+
+subgraph LEGEND["LÉGENDE"]
+
+LG1["Étape du processus métier"]
+
+LG2["Capacité apportée par Sentinel Defense"]
+
+LG3["Action, contrôle ou validation humaine"]
+
+LG4["Décision de parcours"]
+
+LG5["Lien d'enrichissement fonctionnel"]
+
+end
+
+%% =====================================================
+%% STYLES
+%% =====================================================
+
+classDef business fill:#eef2f5,stroke:#566573,color:#111111,stroke-width:1.5px;
+classDef sentinel fill:#fce5cd,stroke:#b45f06,color:#111111,stroke-width:2px;
+classDef human fill:#d9ead3,stroke:#38761d,color:#111111,stroke-width:2px;
+classDef decision fill:#fff2cc,stroke:#bf9000,color:#111111,stroke-width:2px;
+
+class A,B,C,D,E,F,H,I,J,K,M,N,P,Q,R,S,T,U business;
+class L human;
+class G,O decision;
+
+class SA,SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SP,SQ,SR,SS,ST,SU sentinel;
+
+class LG1 business;
+class LG2 sentinel;
+class LG3 human;
+class LG4 decision;

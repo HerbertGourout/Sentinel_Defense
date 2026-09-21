@@ -1,0 +1,55 @@
+{
+  "title": "Workflow de production, de validation et de diffusion du BRQ",
+  "subtitle": "Bulletin de renseignement quotidien, bulletins de situation, notes et synthèses : du déclenchement périodique au produit officiellement disponible.",
+  "version": "v1.0",
+  "classification": "DIFFUSION RESTREINTE",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. Les étapes 3, 9, 11 et 12 relèvent de la gouvernance ; l'étape 10 conserve le jugement métier de l'analyste.",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Déclenchement et cadrage — étapes 1 à 3",
+      "palette": "business"
+    },
+    {
+      "at": "D",
+      "label": "Zone 2 · Consolidation, analyse et génération — étapes 4 à 8",
+      "palette": "business"
+    },
+    {
+      "at": "I",
+      "label": "Zone 3 · Contrôle qualité et relecture — étapes 9 et 10",
+      "palette": "business"
+    },
+    {
+      "at": "K",
+      "label": "Zone 4 · Validation, diffusion et archivage — étapes 11 à 13",
+      "palette": "governance"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Délai de production du BRQ",
+      "at": "Étape 1 → étape 13",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux de publication à l'heure",
+      "at": "Étape 13",
+      "sens": "up",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux d'incohérences détectées au contrôle",
+      "at": "Étape 9",
+      "sens": "down",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Charge de relecture humaine",
+      "at": "Étape 10",
+      "sens": "down",
+      "famille": "Charge"
+    }
+  ]
+}

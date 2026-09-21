@@ -1,0 +1,203 @@
+flowchart TB
+
+%% =====================================================
+%% WORKFLOW METIER CENTRAL
+%% =====================================================
+
+A["1. Détection ou signalement d'un incident<br/><small>Accès anormal détecté, perte d'un terminal, fuite suspectée,<br/>compromission signalée ou anomalie de diffusion</small>"]
+
+B["2. Qualification de l'incident<br/><small>Nature, système concerné, informations en jeu<br/>et niveau de classification touché</small>"]
+
+C["3. Évaluation de la gravité et de l'urgence<br/><small>Sensibilité des informations, étendue possible,<br/>cinétique et risque d'aggravation</small>"]
+
+D{"4. Incident<br/>confirmé ?" }
+
+E["5A. Incident confirmé<br/><small>L'incident est avéré et déclenche<br/>la chaîne de traitement de sécurité</small>"]
+
+F["5B. Vérification complémentaire<br/><small>Éléments insuffisants pour trancher :<br/>investigation technique préalable</small>"]
+
+G["5C. Classement sans suite<br/><small>Incident non avéré, enregistré<br/>pour le réglage des règles de détection</small>"]
+
+H["6. Mesures conservatoires immédiates<br/><small>Isolement du système, gel des comptes concernés<br/>et suspension des diffusions en cours</small>"]
+
+I["7. Révocation et suspension des accès<br/><small>Retrait des droits, rappel des versions diffusées<br/>et invalidation des sessions actives</small>"]
+
+J["8. Détermination du périmètre exposé<br/><small>À partir du journal d'audit : quelles informations,<br/>consultées par qui, quand et pendant combien de temps</small>"]
+
+K["9. Évaluation de l'impact opérationnel<br/><small>Missions affectées, sources à protéger,<br/>décisions à reconsidérer et risque résiduel</small>"]
+
+L{"10. Notification<br/>externe requise ?" }
+
+M["11A. Notification aux autorités compétentes<br/><small>Autorité de sécurité, commandement, partenaires<br/>concernés, selon les obligations applicables</small>"]
+
+N["11B. Traitement interne documenté<br/><small>Incident maintenu dans le périmètre interne,<br/>avec justification du non-signalement</small>"]
+
+O["12. Investigation et recherche de la cause<br/><small>Chronologie reconstituée, vecteur d'entrée,<br/>défaillance technique, humaine ou procédurale</small>"]
+
+P["13. Plan de remédiation<br/><small>Correctifs techniques, révision des droits,<br/>évolution des règles et actions de formation</small>"]
+
+Q["14. Validation du plan<br/><small>Approbation par l'autorité de sécurité<br/>et arbitrage des mesures à effet opérationnel</small>"]
+
+R["15. Mise en œuvre des mesures correctives<br/><small>Application des correctifs, restauration<br/>des accès légitimes et retour au service normal</small>"]
+
+S["16. Contrôle de l'efficacité<br/><small>Vérification que la cause est traitée<br/>et que l'exposition a cessé</small>"]
+
+T["17. Clôture de l'incident<br/><small>Décision de clôture par l'autorité compétente,<br/>avec risque résiduel accepté et tracé</small>"]
+
+U["18. Retour d'expérience de sécurité<br/><small>Délai de détection, efficacité de la réaction,<br/>défaillances constatées et règles à faire évoluer</small>"]
+
+V["19. Posture de sécurité renforcée<br/><small>Chaque incident laisse une trace exploitable<br/>et rend le dispositif plus résistant</small>"]
+
+%% =====================================================
+%% CAPACITES SENTINEL DEFENSE
+%% =====================================================
+
+SA["SENTINEL DEFENSE<br/><b>Détection et guichet de signalement</b><br/><br/>• Accès anormaux remontés par l'audit<br/>• Signalement par un agent<br/>• Alerte technique d'un système<br/>• Anomalie de diffusion détectée<br/>• Perte ou vol de terminal déclaré<br/><br/><b>Valeur ajoutée</b><br/>Un soupçon trouve immédiatement<br/>où être déclaré et par qui être traité"]
+
+SB["SENTINEL DEFENSE<br/><b>Qualification structurée de l'incident</b><br/><br/>• Typologie institutionnelle des incidents<br/>• Systèmes et données concernés<br/>• Niveau de classification touché<br/>• Incidents comparables déjà traités<br/><br/><b>Valeur ajoutée</b><br/>La réaction démarre sur une description<br/>commune, pas sur un récit oral"]
+
+SC["SENTINEL DEFENSE<br/><b>Échelle de gravité de sécurité</b><br/><br/>• Sensibilité des informations exposées<br/>• Étendue potentielle de la compromission<br/>• Cinétique et risque d'aggravation<br/>• Criticité des missions concernées<br/>• Proposition de niveau de gravité<br/><br/><b>Valeur ajoutée</b><br/>La gravité est appréciée selon les mêmes<br/>critères quel que soit le service touché"]
+
+SD["SENTINEL DEFENSE<br/><b>Règles de confirmation d'incident</b><br/><br/>• Critères de confirmation<br/>• Seuils d'investigation préalable<br/>• Motifs de classement sans suite<br/>• Traçabilité de la décision et de son auteur<br/><br/><b>Valeur ajoutée</b><br/>Un incident n'est ni écarté ni déclenché<br/>sur appréciation isolée"]
+
+SE["SENTINEL DEFENSE<br/><b>Ouverture officielle de l'incident</b><br/><br/>• Numéro d'incident unique<br/>• Horodatage de confirmation<br/>• Autorité confirmante<br/>• Cellule de traitement désignée<br/><br/><b>Valeur ajoutée</b><br/>Le traitement devient un dossier suivi<br/>avec ses responsables et ses délais"]
+
+SF["SENTINEL DEFENSE<br/><b>Investigation technique préalable</b><br/><br/>• Éléments manquants identifiés<br/>• Traces techniques à collecter<br/>• Délai de réponse attendu<br/>• Conservation du signalement initial<br/><br/><b>Valeur ajoutée</b><br/>Le doute déclenche une vérification<br/>au lieu d'un abandon silencieux"]
+
+SG["SENTINEL DEFENSE<br/><b>Réglage des règles de détection</b><br/><br/>• Motif de non-confirmation<br/>• Conservation du signalement<br/>• Comptage par type et par source<br/>• Ajustement des seuils de détection<br/><br/><b>Valeur ajoutée</b><br/>Les fausses alertes de sécurité servent<br/>à affiner la détection au lieu d'être effacées"]
+
+SH["SENTINEL DEFENSE<br/><b>Confinement immédiat</b><br/><br/>• Isolement du système concerné<br/>• Gel des comptes impliqués<br/>• Suspension des diffusions en cours<br/>• Blocage des exports et téléchargements<br/>• Application sans attendre l'investigation<br/><br/><b>Valeur ajoutée</b><br/>L'exposition est arrêtée d'abord,<br/>comprise ensuite"]
+
+SI["SENTINEL DEFENSE<br/><b>Révocation d'urgence des accès</b><br/><br/>• Retrait immédiat des droits<br/>• Invalidation des sessions actives<br/>• Rappel des versions déjà diffusées<br/>• Retrait des copies hors ligne à la reconnexion<br/>• Journalisation de chaque révocation<br/><br/><b>Valeur ajoutée</b><br/>Ce qui a été diffusé peut être rappelé,<br/>y compris sur les terminaux déconnectés"]
+
+SJ["SENTINEL DEFENSE<br/><b>Reconstitution du périmètre exposé</b><br/><br/>• Informations effectivement consultées<br/>• Identité des consultants et horodatage<br/>• Durée d'exposition par document<br/>• Exports, impressions et téléchargements<br/>• Classification des éléments touchés<br/><br/><b>Valeur ajoutée</b><br/>La question « qu'est-ce qui a fuité, exactement »<br/>trouve une réponse en minutes, pas en semaines"]
+
+SK["SENTINEL DEFENSE<br/><b>Évaluation de l'impact opérationnel</b><br/><br/>• Missions et unités affectées<br/>• Sources ou moyens à protéger<br/>• Décisions prises sur des informations exposées<br/>• Risque résiduel estimé<br/>• Mesures de protection à envisager<br/><br/><b>Valeur ajoutée</b><br/>Un incident technique s'apprécie<br/>par ses conséquences opérationnelles"]
+
+SL["SENTINEL DEFENSE<br/><b>Règles de notification</b><br/><br/>• Obligations applicables selon la gravité<br/>• Autorités et partenaires à informer<br/>• Délais réglementaires de signalement<br/>• Modèles de notification<br/>• Traçabilité de la décision de notifier ou non<br/><br/><b>Valeur ajoutée</b><br/>L'obligation de signalement ne dépend plus<br/>de la mémoire d'un individu"]
+
+SM["SENTINEL DEFENSE<br/><b>Notification traçable aux autorités</b><br/><br/>• Dossier de notification constitué<br/>• Destinataires et horodatage<br/>• Accusé de réception conservé<br/>• Compléments ultérieurs rattachés<br/><br/><b>Valeur ajoutée</b><br/>Preuve que l'obligation de signalement<br/>a été honorée dans les délais"]
+
+SN["SENTINEL DEFENSE<br/><b>Justification du traitement interne</b><br/><br/>• Critères de non-signalement retenus<br/>• Autorité ayant statué<br/>• Conservation du raisonnement<br/>• Réexamen possible si la gravité évolue<br/><br/><b>Valeur ajoutée</b><br/>Un incident non signalé l'est pour un motif<br/>écrit, opposable à un contrôle"]
+
+SO["SENTINEL DEFENSE<br/><b>Investigation appuyée sur l'audit</b><br/><br/>• Chronologie complète reconstituée<br/>• Vecteur d'entrée identifié<br/>• Actions de l'auteur pas à pas<br/>• Défaillance technique, humaine ou procédurale<br/>• Corrélation avec d'autres incidents<br/><br/><b>Valeur ajoutée</b><br/>L'enquête s'appuie sur des traces<br/>immuables et non sur des déclarations"]
+
+SP["SENTINEL DEFENSE<br/><b>Construction du plan de remédiation</b><br/><br/>• Correctifs techniques<br/>• Révision des droits et des habilitations<br/>• Évolution des règles de détection<br/>• Actions de formation ciblées<br/>• Responsable et échéance par mesure<br/><br/><b>Valeur ajoutée</b><br/>La cause est traitée, pas seulement<br/>l'effet constaté"]
+
+SQ["SENTINEL DEFENSE<br/><b>Dossier de validation du plan</b><br/><br/>• Mesures proposées et leur coût opérationnel<br/>• Accès à restaurer et accès à maintenir fermés<br/>• Risque résiduel après application<br/>• Avis de la cellule de sécurité<br/><br/><b>Valeur ajoutée</b><br/>L'autorité arbitre entre sécurité et continuité<br/>sur des éléments complets"]
+
+SR["SENTINEL DEFENSE<br/><b>Mise en œuvre suivie des mesures</b><br/><br/>• Suivi mesure par mesure<br/>• Restauration progressive des accès légitimes<br/>• Retour au service normal contrôlé<br/>• Preuves d'application conservées<br/><br/><b>Valeur ajoutée</b><br/>Aucune mesure décidée ne reste<br/>sans application constatée"]
+
+SS["SENTINEL DEFENSE<br/><b>Contrôle d'efficacité</b><br/><br/>• Vérification que la cause est traitée<br/>• Absence de nouvelle occurrence<br/>• Surveillance renforcée temporaire<br/>• Réouverture automatique si récidive<br/><br/><b>Valeur ajoutée</b><br/>On vérifie que l'incident est réellement<br/>terminé avant de le clore"]
+
+ST["SENTINEL DEFENSE<br/><b>Clôture officielle et historisée</b><br/><br/>• Date, autorité et motif de clôture<br/>• Mesures appliquées et preuves<br/>• Risque résiduel accepté<br/>• Dossier complet conservé<br/><br/><b>Valeur ajoutée</b><br/>Preuve complète de la manière dont<br/>l'incident a été traité et contrôlé"]
+
+SU["SENTINEL DEFENSE<br/><b>Retour d'expérience de sécurité</b><br/><br/>• Délai entre exposition et détection<br/>• Délai entre détection et confinement<br/>• Efficacité des mesures prises<br/>• Défaillances récurrentes<br/>• Règles et habilitations à faire évoluer<br/><br/><b>Valeur ajoutée</b><br/>Chaque incident règle le dispositif<br/>au lieu de se répéter à l'identique"]
+
+SV["SENTINEL DEFENSE<br/><b>Continuité détection — clôture</b><br/><br/>• Signalement d'origine<br/>• Décisions de qualification et de notification<br/>• Périmètre exposé et impact<br/>• Mesures appliquées et responsables<br/>• Enseignements versés au dispositif<br/><br/><b>Valeur ajoutée</b><br/>Tout incident peut être reconstitué<br/>de sa détection à sa clôture"]
+
+%% =====================================================
+%% FLUX METIER
+%% =====================================================
+
+A --> B
+B --> C
+C --> D
+
+D -->|Confirmé| E
+D -->|Vérification requise| F
+D -->|Non fondé| G
+
+F -. Nouvelle vérification .-> B
+
+E --> H
+H --> I
+I --> J
+J --> K
+K --> L
+
+L -->|Oui| M
+L -->|Non| N
+
+M --> O
+N --> O
+
+O --> P
+P --> Q
+Q --> R
+R --> S
+S --> T
+T --> U
+U --> V
+
+S -. Mesures insuffisantes .-> P
+
+%% =====================================================
+%% LIENS CAPACITES SENTINEL
+%% =====================================================
+
+A -.-> SA
+B -.-> SB
+C -.-> SC
+D -.-> SD
+E -.-> SE
+F -.-> SF
+G -.-> SG
+H -.-> SH
+I -.-> SI
+J -.-> SJ
+K -.-> SK
+L -.-> SL
+M -.-> SM
+N -.-> SN
+O -.-> SO
+P -.-> SP
+Q -.-> SQ
+R -.-> SR
+S -.-> SS
+T -.-> ST
+U -.-> SU
+V -.-> SV
+
+%% =====================================================
+%% LEGENDE
+%% =====================================================
+
+subgraph LEGEND["LÉGENDE"]
+
+LG1["Étape du processus métier"]
+
+LG2["Capacité apportée par Sentinel Defense"]
+
+LG3["Action, contrôle ou validation humaine"]
+
+LG4["Décision de parcours"]
+
+LG5["Règle de gouvernance ou de sécurité"]
+
+LG6["Lien d'enrichissement fonctionnel"]
+
+end
+
+%% =====================================================
+%% STYLES
+%% =====================================================
+
+classDef business fill:#eef2f5,stroke:#566573,color:#111111,stroke-width:1.5px;
+classDef sentinel fill:#fce5cd,stroke:#b45f06,color:#111111,stroke-width:2px;
+classDef human fill:#d9ead3,stroke:#38761d,color:#111111,stroke-width:2px;
+classDef decision fill:#fff2cc,stroke:#bf9000,color:#111111,stroke-width:2px;
+classDef governance fill:#f4cccc,stroke:#990000,color:#111111,stroke-width:2px;
+
+class A,B,C,E,F,G,K,N,O,P,R,S,U,V business;
+class Q,T human;
+class D,L decision;
+class H,I,J,M governance;
+
+class SA,SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SP,SQ,SR,SS,ST,SU,SV sentinel;
+
+class LG1 business;
+class LG2 sentinel;
+class LG3 human;
+class LG4 decision;
+class LG5 governance;

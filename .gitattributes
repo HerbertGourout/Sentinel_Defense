@@ -1,0 +1,10 @@
+# Fins de ligne : LF partout, y compris à l'extraction sous Windows.
+# Indispensable ici — corpus/build.sh est un script bash, et le contrôle byte-à-byte des 22 documents
+# Word (bash corpus/build.sh check) suppose que les sources .mmd et .config.json soient identiques
+# d'une machine à l'autre.
+* text=auto eol=lf
+
+*.docx binary
+*.png binary
+*.jpg binary
+*.zip binary

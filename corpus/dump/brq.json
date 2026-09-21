@@ -1,0 +1,400 @@
+{
+ "title": "Workflow de production, de validation et de diffusion du BRQ",
+ "subtitle": "Bulletin de renseignement quotidien, bulletins de situation, notes et synthèses : du déclenchement périodique au produit officiellement disponible.",
+ "nSteps": 13,
+ "nSen": 13,
+ "nDec": 0,
+ "nBranches": 0,
+ "zones": [
+  "Zone 1 · Déclenchement et cadrage — étapes 1 à 3",
+  "Zone 2 · Consolidation, analyse et génération — étapes 4 à 8",
+  "Zone 3 · Contrôle qualité et relecture — étapes 9 et 10",
+  "Zone 4 · Validation, diffusion et archivage — étapes 11 à 13"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Déclenchement planifié ou événementiel",
+   "bullets": [
+    "Calendrier institutionnel",
+    "Détection d’un événement critique",
+    "Alerte confirmée",
+    "Demande du commandement"
+   ],
+   "valeur": "Le bon processus de production est lancé sans dépendre uniquement d’un rappel manuel",
+   "steps": [
+    "1"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Catalogue national des produits d’intelligence",
+   "bullets": [
+    "Modèles normalisés",
+    "Rubriques obligatoires",
+    "Périodicité",
+    "Validation et diffusion attendues"
+   ],
+   "valeur": "Les produits deviennent homogènes et comparables entre unités, régions et directions",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Configuration guidée du produit",
+   "bullets": [
+    "Zone et période",
+    "Mission et unités concernées",
+    "Niveau de commandement",
+    "Classification et destinataires"
+   ],
+   "valeur": "Le contenu est adapté au besoin réel sans surcharge informationnelle",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Consolidation souveraine multi-source",
+   "bullets": [
+    "Documents et événements validés",
+    "Alertes et analyses",
+    "Données opérationnelles et logistiques",
+    "Décisions et actions en cours"
+   ],
+   "valeur": "Réduction du temps consacré à rechercher, copier, fusionner et rapprocher les informations",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Hiérarchisation automatique des faits",
+   "bullets": [
+    "Nouveauté",
+    "Gravité",
+    "Impact opérationnel",
+    "Pertinence pour le destinataire",
+    "Niveau de confiance"
+   ],
+   "valeur": "Le produit met en avant les éléments qui exigent réellement l’attention",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Construction analytique assistée",
+   "bullets": [
+    "Situation générale et par zone",
+    "Tendances et vulnérabilités",
+    "Comparaison avec l’historique",
+    "Hypothèses, limites et incertitudes"
+   ],
+   "valeur": "Passage d’une compilation documentaire à une intelligence contextualisée",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Production cohérente des cartes et indicateurs",
+   "bullets": [
+    "Carte nationale ou régionale",
+    "Chronologie",
+    "Évolution temporelle",
+    "Indicateurs de criticité et de moyens"
+   ],
+   "valeur": "Le texte, les cartes et les chiffres reposent sur les mêmes données validées",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Génération assistée du projet de rapport",
+   "bullets": [
+    "Préremplissage des rubriques",
+    "Première version de la synthèse",
+    "Insertion des références",
+    "Harmonisation du style institutionnel"
+   ],
+   "valeur": "Réduction importante du temps de rédaction et de mise en forme répétitive",
+   "steps": [
+    "8"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Contrôle automatique de qualité",
+   "bullets": [
+    "Cohérence des dates et chiffres",
+    "Concordance texte-carte",
+    "Présence des sources",
+    "Détection des contradictions",
+    "Signalement des lacunes"
+   ],
+   "valeur": "Une partie des erreurs est identifiée avant la relecture humaine",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Environnement de relecture augmentée",
+   "bullets": [
+    "Accès direct aux sources",
+    "Comparaison des versions",
+    "Commentaires et corrections",
+    "Confirmation ou rejet des hypothèses"
+   ],
+   "valeur": "L’analyste se concentre sur l’interprétation et le jugement professionnel",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "ref": "C11",
+   "title": "Circuit de validation gouverné",
+   "bullets": [
+    "Validation séquentielle ou parallèle",
+    "Responsabilités explicites",
+    "Classification confirmée",
+    "Autorisation de diffusion"
+   ],
+   "valeur": "La chaîne hiérarchique est respectée sans perdre la visibilité sur l’avancement",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "ref": "C12",
+   "title": "Diffusion différenciée et traçable",
+   "bullets": [
+    "Version complète ou expurgée",
+    "Masquage des sources sensibles",
+    "Canal adapté au destinataire",
+    "Accusé de réception et consultation"
+   ],
+   "valeur": "La bonne information atteint le bon niveau sans exposition excessive",
+   "steps": [
+    "12"
+   ]
+  },
+  {
+   "ref": "C13",
+   "title": "Produit institutionnel vérifiable et réutilisable",
+   "bullets": [
+    "Version officielle",
+    "Sources et preuves",
+    "Validations et destinataires",
+    "Historique des révisions",
+    "Conservation dans la mémoire nationale"
+   ],
+   "valeur": "Chaque produit devient un actif durable pour la décision, l’analyse et le RETEX",
+   "steps": [
+    "13"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Délai de production du BRQ",
+   "at": "Étape 1 → étape 13",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de publication à l'heure",
+   "at": "Étape 13",
+   "famille": "Délai",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux d'incohérences détectées au contrôle",
+   "at": "Étape 9",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Charge de relecture humaine",
+   "at": "Étape 10",
+   "famille": "Charge",
+   "sens": "À réduire"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Déclenchement du besoin de production",
+   "nature": "Étape métier",
+   "desc": "Échéance quotidienne ou périodique, demande hiérarchique, alerte ou situation de crise"
+  },
+  {
+   "num": "2",
+   "title": "Sélection du produit institutionnel",
+   "nature": "Étape métier",
+   "desc": "BRQ, bulletin de situation, note de renseignement, synthèse, carte, rapport ou tableau de bord"
+  },
+  {
+   "num": "3",
+   "title": "Définition du périmètre",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Zone, période, mission, unités, destinataires, classification et niveau de détail"
+  },
+  {
+   "num": "4",
+   "title": "Consolidation des informations autorisées",
+   "nature": "Étape métier",
+   "desc": "Événements validés, documents, alertes, analyses, décisions, actions et données logistiques"
+  },
+  {
+   "num": "5",
+   "title": "Sélection des faits significatifs",
+   "nature": "Étape métier",
+   "desc": "Incidents critiques, évolutions, tendances, vulnérabilités et points de vigilance"
+  },
+  {
+   "num": "6",
+   "title": "Construction de l’analyse",
+   "nature": "Étape métier",
+   "desc": "Contexte, chronologie, situation par zone, hypothèses, risques, conséquences et incertitudes"
+  },
+  {
+   "num": "7",
+   "title": "Production des cartes et visualisations",
+   "nature": "Étape métier",
+   "desc": "Carte de situation, chronologie, indicateurs, courbes, tableaux et répartition territoriale"
+  },
+  {
+   "num": "8",
+   "title": "Génération du projet de produit",
+   "nature": "Étape métier",
+   "desc": "Résumé exécutif, rubriques, analyse, annexes, références et recommandations de vigilance"
+  },
+  {
+   "num": "9",
+   "title": "Contrôle de cohérence et de vérifiabilité",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Dates, chiffres, lieux, unités, sources, citations, contradictions et données manquantes"
+  },
+  {
+   "num": "10",
+   "title": "Relecture et enrichissement humain",
+   "nature": "Étape métier",
+   "desc": "Correction, interprétation, qualification, reformulation et ajout du jugement métier"
+  },
+  {
+   "num": "11",
+   "title": "Validation hiérarchique et sécurité",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Chef de cellule, expert métier, autorité hiérarchique, responsable sécurité et autorité de diffusion"
+  },
+  {
+   "num": "12",
+   "title": "Adaptation, diffusion et archivage",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Version complète, synthétique ou expurgée, publication, accusé de réception et historisation"
+  },
+  {
+   "num": "13",
+   "title": "Produit d’intelligence officiellement disponible",
+   "nature": "Étape métier",
+   "desc": "BRQ, synthèse, carte ou rapport validé, sourcé, classifié, diffusé et réutilisable"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Déclenchement et cadrage — étapes 1 à 3",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Consolidation, analyse et génération — étapes 4 à 8",
+   "at": "4",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 3 · Contrôle qualité et relecture — étapes 9 et 10",
+   "at": "9",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 4 · Validation, diffusion et archivage — étapes 11 à 13",
+   "at": "11",
+   "palette": "governance"
+  }
+ ],
+ "decisions": [],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8",
+   "label": ""
+  },
+  {
+   "from": "8",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "10",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "11",
+   "to": "12",
+   "label": ""
+  },
+  {
+   "from": "12",
+   "to": "13",
+   "label": ""
+  }
+ ],
+ "governance": [
+  "3",
+  "9",
+  "11",
+  "12"
+ ],
+ "human": [],
+ "loops": []
+}

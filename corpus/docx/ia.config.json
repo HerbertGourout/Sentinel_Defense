@@ -1,0 +1,61 @@
+{
+  "title": "Workflow d'assistance IA souveraine et de contrôle humain",
+  "subtitle": "De la demande d'assistance à l'usage opérationnel : vérification des droits, contexte autorisé, génération assistée, contrôle qualité, explicabilité et validation humaine.",
+  "version": "v1.0",
+  "classification": "DIFFUSION RESTREINTE",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. L'assistance IA est encadrée aux deux extrémités : l'étape 2 borne ce que l'IA peut voir, les étapes 7 à 9 bornent ce qui peut être retenu.",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Droits et contexte autorisé — étapes 1 à 3",
+      "palette": "business"
+    },
+    {
+      "at": "D",
+      "label": "Zone 2 · Assistance, contrôle qualité et explicabilité — étapes 4 à 6",
+      "palette": "business"
+    },
+    {
+      "at": "G",
+      "label": "Zone 3 · Analyse et validation humaines — étapes 7 à 9",
+      "palette": "human"
+    },
+    {
+      "at": "K",
+      "label": "Zone 4 · Usage opérationnel et apprentissage contrôlé — étape 10",
+      "palette": "business"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Temps de réponse de l'assistance",
+      "at": "Étape 1 → étape 6",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux de résultats acceptés",
+      "at": "Étape 9A · décision 8",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Taux de résultats corrigés ou repris",
+      "at": "Étape 9B · décision 8",
+      "sens": "down",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Taux d'affirmations sans source détectées",
+      "at": "Étape 5",
+      "sens": "down",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Temps d'analyse humaine par réponse",
+      "at": "Étape 7",
+      "sens": "down",
+      "famille": "Charge"
+    }
+  ]
+}

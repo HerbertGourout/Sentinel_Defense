@@ -1,0 +1,61 @@
+/* SENTINEL DEFENSE — explorateur du Blueprint.
+   Les variables --sd-* sont produites par src/theme.ts (cssVariables) et posées par main.tsx :
+   la charte du corpus reste la seule source des couleurs, le thème sombre est sa transposition.
+   Le thème actif est porté par l'attribut data-theme de <html>. */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; color: var(--sd-ink2); background: var(--sd-bg); font-size: 13px; }
+a { cursor: pointer; color: var(--sd-human-stroke); }
+a:hover { text-decoration: underline; }
+button, select, input { font: inherit; }
+
+.sd-app { display: flex; flex-direction: column; height: 100%; }
+.sd-toolbar { display: flex; align-items: center; gap: 18px; padding: 8px 14px; background: var(--sd-surface); border-bottom: 1px solid var(--sd-line); }
+.sd-brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.sd-views { display: flex; gap: 8px; }
+.sd-views button, .sd-views select { border: 1px solid var(--sd-line); background: var(--sd-surface); border-radius: 4px; padding: 4px 10px; color: var(--sd-ink2); cursor: pointer; }
+.sd-views button.on { background: var(--sd-ink2); color: var(--sd-surface); border-color: var(--sd-ink2); }
+.sd-search { position: relative; margin-left: auto; }
+.sd-search input { width: 300px; border: 1px solid var(--sd-line); border-radius: 4px; padding: 5px 9px; background: var(--sd-surface); color: var(--sd-ink2); }
+.sd-hits { position: absolute; right: 0; top: 32px; z-index: 20; list-style: none; margin: 0; padding: 4px 0; width: 460px; background: var(--sd-surface); border: 1px solid var(--sd-line); border-radius: 4px; box-shadow: 0 6px 20px rgba(11,18,32,.12); max-height: 360px; overflow: auto; }
+.sd-hits li a { display: block; padding: 5px 10px; color: var(--sd-ink2); }
+.sd-hits li a:hover { background: var(--sd-bg); text-decoration: none; }
+.sd-hits b { color: var(--sd-accent); font-size: 10.5px; margin-right: 4px; }
+
+.sd-main { display: flex; flex: 1; min-height: 0; }
+.sd-canvas { flex: 1; position: relative; min-width: 0; }
+.sd-title { position: absolute; z-index: 5; top: 52px; left: 12px; background: var(--sd-surface); border: 1px solid var(--sd-line); border-radius: 4px; padding: 4px 10px; font-size: 12px; color: var(--sd-muted); }
+.sd-side { width: 400px; border-left: 1px solid var(--sd-line); background: var(--sd-surface); overflow: auto; }
+.sd-panel { padding: 14px 16px 24px; }
+.sd-panel h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--sd-muted); margin: 14px 0 4px; }
+.sd-text { line-height: 1.4; }
+.sd-kv { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; margin: 8px 0; font-size: 12px; }
+.sd-kv div { display: contents; }
+.sd-kv dt { color: var(--sd-muted); }
+.sd-kv dd { margin: 0; }
+.sd-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.sd-actions button { border: 1px solid var(--sd-accent); color: var(--sd-accent); background: var(--sd-surface); border-radius: 4px; padding: 3px 9px; cursor: pointer; font-size: 12px; }
+.sd-actions button:hover { background: var(--sd-sentinel-fill); }
+.sd-links { list-style: none; margin: 4px 0 0; padding: 0; }
+.sd-links li { padding: 2px 0; line-height: 1.3; }
+.sd-edge { color: var(--sd-muted); font-size: 11.5px; }
+details summary { cursor: pointer; font-weight: 700; color: var(--sd-ink2); padding: 3px 0; }
+
+/* barre d'outils du schéma (sens de lecture, liens, thème, zoom, export) */
+.sd-diagram-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 12px; background: var(--sd-surface); border-bottom: 1px solid var(--sd-line); }
+.sd-dt-group { display: flex; align-items: center; gap: 5px; }
+.sd-dt-group label { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--sd-muted); }
+.sd-diagram-toolbar select { border: 1px solid var(--sd-line); background: var(--sd-surface); color: var(--sd-ink2); border-radius: 4px; padding: 3px 6px; font-size: 12px; cursor: pointer; }
+.sd-diagram-toolbar button { min-width: 30px; border: 1px solid var(--sd-line); background: var(--sd-surface); color: var(--sd-ink2); border-radius: 4px; padding: 3px 9px; font-size: 12px; cursor: pointer; }
+.sd-diagram-toolbar button:hover:not(:disabled) { border-color: var(--sd-accent); color: var(--sd-accent); }
+.sd-diagram-toolbar button:disabled { opacity: .5; cursor: progress; }
+.sd-dt-sep { width: 1px; height: 18px; background: var(--sd-line); }
+
+/* poignées invisibles : les arêtes s'accrochent, rien ne dépasse */
+.sd-handle { width: 1px !important; height: 1px !important; min-width: 0 !important; min-height: 0 !important; background: transparent !important; border: 0 !important; }
+.react-flow__node { cursor: pointer; }
+.react-flow__edge-textbg { fill: var(--sd-surface); }
+.react-flow__controls-button { background: var(--sd-surface); border-bottom: 1px solid var(--sd-line); fill: var(--sd-ink2); }
+.react-flow__controls-button:hover { background: var(--sd-bg); }
+.react-flow__minimap { background: var(--sd-surface); }
+.react-flow__attribution { display: none; }

@@ -1,0 +1,72 @@
+{
+  "title": "Workflow de gestion logistique et de disponibilité des moyens",
+  "subtitle": "De l'événement logistique à la disponibilité maîtrisée : état consolidé du parc, impact opérationnel, priorisation, arbitrage, affectation, maintenance, approvisionnement, suivi des délais et analyse des récurrences.",
+  "version": "v1.0",
+  "classification": "DIFFUSION RESTREINTE",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. L'étape 9 relève du contrôle humain : la réponse logistique est arbitrée par l'autorité compétente, notamment lorsqu'un moyen est retiré à un autre emploi.",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Événement et identification du moyen — étapes 1 et 2",
+      "palette": "business"
+    },
+    {
+      "at": "C",
+      "label": "Zone 2 · État du parc, disponibilité et impact — étapes 3 à 6",
+      "palette": "business"
+    },
+    {
+      "at": "G",
+      "label": "Zone 3 · Choix de la réponse logistique — étapes 7 et 8",
+      "palette": "decision"
+    },
+    {
+      "at": "L",
+      "label": "Zone 4 · Arbitrage, engagement et suivi — étapes 9 à 13",
+      "palette": "human"
+    },
+    {
+      "at": "R",
+      "label": "Zone 5 · Confirmation, mise à jour et récurrences — étapes 14 à 17",
+      "palette": "business"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Taux de disponibilité des moyens",
+      "at": "Étape 3",
+      "sens": "up",
+      "famille": "Disponibilité"
+    },
+    {
+      "label": "Délai événement → rétablissement",
+      "at": "Étape 1 → étape 14",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux de ruptures constatées",
+      "at": "Étape 1",
+      "sens": "down",
+      "famille": "Disponibilité"
+    },
+    {
+      "label": "Taux de recours à la substitution",
+      "at": "Étape 8D · décision 7",
+      "sens": "down",
+      "famille": "Disponibilité"
+    },
+    {
+      "label": "Taux de délais tenus",
+      "at": "Étape 13A · décision 12",
+      "sens": "up",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux de pannes récurrentes",
+      "at": "Étape 16",
+      "sens": "down",
+      "famille": "Qualité"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+flowchart TB
+
+%% =====================================================
+%% WORKFLOW METIER CENTRAL
+%% =====================================================
+
+A["1. Situation opérationnelle à traiter<br/><small>Incident, crise, menace, vulnérabilité,<br/>besoin logistique ou situation complexe</small>"]
+
+B["2. Consolidation de la situation<br/><small>Faits validés, événements, historique,<br/>alertes, cartes et contexte</small>"]
+
+C["3. Evaluation de la situation<br/><small>Risques, impacts, vulnérabilités,<br/>contraintes et niveau de confiance</small>"]
+
+D["4. Construction des scénarios<br/><small>Options envisageables,<br/>conséquences et hypothèses</small>"]
+
+E["5. Préparation du dossier d'aide à la décision<br/><small>Synthèse consolidée,<br/>preuves, cartes et indicateurs</small>"]
+
+F["6. Analyse par les responsables compétents<br/><small>Analystes, spécialistes métier,<br/>chefs de cellule et conseillers</small>"]
+
+G["7. Arbitrage du commandement<br/><small>Choix de l'option retenue,<br/>priorisation et orientation</small>"]
+
+H["8. Décision officielle<br/><small>Ordre, orientation,<br/>instruction ou validation</small>"]
+
+I["9. Diffusion contrôlée<br/><small>Transmission selon la classification<br/>et le besoin d'en connaître</small>"]
+
+J["10. Décision prête à être exécutée<br/><small>Actions, responsables,<br/>échéances et suivi</small>"]
+
+%% =====================================================
+%% CAPACITES SENTINEL
+%% =====================================================
+
+SB["SENTINEL DEFENSE<br/><b>Construction automatique de la situation</b><br/><br/>• Consolidation multi-sources<br/>• Historique des événements<br/>• Situation géographique<br/>• Situation logistique<br/>• Situation des unités<br/><br/><b>Valeur ajoutée</b><br/>Vision consolidée au lieu d'informations<br/>dispersées dans plusieurs services"]
+
+SC["SENTINEL DEFENSE<br/><b>Analyse multicritère</b><br/><br/>• Evaluation des risques<br/>• Evaluation des impacts<br/>• Analyse des contraintes<br/>• Analyse des ressources disponibles<br/>• Niveau de confiance<br/><br/><b>Valeur ajoutée</b><br/>Le commandement visualise immédiatement<br/>les facteurs importants de la décision"]
+
+SD["SENTINEL DEFENSE<br/><b>Construction assistée des scénarios</b><br/><br/>• Plusieurs options possibles<br/>• Avantages et limites<br/>• Conséquences potentielles<br/>• Risques associés<br/>• Informations manquantes<br/><br/><b>Valeur ajoutée</b><br/>Le commandement compare plusieurs<br/>options avant de décider"]
+
+SE["SENTINEL DEFENSE<br/><b>Dossier d'aide à la décision</b><br/><br/>• Synthèse consolidée<br/>• Cartes<br/>• Chronologie<br/>• Tableaux de bord<br/>• Documents justificatifs<br/>• Sources consultables<br/><br/><b>Valeur ajoutée</b><br/>Toutes les informations utiles sont réunies<br/>dans un dossier unique"]
+
+SF["SENTINEL DEFENSE<br/><b>Assistance à l'analyse humaine</b><br/><br/>• Mise en évidence des contradictions<br/>• Informations manquantes<br/>• Signaux faibles<br/>• Tendances observées<br/>• Recommandations de vigilance<br/><br/><b>Valeur ajoutée</b><br/>L'analyste se concentre sur l'interprétation<br/>et non sur la recherche documentaire"]
+
+SG["SENTINEL DEFENSE<br/><b>Traçabilité de la décision</b><br/><br/>• Historique des arbitrages<br/>• Sources utilisées<br/>• Justification des choix<br/>• Versions successives<br/>• Validation hiérarchique<br/><br/><b>Valeur ajoutée</b><br/>Chaque décision reste justifiable<br/>et entièrement auditée"]
+
+SH["SENTINEL DEFENSE<br/><b>Préparation de l'exécution</b><br/><br/>• Affectation des actions<br/>• Identification des responsables<br/>• Définition des échéances<br/>• Préparation du suivi<br/><br/><b>Valeur ajoutée</b><br/>La décision devient immédiatement<br/>exploitable par les unités concernées"]
+
+%% =====================================================
+%% FLUX METIER
+%% =====================================================
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+G --> H
+H --> I
+I --> J
+
+%% =====================================================
+%% LIENS CAPACITES
+%% =====================================================
+
+B -.-> SB
+C -.-> SC
+D -.-> SD
+E -.-> SE
+F -.-> SF
+H -.-> SG
+J -.-> SH
+
+%% =====================================================
+%% LEGENDE
+%% =====================================================
+
+subgraph LEGEND["LÉGENDE"]
+
+LG1["Étape du processus métier"]
+
+LG2["Capacité apportée par Sentinel Defense"]
+
+LG3["Analyse ou décision humaine"]
+
+LG4["Lien d'enrichissement fonctionnel"]
+
+end
+
+%% =====================================================
+%% STYLES
+%% =====================================================
+
+classDef business fill:#eef2f5,stroke:#566573,color:#111111,stroke-width:1.5px;
+classDef sentinel fill:#fce5cd,stroke:#b45f06,color:#111111,stroke-width:2px;
+classDef human fill:#d9ead3,stroke:#38761d,color:#111111,stroke-width:2px;
+
+class A,B,C,D,E,I,J business;
+class F,G,H human;
+
+class SB,SC,SD,SE,SF,SG,SH sentinel;
+
+class LG1 business;
+class LG2 sentinel;
+class LG3 human;

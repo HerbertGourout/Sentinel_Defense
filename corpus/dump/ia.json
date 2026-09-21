@@ -1,0 +1,323 @@
+{
+ "title": "Workflow d'assistance IA souveraine et de contrôle humain",
+ "subtitle": "De la demande d'assistance à l'usage opérationnel : vérification des droits, contexte autorisé, génération assistée, contrôle qualité, explicabilité et validation humaine.",
+ "nSteps": 11,
+ "nSen": 7,
+ "nDec": 1,
+ "nBranches": 2,
+ "zones": [
+  "Zone 1 · Droits et contexte autorisé — étapes 1 à 3",
+  "Zone 2 · Assistance, contrôle qualité et explicabilité — étapes 4 à 6",
+  "Zone 3 · Analyse et validation humaines — étapes 7 à 9",
+  "Zone 4 · Usage opérationnel et apprentissage contrôlé — étape 10"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Contrôle d'accès IA",
+   "bullets": [
+    "habilitations",
+    "mission",
+    "besoin d'en connaître",
+    "contexte"
+   ],
+   "valeur": "L'IA ne voit jamais plus que l'utilisateur",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Construction automatique du contexte",
+   "bullets": [
+    "documents",
+    "événements",
+    "historique",
+    "cartes",
+    "décisions"
+   ],
+   "valeur": "L'IA travaille sur le bon contexte",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Assistance intelligente",
+   "bullets": [
+    "recherche",
+    "résumé",
+    "rédaction",
+    "comparaison",
+    "traduction",
+    "analyse"
+   ],
+   "valeur": "Automatisation des tâches à faible valeur ajoutée",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Contrôle qualité IA",
+   "bullets": [
+    "citations",
+    "sources",
+    "contradictions",
+    "confiance",
+    "hallucinations"
+   ],
+   "valeur": "Les résultats sont contrôlés avant affichage",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Explicabilité",
+   "bullets": [
+    "pourquoi ?",
+    "quelles sources ?",
+    "quelles limites ?",
+    "quel niveau de confiance ?"
+   ],
+   "valeur": "L'utilisateur comprend comment la réponse a été construite",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Validation humaine",
+   "bullets": [
+    "vérification",
+    "correction",
+    "enrichissement",
+    "approbation"
+   ],
+   "valeur": "L'autorité humaine reste responsable",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Apprentissage contrôlé",
+   "bullets": [
+    "retours utilisateurs",
+    "corrections",
+    "amélioration",
+    "nouvelles règles"
+   ],
+   "valeur": "L'IA progresse sans modifier seule le système",
+   "steps": [
+    "10"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Temps de réponse de l'assistance",
+   "at": "Étape 1 → étape 6",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux de résultats acceptés",
+   "at": "Étape 9A · décision 8",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux de résultats corrigés ou repris",
+   "at": "Étape 9B · décision 8",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux d'affirmations sans source détectées",
+   "at": "Étape 5",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Temps d'analyse humaine par réponse",
+   "at": "Étape 7",
+   "famille": "Charge",
+   "sens": "À réduire"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Demande d'assistance",
+   "nature": "Étape métier",
+   "desc": "Recherche, rédaction, analyse, comparaison ou synthèse"
+  },
+  {
+   "num": "2",
+   "title": "Vérification des droits",
+   "nature": "Étape métier",
+   "desc": "Utilisateur, mission, habilitation et périmètre"
+  },
+  {
+   "num": "3",
+   "title": "Constitution du contexte",
+   "nature": "Étape métier",
+   "desc": "Documents autorisés, événements, historique et cartes"
+  },
+  {
+   "num": "4",
+   "title": "Assistance IA",
+   "nature": "Étape métier",
+   "desc": "Recherche, analyse, rédaction ou synthèse"
+  },
+  {
+   "num": "5",
+   "title": "Vérification automatique",
+   "nature": "Étape métier",
+   "desc": "Sources, cohérence, niveau de confiance et règles"
+  },
+  {
+   "num": "6",
+   "title": "Présentation du résultat",
+   "nature": "Étape métier",
+   "desc": "Réponse, preuves, sources et limites"
+  },
+  {
+   "num": "7",
+   "title": "Analyse humaine",
+   "nature": "Contrôle humain",
+   "desc": "Contrôle, interprétation, compléments éventuels"
+  },
+  {
+   "num": "8",
+   "title": "Résultat acceptable ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "9A",
+   "title": "Validation humaine",
+   "nature": "Étape métier",
+   "desc": ""
+  },
+  {
+   "num": "9B",
+   "title": "Correction ou nouvelle demande",
+   "nature": "Étape métier",
+   "desc": ""
+  },
+  {
+   "num": "10",
+   "title": "Utilisation opérationnelle",
+   "nature": "Étape métier",
+   "desc": "Rapport, alerte, analyse ou décision"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Droits et contexte autorisé — étapes 1 à 3",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Assistance, contrôle qualité et explicabilité — étapes 4 à 6",
+   "at": "4",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 3 · Analyse et validation humaines — étapes 7 à 9",
+   "at": "7",
+   "palette": "human"
+  },
+  {
+   "label": "Zone 4 · Usage opérationnel et apprentissage contrôlé — étape 10",
+   "at": "10",
+   "palette": "business"
+  }
+ ],
+ "decisions": [
+  {
+   "step": "8",
+   "question": "Résultat acceptable ?",
+   "issues": [
+    "Oui",
+    "Non"
+   ],
+   "branches": [
+    {
+     "label": "Oui",
+     "to": "9A"
+    },
+    {
+     "label": "Non",
+     "to": "9B"
+    }
+   ]
+  }
+ ],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8",
+   "label": ""
+  },
+  {
+   "from": "8",
+   "to": "9A",
+   "label": "Oui"
+  },
+  {
+   "from": "8",
+   "to": "9B",
+   "label": "Non"
+  },
+  {
+   "from": "9A",
+   "to": "10",
+   "label": ""
+  }
+ ],
+ "governance": [],
+ "human": [
+  "7"
+ ],
+ "loops": [
+  {
+   "label": "Nouvelle demande",
+   "from": "9B",
+   "to": "4"
+  }
+ ]
+}

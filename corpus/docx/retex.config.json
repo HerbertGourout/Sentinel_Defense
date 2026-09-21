@@ -1,0 +1,55 @@
+{
+  "title": "Workflow de retour d'expérience et d'amélioration continue",
+  "subtitle": "De la mission terminée à la mémoire nationale enrichie : collecte des résultats, analyse des écarts et des causes, validation institutionnelle et mise à jour des référentiels.",
+  "version": "v1.0",
+  "classification": "DIFFUSION RESTREINTE",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. L'étape 6 conditionne toutes les suivantes : aucune évolution des référentiels ni des assistants n'échappe à la validation institutionnelle.",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Collecte et analyse des résultats — étapes 1 à 4",
+      "palette": "business"
+    },
+    {
+      "at": "E",
+      "label": "Zone 2 · Améliorations et validation institutionnelle — étapes 5 et 6",
+      "palette": "human"
+    },
+    {
+      "at": "G",
+      "label": "Zone 3 · Mise à jour des référentiels et des assistants — étapes 7 à 9",
+      "palette": "business"
+    },
+    {
+      "at": "J",
+      "label": "Zone 4 · Diffusion et capitalisation — étapes 10 et 11",
+      "palette": "business"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Délai fin de mission → enseignements diffusés",
+      "at": "Étape 1 → étape 10",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux de missions ayant donné lieu à un RETEX",
+      "at": "Étape 2",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Écart moyen entre objectifs et résultats",
+      "at": "Étape 3",
+      "sens": "down",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Taux d'améliorations effectivement déployées",
+      "at": "Étape 5 → étape 7",
+      "sens": "up",
+      "famille": "Qualité"
+    }
+  ]
+}

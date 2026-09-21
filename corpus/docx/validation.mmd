@@ -1,0 +1,129 @@
+flowchart RL
+ subgraph LEGEND["LÉGENDE"]
+        LG1["Étape du processus métier"]
+        LG2["Capacité apportée par Sentinel Defense"]
+        LG3["Contrôle, expertise ou décision humaine"]
+        LG4["Décision de parcours"]
+        LG5@{ label: "Lien d'enrichissement fonctionnel" }
+  end
+    A["1. Information structurée proposée<br><small>Document original, champs extraits,<br>contexte, score de confiance et anomalies détectées</small>"] --> B["2. Présentation au contrôleur<br><small>Affichage de la source et des données proposées<br>avec mise en évidence des éléments incertains</small>"]
+    B --> C@{ label: "3. Vérification des champs critiques<br><small>Date, lieu, unité, type d'événement,<br>gravité, pertes, moyens et besoins</small>" }
+    C --> D["4. Correction ou enrichissement<br><small>Modification des erreurs,<br>ajout des informations manquantes</small>"]
+    D --> E["5. Qualification métier<br><small>Confirmation du domaine,<br>du statut, de la fiabilité et de la criticité</small>"]
+    E --> F@{ label: "6. Vérification de la sensibilité<br><small>Niveau de classification, compartiment,<br>restrictions et besoin d'en connaître</small>" }
+    F --> G{"7. Expertise spécialisée<br>requise ?"}
+    G -- Non --> H@{ label: "8A. Validation par l'opérateur habilité<br><small>Information suffisamment claire<br>et conforme au niveau de responsabilité</small>" }
+    G -- Oui --> I["8B. Transmission à un expert métier<br><small>Renseignement, opérations, logistique,<br>géospatial, sécurité ou autre spécialité</small>"]
+    H --> K{"10. Validation hiérarchique<br>requise ?"}
+    I --> J@{ label: "9. Revue de l'expert<br><small>Vérification de la cohérence métier,<br>des sources et de l'interprétation</small>" }
+    J --> K
+    K -- Non --> L["11A. Validation fonctionnelle finale<br><small>Information officiellement reconnue<br>dans le périmètre autorisé</small>"]
+    K -- Oui --> M@{ label: "11B. Transmission à l'autorité compétente<br><small>Chef de cellule, responsable de service,<br>commandement local ou niveau supérieur</small>" }
+    L --> O{"13. Statut final"}
+    M --> N@{ label: "12. Décision de l'autorité<br><small>Approuver, corriger, requalifier,<br>retourner ou rejeter</small>" }
+    N --> O
+    O -- Validée --> P["14A. Information validée<br><small>Version officielle disponible<br>pour recherche, analyse et exploitation</small>"]
+    O -- À corriger --> Q@{ label: "14B. Information à corriger<br><small>Retour vers le producteur,<br>l'opérateur ou l'expert concerné</small>" }
+    O -- Rejetée ou contestée --> R["14C. Information rejetée ou contestée<br><small>Conservation du motif,<br>du statut et des éléments de preuve</small>"]
+    Q -. Nouvelle soumission .-> B
+    P --> S["15. Officialisation et archivage<br><small>Version, auteur, validateurs,<br>date, statut et restrictions enregistrés</small>"]
+    R --> S
+    S --> T@{ label: "16. Information officielle disponible<br><small>Intégration dans la mémoire nationale,<br>les recherches, analyses et produits d'intelligence</small>" }
+    A -.-> SA["SENTINEL DEFENSE<br><b>Dossier de validation complet</b><br><br>• Document original accessible<br>• Champs proposés et scores de confiance<br>• Anomalies et incohérences signalées<br>• Historique des transformations<br><br><b>Valeur ajoutée</b><br>Le contrôleur dispose immédiatement<br>de tous les éléments nécessaires"]
+    B -.-> SB@{ label: "SENTINEL DEFENSE<br><b>Interface de comparaison assistée</b><br><br>• Source et résultat côte à côte<br>• Champs incertains surlignés<br>• Navigation vers le passage d'origine<br>• Suggestions de correction<br><br><b>Valeur ajoutée</b><br>Réduction du temps de vérification<br>et meilleure précision des corrections" }
+    C -.-> SC@{ label: "SENTINEL DEFENSE<br><b>Contrôle ciblé des données sensibles</b><br><br>• Priorisation des champs critiques<br>• Vérification des données à faible confiance<br>• Contrôles adaptés au type de document<br>• Signalement des valeurs improbables<br><br><b>Valeur ajoutée</b><br>L'effort humain se concentre<br>sur les éléments réellement importants" }
+    D -.-> SD["SENTINEL DEFENSE<br><b>Correction guidée et traçable</b><br><br>• Suggestions issues des référentiels<br>• Historique avant et après correction<br>• Identification du correcteur<br>• Conservation de la justification<br><br><b>Valeur ajoutée</b><br>Correction plus rapide,<br>cohérente et entièrement auditée"]
+    E -.-> SE["SENTINEL DEFENSE<br><b>Assistance à la qualification métier</b><br><br>• Proposition du domaine fonctionnel<br>• Suggestion du niveau de gravité<br>• Statut confirmé, probable ou contesté<br>• Vérification des règles métier<br><br><b>Valeur ajoutée</b><br>Qualification plus homogène<br>entre unités et services"]
+    F -.-> SF@{ label: "SENTINEL DEFENSE<br><b>Contrôle de classification assisté</b><br><br>• Proposition du niveau de sensibilité<br>• Règles de compartimentation<br>• Restrictions de diffusion<br>• Signalement des incohérences d'accès<br><br><b>Valeur ajoutée</b><br>Réduction du risque de sous-classification,<br>de surclassification ou de mauvaise diffusion" }
+    G -.-> SG@{ label: "SENTINEL DEFENSE<br><b>Routage automatique vers l'expertise</b><br><br>• Identification de la spécialité requise<br>• Sélection des experts habilités<br>• Prise en compte de la mission et de la zone<br>• Gestion des délais de traitement<br><br><b>Valeur ajoutée</b><br>Moins de temps perdu à rechercher<br>le bon interlocuteur" }
+    H -.-> SH@{ label: "SENTINEL DEFENSE<br><b>Validation dans le périmètre d'autorité</b><br><br>• Vérification des droits du valideur<br>• Confirmation de sa compétence<br>• Signature de l'action de validation<br>• Enregistrement de la date et du contexte<br><br><b>Valeur ajoutée</b><br>Responsabilité claire<br>et non-répudiation renforcée" }
+    I -.-> SI@{ label: "SENTINEL DEFENSE<br><b>Workflow d'expertise spécialisé</b><br><br>• Affectation automatique de la tâche<br>• Accès aux documents connexes<br>• Historique et événements comparables<br>• Commentaires et demandes de précision<br><br><b>Valeur ajoutée</b><br>Expertise plus rapide et mieux documentée" }
+    J -.-> SJ@{ label: "SENTINEL DEFENSE<br><b>Assistance à la revue métier</b><br><br>• Présentation des sources associées<br>• Signalement des contradictions<br>• Comparaison avec l'historique<br>• Accès aux référentiels pertinents<br><br><b>Valeur ajoutée</b><br>Décision d'expert plus robuste<br>et plus facilement justifiable" }
+    K -.-> SK@{ label: "SENTINEL DEFENSE<br><b>Détermination du niveau de validation</b><br><br>• Règles selon la sensibilité<br>• Règles selon la gravité<br>• Règles selon le type de document<br>• Règles selon la portée institutionnelle<br><br><b>Valeur ajoutée</b><br>Le niveau de contrôle est proportionné<br>à l'importance de l'information" }
+    L -.-> SL["SENTINEL DEFENSE<br><b>Validation fonctionnelle sécurisée</b><br><br>• Statut officiel attribué<br>• Version figée<br>• Signature du valideur<br>• Accès limité au périmètre autorisé<br><br><b>Valeur ajoutée</b><br>Information exploitable rapidement<br>sans validation excessive"]
+    M -.-> SM@{ label: "SENTINEL DEFENSE<br><b>Escalade hiérarchique contrôlée</b><br><br>• Transmission à l'autorité compétente<br>• Conservation du dossier complet<br>• Notification et délai de traitement<br>• Relance en cas de retard<br><br><b>Valeur ajoutée</b><br>Respect de la chaîne hiérarchique<br>sans perte d'information ni rupture de suivi" }
+    N -.-> SN["SENTINEL DEFENSE<br><b>Support à la décision de validation</b><br><br>• Présentation des corrections<br>• Synthèse des avis précédents<br>• Sources, preuves et contradictions<br>• Options approuver, corriger ou rejeter<br><br><b>Valeur ajoutée</b><br>Décision plus rapide,<br>documentée et explicable"]
+    O -.-> SO@{ label: "SENTINEL DEFENSE<br><b>Gestion formelle des statuts</b><br><br>• Validée<br>• À corriger<br>• Contestée<br>• Rejetée<br>• En attente d'information<br><br><b>Valeur ajoutée</b><br>Aucune information ne reste<br>dans un état ambigu ou informel" }
+    P -.-> SP@{ label: "SENTINEL DEFENSE<br><b>Officialisation automatique</b><br><br>• Attribution du statut officiel<br>• Gel de la version validée<br>• Association aux validateurs<br>• Préparation pour indexation et analyse<br><br><b>Valeur ajoutée</b><br>Mise à disposition immédiate<br>d'une information fiable et reconnue" }
+    Q -.-> SQ@{ label: "SENTINEL DEFENSE<br><b>Boucle de correction maîtrisée</b><br><br>• Motif précis de la correction<br>• Affectation au bon acteur<br>• Conservation de la version précédente<br>• Suivi jusqu'à nouvelle soumission<br><br><b>Valeur ajoutée</b><br>Réduction des échanges informels<br>et accélération des corrections" }
+    R -.-> SR@{ label: "SENTINEL DEFENSE<br><b>Gestion des informations contestées</b><br><br>• Conservation de la source<br>• Motif du rejet ou de la contestation<br>• Liens avec les contradictions observées<br>• Possibilité de réévaluation ultérieure<br><br><b>Valeur ajoutée</b><br>Une information rejetée n'est pas perdue<br>et peut soutenir une analyse future" }
+    S -.-> SS@{ label: "SENTINEL DEFENSE<br><b>Preuve d'officialisation</b><br><br>• Version officielle<br>• Date et heure<br>• Identité des valideurs<br>• Historique complet<br>• Classification et restrictions<br><br><b>Valeur ajoutée</b><br>Audit complet de la chaîne<br>ayant conduit au statut officiel" }
+    T -.-> ST["SENTINEL DEFENSE<br><b>Disponibilité contrôlée pour exploitation</b><br><br>• Intégration dans la mémoire nationale<br>• Recherche selon habilitation<br>• Utilisation dans les analyses<br>• Exploitation dans rapports et alertes<br><br><b>Valeur ajoutée</b><br>Une information validée devient immédiatement<br>utile aux acteurs autorisés"]
+
+    LG5@{ shape: rect}
+    C@{ shape: rect}
+    F@{ shape: rect}
+    H@{ shape: rect}
+    J@{ shape: rect}
+    M@{ shape: rect}
+    N@{ shape: rect}
+    Q@{ shape: rect}
+    T@{ shape: rect}
+    SB@{ shape: rect}
+    SC@{ shape: rect}
+    SF@{ shape: rect}
+    SG@{ shape: rect}
+    SH@{ shape: rect}
+    SI@{ shape: rect}
+    SJ@{ shape: rect}
+    SK@{ shape: rect}
+    SM@{ shape: rect}
+    SO@{ shape: rect}
+    SP@{ shape: rect}
+    SQ@{ shape: rect}
+    SR@{ shape: rect}
+    SS@{ shape: rect}
+     LG1:::legendBusiness
+     LG2:::legendSentinel
+     LG3:::legendHuman
+     LG4:::legendDecision
+     LG5:::legendLink
+     A:::business
+     B:::business
+     C:::business
+     D:::business
+     E:::business
+     F:::business
+     G:::decision
+     H:::human
+     I:::human
+     K:::decision
+     J:::human
+     L:::human
+     M:::human
+     O:::decision
+     N:::human
+     P:::business
+     Q:::business
+     R:::business
+     S:::business
+     T:::business
+     SA:::sentinel
+     SB:::sentinel
+     SC:::sentinel
+     SD:::sentinel
+     SE:::sentinel
+     SF:::sentinel
+     SG:::sentinel
+     SH:::sentinel
+     SI:::sentinel
+     SJ:::sentinel
+     SK:::sentinel
+     SL:::sentinel
+     SM:::sentinel
+     SN:::sentinel
+     SO:::sentinel
+     SP:::sentinel
+     SQ:::sentinel
+     SR:::sentinel
+     SS:::sentinel
+     ST:::sentinel
+    classDef business fill:#eef2f5,stroke:#566573,color:#111111,stroke-width:1.5px
+    classDef sentinel fill:#fce5cd,stroke:#b45f06,color:#111111,stroke-width:2px
+    classDef human fill:#d9ead3,stroke:#38761d,color:#111111,stroke-width:2px
+    classDef decision fill:#fff2cc,stroke:#bf9000,color:#111111,stroke-width:2px
+    classDef legendBusiness fill:#eef2f5,stroke:#566573,color:#111111
+    classDef legendSentinel fill:#fce5cd,stroke:#b45f06,color:#111111
+    classDef legendHuman fill:#d9ead3,stroke:#38761d,color:#111111
+    classDef legendDecision fill:#fff2cc,stroke:#bf9000,color:#111111
+    classDef legendLink fill:#d9d2e9,stroke:#674ea7,color:#111111

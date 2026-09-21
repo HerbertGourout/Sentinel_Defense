@@ -1,0 +1,115 @@
+/**
+ * Tests de la couche de données (sans navigateur) : `npm test` (tsx).
+ * Ils lisent corpus/graph/graph.json et vérifient les requêtes et les mises en page.
+ */
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { assertGraph, buildIndex } from '../src/graph/index';
+import { capabilities, flowsOf, indicatorsOf, pointsConcerning, search, servicesOfStep, servicesOfSub, stepsOf, subCapabilities, workflowsOf, workflowsOfSub } from '../src/graph/queries';
+import { capabilityMapLayout, focusLayout, overlaps, workflowLayout, type Layout } from '../src/graph/layout';
+import { DEFAULT_OPTIONS, orient, type Direction } from '../src/graph/viewOptions';
+import { layoutToSvg, svgSize } from '../src/graph/svg';
+import { PALETTES, cssVariables } from '../src/theme';
+
+const file = fileURLToPath(new URL('../../corpus/graph/graph.json', import.meta.url));
+const ix = buildIndex(assertGraph(JSON.parse(readFileSync(file, 'utf8'))));
+
+let failed = 0;
+const check = (cond: unknown, msg: string) => { if (!cond) { failed++; console.error('  ✗ ' + msg); } else console.log('  ✓ ' + msg); };
+
+console.log('index');
+check(ix.byId.size === ix.graph.meta.nodes, `${ix.byId.size} nœuds indexés = meta.nodes`);
+check(capabilities(ix).length === 10, '10 capacités CS01–CS10');
+check(capabilities(ix).map(c => c.id).join() === 'CS01,CS02,CS03,CS04,CS05,CS06,CS07,CS08,CS09,CS10', 'ordre CS01…CS10');
+check(ix.byType.get('Workflow')?.length === 22, '22 workflows');
+check(ix.byType.get('Service')?.length === 320, '320 services habilitants');
+check(ix.byType.get('Step')?.length === 344, '344 étapes');
+
+console.log('requêtes');
+const subs01 = subCapabilities(ix, 'CS01');
+check(subs01.length === 7, 'CS01 : 7 sous-capacités');
+check(subs01[0].id === 'CS01.1' && subs01[1].id === 'CS01.7', 'CS01 : ordre de lecture des flux (CS01.1 puis CS01.7)');
+check(workflowsOf(ix, 'CS01').map(w => w.key).join() === 'orientation,collecte,qualification,offline', 'CS01 : 4 workflows principaux');
+const w011 = workflowsOfSub(ix, 'CS01.1');
+check(w011.length === 1 && w011[0].wf.key === 'orientation' && w011[0].steps.includes('8C'), 'CS01.1 réalisée par orientation, étapes 1 à 8C');
+check(servicesOfSub(ix, 'CS01.1').length > 0, 'CS01.1 : services rattachés');
+check(servicesOfSub(ix, 'CS09.6').length === 0, 'CS09.6 : aucun service (manque identifié, conservé tel quel)');
+const steps = stepsOf(ix, 'wf:orientation');
+check(steps.length === 22 && steps[0].num === '1' && steps[7].num === '8A', 'orientation : 22 étapes dans l\'ordre du source');
+const { flow, loops } = flowsOf(ix, 'wf:orientation');
+check(flow.length === 21 && loops.length === 2, 'orientation : 21 arêtes de flux, 2 boucles');
+check(flow.filter(e => e.decision).length === 5, 'orientation : 5 branches de décision');
+check(servicesOfStep(ix, 'step:orientation:1').some(s => s.ref === 'C01'), 'orientation étape 1 enrichie par C01');
+check(indicatorsOf(ix, 'wf:orientation').length === 5, 'orientation : 5 indicateurs');
+check(pointsConcerning(ix, 'CS06').length >= 1, 'CS06 : au moins un point d\'architecture');
+check(search(ix, 'BRQ').length > 0, 'recherche « BRQ »');
+
+console.log('mises en page');
+const map = capabilityMapLayout(ix);
+check(map.nodes.length === 10, 'carte : 10 nœuds');
+check(overlaps(map.nodes).length === 0, 'carte : aucun chevauchement');
+const cs04 = map.nodes.find(n => n.id === 'CS04')!, cs05 = map.nodes.find(n => n.id === 'CS05')!;
+check(cs04.x === cs05.x && cs04.y !== cs05.y, 'carte : CS04 et CS05 empilées');
+check(map.edges.every(e => map.nodes.some(n => n.id === e.from) && map.nodes.some(n => n.id === e.to)), 'carte : arêtes résolues');
+for (const cs of capabilities(ix)) {
+  const f = focusLayout(ix, cs.id);
+  check(overlaps(f.nodes).length === 0 && f.nodes.some(n => n.kind === 'sub'), `focus ${cs.id} : ${f.nodes.length} nœuds, aucun chevauchement`);
+}
+for (const wf of ix.byType.get('Workflow') ?? []) {
+  const l = workflowLayout(ix, wf.id);
+  const ov = overlaps(l.nodes.filter(n => n.kind === 'step'));
+  check(ov.length === 0 && l.nodes.filter(n => n.kind === 'step').length === (wf as { nSteps: number }).nSteps, `flux ${wf.id} : étapes placées sans chevauchement`);
+}
+
+console.log("options d'affichage");
+const DIRS: Direction[] = ['TB', 'LR', 'RL', 'BT'];
+check(DEFAULT_OPTIONS.direction === null && DEFAULT_OPTIONS.curve === 'basis' && DEFAULT_OPTIONS.theme === 'charte',
+  "par défaut : sens naturel, tracé et charte d'origine");
+check(capabilityMapLayout(ix).direction === 'LR' && focusLayout(ix, 'CS01').direction === 'LR' && workflowLayout(ix, 'wf:brq').direction === 'TB',
+  'sens naturel déclaré par chaque vue (carte et focus LR, flux TB)');
+
+const views: { name: string; layout: Layout }[] = [
+  { name: 'carte', layout: capabilityMapLayout(ix) },
+  { name: 'focus CS01', layout: focusLayout(ix, 'CS01') },
+  { name: 'flux orientation', layout: workflowLayout(ix, 'wf:orientation') },
+  { name: 'flux validation', layout: workflowLayout(ix, 'wf:validation') },
+];
+for (const v of views) {
+  check(orient(v.layout, v.layout.direction) === v.layout, `${v.name} : le sens naturel ne recalcule rien`);
+  for (const d of DIRS) {
+    const o = orient(v.layout, d);
+    const ok = o.nodes.length === v.layout.nodes.length && o.edges.length === v.layout.edges.length
+      && o.direction === d && overlaps(o.nodes).length === 0
+      && o.edges.every(e => e.orientation === (d === 'LR' || d === 'RL' ? 'h' : 'v'));
+    check(ok, `${v.name} → ${d} : ${o.nodes.length} nœuds replacés, aucun chevauchement`);
+  }
+  const ids = new Set(v.layout.nodes.map(n => n.id));
+  check(orient(v.layout, 'RL').nodes.every(n => ids.has(n.id)), `${v.name} : aucun nœud perdu ni inventé`);
+}
+
+// le sens de lecture inverse réellement la chaîne : CS01 précède CS02, et le contraire en RL / BT
+for (const d of DIRS) {
+  const o = orient(capabilityMapLayout(ix), d);
+  const at = (id: string) => { const n = o.nodes.find(x => x.id === id)!; return d === 'LR' || d === 'RL' ? n.x : n.y; };
+  const rev = d === 'RL' || d === 'BT';
+  check(rev ? at('CS01') > at('CS02') : at('CS01') < at('CS02'),
+    `carte → ${d} : CS01 ${rev ? 'après' : 'avant'} CS02 dans le sens de lecture`);
+}
+
+console.log('export SVG');
+for (const mode of ['charte', 'sombre'] as const) {
+  const out = layoutToSvg(capabilityMapLayout(ix), { title: 'Carte des capacités', colors: PALETTES[mode] });
+  const { width, height } = svgSize(capabilityMapLayout(ix));
+  check(out.startsWith('<svg') && out.endsWith('</svg>') && out.includes(`width="${width}"`) && out.includes(`height="${height}"`),
+    `SVG ${mode} : document complet, ${Math.round(width)}×${Math.round(height)}`);
+  check(out.includes(PALETTES[mode].bg) && !out.includes('var(--sd-'),
+    `SVG ${mode} : couleurs en clair, aucune variable CSS non résolue`);
+}
+const oriented = layoutToSvg(orient(workflowLayout(ix, 'wf:orientation'), 'LR'), { title: 'Flux', colors: PALETTES.charte });
+check(oriented.includes('<rect') && !/x="-\d/.test(oriented), 'SVG réorienté : aucune coordonnée hors cadre');
+const css = cssVariables();
+check(css.includes(':root {') && css.includes('[data-theme="sombre"]') && css.includes(PALETTES.sombre.bg),
+  'variables CSS : les deux thèmes déclarés depuis PALETTES');
+
+console.log(failed ? `\n${failed} contrôle(s) en échec` : '\nTous les contrôles passent');
+process.exit(failed ? 1 : 0);

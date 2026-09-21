@@ -1,0 +1,67 @@
+{
+  "title": "Workflow de diffusion contrôlée de l'information",
+  "subtitle": "De l'information validée à la diffusion maîtrisée : classification, périmètre, habilitations, besoin d'en connaître, transmission sécurisée, suivi et révocation.",
+  "version": "v1.0",
+  "classification": "DIFFUSION RESTREINTE",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. Les étapes 2, 5 et 6 constituent le triple contrôle de sécurité : classification, habilitation et besoin d'en connaître.",
+  "zones": [
+    {
+      "at": "A",
+      "label": "Zone 1 · Cadrage de la diffusion — étapes 1 à 4",
+      "palette": "business"
+    },
+    {
+      "at": "E",
+      "label": "Zone 2 · Contrôles de sécurité et décision d'accès — étapes 5 à 8",
+      "palette": "governance"
+    },
+    {
+      "at": "J",
+      "label": "Zone 3 · Transmission, réception et consultation — étapes 9 à 13",
+      "palette": "business"
+    },
+    {
+      "at": "O",
+      "label": "Zone 4 · Révision des droits, preuve et clôture — étapes 14 à 17",
+      "palette": "decision"
+    }
+  ],
+  "indicators": [
+    {
+      "label": "Délai information prête → transmission",
+      "at": "Étape 1 → étape 10",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Taux d'accusés de réception",
+      "at": "Étape 11",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Taux de consultations effectives",
+      "at": "Étape 12",
+      "sens": "up",
+      "famille": "Qualité"
+    },
+    {
+      "label": "Taux de refus ou de diffusion conditionnelle",
+      "at": "Étape 8B · décision 7",
+      "sens": "down",
+      "famille": "Sécurité"
+    },
+    {
+      "label": "Taux de révocations d'accès",
+      "at": "Étape 15B · décision 14",
+      "sens": "down",
+      "famille": "Sécurité"
+    },
+    {
+      "label": "Délai de révocation après décision",
+      "at": "Étape 14 → étape 15B",
+      "sens": "down",
+      "famille": "Sécurité"
+    }
+  ]
+}

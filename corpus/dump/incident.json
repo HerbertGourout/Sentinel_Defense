@@ -1,0 +1,712 @@
+{
+ "title": "Workflow de traitement d'un incident de sécurité",
+ "subtitle": "De la détection à la posture renforcée : qualification, confinement immédiat, révocation d'urgence, détermination du périmètre exposé à partir du journal d'audit, notification, investigation, remédiation et retour d'expérience.",
+ "nSteps": 22,
+ "nSen": 22,
+ "nDec": 2,
+ "nBranches": 5,
+ "zones": [
+  "Zone 1 · Détection, qualification et confirmation — étapes 1 à 5",
+  "Zone 2 · Confinement et périmètre exposé — étapes 6 à 9",
+  "Zone 3 · Notification aux autorités — étapes 10 et 11",
+  "Zone 4 · Investigation et remédiation — étapes 12 à 16",
+  "Zone 5 · Clôture et enseignements — étapes 17 à 19"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Détection et guichet de signalement",
+   "bullets": [
+    "Accès anormaux remontés par l'audit",
+    "Signalement par un agent",
+    "Alerte technique d'un système",
+    "Anomalie de diffusion détectée",
+    "Perte ou vol de terminal déclaré"
+   ],
+   "valeur": "Un soupçon trouve immédiatement où être déclaré et par qui être traité",
+   "steps": [
+    "1"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Qualification structurée de l'incident",
+   "bullets": [
+    "Typologie institutionnelle des incidents",
+    "Systèmes et données concernés",
+    "Niveau de classification touché",
+    "Incidents comparables déjà traités"
+   ],
+   "valeur": "La réaction démarre sur une description commune, pas sur un récit oral",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Échelle de gravité de sécurité",
+   "bullets": [
+    "Sensibilité des informations exposées",
+    "Étendue potentielle de la compromission",
+    "Cinétique et risque d'aggravation",
+    "Criticité des missions concernées",
+    "Proposition de niveau de gravité"
+   ],
+   "valeur": "La gravité est appréciée selon les mêmes critères quel que soit le service touché",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Règles de confirmation d'incident",
+   "bullets": [
+    "Critères de confirmation",
+    "Seuils d'investigation préalable",
+    "Motifs de classement sans suite",
+    "Traçabilité de la décision et de son auteur"
+   ],
+   "valeur": "Un incident n'est ni écarté ni déclenché sur appréciation isolée",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Ouverture officielle de l'incident",
+   "bullets": [
+    "Numéro d'incident unique",
+    "Horodatage de confirmation",
+    "Autorité confirmante",
+    "Cellule de traitement désignée"
+   ],
+   "valeur": "Le traitement devient un dossier suivi avec ses responsables et ses délais",
+   "steps": [
+    "5A"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Investigation technique préalable",
+   "bullets": [
+    "Éléments manquants identifiés",
+    "Traces techniques à collecter",
+    "Délai de réponse attendu",
+    "Conservation du signalement initial"
+   ],
+   "valeur": "Le doute déclenche une vérification au lieu d'un abandon silencieux",
+   "steps": [
+    "5B"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Réglage des règles de détection",
+   "bullets": [
+    "Motif de non-confirmation",
+    "Conservation du signalement",
+    "Comptage par type et par source",
+    "Ajustement des seuils de détection"
+   ],
+   "valeur": "Les fausses alertes de sécurité servent à affiner la détection au lieu d'être effacées",
+   "steps": [
+    "5C"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Confinement immédiat",
+   "bullets": [
+    "Isolement du système concerné",
+    "Gel des comptes impliqués",
+    "Suspension des diffusions en cours",
+    "Blocage des exports et téléchargements",
+    "Application sans attendre l'investigation"
+   ],
+   "valeur": "L'exposition est arrêtée d'abord, comprise ensuite",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Révocation d'urgence des accès",
+   "bullets": [
+    "Retrait immédiat des droits",
+    "Invalidation des sessions actives",
+    "Rappel des versions déjà diffusées",
+    "Retrait des copies hors ligne à la reconnexion",
+    "Journalisation de chaque révocation"
+   ],
+   "valeur": "Ce qui a été diffusé peut être rappelé, y compris sur les terminaux déconnectés",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Reconstitution du périmètre exposé",
+   "bullets": [
+    "Informations effectivement consultées",
+    "Identité des consultants et horodatage",
+    "Durée d'exposition par document",
+    "Exports, impressions et téléchargements",
+    "Classification des éléments touchés"
+   ],
+   "valeur": "La question « qu'est-ce qui a fuité, exactement » trouve une réponse en minutes, pas en semaines",
+   "steps": [
+    "8"
+   ]
+  },
+  {
+   "ref": "C11",
+   "title": "Évaluation de l'impact opérationnel",
+   "bullets": [
+    "Missions et unités affectées",
+    "Sources ou moyens à protéger",
+    "Décisions prises sur des informations exposées",
+    "Risque résiduel estimé",
+    "Mesures de protection à envisager"
+   ],
+   "valeur": "Un incident technique s'apprécie par ses conséquences opérationnelles",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "ref": "C12",
+   "title": "Règles de notification",
+   "bullets": [
+    "Obligations applicables selon la gravité",
+    "Autorités et partenaires à informer",
+    "Délais réglementaires de signalement",
+    "Modèles de notification",
+    "Traçabilité de la décision de notifier ou non"
+   ],
+   "valeur": "L'obligation de signalement ne dépend plus de la mémoire d'un individu",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "ref": "C13",
+   "title": "Notification traçable aux autorités",
+   "bullets": [
+    "Dossier de notification constitué",
+    "Destinataires et horodatage",
+    "Accusé de réception conservé",
+    "Compléments ultérieurs rattachés"
+   ],
+   "valeur": "Preuve que l'obligation de signalement a été honorée dans les délais",
+   "steps": [
+    "11A"
+   ]
+  },
+  {
+   "ref": "C14",
+   "title": "Justification du traitement interne",
+   "bullets": [
+    "Critères de non-signalement retenus",
+    "Autorité ayant statué",
+    "Conservation du raisonnement",
+    "Réexamen possible si la gravité évolue"
+   ],
+   "valeur": "Un incident non signalé l'est pour un motif écrit, opposable à un contrôle",
+   "steps": [
+    "11B"
+   ]
+  },
+  {
+   "ref": "C15",
+   "title": "Investigation appuyée sur l'audit",
+   "bullets": [
+    "Chronologie complète reconstituée",
+    "Vecteur d'entrée identifié",
+    "Actions de l'auteur pas à pas",
+    "Défaillance technique, humaine ou procédurale",
+    "Corrélation avec d'autres incidents"
+   ],
+   "valeur": "L'enquête s'appuie sur des traces immuables et non sur des déclarations",
+   "steps": [
+    "12"
+   ]
+  },
+  {
+   "ref": "C16",
+   "title": "Construction du plan de remédiation",
+   "bullets": [
+    "Correctifs techniques",
+    "Révision des droits et des habilitations",
+    "Évolution des règles de détection",
+    "Actions de formation ciblées",
+    "Responsable et échéance par mesure"
+   ],
+   "valeur": "La cause est traitée, pas seulement l'effet constaté",
+   "steps": [
+    "13"
+   ]
+  },
+  {
+   "ref": "C17",
+   "title": "Dossier de validation du plan",
+   "bullets": [
+    "Mesures proposées et leur coût opérationnel",
+    "Accès à restaurer et accès à maintenir fermés",
+    "Risque résiduel après application",
+    "Avis de la cellule de sécurité"
+   ],
+   "valeur": "L'autorité arbitre entre sécurité et continuité sur des éléments complets",
+   "steps": [
+    "14"
+   ]
+  },
+  {
+   "ref": "C18",
+   "title": "Mise en œuvre suivie des mesures",
+   "bullets": [
+    "Suivi mesure par mesure",
+    "Restauration progressive des accès légitimes",
+    "Retour au service normal contrôlé",
+    "Preuves d'application conservées"
+   ],
+   "valeur": "Aucune mesure décidée ne reste sans application constatée",
+   "steps": [
+    "15"
+   ]
+  },
+  {
+   "ref": "C19",
+   "title": "Contrôle d'efficacité",
+   "bullets": [
+    "Vérification que la cause est traitée",
+    "Absence de nouvelle occurrence",
+    "Surveillance renforcée temporaire",
+    "Réouverture automatique si récidive"
+   ],
+   "valeur": "On vérifie que l'incident est réellement terminé avant de le clore",
+   "steps": [
+    "16"
+   ]
+  },
+  {
+   "ref": "C20",
+   "title": "Clôture officielle et historisée",
+   "bullets": [
+    "Date, autorité et motif de clôture",
+    "Mesures appliquées et preuves",
+    "Risque résiduel accepté",
+    "Dossier complet conservé"
+   ],
+   "valeur": "Preuve complète de la manière dont l'incident a été traité et contrôlé",
+   "steps": [
+    "17"
+   ]
+  },
+  {
+   "ref": "C21",
+   "title": "Retour d'expérience de sécurité",
+   "bullets": [
+    "Délai entre exposition et détection",
+    "Délai entre détection et confinement",
+    "Efficacité des mesures prises",
+    "Défaillances récurrentes",
+    "Règles et habilitations à faire évoluer"
+   ],
+   "valeur": "Chaque incident règle le dispositif au lieu de se répéter à l'identique",
+   "steps": [
+    "18"
+   ]
+  },
+  {
+   "ref": "C22",
+   "title": "Continuité détection — clôture",
+   "bullets": [
+    "Signalement d'origine",
+    "Décisions de qualification et de notification",
+    "Périmètre exposé et impact",
+    "Mesures appliquées et responsables",
+    "Enseignements versés au dispositif"
+   ],
+   "valeur": "Tout incident peut être reconstitué de sa détection à sa clôture",
+   "steps": [
+    "19"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Délai détection → mesures conservatoires",
+   "at": "Étape 1 → étape 6",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Délai confirmation → révocation des accès",
+   "at": "Étape 5A → étape 7",
+   "famille": "Sécurité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Délai de détermination du périmètre exposé",
+   "at": "Étape 8",
+   "famille": "Sécurité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux d'incidents confirmés",
+   "at": "Étape 5A · décision 4",
+   "famille": "Sécurité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Délai incident → clôture",
+   "at": "Étape 1 → étape 17",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux d'incidents récurrents après remédiation",
+   "at": "Étape 18",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Détection ou signalement d'un incident",
+   "nature": "Étape métier",
+   "desc": "Accès anormal détecté, perte d'un terminal, fuite suspectée, compromission signalée ou anomalie de diffusion"
+  },
+  {
+   "num": "2",
+   "title": "Qualification de l'incident",
+   "nature": "Étape métier",
+   "desc": "Nature, système concerné, informations en jeu et niveau de classification touché"
+  },
+  {
+   "num": "3",
+   "title": "Évaluation de la gravité et de l'urgence",
+   "nature": "Étape métier",
+   "desc": "Sensibilité des informations, étendue possible, cinétique et risque d'aggravation"
+  },
+  {
+   "num": "4",
+   "title": "Incident confirmé ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "5A",
+   "title": "Incident confirmé",
+   "nature": "Étape métier",
+   "desc": "L'incident est avéré et déclenche la chaîne de traitement de sécurité"
+  },
+  {
+   "num": "5B",
+   "title": "Vérification complémentaire",
+   "nature": "Étape métier",
+   "desc": "Éléments insuffisants pour trancher : investigation technique préalable"
+  },
+  {
+   "num": "5C",
+   "title": "Classement sans suite",
+   "nature": "Étape métier",
+   "desc": "Incident non avéré, enregistré pour le réglage des règles de détection"
+  },
+  {
+   "num": "6",
+   "title": "Mesures conservatoires immédiates",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Isolement du système, gel des comptes concernés et suspension des diffusions en cours"
+  },
+  {
+   "num": "7",
+   "title": "Révocation et suspension des accès",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Retrait des droits, rappel des versions diffusées et invalidation des sessions actives"
+  },
+  {
+   "num": "8",
+   "title": "Détermination du périmètre exposé",
+   "nature": "Gouvernance / sécurité",
+   "desc": "À partir du journal d'audit : quelles informations, consultées par qui, quand et pendant combien de temps"
+  },
+  {
+   "num": "9",
+   "title": "Évaluation de l'impact opérationnel",
+   "nature": "Étape métier",
+   "desc": "Missions affectées, sources à protéger, décisions à reconsidérer et risque résiduel"
+  },
+  {
+   "num": "10",
+   "title": "Notification externe requise ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "11A",
+   "title": "Notification aux autorités compétentes",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Autorité de sécurité, commandement, partenaires concernés, selon les obligations applicables"
+  },
+  {
+   "num": "11B",
+   "title": "Traitement interne documenté",
+   "nature": "Étape métier",
+   "desc": "Incident maintenu dans le périmètre interne, avec justification du non-signalement"
+  },
+  {
+   "num": "12",
+   "title": "Investigation et recherche de la cause",
+   "nature": "Étape métier",
+   "desc": "Chronologie reconstituée, vecteur d'entrée, défaillance technique, humaine ou procédurale"
+  },
+  {
+   "num": "13",
+   "title": "Plan de remédiation",
+   "nature": "Étape métier",
+   "desc": "Correctifs techniques, révision des droits, évolution des règles et actions de formation"
+  },
+  {
+   "num": "14",
+   "title": "Validation du plan",
+   "nature": "Contrôle humain",
+   "desc": "Approbation par l'autorité de sécurité et arbitrage des mesures à effet opérationnel"
+  },
+  {
+   "num": "15",
+   "title": "Mise en œuvre des mesures correctives",
+   "nature": "Étape métier",
+   "desc": "Application des correctifs, restauration des accès légitimes et retour au service normal"
+  },
+  {
+   "num": "16",
+   "title": "Contrôle de l'efficacité",
+   "nature": "Étape métier",
+   "desc": "Vérification que la cause est traitée et que l'exposition a cessé"
+  },
+  {
+   "num": "17",
+   "title": "Clôture de l'incident",
+   "nature": "Contrôle humain",
+   "desc": "Décision de clôture par l'autorité compétente, avec risque résiduel accepté et tracé"
+  },
+  {
+   "num": "18",
+   "title": "Retour d'expérience de sécurité",
+   "nature": "Étape métier",
+   "desc": "Délai de détection, efficacité de la réaction, défaillances constatées et règles à faire évoluer"
+  },
+  {
+   "num": "19",
+   "title": "Posture de sécurité renforcée",
+   "nature": "Étape métier",
+   "desc": "Chaque incident laisse une trace exploitable et rend le dispositif plus résistant"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Détection, qualification et confirmation — étapes 1 à 5",
+   "at": "1",
+   "palette": "decision"
+  },
+  {
+   "label": "Zone 2 · Confinement et périmètre exposé — étapes 6 à 9",
+   "at": "6",
+   "palette": "governance"
+  },
+  {
+   "label": "Zone 3 · Notification aux autorités — étapes 10 et 11",
+   "at": "10",
+   "palette": "governance"
+  },
+  {
+   "label": "Zone 4 · Investigation et remédiation — étapes 12 à 16",
+   "at": "12",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 5 · Clôture et enseignements — étapes 17 à 19",
+   "at": "17",
+   "palette": "human"
+  }
+ ],
+ "decisions": [
+  {
+   "step": "4",
+   "question": "Incident confirmé ?",
+   "issues": [
+    "Confirmé",
+    "Vérification requise",
+    "Non fondé"
+   ],
+   "branches": [
+    {
+     "label": "Confirmé",
+     "to": "5A"
+    },
+    {
+     "label": "Vérification requise",
+     "to": "5B"
+    },
+    {
+     "label": "Non fondé",
+     "to": "5C"
+    }
+   ]
+  },
+  {
+   "step": "10",
+   "question": "Notification externe requise ?",
+   "issues": [
+    "Oui",
+    "Non"
+   ],
+   "branches": [
+    {
+     "label": "Oui",
+     "to": "11A"
+    },
+    {
+     "label": "Non",
+     "to": "11B"
+    }
+   ]
+  }
+ ],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5A",
+   "label": "Confirmé"
+  },
+  {
+   "from": "4",
+   "to": "5B",
+   "label": "Vérification requise"
+  },
+  {
+   "from": "4",
+   "to": "5C",
+   "label": "Non fondé"
+  },
+  {
+   "from": "5A",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8",
+   "label": ""
+  },
+  {
+   "from": "8",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "10",
+   "to": "11A",
+   "label": "Oui"
+  },
+  {
+   "from": "10",
+   "to": "11B",
+   "label": "Non"
+  },
+  {
+   "from": "11A",
+   "to": "12",
+   "label": ""
+  },
+  {
+   "from": "11B",
+   "to": "12",
+   "label": ""
+  },
+  {
+   "from": "12",
+   "to": "13",
+   "label": ""
+  },
+  {
+   "from": "13",
+   "to": "14",
+   "label": ""
+  },
+  {
+   "from": "14",
+   "to": "15",
+   "label": ""
+  },
+  {
+   "from": "15",
+   "to": "16",
+   "label": ""
+  },
+  {
+   "from": "16",
+   "to": "17",
+   "label": ""
+  },
+  {
+   "from": "17",
+   "to": "18",
+   "label": ""
+  },
+  {
+   "from": "18",
+   "to": "19",
+   "label": ""
+  }
+ ],
+ "governance": [
+  "6",
+  "7",
+  "8",
+  "11A"
+ ],
+ "human": [
+  "14",
+  "17"
+ ],
+ "loops": [
+  {
+   "label": "Nouvelle vérification",
+   "from": "5B",
+   "to": "2"
+  },
+  {
+   "label": "Mesures insuffisantes",
+   "from": "16",
+   "to": "13"
+  }
+ ]
+}

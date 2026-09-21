@@ -1,0 +1,55 @@
+# SENTINEL DEFENSE — Blueprint : consignes pour l'assistant
+
+Ce dépôt contient le **corpus d'architecture** d'une plateforme d'intelligence de défense (fiction institutionnelle, français) et l'**application** qui l'explore. Le corpus est la substance ; l'application n'est qu'un véhicule. Tout ce qui est affiché vient de `corpus/graph/graph.json`, lui-même dérivé mécaniquement des sources. Lis `corpus/graph/schema.md` avant de toucher au graphe ou à l'application.
+
+## Règle n° 1 — une seule source, tout le reste est dérivé
+
+```
+corpus/docx/*.mmd + *.config.json  ──mermaid2docx --dump──▶  corpus/dump/*.json ─┐
+corpus/archi/*content*.js, flows_design.js                                       ├─▶ build_graph.js ─▶ graph.json ─▶ app/
+corpus/archi/analytique/analytique_data.json (compute_analytique.js)             ┘
+```
+
+- Ne modifie **jamais** `corpus/dump/*.json`, `corpus/graph/graph.json` ni `corpus/archi/analytique/analytique_data.json` à la main : ce sont des exports. Modifie la source, puis `bash corpus/build.sh` (dumps + analytique + graph).
+- Ne saisis aucune donnée métier dans `app/` : l'application lit le graphe, elle ne le complète pas. Une information qui manque à l'écran manque dans le corpus — c'est là qu'elle s'ajoute.
+- N'invente aucun chiffre, aucun pourcentage, aucun score de probabilité, aucune unité réelle, aucun nom de personne, aucun système en service. Une valeur non renseignée reste vide (« non renseigné dans le corpus »), jamais estimée.
+- Une référence à un service s'écrit `<clé de workflow> Cnn` (ex. `orientation C05`) et doit exister dans `corpus/dump/<clé>.json` ; `build_graph.js` échoue sinon. Ne contourne pas cette vérification.
+
+## Numérotation et vocabulaire (invariants)
+
+- Dix capacités **CS01–CS10** ; sous-capacités **CSxx.n** ; **22 workflows** identifiés par leur clé (`orientation, collecte, qualification, offline, structuration, validation, memoire, recherche, geospatial, detection, alertes, production, brq, decision, execution, logistique, diffusion, acces, audit, incident, ia, retex`) ; services **Cnn** propres à chaque workflow. Jamais `C01–C10` pour les capacités, jamais `W01–W17`.
+- Français institutionnel, ton sobre. « aide à la décision », jamais « décision » seule pour CS07 ; « suivi d'exécution » ; « services habilitants » ; « points d'architecture ».
+- Le modèle agentique (`AgentTeam`, `PlatformLayer`) est une **option de réalisation**, pas la carte des capacités. La carte est invariante.
+- Les écarts connus restent visibles tels quels (ex. `CS09.6` sans workflow, `point:11` transverse) : on ne les « répare » pas en silence.
+
+## Ce que l'on peut faire ici, et ce qui reste au ministère
+
+Ce dépôt est **générique et non classifié**. Les couches réelles — organisation (`OrganizationUnit`), patrimoine de données (`DataAsset`), architecture logique et technique (`LogicalService`, `Technology`), trajectoire (`RoadmapItem`) — sont déclarées vides dans le schéma et se construisent au ministère, dans un environnement qu'il contrôle, à partir des textes officiels publiés. Ne crée pas de fichier d'organigramme, ne charge pas de document transmis à titre privé, ne propose pas de « reconstituer » une organisation réelle.
+
+## Commandes
+
+```bash
+cd corpus && npm install && bash build.sh          # dumps + analytique_data.json + graph.json
+node corpus/graph/build_graph.js --check           # vérifie sans écrire
+cd app && npm install && npm test && npm run dev   # tests de la couche de données, puis l'explorateur
+npm run typecheck                                  # tsc strict (src + test + vite.config.ts)
+npx tsx test/preview.ts                            # aperçus SVG des mises en page sans navigateur
+```
+
+`bash corpus/build.sh check` compare les 22 documents Word régénérés aux références déposées dans `corpus/docx/ref/` (byte-identiques hors métadonnées) : toute modification de `mermaid2docx.js` doit passer ce contrôle.
+
+## Organisation du code de l'application
+
+- `app/src/graph/` — couche de données **pure** (aucun React) : `types.ts` (types du schéma), `index.ts` (index), `queries.ts` (requêtes qui suivent les arêtes), `layout.ts` (positions déterministes), `viewOptions.ts` (sens de lecture, tracé, thème ; `orient()` réoriente une mise en page), `svg.ts` (rendu SVG d'une mise en page, partagé par l'export et les aperçus). Toute nouvelle vue commence par une fonction de layout ici, testée dans `app/test/graph.test.ts`.
+- `app/src/components/` — `FlowCanvas.tsx` (rendu React Flow d'un layout), `nodes.tsx` (nœuds), `DetailPanel.tsx` (propriétés + liens typés), `Toolbar.tsx` (navigation et recherche), `DiagramToolbar.tsx` (options d'affichage du schéma et export SVG / PNG).
+- `app/src/App.tsx` — état de navigation (`map` / `focus` / `workflow`), sélection et options d'affichage.
+- `app/src/theme.ts` — `PALETTES.charte` identique à `corpus/archi/charte.js` (mêmes couleurs que les documents Word) ; `PALETTES.sombre` en est la transposition pour écran sombre. Les composants lisent `C`, qui résout des variables CSS ; les rendus hors navigateur lisent `PALETTES[mode]`. **Ne modifie jamais les valeurs de `charte`** : elles sont la référence des documents.
+
+Conventions : TypeScript strict, pas de `any`, composants fonctionnels, aucun état global hors `App`, aucune dépendance ajoutée sans raison écrite dans la PR. Les libellés sont ceux du corpus, sans reformulation.
+
+## Quand tu proposes une évolution
+
+1. Dis d'abord si elle touche le **corpus** (source), le **graphe** (export) ou l'**application** (vue).
+2. Pour le corpus : indique le fichier source et le document Word impacté ; le journal `corpus/archi/sentinel-capability-revisions.md` reçoit une entrée datée.
+3. Pour le graphe : propose l'évolution de `schema.md` avant le code ; les types existants ne changent pas de sens, on ajoute.
+4. Pour l'application : une vue = un layout pur + un test + un rendu. Pas de logique métier dans les composants.

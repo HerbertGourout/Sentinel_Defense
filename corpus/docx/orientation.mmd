@@ -1,0 +1,201 @@
+flowchart TB
+
+%% =====================================================
+%% WORKFLOW METIER CENTRAL
+%% =====================================================
+
+A["1. Expression d'un besoin de renseignement<br/><small>Demande du commandement, préparation d'opération,<br/>zone d'incertitude ou orientation issue d'une analyse</small>"]
+
+B["2. Enregistrement et qualification de la demande<br/><small>Demandeur, échéance, zone, unité concernée<br/>et niveau de classification attendu</small>"]
+
+C["3. Analyse du besoin<br/><small>Ce que le demandeur cherche réellement à savoir,<br/>pour quelle décision et à quelle échéance</small>"]
+
+D["4. Décomposition en questions de recherche<br/><small>Questions élémentaires, indices recherchés<br/>et critères de réponse satisfaisante</small>"]
+
+E["5. Confrontation au fonds et identification des lacunes<br/><small>Ce que la mémoire nationale contient déjà,<br/>ce qui manque et ce qui est périmé</small>"]
+
+F["6. Arbitrage et priorisation du besoin<br/><small>Rang de priorité, moyens mobilisables<br/>et concurrence avec les besoins en cours</small>"]
+
+G{"7. Suite à donner<br/>au besoin ?" }
+
+H["8A. Élaboration du plan de recherche<br/><small>Questions à couvrir, capteurs pressentis,<br/>échéances et critères d'arrêt</small>"]
+
+I["8B. Réponse immédiate depuis le fonds<br/><small>Le besoin est couvert par la mémoire nationale :<br/>aucune collecte n'est déclenchée</small>"]
+
+J["8C. Demande non recevable<br/><small>Hors périmètre, hors habilitation<br/>ou formulation à préciser</small>"]
+
+K["9. Attribution aux capteurs et aux unités<br/><small>Unités de terrain, services spécialisés,<br/>capteurs techniques ou sources ouvertes</small>"]
+
+L["10. Émission des ordres de recherche<br/><small>Question à couvrir, échéance, priorité,<br/>format attendu et restrictions de diffusion</small>"]
+
+M["11. Accusé de prise en compte<br/><small>Confirmation par l'unité ou le service<br/>de la faisabilité et de l'échéance</small>"]
+
+N["12. Suivi de la collecte<br/><small>Questions couvertes, questions en attente,<br/>difficultés et délais consommés</small>"]
+
+O["13. Réception et rattachement des réponses<br/><small>Chaque information reçue est rattachée<br/>à la question de recherche qu'elle couvre</small>"]
+
+P["14. Évaluation de la couverture du besoin<br/><small>Questions répondues, réponses partielles,<br/>lacunes persistantes et niveau de confiance</small>"]
+
+Q{"15. Besoin<br/>satisfait ?" }
+
+R["16A. Constitution de la réponse<br/><small>Assemblage des éléments collectés,<br/>avec sources, limites et incertitudes</small>"]
+
+S["16B. Relance ou réorientation<br/><small>Questions non couvertes : nouveaux capteurs,<br/>délai prolongé ou reformulation du besoin</small>"]
+
+T["17. Restitution au demandeur<br/><small>Contrôle de pertinence et de forme<br/>avant remise à l'autorité demandeuse</small>"]
+
+U["18. Clôture et capitalisation du besoin<br/><small>Besoin, plan, réponses et enseignements<br/>conservés pour les demandes futures</small>"]
+
+V["19. Cycle du renseignement bouclé<br/><small>Du besoin exprimé à la réponse restituée,<br/>avec traçabilité de la recherche engagée</small>"]
+
+%% =====================================================
+%% CAPACITES SENTINEL DEFENSE
+%% =====================================================
+
+SA["SENTINEL DEFENSE<br/><b>Guichet unique des demandes de renseignement</b><br/><br/>• Demande du commandement<br/>• Préparation d'opération<br/>• Orientation issue d'une analyse<br/>• Alerte confirmée appelant un approfondissement<br/><br/><b>Valeur ajoutée</b><br/>Les besoins cessent de circuler par messages<br/>informels sans trace ni suivi"]
+
+SB["SENTINEL DEFENSE<br/><b>Enregistrement structuré du besoin</b><br/><br/>• Identifiant unique de la demande<br/>• Demandeur et autorité de rattachement<br/>• Échéance et niveau d'urgence<br/>• Zone et unités concernées<br/>• Classification attendue<br/><br/><b>Valeur ajoutée</b><br/>Chaque besoin devient un objet suivi,<br/>au même titre qu'une décision ou une alerte"]
+
+SC["SENTINEL DEFENSE<br/><b>Clarification assistée du besoin</b><br/><br/>• Décision que la réponse doit éclairer<br/>• Ce qui est déjà supposé connu<br/>• Degré de précision utile<br/>• Reformulation proposée<br/><br/><b>Valeur ajoutée</b><br/>On cherche ce dont le demandeur a besoin,<br/>pas ce qu'il a formulé en premier"]
+
+SD["SENTINEL DEFENSE<br/><b>Décomposition en questions de recherche</b><br/><br/>• Questions élémentaires numérotées<br/>• Indices recherchés par question<br/>• Critères de réponse satisfaisante<br/>• Modèles de décomposition réutilisables<br/><br/><b>Valeur ajoutée</b><br/>Un besoin vague devient une liste<br/>de questions que l'on peut attribuer"]
+
+SE["SENTINEL DEFENSE<br/><b>Analyse des lacunes de connaissance</b><br/><br/>• Interrogation automatique du fonds<br/>• Questions déjà couvertes<br/>• Informations périmées à rafraîchir<br/>• Lacunes réelles isolées<br/>• Filtrage par habilitation du demandeur<br/><br/><b>Valeur ajoutée</b><br/>On ne mobilise pas une unité pour collecter<br/>ce que la plateforme détient déjà"]
+
+SF["SENTINEL DEFENSE<br/><b>Plan de recherche consolidé</b><br/><br/>• Besoins en cours et leur priorité<br/>• Moyens déjà engagés<br/>• Capacité résiduelle des capteurs<br/>• Conflits de priorité signalés<br/><br/><b>Valeur ajoutée</b><br/>L'arbitrage se fait sur une vue d'ensemble<br/>et non demande par demande"]
+
+SG["SENTINEL DEFENSE<br/><b>Règles de recevabilité et d'orientation</b><br/><br/>• Périmètre et habilitation du demandeur<br/>• Couverture par le fonds existant<br/>• Moyens disponibles<br/>• Traçabilité de la suite donnée<br/><br/><b>Valeur ajoutée</b><br/>Une demande écartée l'est pour un motif<br/>enregistré, jamais par silence"]
+
+SH["SENTINEL DEFENSE<br/><b>Construction du plan de recherche</b><br/><br/>• Questions à couvrir<br/>• Capteur ou unité pressentie par question<br/>• Échéances intermédiaires<br/>• Critères d'arrêt de la recherche<br/>• Plans antérieurs comparables<br/><br/><b>Valeur ajoutée</b><br/>La recherche est planifiée au lieu<br/>d'être improvisée demande par demande"]
+
+SI["SENTINEL DEFENSE<br/><b>Réponse directe depuis la mémoire nationale</b><br/><br/>• Éléments déjà validés<br/>• Sources et date de validité<br/>• Limites et incertitudes connues<br/>• Restitution via le workflow de recherche<br/><br/><b>Valeur ajoutée</b><br/>Le délai passe de plusieurs jours de collecte<br/>à une restitution immédiate"]
+
+SJ["SENTINEL DEFENSE<br/><b>Motivation et réorientation des demandes</b><br/><br/>• Motif de non-recevabilité<br/>• Reformulation suggérée<br/>• Autorité compétente si hors périmètre<br/>• Conservation de la demande initiale<br/><br/><b>Valeur ajoutée</b><br/>Le demandeur sait pourquoi et<br/>vers qui se tourner"]
+
+SK["SENTINEL DEFENSE<br/><b>Attribution assistée aux capteurs</b><br/><br/>• Capteurs et unités compétents par zone<br/>• Spécialité et capacité connues<br/>• Charge de recherche déjà attribuée<br/>• Habilitation requise pour la question<br/>• Proposition d'attribution<br/><br/><b>Valeur ajoutée</b><br/>Chaque question va au capteur<br/>le mieux placé pour y répondre"]
+
+SL["SENTINEL DEFENSE<br/><b>Ordre de recherche numérique</b><br/><br/>• Question à couvrir, sans le besoin global<br/>• Échéance et priorité<br/>• Format de réponse attendu<br/>• Restrictions de diffusion<br/>• Canal autorisé<br/><br/><b>Valeur ajoutée</b><br/>Le capteur reçoit sa question sans<br/>connaître l'intégralité de l'intention"]
+
+SM["SENTINEL DEFENSE<br/><b>Accusé de prise en compte traçable</b><br/><br/>• Confirmation de réception<br/>• Faisabilité déclarée<br/>• Échéance confirmée ou renégociée<br/>• Alerte en cas de non-réponse<br/><br/><b>Valeur ajoutée</b><br/>Fin de l'incertitude sur ce qui est<br/>réellement engagé sur le terrain"]
+
+SN["SENTINEL DEFENSE<br/><b>Tableau de couverture du plan</b><br/><br/>• Questions couvertes et en attente<br/>• Délais consommés par question<br/>• Capteurs silencieux<br/>• Risque de non-réponse à l'échéance<br/>• Alerte avant dépassement<br/><br/><b>Valeur ajoutée</b><br/>Le manque de renseignement est visible<br/>avant l'échéance, pas après"]
+
+SO["SENTINEL DEFENSE<br/><b>Rattachement automatique des réponses</b><br/><br/>• Information reçue rattachée à sa question<br/>• Entrée dans le circuit de qualification<br/>• Couverture recalculée à chaque réception<br/>• Doublons entre capteurs détectés<br/><br/><b>Valeur ajoutée</b><br/>Chaque information collectée sait<br/>à quelle question elle répond"]
+
+SP["SENTINEL DEFENSE<br/><b>Mesure de la couverture du besoin</b><br/><br/>• Questions répondues et partiellement répondues<br/>• Lacunes persistantes<br/>• Convergence ou contradiction des réponses<br/>• Niveau de confiance global<br/><br/><b>Valeur ajoutée</b><br/>La satisfaction du besoin se mesure<br/>au lieu de se présumer"]
+
+SQ["SENTINEL DEFENSE<br/><b>Règles de clôture ou de relance</b><br/><br/>• Seuil de couverture attendu<br/>• Échéance du demandeur<br/>• Coût d'une recherche complémentaire<br/>• Traçabilité de la décision prise<br/><br/><b>Valeur ajoutée</b><br/>On ne prolonge pas indéfiniment une recherche<br/>ni ne clôt un besoin resté sans réponse"]
+
+SR["SENTINEL DEFENSE<br/><b>Constitution assistée de la réponse</b><br/><br/>• Assemblage par question de recherche<br/>• Sources citées<br/>• Faits confirmés et hypothèses séparés<br/>• Lacunes assumées explicitement<br/>• Format adapté au demandeur<br/><br/><b>Valeur ajoutée</b><br/>Le demandeur reçoit une réponse<br/>dont il connaît les limites"]
+
+SS["SENTINEL DEFENSE<br/><b>Relance et réorientation de la recherche</b><br/><br/>• Questions non couvertes isolées<br/>• Nouveaux capteurs proposés<br/>• Prolongation d'échéance<br/>• Reformulation du besoin<br/>• Conservation des tentatives précédentes<br/><br/><b>Valeur ajoutée</b><br/>Une lacune déclenche une nouvelle recherche<br/>au lieu d'une réponse incomplète"]
+
+ST["SENTINEL DEFENSE<br/><b>Restitution contrôlée au demandeur</b><br/><br/>• Contrôle de pertinence par la cellule<br/>• Adaptation au niveau d'habilitation<br/>• Accusé de réception du demandeur<br/>• Possibilité de question de suite<br/><br/><b>Valeur ajoutée</b><br/>La réponse remise est pertinente<br/>et conforme aux droits du demandeur"]
+
+SU["SENTINEL DEFENSE<br/><b>Capitalisation des besoins et des réponses</b><br/><br/>• Besoin, plan et réponses conservés<br/>• Capteurs les plus productifs<br/>• Questions récurrentes identifiées<br/>• Délais réellement constatés<br/>• Enrichissement de la mémoire nationale<br/><br/><b>Valeur ajoutée</b><br/>Un besoin déjà traité se retrouve<br/>au lieu d'être recherché deux fois"]
+
+SV["SENTINEL DEFENSE<br/><b>Continuité besoin — collecte — réponse</b><br/><br/>• Besoin d'origine et son demandeur<br/>• Questions et capteurs engagés<br/>• Informations collectées<br/>• Réponse restituée et sa date<br/>• Taux de satisfaction constaté<br/><br/><b>Valeur ajoutée</b><br/>Le commandement peut suivre un besoin<br/>depuis son expression jusqu'à sa réponse"]
+
+%% =====================================================
+%% FLUX METIER
+%% =====================================================
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+
+G -->|Plan de recherche| H
+G -->|Réponse immédiate| I
+G -->|Non recevable| J
+
+J -. Reformulation demandée .-> B
+
+H --> K
+K --> L
+L --> M
+M --> N
+N --> O
+O --> P
+P --> Q
+
+Q -->|Oui| R
+Q -->|Non ou partiellement| S
+
+S -. Réattribution .-> K
+
+R --> T
+T --> U
+U --> V
+
+%% =====================================================
+%% LIENS CAPACITES SENTINEL
+%% =====================================================
+
+A -.-> SA
+B -.-> SB
+C -.-> SC
+D -.-> SD
+E -.-> SE
+F -.-> SF
+G -.-> SG
+H -.-> SH
+I -.-> SI
+J -.-> SJ
+K -.-> SK
+L -.-> SL
+M -.-> SM
+N -.-> SN
+O -.-> SO
+P -.-> SP
+Q -.-> SQ
+R -.-> SR
+S -.-> SS
+T -.-> ST
+U -.-> SU
+V -.-> SV
+
+%% =====================================================
+%% LEGENDE
+%% =====================================================
+
+subgraph LEGEND["LÉGENDE"]
+
+LG1["Étape du processus métier"]
+
+LG2["Capacité apportée par Sentinel Defense"]
+
+LG3["Action, contrôle ou validation humaine"]
+
+LG4["Décision de parcours"]
+
+LG5["Règle de gouvernance ou de sécurité"]
+
+LG6["Lien d'enrichissement fonctionnel"]
+
+end
+
+%% =====================================================
+%% STYLES
+%% =====================================================
+
+classDef business fill:#eef2f5,stroke:#566573,color:#111111,stroke-width:1.5px;
+classDef sentinel fill:#fce5cd,stroke:#b45f06,color:#111111,stroke-width:2px;
+classDef human fill:#d9ead3,stroke:#38761d,color:#111111,stroke-width:2px;
+classDef decision fill:#fff2cc,stroke:#bf9000,color:#111111,stroke-width:2px;
+classDef governance fill:#f4cccc,stroke:#990000,color:#111111,stroke-width:2px;
+
+class A,B,C,D,H,I,J,K,L,M,N,O,P,R,S,U,V business;
+class F,T human;
+class G,Q decision;
+class E governance;
+
+class SA,SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SP,SQ,SR,SS,ST,SU,SV sentinel;
+
+class LG1 business;
+class LG2 sentinel;
+class LG3 human;
+class LG4 decision;
+class LG5 governance;

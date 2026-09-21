@@ -1,0 +1,378 @@
+{
+ "title": "Workflow de détection précoce des menaces et vulnérabilités",
+ "subtitle": "Du périmètre de surveillance à la menace qualifiée : situation de référence, collecte continue, analyses temporelle et géographique, corrélation, hypothèses et validation humaine.",
+ "nSteps": 12,
+ "nSen": 12,
+ "nDec": 0,
+ "nBranches": 0,
+ "zones": [
+  "Zone 1 · Cadrage et situation de référence — étapes 1 et 2",
+  "Zone 2 · Collecte continue et qualité des signaux — étapes 3 et 4",
+  "Zone 3 · Analyse, détection et corrélation — étapes 5 à 9",
+  "Zone 4 · Criticité, validation et qualification — étapes 10 à 12"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Surveillance orientée par la mission",
+   "bullets": [
+    "Périmètre configurable",
+    "Zone, période et unité",
+    "Typologie de menace",
+    "Niveau de sensibilité"
+   ],
+   "valeur": "La surveillance se concentre sur les priorités réelles du commandement",
+   "steps": [
+    "1"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Construction automatique d'une référence",
+   "bullets": [
+    "Historique de la zone",
+    "Fréquences normales",
+    "Saisonnalité",
+    "Modes opératoires connus"
+   ],
+   "valeur": "Une anomalie est mesurée par rapport à un comportement documenté",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Surveillance continue multi-source",
+   "bullets": [
+    "Nouveaux documents",
+    "Événements structurés",
+    "Alertes et actions",
+    "Données opérationnelles et logistiques"
+   ],
+   "valeur": "Les signaux dispersés sont suivis dans une même vision nationale",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Qualification automatique des données entrantes",
+   "bullets": [
+    "Contrôle de provenance",
+    "Détection des doublons",
+    "Vérification de fraîcheur",
+    "Score de fiabilité"
+   ],
+   "valeur": "Réduction du risque d'analyser des données anciennes, incomplètes ou dupliquées",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Analyse dynamique des évolutions temporelles",
+   "bullets": [
+    "Détection des accélérations",
+    "Mesure des récurrences",
+    "Séquences inhabituelles",
+    "Persistance des vulnérabilités"
+   ],
+   "valeur": "Identification précoce des changements qui échappent à la lecture rapport par rapport",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Détection des dynamiques territoriales",
+   "bullets": [
+    "Concentration géographique",
+    "Propagation",
+    "Déplacement d'activité",
+    "Pression autour d'une infrastructure"
+   ],
+   "valeur": "Distinction entre incident isolé et phénomène territorial émergent",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Détection automatisée des anomalies",
+   "bullets": [
+    "Ruptures de tendance",
+    "Événements rares",
+    "Combinaisons atypiques",
+    "Absence anormale de remontée"
+   ],
+   "valeur": "Les analystes concentrent leur attention sur les situations les plus significatives",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Corrélation souveraine multi-source",
+   "bullets": [
+    "Rapprochement temporel et spatial",
+    "Similarité de modes opératoires",
+    "Convergence de sources",
+    "Relations entre événements et acteurs"
+   ],
+   "valeur": "Des faits isolés deviennent un schéma analytique explicable",
+   "steps": [
+    "8"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Gestion structurée des hypothèses",
+   "bullets": [
+    "Hypothèses concurrentes",
+    "Éléments confirmants",
+    "Éléments contradictoires",
+    "Questions encore ouvertes"
+   ],
+   "valeur": "Réduction du biais de confirmation et conservation des alternatives",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Évaluation explicable de la criticité",
+   "bullets": [
+    "Probabilité",
+    "Gravité",
+    "Urgence",
+    "Impact potentiel",
+    "Niveau de confiance"
+   ],
+   "valeur": "Les priorités reposent sur des critères communs et compréhensibles",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "ref": "C11",
+   "title": "Validation humaine et réponse proportionnée",
+   "bullets": [
+    "Revue analyste",
+    "Qualification métier",
+    "Choix du traitement",
+    "Escalade selon la criticité"
+   ],
+   "valeur": "Toutes les détections ne deviennent pas automatiquement des alertes",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "ref": "C12",
+   "title": "Détection précoce et réévaluable",
+   "bullets": [
+    "Sources et preuves",
+    "Hypothèses",
+    "Niveau de confiance",
+    "Historique des révisions"
+   ],
+   "valeur": "Passage d'une posture réactive à une vigilance continue et explicable",
+   "steps": [
+    "12"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Délai signal → menace qualifiée",
+   "at": "Étape 3 → étape 12",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Fraîcheur des données analysées",
+   "at": "Étape 4",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux d'anomalies confirmées après validation",
+   "at": "Étape 11",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux de corrélations multi-source abouties",
+   "at": "Étape 8",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Délai de réévaluation d'une hypothèse",
+   "at": "Étape 9",
+   "famille": "Délai",
+   "sens": "À réduire"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Définition du périmètre de surveillance",
+   "nature": "Étape métier",
+   "desc": "Zone, mission, unité, menace, infrastructure ou domaine fonctionnel"
+  },
+  {
+   "num": "2",
+   "title": "Constitution de la situation de référence",
+   "nature": "Étape métier",
+   "desc": "Historique, fréquence habituelle, saisonnalité et comportements connus"
+  },
+  {
+   "num": "3",
+   "title": "Collecte continue des nouveaux signaux",
+   "nature": "Étape métier",
+   "desc": "Événements, rapports, alertes, données logistiques et remontées terrain"
+  },
+  {
+   "num": "4",
+   "title": "Contrôle de qualité et de fraîcheur",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Provenance, complétude, date, fiabilité et cohérence des sources"
+  },
+  {
+   "num": "5",
+   "title": "Analyse temporelle",
+   "nature": "Étape métier",
+   "desc": "Fréquence, accélération, répétition, durée et évolution de gravité"
+  },
+  {
+   "num": "6",
+   "title": "Analyse géographique",
+   "nature": "Étape métier",
+   "desc": "Concentration, propagation, proximité, axes, zones et infrastructures"
+  },
+  {
+   "num": "7",
+   "title": "Détection des récurrences et anomalies",
+   "nature": "Étape métier",
+   "desc": "Ruptures de tendance, comportements rares, combinaisons inhabituelles et écarts"
+  },
+  {
+   "num": "8",
+   "title": "Corrélation multi-source",
+   "nature": "Étape métier",
+   "desc": "Temps, lieux, unités, personnes, équipements, événements et modes opératoires"
+  },
+  {
+   "num": "9",
+   "title": "Construction des hypothèses",
+   "nature": "Étape métier",
+   "desc": "Éléments favorables, contradictoires, lacunes et explications possibles"
+  },
+  {
+   "num": "10",
+   "title": "Évaluation de la criticité",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Probabilité, gravité, urgence, impact, confiance et risque d'escalade"
+  },
+  {
+   "num": "11",
+   "title": "Validation humaine et orientation",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Surveillance, investigation, collecte, alerte, synthèse ou absence d'action"
+  },
+  {
+   "num": "12",
+   "title": "Menace ou vulnérabilité qualifiée",
+   "nature": "Étape métier",
+   "desc": "Détection documentée, priorisée, traçable et réévaluable"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Cadrage et situation de référence — étapes 1 et 2",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Collecte continue et qualité des signaux — étapes 3 et 4",
+   "at": "3",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 3 · Analyse, détection et corrélation — étapes 5 à 9",
+   "at": "5",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 4 · Criticité, validation et qualification — étapes 10 à 12",
+   "at": "10",
+   "palette": "governance"
+  }
+ ],
+ "decisions": [],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8",
+   "label": ""
+  },
+  {
+   "from": "8",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "10",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "11",
+   "to": "12",
+   "label": ""
+  }
+ ],
+ "governance": [
+  "4",
+  "10",
+  "11"
+ ],
+ "human": [],
+ "loops": []
+}

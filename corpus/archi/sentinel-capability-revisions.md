@@ -1,0 +1,321 @@
+# SENTINEL DEFENSE — Capability Architecture · journal des révisions
+
+À lire avec `sentinel-capability-architecture.md` (étape 1, rédigé en v1.1), `sentinel-capability-fiches.md`
+(étape 2, rédigé en v1.0) et `sentinel-capability-flows.md` (flux de capacité). Les documents Word et les
+sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
+été réécrites.
+
+## 21 septembre 2026 (nuit, suite) — Explorateur : options d'affichage des schémas et export SVG / PNG
+
+Origine : demande d'ajouter aux schémas une barre de personnalisation comparable à celle de Mermaid Live
+(thèmes, zoom, export, sens de lecture, style de courbe). **Constat préalable, qui a réorienté la demande :
+le dépôt ne rend aucun diagramme Mermaid.** Les 24 `.mmd` sources sont lus par `mermaid2docx.js` pour
+produire les documents Word et les dumps ; Mermaid.js n'est jamais exécuté (aucune dépendance, aucune
+initialisation, un seul fichier HTML qui est la coquille Vite). Les schémas affichés sont ceux de React Flow,
+calculés depuis `graph.json`. La barre d'outils a donc été portée sur l'explorateur, pas sur le corpus :
+aucun `.mmd`, aucune configuration, aucun contenu du corpus n'est modifié.
+
+### Couche d'options d'affichage (pure)
+
+`app/src/graph/viewOptions.ts` : `Direction` (TB, LR, RL, BT), `Curve` (linear, basis, cardinal, step —
+intitulés Mermaid, correspondance vers les types d'arête React Flow dans `FlowCanvas`), `ThemeMode`
+(charte, sombre), et `orient()`, fonction pure qui réoriente une mise en page. `orient()` relit le rang et
+la voie de chaque nœud dans la mise en page d'origine et les repose avec les écarts du nouveau sens : les
+tailles de boîtes étant conservées, les espacements sont recalculés et aucun chevauchement n'est introduit.
+Les bandes (CS03, CS09, CS10) gardent leurs proportions, les phases restent en marge de leur rang.
+Chaque vue déclare son sens naturel (`Layout.direction` : carte et focus LR, flux TB) et `direction: null`
+signifie « sens naturel » : **l'aspect par défaut de l'explorateur est inchangé, au pixel près.**
+
+### Export
+
+`app/src/graph/svg.ts` : le rendu SVG qui n'existait que dans `test/preview.ts` en est extrait et devient la
+source unique de l'export de la barre d'outils et des aperçus hors navigateur. Le SVG produit est autonome
+(couleurs en clair, aucune variable CSS) ; le PNG en est rasterisé à l'échelle 2 dans un canevas. Aucune
+dépendance ajoutée.
+
+### Thème sombre
+
+`theme.ts` porte désormais `PALETTES.charte` — les couleurs de `charte.js`, inchangées, référence des
+documents Word — et `PALETTES.sombre`, leur transposition à teinte constante. Les composants lisent `C`,
+dont les valeurs sont des variables CSS produites par `cssVariables()` depuis `PALETTES` (une seule source,
+aucune couleur recopiée dans la feuille de style) ; le thème actif est porté par `data-theme` sur `<html>`.
+Les rendus hors navigateur lisent `PALETTES[mode]`.
+
+### Vérifications
+
+81 contrôles (contre 55) : sens naturel de chaque vue, réorientation des quatre vues dans les quatre sens
+sans chevauchement ni nœud perdu, inversion réelle de la chaîne en RL et BT, export SVG dans les deux
+thèmes, variables CSS dérivées des palettes. `npm run typecheck` ✔ · `npm run build` ✔ ·
+`npx tsx test/preview.ts` produit un aperçu par sens de lecture et un en thème sombre.
+
+## 21 septembre 2026 (nuit) — Première exécution de la chaîne sous Windows : portabilité et garde-fou sur les indicateurs
+
+Origine : première exécution complète du kit dans VS Code sous Windows (Node 20.19.1, npm 10, Python 3.12),
+jamais faite jusqu'ici — le registre npm n'était pas accessible depuis l'environnement de production du kit
+(réserve de livraison de l'entrée précédente). Aucun contenu du corpus n'est modifié : ni `.mmd`, ni config,
+ni `content.js`, ni fiche, ni flux. Les 22 documents Word restent byte-identiques aux références
+(`build.sh check`, écarts : 0), le graphe reste à 1 058 nœuds et 3 612 arêtes.
+
+### Deux correctifs de portabilité
+
+`mermaid2docx.js` résolvait `jszip` par un chemin construit à la main (`node_modules/docx/node_modules/jszip`),
+qui suppose une installation imbriquée ; npm 10 remonte la dépendance à la racine et la chaîne échouait dès le
+premier workflow. Résolution désormais faite depuis `docx` (`require.resolve` avec `paths`), qui fonctionne dans
+les deux dispositions. Sans effet sur les sorties — contrôle des 22 documents passé.
+
+`build.sh check` imprime « → » ; la console Windows est en cp1252 et levait `UnicodeEncodeError` après la
+comparaison du premier document. Le heredoc Python est lancé avec `PYTHONIOENCODING=utf-8` : la cible est
+autonome, sans variable d'environnement à poser par l'appelant.
+
+### Ordre de construction : analytique avant graphe
+
+`build.sh` (cible `all`) enchaînait dumps → graph ; `compute_analytique.js` ne tournait que dans la cible `docs`.
+Or `build_graph.js` lit `analytique_data.json` pour rattacher chaque indicateur à sa famille de tableaux de bord
+et à son maillon. Un libellé d'indicateur modifié dans un `.config.json` produisait donc un rattachement vide,
+sans arête `IN_FAMILY` ni `ON_MAILLON`, et **sans aucun signalement**. Deux changements :
+
+- nouvelle cible `bash build.sh analytique` ; `all` enchaîne désormais dumps → analytique → graph, et `docs`
+  appelle la même fonction ;
+- `build_graph.js` ajoute un invariant : tout indicateur d'un dump absent de `analytique_data.json` fait
+  échouer l'export, avec le nom du workflow, le libellé et la commande de régénération. Vérifié par test
+  négatif (retrait d'un indicateur → échec attendu, code 1 ; export restauré → 1 058 nœuds, 0 problème).
+  Inscrit dans `graph/schema.md`, section des invariants.
+
+`CLAUDE.md`, `AGENTS.md` et `README.md` portent l'ordre corrigé (dumps + analytique + graph).
+
+### Vérifications
+
+`bash build.sh` ✔ · `build.sh check` 22/22 IDENTIQUE, écarts : 0 ✔ · `build.sh docs` 10 flux de capacité +
+fiches régénérés ✔ · `npm test` 55/55 ✔ · `npm run typecheck` ✔ · `npm run dev` Vite 6.4.3 sur
+http://localhost:5173 ✔. La réserve de livraison de l'entrée précédente est levée.
+
+## 21 septembre 2026 (soir) — Kit de démarrage VS Code : dépôt `sentinel-blueprint`, Blueprint Graph Model V1, explorateur
+
+Origine : décision de développer l'application d'exploration du corpus dans VS Code avec un assistant de
+codage (Claude Code, Codex, Copilot). Choix retenus : React + TypeScript + Vite, React Flow pour les
+schémas ; livrable « kit de démarrage complet ».
+
+### Dépôt `sentinel-blueprint/`
+
+`corpus/` (docx : 22 Mermaid + configs + générateur ; dump : 22 exports ; archi : content.js, fiches, flux,
+agentique, analytique, charte ; graph : schéma + export) et `app/` (explorateur). `corpus/build.sh` enchaîne
+dumps → graph → (docs). Les chemins `/tmp/dump` de `map_services.js`, `compute_analytique.js` et
+`build_synthese.py` sont devenus relatifs (`corpus/dump`, surcharge `SENTINEL_DUMP`). `CLAUDE.md`,
+`AGENTS.md`, `.github/copilot-instructions.md` fixent pour les assistants : source unique, numérotation
+CS01–CS10 / 22 workflows / Cnn, aucune donnée inventée, types réels (organisation, données, technique)
+vides dans le dépôt et construits au ministère.
+
+### Dump étendu (additif, documents inchangés)
+
+`mermaid2docx.js --dump` exporte désormais `flow` (arêtes étape → étape avec libellé), `branches` par
+décision (libellé + étape cible, en plus de `issues`), `desc` par étape et `zonesAt` (zones avec l'étape
+d'ancrage). Les 22 documents Word restent byte-identiques hors métadonnées (contrôle `build.sh check`,
+écarts : 0). 347 arêtes de flux, 13 boucles au total.
+
+### Blueprint Graph Model V1 (`corpus/graph/schema.md`, `build_graph.js` → `graph.json`)
+
+15 types de nœuds (Capability 10, SubCapability 61, Workflow 22, Phase 93, Step 344, Service 320,
+Indicator 111, Guarantee 7, Maillon 10, DashboardFamily 7, Dashboard 23, E2EIndicator 6, AgentTeam 11,
+PlatformLayer 11, ArchitecturePoint 22 — 1 058 nœuds) et 22 types d'arêtes (3 612 arêtes), dérivés
+mécaniquement des sources. Toute référence textuelle `<workflow> Cnn` (équipes, couches, familles,
+tableaux de bord, indicateurs de bout en bout, points) est résolue contre les dumps ; une référence
+inconnue fait échouer l'export (0 à ce jour). Cinq types déclarés vides : OrganizationUnit, DataAsset,
+LogicalService, Technology, RoadmapItem. Écarts du corpus conservés tels quels dans le graphe : CS09.6
+sans workflow, point 11 sans capacité, étapes d'entrée collecte 1 et structuration 1 hors plage.
+
+### Explorateur (`app/`)
+
+Trois vues sur mises en page déterministes calculées en TypeScript pur (`src/graph/layout.ts`, sans
+bibliothèque de layout) : carte des capacités (chaîne cœur de mission, CS04/CS05 empilées, bande CS03,
+bandes CS09/CS10, flux « produit » libellés), focus capacité (capacité → sous-capacités dans l'ordre de
+lecture des flux → workflows → services de la sous-capacité choisie), flux d'un workflow (une ligne par
+numéro d'étape, branches côte à côte, boucles pointillées, phases en marge). Panneau de détail générique :
+propriétés du corpus + liens typés navigables + points d'architecture ; recherche plein texte. 55
+contrôles sans navigateur (`npm test`, tsx) ; `test/preview.ts` produit des aperçus SVG des mises en page.
+
+### Réserve de livraison
+
+Le registre npm n'était pas accessible depuis l'environnement de production du kit : `npm install`,
+`vite build` et la capture d'écran de l'application n'ont pas pu être exécutés ici. Vérifié à la place :
+typage strict du code de l'application contre des déclarations minimales de React et React Flow, tests de
+la couche de données sur le graphe réel, aperçus SVG des trois mises en page. Première action dans VS Code :
+`cd app && npm install && npm test && npm run dev`.
+
+## 21 septembre 2026 — Architecture analytique v1.0 · Étape 1 v1.4 · Fiches v1.3
+
+Origine : proposition indépendante de 23 tableaux de bord en 7 familles sur la chaîne « source → qualité
+→ structuration → situation → détection → intelligence → décision → exécution → RETEX ». Nouveau document
+`SENTINEL_DEFENSE_Capability_Architecture_Architecture_Analytique.docx` (13 pages, `archi/analytique/`) :
+`analytique_content.js` (contenu rédigé), `compute_analytique.js` (répartition mécanique des 111
+indicateurs par famille et par maillon → `analytique_data.json`), `build_analytique_svg.py` (schéma de la
+chaîne de mesure, comptes lus dans le JSON), `build_analytique_docx.js`. 149 références Cnn vérifiées.
+
+### Position retenue
+
+L'architecture analytique est la spécification de **CS10.5** (mesurer la performance) et la mise en forme
+des **produits de situation** de CS04–CS06. Distinction structurante : *tableaux de situation* (le monde —
+produits des capacités : geospatial C10/C16/C19, recherche C12, alertes C15, execution C21…) contre
+*tableaux de pilotage* (la plateforme et l'institution — les indicateurs). La chaîne analytique proposée
+est la chaîne CS01 → CS10 lue comme une suite de mesures : dix maillons M1–M9 + MT (CS09, transverse).
+
+### Répartition mécanique des 111 indicateurs (`WF_FAMILLE`, `WF_MAILLON` dans `analytique_content.js`)
+
+Familles : F1 Situation opérationnelle 11 (orientation, alertes) · F2 Analyse et menaces 24 · F3 Mission
+et exécution 16 · F4 Données et connaissance 30 · F5 Sécurité et audit 21 · F6 Agents et modèles 5 (ia) ·
+F7 Valeur ministérielle 4 (retex). Maillons : M1 15 · M2 4 · M3 16 · M4 10 · M5 11 · M6 9 · M7 4 · M8 12 ·
+M9 4 · MT 26.
+
+### Les 23 tableaux rebasés
+
+7 produits déjà décrits par un workflow, 8 avec indicateurs existants, 5 partiels, 2 à créer (prévision
+contre réalité, valeur ministérielle), 1 plateforme (analytique des agents). Tableau 18 « attente
+humaine » retenu comme le plus stratégique pour l'organisation.
+
+### Six indicateurs de bout en bout — décision d'architecture (portés par CS10.5, hors workflows)
+
+1 Délai événement → décision (M1→M7) · 2 Temps plateforme contre temps d'attente humaine (M1→M8, à
+interpréter) · 3 Prévision contre réalité (M5→M9) · 4 Effet attendu contre effet observé d'une décision
+(M7→M9) · 5 Sources silencieuses (M1→M5) · 6 Taux de ressaisie manuelle (M1→M3). Assemblés depuis les
+horodatages et dossiers des services existants ; leur calcul suppose l'identifiant de mission du point 17.
+Ceci ferme la question des « indicateurs d'effet » laissée ouverte le 20 septembre.
+
+### Ensemble de démarrage (six tableaux) et garde-fous (quatre)
+
+Démarrage : situation opérationnelle (4), alertes et menaces (5), exécution des décisions (9), qualité des
+données entrantes (2), attente humaine (18), sécurité et accès (19) — chacun rattaché à une décision et à
+un rôle ; la valeur ministérielle vient après les lignes de base. Garde-fous : (1) aucun chiffre de valeur
+sans ligne de base ; (2) criticité explicable, pas de probabilité non calibrée ; (3) notation des sources
+et des unités gouvernée, jamais un classement affiché ; (4) corrélation n'est pas causalité.
+
+### Points 21 et 22 (registre unique, `origine: 'analytique'`)
+
+| N° | Nature | Point |
+|---|---|---|
+| 21 | À confirmer | Gouvernance de la notation des sources et des unités (CS09.1, CS10.3) |
+| 22 | Décision prise | Aucun chiffre de valeur sans ligne de base mesurée (CS10.5) |
+
+Repris en rubrique .9 des fiches : 21 → CS01, CS09, CS10 ; 22 → CS10.
+
+### Non retenu
+
+Les pourcentages illustratifs de la proposition (−78 %, −61 %, +38 %) ; les scores de probabilité de
+menace ; les méthodes statistiques (niveau technique) ; le vocabulaire technique hors tableau des 23.
+
+## 20 septembre 2026 (soir) — Modèle d'exploitation agentique v1.0 · Étape 1 v1.3 · Fiches v1.2
+
+Origine : quatre diagrammes d'un « Agentic Operating Model » produit indépendamment sur les 17 workflows
+initiaux — organisation des équipes d'agents (2), correspondance capacités-équipes (3), plateforme
+cognitive partagée (5), vue de synthèse ministérielle (9). Nouveau document
+`SENTINEL_DEFENSE_Capability_Architecture_Modele_Agentique.docx` (11 pages, `archi/agentique/`), généré
+par `build_agentique_docx.js` depuis `agentique_content.js` ; vue de synthèse `agentique_synthese.svg/.png`
+produite par `build_agentique_svg.py` (mise en page maîtrisée) et rasterisée par `render_png.js`
+(Chromium de Playwright, échelle 2).
+
+### Position retenue
+
+Le modèle agentique décrit *comment la plateforme s'organise* pour réaliser les capacités : c'est une
+**option de réalisation**, entre les services habilitants (niveau 4) et l'architecture logique. Il reste
+subordonné et traçable à CS01–CS10 : le ministère acquiert des capacités, pas un paradigme. Ses principes
+(autorité humaine, gouvernance avant mobilisation, preuve avant produit, aucune auto-modification,
+plateforme partagée) convergent avec le cadrage.
+
+### Rebasage des dix équipes (tableau 3 du document)
+
+Principe « une équipe responsable par capacité » retenu (le partage se fait dans la plateforme, pas par
+des agents en double). Quatre frontières corrigées : orientation (commandement de mission + T1), alertes
+(entièrement T5), logistique (T8), diffusion contrôlée (T9). Trois porteurs à ajouter : disponibilité des
+moyens (T8), réponse à incident (T9), assistance à la validation (T2). CS09.6 et CS09.7 relèvent de la
+plateforme. Vocabulaire : « aide à la décision » (jamais « décision »), « suivi d'exécution ». 203
+références Cnn citées, toutes vérifiées contre les dumps (script de contrôle dans la session).
+
+### Plateforme cognitive (tableau 4)
+
+Onze couches confrontées aux 320 services : huit largement couvertes ; manques concentrés sur ce qui est
+propre aux agents (identité, autonomie, cycle de vie, communication A2A, ressources) et deux sujets de
+sécurité (prévention des fuites, ressources bornées). Ce tableau est la première matière de
+l'architecture logique — à dériver des 320 services regroupés par famille.
+
+### Points d'architecture 16 à 20 (registre unique `content.js`, champ `origine: 'agentique'`)
+
+| N° | Nature | Point |
+|---|---|---|
+| 16 | Manque | Homologation et cycle de vie des agents et des outils — candidat à un 23ᵉ workflow (CS09.5, CS10.4) |
+| 17 | À confirmer | Orchestration des missions : contrat de mission, composition des équipes, état de mission — mécanisme transverse, formalité proportionnée au risque |
+| 18 | À confirmer | Rôle de responsable IA et autorité d'homologation — acteurs nouveaux |
+| 19 | Manque | Prévention des fuites — export, impression, téléchargement (CS09.2, CS09.7) |
+| 20 | À confirmer | Maîtrise des ressources de calcul, quotas et coûts par mission (CS09.6, CS10.5) |
+
+Repris automatiquement en rubrique .9 des fiches : 17 → CS01, CS02, CS08 ; 16 à 20 → CS09 ; 16, 18, 20 → CS10.
+Le filtre des fiches associe un point à une capacité par la présence de son identifiant ou du nom d'un de
+ses workflows (validation, production, diffusion… sont aussi des mots courants) : rédiger les points en
+évitant ces mots quand la capacité n'est pas concernée.
+
+### Trame ministérielle (section 6)
+
+Sept diapositives, chacune rattachée à un support existant du corpus ; une seule sans support — la
+mission type — qui suppose l'orchestration décrite (point 17). Le « Mission Execution Flow » n'a pas été
+produit.
+
+### Non retenu
+
+Noms d'agents en anglais et vocabulaire technique hors du tableau 4 ; correspondance 1:1 capacités-équipes
+contestée seulement là où les frontières divergent ; aucune modification des fiches, des flux ni des
+workflows au-delà de la rubrique .9.
+
+## 20 septembre 2026 — Étape 1 v1.2 · Fiches v1.1
+
+Origine : revue croisée de la capacité CS01 avec une analyse indépendante produite sur les 17 workflows
+initiaux (sans orientation, alertes, geospatial, logistique, incident). Convergence de fond sur le
+découpage en sous-capacités ; deux apports retenus, le reste écarté pour ne pas surcharger (inventaires
+de fonctionnalités = niveau 4 déjà porté par les 320 services ; 12 indicateurs sans point de mesure ;
+cinq axes de valeur opérationnelle ; message stratégique redondant). Les documents de workflow ne sont
+pas modifiés.
+
+### 1. Trois points d'architecture ajoutés (Étape 1, section 7, points 13 à 15)
+
+Chacun vérifié dans le corpus avant d'être écrit (`content.js`, `POINTS`) ; repris automatiquement en
+rubrique .9 des fiches CS01 et CS09.
+
+| N° | Nature | Point | Ce que le corpus couvre / ne couvre pas |
+|---|---|---|---|
+| 13 | Manque | Import depuis un support physique contrôlé en environnement isolé | collecte (étape 3) accueille papier, mobile, web, audio, photo, import, systèmes existants ; offline traite le terminal sans réseau. Aucun workflow ne décrit l'entrée depuis une clé, un disque ou un média vers ou depuis un environnement isolé. → CS01.2, CS09.7 |
+| 14 | Manque | Effacement sécurisé ou mise hors service à distance d'un terminal compromis ou perdu | incident confine, isole, révoque (étapes 6 à 8) ; offline conserve un cache chiffré sur le terminal. Aucun effacement, révocation de clés locales ou mise hors service à distance. → CS09.4, CS01.3 |
+| 15 | À confirmer | Exigences sur les équipements et réseaux hétérogènes du terrain | offline définit un mode dégradé maîtrisé ; aucune exigence sur terminaux durcis ou ordinaires, faible débit, réseaux radio ou satellitaires, terminaux partagés. Conditionne la garantie d'interopérabilité de CS01. |
+
+Vérifié comme déjà couvert, donc non ajouté : authentification locale hors ligne (offline, service
+« Protection locale des données ») ; origine complète — auteur, unité, site, mission (collecte, C03) ;
+suppression de la ressaisie (collecte, offline, structuration).
+
+### 2. Rubrique .11 « Niveaux de maturité — proposition à calibrer » dans chaque fiche
+
+Échelle commune aux dix capacités, descriptions propres à chacune (`fiches_content.js`, `MATURITE`,
+`NIVEAUX`) :
+
+| Niveau | Intitulé | Sens général |
+|---|---|---|
+| 0 | Fragmenté | Pratiques locales, papier, messagerie, mémoire des personnes |
+| 1 | Numérisé | Outils numériques épars, non intégrés |
+| 2 | Standardisé | Référentiels, identifiants, circuits et règles définis et partagés |
+| 3 | Intégré | La capacité est portée de bout en bout par la plateforme (sous-capacités couvertes) |
+| 4 | Automatisé et mesuré | Contrôles, routage, détection automatisés ; indicateurs suivis — **cible décrite par le corpus** (surlignée dans la fiche) |
+| 5 | Résilient et souverain | Continuité, gouvernance complète, hébergement souverain, amélioration institutionnalisée — suppose la levée des points ouverts |
+
+Le niveau de départ de l'institution n'est pas établi par le corpus : l'échelle est une proposition,
+à calibrer avec elle. Coût : cinq pages au total (fiches : 94 pages contre 89).
+
+### 3. Correction de mise en page dans `charte.js`
+
+`unsplittable(table, width, title)` accepte désormais l'intitulé de rubrique et le place **dans** le
+bloc insécable, sans `keepNext`. Un titre `keepNext` posé devant un bloc emboîté faisait basculer tout
+le bloc à la page suivante dans LibreOffice, même lorsqu'il tenait (constaté sur les rubriques .3 et .10
+de toutes les fiches). Rubriques .3, .10 et .11 concernées.
+
+### Non retenu à ce stade, à garder en vue
+
+- Indicateurs d'effet non rattachés à une étape (par exemple « taux de ressaisie manuelle ») : bien
+  fondés, mais contraires à la règle « jamais inventé » — à décider explicitement.
+- Registre des objets métier (compte rendu, BRQ, signalement, ordre, accusé, journal…) : couche
+  suivante de l'architecture (architecture de l'information), à traiter comme un référentiel transverse
+  unique, pas comme des listes par fiche.
+- Table des acteurs et responsabilités par capacité : les acteurs du corpus restent « à confirmer »
+  (point 11) ; ne pas introduire de rôles non décrits par les workflows.

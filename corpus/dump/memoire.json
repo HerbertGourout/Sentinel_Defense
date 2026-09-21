@@ -1,0 +1,369 @@
+{
+ "title": "Workflow de capitalisation et de mémoire nationale",
+ "subtitle": "De l'information validée à la connaissance institutionnelle : conservation, modélisation, mise en relation, gouvernance et accès contrôlé.",
+ "nSteps": 12,
+ "nSen": 12,
+ "nDec": 0,
+ "nBranches": 0,
+ "zones": [
+  "Zone 1 · Enregistrement et modélisation — étapes 1 à 3",
+  "Zone 2 · Contexte, preuves et relations — étapes 4 à 8",
+  "Zone 3 · Gouvernance et sécurité — étapes 9 et 10",
+  "Zone 4 · Accès et exploitation — étapes 11 et 12"
+ ],
+ "services": [
+  {
+   "ref": "C01",
+   "title": "Enregistrement souverain de l'information validée",
+   "bullets": [
+    "Prise en charge des documents et données officiels",
+    "Conservation du statut de validation",
+    "Rattachement au domaine métier concerné"
+   ],
+   "valeur": "Une information validée entre immédiatement dans le patrimoine institutionnel",
+   "steps": [
+    "1"
+   ]
+  },
+  {
+   "ref": "C02",
+   "title": "Conservation de la source originale",
+   "bullets": [
+    "Original inchangé",
+    "Empreinte d'intégrité",
+    "Horodatage",
+    "Chaîne de garde"
+   ],
+   "valeur": "Toute information reste vérifiable à partir de sa source initiale",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "ref": "C03",
+   "title": "Modélisation métier de la connaissance",
+   "bullets": [
+    "Création d'une fiche événement",
+    "Typologie commune",
+    "Statuts harmonisés",
+    "Champs opérationnels standardisés"
+   ],
+   "valeur": "Les documents deviennent comparables, consolidables et exploitables à grande échelle",
+   "steps": [
+    "3"
+   ]
+  },
+  {
+   "ref": "C04",
+   "title": "Enrichissement automatique des métadonnées",
+   "bullets": [
+    "Auteur et unité",
+    "Date et lieu",
+    "Domaine métier",
+    "Mission et niveau de sensibilité"
+   ],
+   "valeur": "Réduction du classement manuel et amélioration de la recherche future",
+   "steps": [
+    "4"
+   ]
+  },
+  {
+   "ref": "C05",
+   "title": "Gestion des sources et preuves",
+   "bullets": [
+    "Association des pièces justificatives",
+    "Liens vers les passages d'origine",
+    "Historique des validations",
+    "Niveau de confiance"
+   ],
+   "valeur": "Les analyses et décisions peuvent être justifiées par des preuves consultables",
+   "steps": [
+    "5"
+   ]
+  },
+  {
+   "ref": "C06",
+   "title": "Résolution et rapprochement des entités",
+   "bullets": [
+    "Identification d'une même unité ou localité",
+    "Normalisation des appellations",
+    "Détection des doublons d'entités",
+    "Rattachement aux référentiels"
+   ],
+   "valeur": "Réduction des ambiguïtés et meilleure cohérence nationale",
+   "steps": [
+    "6"
+   ]
+  },
+  {
+   "ref": "C07",
+   "title": "Mise en relation historique et contextuelle",
+   "bullets": [
+    "Liens entre événements similaires",
+    "Relations temporelles et géographiques",
+    "Rattachement aux décisions et actions passées",
+    "Identification des antécédents"
+   ],
+   "valeur": "Passage d'un archivage documentaire à une mémoire active et contextualisée",
+   "steps": [
+    "7"
+   ]
+  },
+  {
+   "ref": "C08",
+   "title": "Versionnement et historisation",
+   "bullets": [
+    "Conservation des versions successives",
+    "Traçabilité des corrections",
+    "Requalifications enregistrées",
+    "Comparaison avant/après"
+   ],
+   "valeur": "Reconstitution complète de l'évolution d'une information ou d'une situation",
+   "steps": [
+    "8"
+   ]
+  },
+  {
+   "ref": "C09",
+   "title": "Gestion du cycle de vie de l'information",
+   "bullets": [
+    "Règles de conservation",
+    "Archivage intermédiaire et définitif",
+    "Révision périodique",
+    "Déclassification contrôlée"
+   ],
+   "valeur": "Meilleure maîtrise du patrimoine et réduction de l'accumulation non gouvernée",
+   "steps": [
+    "9"
+   ]
+  },
+  {
+   "ref": "C10",
+   "title": "Compartimentation dynamique",
+   "bullets": [
+    "Accès par mission",
+    "Accès par unité et fonction",
+    "Accès par niveau de sensibilité",
+    "Masquage partiel si nécessaire"
+   ],
+   "valeur": "Une mémoire nationale commune sans supprimer les cloisonnements nécessaires",
+   "steps": [
+    "10"
+   ]
+  },
+  {
+   "ref": "C11",
+   "title": "Indexation et accès intelligent",
+   "bullets": [
+    "Recherche textuelle et naturelle",
+    "Recherche par zone, période ou unité",
+    "Recherche dans les relations",
+    "Accès aux sources et versions"
+   ],
+   "valeur": "Des années d'archives deviennent consultables en quelques secondes ou minutes",
+   "steps": [
+    "11"
+   ]
+  },
+  {
+   "ref": "C12",
+   "title": "Mémoire institutionnelle durable",
+   "bullets": [
+    "Connaissance partagée selon habilitation",
+    "Historique national exploitable",
+    "Continuité malgré les mutations",
+    "Base commune pour analyse et décision"
+   ],
+   "valeur": "La connaissance ne dépend plus seulement des personnes, classeurs ou services isolés",
+   "steps": [
+    "12"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "label": "Délai validation → mise à disposition",
+   "at": "Étape 1 → étape 11",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Taux d'objets rattachés à leurs preuves",
+   "at": "Étape 5",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Taux d'entités correctement liées",
+   "at": "Étape 6",
+   "famille": "Qualité",
+   "sens": "À augmenter"
+  },
+  {
+   "label": "Volume conservé hors échéance de rétention",
+   "at": "Étape 9",
+   "famille": "Sécurité",
+   "sens": "À réduire"
+  }
+ ],
+ "steps": [
+  {
+   "num": "1",
+   "title": "Information officiellement validée",
+   "nature": "Étape métier",
+   "desc": "Document, événement, décision, alerte, rapport ou donnée métier"
+  },
+  {
+   "num": "2",
+   "title": "Conservation de la source originale",
+   "nature": "Étape métier",
+   "desc": "Document, image, audio, pièce jointe ou enregistrement initial"
+  },
+  {
+   "num": "3",
+   "title": "Création de l'objet métier",
+   "nature": "Étape métier",
+   "desc": "Événement, incident, besoin logistique, menace, vulnérabilité ou décision"
+  },
+  {
+   "num": "4",
+   "title": "Association des métadonnées",
+   "nature": "Étape métier",
+   "desc": "Auteur, unité, date, lieu, mission, statut et classification"
+  },
+  {
+   "num": "5",
+   "title": "Association des preuves",
+   "nature": "Étape métier",
+   "desc": "Sources, pièces justificatives, photos, extraits et validations"
+  },
+  {
+   "num": "6",
+   "title": "Identification des entités liées",
+   "nature": "Étape métier",
+   "desc": "Unités, personnes, lieux, équipements, organisations et infrastructures"
+  },
+  {
+   "num": "7",
+   "title": "Mise en relation avec l'historique",
+   "nature": "Étape métier",
+   "desc": "Événements antérieurs, récurrences, décisions et actions déjà connues"
+  },
+  {
+   "num": "8",
+   "title": "Gestion des versions",
+   "nature": "Étape métier",
+   "desc": "Corrections, enrichissements, requalifications et nouvelles validations"
+  },
+  {
+   "num": "9",
+   "title": "Application des règles de conservation",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Durée, archivage, déclassification, restriction et destruction autorisée"
+  },
+  {
+   "num": "10",
+   "title": "Application des habilitations",
+   "nature": "Gouvernance / sécurité",
+   "desc": "Accès selon mission, fonction, unité et besoin d'en connaître"
+  },
+  {
+   "num": "11",
+   "title": "Indexation et mise à disposition",
+   "nature": "Étape métier",
+   "desc": "Recherche, consultation, analyse et réutilisation autorisée"
+  },
+  {
+   "num": "12",
+   "title": "Mémoire nationale enrichie",
+   "nature": "Étape métier",
+   "desc": "Connaissance consolidée, historisée et exploitable"
+  }
+ ],
+ "zonesAt": [
+  {
+   "label": "Zone 1 · Enregistrement et modélisation — étapes 1 à 3",
+   "at": "1",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 2 · Contexte, preuves et relations — étapes 4 à 8",
+   "at": "4",
+   "palette": "business"
+  },
+  {
+   "label": "Zone 3 · Gouvernance et sécurité — étapes 9 et 10",
+   "at": "9",
+   "palette": "governance"
+  },
+  {
+   "label": "Zone 4 · Accès et exploitation — étapes 11 et 12",
+   "at": "11",
+   "palette": "business"
+  }
+ ],
+ "decisions": [],
+ "flow": [
+  {
+   "from": "1",
+   "to": "2",
+   "label": ""
+  },
+  {
+   "from": "2",
+   "to": "3",
+   "label": ""
+  },
+  {
+   "from": "3",
+   "to": "4",
+   "label": ""
+  },
+  {
+   "from": "4",
+   "to": "5",
+   "label": ""
+  },
+  {
+   "from": "5",
+   "to": "6",
+   "label": ""
+  },
+  {
+   "from": "6",
+   "to": "7",
+   "label": ""
+  },
+  {
+   "from": "7",
+   "to": "8",
+   "label": ""
+  },
+  {
+   "from": "8",
+   "to": "9",
+   "label": ""
+  },
+  {
+   "from": "9",
+   "to": "10",
+   "label": ""
+  },
+  {
+   "from": "10",
+   "to": "11",
+   "label": ""
+  },
+  {
+   "from": "11",
+   "to": "12",
+   "label": ""
+  }
+ ],
+ "governance": [
+  "9",
+  "10"
+ ],
+ "human": [],
+ "loops": []
+}

@@ -1,0 +1,77 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Calibri, Segoe UI, Helvetica, Arial, sans-serif",
+    "fontSize": "15px",
+    "primaryTextColor": "#0B1220",
+    "lineColor": "#94A3B8",
+    "clusterBkg": "#FFFFFF",
+    "clusterBorder": "#D8DEE6",
+    "edgeLabelBackground": "#FFFFFF"
+  },
+  "flowchart": { "nodeSpacing": 26, "rankSpacing": 34, "padding": 14, "htmlLabels": true, "curve": "basis" }
+}}%%
+flowchart TB
+
+%% =====================================================================
+%% SENTINEL DEFENSE — CAPABILITY MAP · NIVEAU 1 · 10 CAPACITÉS SOUVERAINES
+%% Aucun élément technique : la carte parle en effets et en souveraineté.
+%% =====================================================================
+
+subgraph COEUR["  CAPACITÉS DE CŒUR DE MISSION  ·  le cycle du renseignement, du besoin à l'action  "]
+direction LR
+  CS01["<b>CS01</b><br/>Orienter la recherche,<br/>acquérir et protéger<br/>l'information opérationnelle"]
+  CS02["<b>CS02</b><br/>Transformer l'information<br/>brute en connaissance<br/>structurée et officielle"]
+  CS04["<b>CS04</b><br/>Comprendre<br/>la situation<br/>opérationnelle"]
+  CS05["<b>CS05</b><br/>Détecter les menaces,<br/>les risques et<br/>les vulnérabilités"]
+  CS06["<b>CS06</b><br/>Produire le renseignement<br/>et l'intelligence<br/>opérationnelle"]
+  CS07["<b>CS07</b><br/>Préparer et soutenir<br/>la décision<br/>de commandement"]
+  CS08["<b>CS08</b><br/>Coordonner et suivre<br/>l'exécution<br/>opérationnelle"]
+  CS01 ~~~ CS02 ~~~ CS04 ~~~ CS05 ~~~ CS06 ~~~ CS07 ~~~ CS08
+end
+
+subgraph HABIL["  CAPACITÉ HABILITANTE  ·  connaissance et continuité  "]
+direction LR
+  CS03["<b>CS03</b>&nbsp;&nbsp;Construire et préserver la mémoire nationale de défense&nbsp;&nbsp;·&nbsp;&nbsp;<i>un patrimoine durable, relié, versionné et gouverné, indépendant des individus</i>"]
+end
+
+subgraph TRANSV["  CAPACITÉS TRANSVERSES  ·  couvrent l'ensemble des capacités de mission  "]
+direction TB
+  CS09["<b>CS09</b>&nbsp;&nbsp;Gouverner, sécuriser et partager l'information de confiance&nbsp;&nbsp;·&nbsp;&nbsp;<i>habilitations, classification, traçabilité, audit, incidents, contrôle de l'IA, souveraineté</i>"]
+  CS10["<b>CS10</b>&nbsp;&nbsp;Apprendre et améliorer continuellement les capacités&nbsp;&nbsp;·&nbsp;&nbsp;<i>retours d'expérience, indicateurs, corrections humaines, incidents, évaluation des modèles</i>"]
+  CS09 ~~~ CS10
+end
+
+subgraph LEG["  LÉGENDE  "]
+direction LR
+  L1["Cœur de mission"]
+  L2["Habilitante"]
+  L3["Transverse · gouvernance et sécurité"]
+  L4["Transverse · apprentissage"]
+  L1 ~~~ L2 ~~~ L3 ~~~ L4
+end
+
+COEUR ~~~ HABIL ~~~ TRANSV ~~~ LEG
+
+%% =====================================================================
+%% STYLES — palette institutionnelle du corpus SENTINEL DEFENSE
+%% =====================================================================
+classDef core   fill:#EEF2F5,stroke:#566573,stroke-width:2px,color:#0B1220;
+classDef habil  fill:#D9EAD3,stroke:#38761D,stroke-width:2px,color:#0B1220;
+classDef gov    fill:#F4DDD8,stroke:#990000,stroke-width:2px,color:#0B1220;
+classDef learn  fill:#FBF0C4,stroke:#A16207,stroke-width:2px,color:#0B1220;
+classDef legend fill:#FFFFFF,stroke:#D8DEE6,stroke-width:1px,color:#334155;
+
+class CS01,CS02,CS04,CS05,CS06,CS07,CS08 core;
+class CS03 habil;
+class CS09 gov;
+class CS10 learn;
+class L1 core;
+class L2 habil;
+class L3 gov;
+class L4 learn;
+
+style COEUR  fill:#F8FAFC,stroke:#566573,stroke-width:1.5px,color:#334155
+style HABIL  fill:#F6FBF4,stroke:#38761D,stroke-width:1.5px,color:#2F6B23
+style TRANSV fill:#FDF7F5,stroke:#990000,stroke-width:1.5px,color:#8C0000
+style LEG    fill:#FFFFFF,stroke:#D8DEE6,stroke-width:1px,color:#64748B
