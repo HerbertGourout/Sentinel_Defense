@@ -56,6 +56,7 @@ docs() {
   ( cd archi/flows && node build_capa_flows.js )
   ( cd archi && node build_fiches_docx.js )
   ( cd archi && node build_decisions_docx.js )
+  ( cd archi && node build_note_docx.js )
   images
 }
 

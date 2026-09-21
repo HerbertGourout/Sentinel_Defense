@@ -5,6 +5,47 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 21 septembre 2026 (nuit, suite 10) — Note d'accompagnement : ce qui est remis, ce qui est demandé
+
+Origine : dernier élément de la préparation à la remise. Un dossier de quarante documents qui n'énonce
+pas lui-même ce qu'il demande laisse son lecteur le deviner.
+
+### Parti pris : une note calculée
+
+`note_content.js` ne porte que les parties rédigées. **Tout ce qui est dénombrable est calculé** par
+`build_note_docx.js` à partir du corpus : inventaire des quatre niveaux, nombre d'étapes, de services et
+d'indicateurs, totaux du graphe, répartition du registre par nature, liste des points ouverts un par un,
+liste des questions instruites. La note suit donc le dossier qu'elle accompagne au lieu de vieillir avec
+lui — ce qui compte d'autant plus que la version finale ne dépendra pas de ses auteurs.
+
+### Structure
+
+Sept sections : objet ; **périmètre et réserves — à lire avant tout le reste** (non classifié, quatre
+couches volontairement absentes, aucun chiffre inventé) ; ce que contient le dossier ; par où entrer
+selon le lecteur (décideur, autorité de sécurité, architecte, exploitant) ; ce qui est demandé à
+l'institution ; ce que le ministère seul peut construire ; traçabilité et vérifiabilité.
+
+La section 5 énonce la demande en quatre points, par ordre de conséquence : trancher les questions
+instruites, confirmer ou infirmer les hypothèses et rattachements, **établir les lignes de base** —
+sans lesquelles aucun gain ne peut être présenté comme un résultat —, désigner les autorités que les
+mécanismes décrits supposent et qui n'existent pas dans l'organisation décrite.
+
+La section 7 énumère ce qu'un tiers peut vérifier sans faire confiance aux auteurs : références de
+service résolues, sous-capacités toutes réalisées, documents régénérés identiques à l'octet près,
+aucune fiche instruisant un point tranché.
+
+### État du dossier à la remise
+
+41 documents Word (25 workflows + 16 documents d'architecture) · 10 capacités · 61 sous-capacités ·
+412 étapes · 388 services · 129 indicateurs sans cible · 1 232 objets et 4 185 relations dans le graphe.
+Registre : 4 manques instruits en fiches de décision, 7 points à confirmer, 4 arbitrages, 2 hypothèses,
+5 décisions prises.
+
+### Vérifications
+
+`bash build.sh docs` → 41 documents ✔ · `build_graph --check` ✔ · `npm test` 192/192 ✔ · `typecheck` ✔ ·
+`build.sh check` écarts 0 ✔.
+
 ## 21 septembre 2026 (nuit, suite 9) — Quatre fiches de décision : instruire ce que ce dépôt ne peut pas trancher
 
 Origine : les quatre manques restants du registre ne relèvent pas de la modélisation. Le corpus porte
