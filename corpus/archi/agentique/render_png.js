@@ -3,7 +3,9 @@ const { chromium } = require('playwright');
 const path = require('path');
 (async () => {
   const [svg, png] = process.argv.slice(2);
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--no-sandbox'] });
+  // Par défaut, le Chromium installé par Playwright (npx playwright install chromium), quel que soit
+  // le système ; SENTINEL_CHROMIUM permet d'imposer un exécutable dans un environnement contrôlé.
+  const browser = await chromium.launch({ executablePath: process.env.SENTINEL_CHROMIUM || undefined, args: ['--no-sandbox'] });
   const page = await browser.newPage({ deviceScaleFactor: 2 });
   const src = require('fs').readFileSync(svg, 'utf8');
   const m = src.match(/width="(\d+)" height="(\d+)"/);

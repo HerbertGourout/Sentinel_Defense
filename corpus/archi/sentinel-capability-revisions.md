@@ -5,6 +5,45 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 21 septembre 2026 (nuit, suite 6) — Le dossier complet se régénère : 37 documents en une commande
+
+Origine : le corpus étant destiné à une remise au ministère, la première chose à sécuriser n'est pas le
+contenu mais la **livrabilité**. Constat : 34 documents sur 37 sortaient. Les trois documents de lecture
+ministérielle — Étape 1, modèle agentique, architecture analytique — ne se régénéraient pas.
+
+### Trois causes, toutes corrigées
+
+1. **Rasteriseur introuvable.** `render_png.js` imposait un chemin Linux codé en dur
+   (`/opt/pw-browsers/...`). Il laisse désormais Playwright résoudre son propre Chromium, avec
+   `SENTINEL_CHROMIUM` pour imposer un exécutable en environnement contrôlé. Même classe de défaut que
+   la résolution de `jszip` corrigée plus tôt : un chemin d'une machine d'origine figé dans le dépôt.
+2. **`dependencies.png` n'avait aucun script qui le produise.** C'était le dernier visuel déposé à la
+   main : la chaîne ne pouvait pas le régénérer. Nouveau `build_deps_svg.py`, dans l'idiome du visuel
+   exécutif existant (positions calculées, palette du corpus) mais **qui lit `content.js`** — capacités
+   et dépendances viennent de la source, rien n'est recopié. Ajouter une dépendance dans `content.js`
+   suffit à la faire apparaître sur le schéma.
+3. **Accents perdus.** `subprocess.run(..., text=True)` décode la sortie de node dans la page de codes
+   du système ; sous Windows, tous les libellés du corpus arrivaient en mojibake. `encoding="utf-8"`
+   explicite. Défaut visible uniquement à l'œil — trouvé en regardant le PNG produit, pas les tests.
+
+### Une commande
+
+Nouvelle cible `bash build.sh images` (schémas SVG, rasterisation, trois documents) ; `bash build.sh docs`
+l'appelle et produit désormais **l'intégralité du dossier : 37 documents Word**. Prérequis, une seule
+fois : `npx playwright install chromium`.
+
+### Comptes figés dans les schémas
+
+Les visuels exécutifs portaient des nombres en dur : « 22 documents » sur la Capability Map, « 22
+workflows » et « 111 indicateurs » sur les vues agentique et analytique, liste des workflows du maillon
+transverse. Corrigés (23 / 117 / `continuite` ajouté à MT). Les comptes lus dans `analytique_data.json`
+se mettaient à jour seuls ; ceux écrits dans le code, non — à surveiller au prochain ajout.
+
+### Vérifications
+
+`bash build.sh` ✔ · `bash build.sh docs` → 37 documents ✔ · schéma des dépendances et Capability Map
+contrôlés visuellement après rendu ✔ · `build.sh check` écarts 0, sans référence 1 (continuite) ✔.
+
 ## 21 septembre 2026 (nuit, suite 5) — Corpus : 23ᵉ workflow `continuite`, CS09.6 n'est plus un manque
 
 Origine : décision de ne pas assumer les manques du registre mais de les fermer, en commençant par le seul

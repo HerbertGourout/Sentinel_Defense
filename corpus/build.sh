@@ -5,7 +5,8 @@
 #   bash build.sh dumps      # 22 workflows Word (docx/out/) + 22 dumps JSON (dump/)
 #   bash build.sh analytique # analytique_data.json (rattachement des 111 indicateurs) à partir des dumps
 #   bash build.sh graph      # graph/graph.json à partir des sources
-#   bash build.sh docs       # documents d'architecture (fiches, flux par capacité, agentique, analytique)
+#   bash build.sh docs       # tous les documents d'architecture (fiches, flux par capacité, et les trois à schéma)
+#   bash build.sh images     # schémas SVG + PNG et les trois documents qui les embarquent
 #   bash build.sh check      # vérifie que les documents Word des workflows sont inchangés (byte-identiques hors métadonnées)
 #
 # Principe : une seule source (les .mmd + .config.json + les fichiers *content.js) ; tout le reste est dérivé.
@@ -34,11 +35,27 @@ graph() {
   node graph/build_graph.js
 }
 
+# Les trois documents de lecture ministérielle embarquent un schéma : chaque schéma est d'abord produit
+# en SVG (positions calculées, reproductible), puis rasterisé par le Chromium de Playwright.
+# Prérequis : python3 et « npx playwright install chromium » une fois.
+images() {
+  ( cd archi && PYTHONIOENCODING=utf-8 python3 build_map_svg.py && PYTHONIOENCODING=utf-8 python3 build_deps_svg.py )
+  ( cd archi/agentique && PYTHONIOENCODING=utf-8 python3 build_agentique_svg.py )
+  ( cd archi/analytique && PYTHONIOENCODING=utf-8 python3 build_analytique_svg.py )
+  ( cd archi && node agentique/render_png.js capability_map.svg capability_map_exec.png )
+  ( cd archi && node agentique/render_png.js dependencies.svg dependencies.png )
+  ( cd archi/agentique && node render_png.js agentique_synthese.svg agentique_synthese.png )
+  ( cd archi/analytique && node ../agentique/render_png.js analytique_chaine.svg analytique_chaine.png )
+  ( cd archi && node build_archi_docx.js )
+  ( cd archi/agentique && node build_agentique_docx.js )
+  ( cd archi/analytique && node build_analytique_docx.js )
+}
+
 docs() {
   analytique
   ( cd archi/flows && node build_capa_flows.js )
   ( cd archi && node build_fiches_docx.js )
-  echo "Documents avec image (Étape 1, agentique, analytique) : voir README — nécessitent python3 + playwright pour les PNG."
+  images
 }
 
 check() {
@@ -75,7 +92,8 @@ case "${1:-all}" in
   analytique) analytique ;;
   graph)      graph ;;
   docs)       docs ;;
+  images)     images ;;
   check)      check ;;
   all)        dumps; analytique; graph ;;
-  *) echo "usage: build.sh [dumps|analytique|graph|docs|check]"; exit 2 ;;
+  *) echo "usage: build.sh [dumps|analytique|graph|docs|images|check]"; exit 2 ;;
 esac

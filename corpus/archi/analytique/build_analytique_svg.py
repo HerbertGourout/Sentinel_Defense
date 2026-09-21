@@ -4,7 +4,7 @@
 Neuf maillons (les capacités lues comme une suite de mesures) et le maillon transverse, les six
 indicateurs de bout en bout tendus au-dessus de la chaîne, les tableaux de situation (produits des
 capacités), les sept familles de tableaux de bord, l'ensemble de démarrage et les garde-fous.
-Les comptes d'indicateurs sont lus dans analytique_data.json (répartition mécanique des 111 indicateurs).
+Les comptes d'indicateurs sont lus dans analytique_data.json (répartition mécanique des 117 indicateurs).
 """
 import json
 from pathlib import Path
@@ -67,7 +67,7 @@ MAILLONS = [
 ]
 ay, ah = 62, 372
 band(ay, ah, "A · LA CHAÎNE DE MESURE — les capacités lues comme une suite de mesures ; au-dessus, les six indicateurs de bout en bout que les workflows ne peuvent pas donner",
-     C["white"], C["core_stroke"], C["core_stroke"], note="comptes : indicateurs de pilotage des 22 workflows, répartis mécaniquement par maillon")
+     C["white"], C["core_stroke"], C["core_stroke"], note="comptes : indicateurs de pilotage des 23 workflows, répartis mécaniquement par maillon")
 n = len(MAILLONS); gap = 14; x0 = M + 16; x1 = W - M - 16
 bw = (x1 - x0 - gap * (n - 1)) / n
 by = ay + 208; bh = 112
@@ -89,7 +89,7 @@ ty = by + bh + 12
 rect(x0, ty, x1 - x0, 30, C["gov_fill"], C["gov_stroke"], sw=1.5, r=6)
 text(x0 + 14, ty + 20, "Sous quelle confiance — gouvernance et sécurité, transverse à toute la chaîne", size=12.5, weight="bold", fill=C["gov_badge"])
 badge(x0 + 560, ty + 5, "CS09", C["gov_badge"])
-text(x1 - 14, ty + 20, f'acces · diffusion · audit · incident · ia  —  {DATA["parMaillon"].get("MT", 0)} indicateurs de pilotage', size=11, fill=C["gov_badge"], anchor="end", italic=True)
+text(x1 - 14, ty + 20, f'acces · diffusion · audit · incident · ia · continuite  —  {DATA["parMaillon"].get("MT", 0)} indicateurs de pilotage', size=11, fill=C["gov_badge"], anchor="end", italic=True)
 
 # indicateurs de bout en bout : accolades au-dessus des maillons
 E2E = [  # (niveau, de, à, libellé, couleur)
@@ -205,7 +205,7 @@ for lab, fill, stroke in [("Maillon de la chaîne (capacité)", C["core_fill"], 
                           ("Plateforme et apprentissage", C["lrn_fill"], C["lrn_stroke"])]:
     rect(lx, ly - 12, 30, 17, fill, stroke, sw=1.2, r=3)
     text(lx + 38, ly + 1, lab, size=12, fill=C["ink2"]); lx += 38 + len(lab) * 6.6 + 30
-text(W - M, ly + 1, f'{DATA["total"]} indicateurs de pilotage (22 workflows) + 6 indicateurs de bout en bout  ·  Proposé par HIDIYA  ·  DIFFUSION RESTREINTE', size=11.5, fill=C["muted"], anchor="end")
+text(W - M, ly + 1, f'{DATA["total"]} indicateurs de pilotage (23 workflows) + 6 indicateurs de bout en bout  ·  Proposé par HIDIYA  ·  DIFFUSION RESTREINTE', size=11.5, fill=C["muted"], anchor="end")
 add("</svg>")
 (HERE / "analytique_chaine.svg").write_text("\n".join(out), encoding="utf-8")
 print("analytique_chaine.svg écrit")

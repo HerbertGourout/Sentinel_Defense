@@ -59,11 +59,12 @@ Rien n'est stocké côté application : toute donnée affichée vient de `corpus
 ```bash
 cd corpus
 bash build.sh dumps      # 23 workflows Word dans corpus/docx/out/ + dumps
-bash build.sh docs       # fiches (Étape 2), 10 documents de flux par capacité (nécessite les dumps)
+bash build.sh docs       # les 14 documents d'architecture : fiches (Étape 2), 10 flux par capacité, Étape 1, agentique, analytique
+bash build.sh images     # seulement les schémas (SVG + PNG) et les trois documents qui les embarquent
 bash build.sh check      # compare les workflows régénérés aux références de corpus/docx/ref/ (un document sans référence est signalé, pas en échec)
 ```
 
-Les documents avec image (Étape 1, modèle agentique, architecture analytique) demandent en plus `python3` et `playwright` (`node render_png.js`) ; les scripts sont dans `corpus/archi/` avec leur mode d'emploi en tête de fichier.
+`bash build.sh docs` produit **l'intégralité du dossier** : 23 workflows + 14 documents d'architecture, soit 37 documents Word. Les trois documents à schéma (Étape 1, modèle agentique, architecture analytique) demandent `python3` et, une seule fois, `npx playwright install chromium` — les schémas sont produits en SVG à positions calculées (`corpus/archi/build_map_svg.py`, `build_deps_svg.py`, `agentique/build_agentique_svg.py`, `analytique/build_analytique_svg.py`) puis rasterisés. Aucun visuel n'est un fichier déposé à la main : tout se régénère.
 
 ## Périmètre et réserves
 
