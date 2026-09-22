@@ -11,7 +11,7 @@ import type { LEdge, Layout } from '../graph/layout';
 import type { Curve, ViewOptions } from '../graph/viewOptions';
 import type { Revealed } from '../graph/reveal';
 import type { PathSelection } from '../graph/paths';
-import { PALETTES, csPalette, type Colors } from '../theme';
+import { PALETTES, csPalette, paletteByName, type Colors } from '../theme';
 import { NODE_TYPES } from './nodes';
 
 /** Tracé des liens : intitulés Mermaid à gauche, types d'arête React Flow à droite. */
@@ -135,7 +135,9 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
       edges={edges}
       nodeTypes={NODE_TYPES}
       fitView
-      fitViewOptions={{ padding: 0.06, maxZoom: 1.35 }}
+      // marge haute en pixels réels : le bandeau de titre est posé en surimpression au-dessus de la
+      // scène et masquait le premier rang des vues dont le contenu touche le haut du cadre (registre).
+      fitViewOptions={{ padding: { top: '62px', right: '2%', bottom: '2%', left: '2%' }, maxZoom: 1.35 }}
       minZoom={0.15}
       nodesConnectable={false}
       elementsSelectable
@@ -156,6 +158,7 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
             const d = n.data as Record<string, unknown>;
             if (n.type === 'step') return d.decision ? colors.decision.stroke : d.governance ? colors.gov.stroke : d.human ? colors.human.stroke : colors.core.stroke;
             if (n.type === 'service') return colors.sentinel.stroke;
+            if (n.type === 'point') return paletteByName(String(d.palette ?? ''), colors).stroke;
             if (n.type === 'capability' || n.type === 'band') return csPalette(n.id, colors).stroke;
             if (n.type === 'sub') return csPalette(String(d.sub ?? ''), colors).stroke;
             if (n.type === 'phase') return colors.muted2;

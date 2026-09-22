@@ -3,11 +3,14 @@
  * Chaque vue reçoit des positions calculées : le rendu est stable d'une ouverture à l'autre,
  * et testable en dehors du navigateur (test/graph.test.ts).
  */
-import type { Capability, GraphEdge, GraphIndex, Service, Step, SubCapability, Workflow } from './types';
+import type { ArchitecturePoint, Capability, GraphEdge, GraphIndex, Service, Step, SubCapability, Workflow } from './types';
 import type { Direction } from './viewOptions';
-import { capabilities, dependencies, flowsOf, servicesOfSub, stepsOf, subCapabilities, workflowsOf, workflowsOfSub } from './queries';
+import {
+  architecturePoints, capabilities, concernCounts, dependencies, flowsOf, servicesOfSub, sheetOf,
+  stepsOf, subCapabilities, workflowsOf, workflowsOfSub,
+} from './queries';
 
-export type LayoutKind = 'capability' | 'sub' | 'workflow' | 'service' | 'step' | 'phase' | 'band';
+export type LayoutKind = 'capability' | 'sub' | 'workflow' | 'service' | 'step' | 'phase' | 'band' | 'point';
 export interface LNode { id: string; kind: LayoutKind; x: number; y: number; w: number; h: number; data: Record<string, unknown> }
 export interface LEdge {
   id: string; from: string; to: string; label?: string;
@@ -173,12 +176,88 @@ export function workflowLayout(ix: GraphIndex, wfId: string): Layout {
 }
 
 // ---------------------------------------------------------------------------------------------
+// Vue 4 — registre des points d'architecture : ce que le corpus ne tranche pas, par nature
+// ---------------------------------------------------------------------------------------------
+const PT_W = 300, PT_H = 112, PT_GAP_X = 20, PT_GAP_Y = 22, PT_BAND_W = 200, PT_COLS = 3;
+
+/** Nature d'un point → nom de palette. Cinq natures, cinq teintes métier distinctes, aucune créée. */
+const NATURE_PALETTE: Record<string, string> = {
+  Manque: 'governance',
+  Arbitrage: 'decision',
+  Hypothèse: 'link',
+  'À confirmer': 'human',
+  'Décision prise': 'core',
+};
+
+/**
+ * Le registre, lu comme une vue et non comme une note de bas de page.
+ *
+ * Les 22 points sont groupés par nature (arbitrage, hypothèse, décision prise, manque, à confirmer) et
+ * chaque carte annonce **ce que le point concerne**, en dénombrant les arêtes `CONCERNS` du graphe. Ce
+ * sont des comptages, jamais des scores : le corpus ne porte aucune criticité et l'écran n'en invente
+ * pas. Un point étendu n'est pas un point grave — la carte dit l'étendue, le lecteur juge la gravité.
+ *
+ * L'ordre des groupes et celui des cartes viennent du corpus (`order`), pas d'un classement d'écran.
+ */
+export function registryLayout(ix: GraphIndex): Layout {
+  const points = architecturePoints(ix);
+
+  // groupes dans l'ordre d'apparition des natures dans le corpus
+  const groups: { kind: string; items: ArchitecturePoint[] }[] = [];
+  for (const p of points) {
+    const g = groups.find(x => x.kind === p.kind);
+    if (g) g.items.push(p); else groups.push({ kind: p.kind, items: [p] });
+  }
+
+  const nodes: LNode[] = [];
+  let y = 0;
+  for (const g of groups) {
+    const rows = Math.ceil(g.items.length / PT_COLS);
+    const h = rows * PT_H + (rows - 1) * PT_GAP_Y;
+    const palette = NATURE_PALETTE[g.kind] ?? 'core';
+    nodes.push({
+      id: `nature:${g.kind}`, kind: 'phase', x: 0, y, w: PT_BAND_W - 30, h,
+      data: { label: `${g.kind} — ${g.items.length}`, palette },
+    });
+    g.items.forEach((p, i) => {
+      nodes.push({
+        id: p.id, kind: 'point',
+        x: PT_BAND_W + (i % PT_COLS) * (PT_W + PT_GAP_X),
+        y: y + Math.floor(i / PT_COLS) * (PT_H + PT_GAP_Y),
+        w: PT_W, h: PT_H,
+        data: {
+          num: p.id.replace('point:', ''), label: p.label, kind: p.kind, detail: p.detail, palette,
+          concerne: concernCounts(ix, p.id), instruit: !!sheetOf(ix, p.id),
+        },
+      });
+    });
+    y += h + PT_GAP_Y * 2;
+  }
+  return { nodes, edges: [], direction: 'TB' };
+}
+
+// ---------------------------------------------------------------------------------------------
 // Contrôles utilisés par les tests : aucun chevauchement entre nœuds d'une même mise en page
 // ---------------------------------------------------------------------------------------------
 /**
  * Issues d'une décision en une ligne — même règle que les documents Word : au-delà de quatre sorties,
  * la cellule annonce le nombre de parcours au lieu de les énumérer (voir corpus/docx/README.md).
  */
+/**
+ * Étendue d'un point d'architecture en une ligne — « 3 workflows · 2 capacités ».
+ *
+ * Calculée une seule fois et servie à l'écran **et** à l'export SVG, comme `issuesLabel` : les deux
+ * rendus disent la même chose. C'est un dénombrement des arêtes `CONCERNS` du point, jamais une note.
+ */
+const TYPE_FR: Record<string, [string, string]> = {
+  Capability: ['capacité', 'capacités'],
+  SubCapability: ['sous-capacité', 'sous-capacités'],
+  Workflow: ['workflow', 'workflows'],
+  Service: ['service', 'services'],
+};
+export const concernLabel = (counts: { type: string; n: number }[]): string =>
+  counts.map(c => `${c.n} ${(TYPE_FR[c.type] ?? [c.type, c.type])[c.n > 1 ? 1 : 0]}`).join(' · ');
+
 export const issuesLabel = (issues: { label: string; to: string }[]): string =>
   issues.length > 4
     ? `${issues.length} parcours possibles`

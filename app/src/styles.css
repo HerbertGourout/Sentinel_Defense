@@ -408,6 +408,10 @@ input[type="checkbox"] { accent-color: var(--sd-accent); }
 .sd-home-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; padding-top: 24px; border-top: 1px solid var(--sd-hairline); }
 .sd-home-foot-t { display: block; font-size: 9.5px; text-transform: uppercase; letter-spacing: .14em; color: var(--sd-muted2); font-weight: 650; margin-bottom: 6px; }
 .sd-home-foot-d { font-size: 11.5px; line-height: 1.6; color: var(--sd-muted); }
+/* le registre est une porte d'entrée, pas une note de bas de page */
+.sd-home-foot-go { cursor: pointer; border-radius: var(--sd-r); margin: -10px -12px; padding: 10px 12px; transition: background var(--sd-t), transform var(--sd-t); }
+.sd-home-foot-go:hover { background: var(--sd-raised); transform: translateY(-1px); }
+.sd-home-foot-go:hover .sd-home-foot-t { color: var(--sd-accent); }
 
 @media (max-width: 1100px) {
   .sd-home-levels, .sd-home-doors { grid-template-columns: repeat(2, 1fr); }

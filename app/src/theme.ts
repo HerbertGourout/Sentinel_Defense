@@ -99,3 +99,17 @@ export function cssVariables(): string {
 export const csPalette = (id: string, colors: Colors = C): Palette =>
   id === 'CS03' ? colors.habil : id === 'CS09' ? colors.gov : id === 'CS10' ? colors.learn : colors.core;
 export const csOf = (id: string): string => (id.match(/^CS\d\d/)?.[0] ?? '');
+
+/**
+ * Palette désignée par son nom, tel que les mises en page l'écrivent dans les données d'un nœud
+ * (phases d'un workflow, natures du registre). C'est le seul point de résolution : le nom voyage dans
+ * la couche pure, la couleur n'apparaît qu'au rendu — écran, mini-carte et export disent la même chose.
+ */
+export const paletteByName = (name: string, colors: Colors = C): Palette =>
+  name === 'governance' || name === 'security' ? colors.gov
+    : name === 'human' ? colors.human
+    : name === 'decision' ? colors.decision
+    : name === 'learn' ? colors.learn
+    : name === 'link' ? colors.link
+    : name === 'habil' ? colors.habil
+    : colors.core;

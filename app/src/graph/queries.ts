@@ -3,8 +3,8 @@
  * l'application n'a jamais à « savoir » le corpus, elle le lit.
  */
 import type {
-  ArchitecturePoint, Capability, EdgeType, GraphEdge, GraphIndex, GraphNode, Indicator, NodeType,
-  Service, Step, SubCapability, Workflow,
+  ArchitecturePoint, Capability, DecisionSheet, EdgeType, GraphEdge, GraphIndex, GraphNode, Indicator,
+  NodeType, Service, Step, SubCapability, Workflow,
 } from './types';
 
 const nodesOut = <T extends GraphNode>(ix: GraphIndex, id: string, type: EdgeType, want?: NodeType): T[] =>
@@ -71,6 +71,29 @@ export const indicatorsOf = (ix: GraphIndex, wfId: string): Indicator[] => nodes
 // ---- registre des points d'architecture ----------------------------------------------------
 export const pointsConcerning = (ix: GraphIndex, id: string): ArchitecturePoint[] =>
   nodesIn<ArchitecturePoint>(ix, id, 'CONCERNS').sort((a, b) => a.order - b.order);
+
+/** Tous les points, dans l'ordre du corpus. */
+export const architecturePoints = (ix: GraphIndex): ArchitecturePoint[] =>
+  ofType<ArchitecturePoint>(ix, 'ArchitecturePoint').slice().sort((a, b) => a.order - b.order);
+
+/** Ce qu'un point concerne — capacités, sous-capacités, workflows, services — dans l'ordre du graphe. */
+export const concernedBy = (ix: GraphIndex, pointId: string): GraphNode[] =>
+  nodesOut<GraphNode>(ix, pointId, 'CONCERNS');
+
+/**
+ * Dénombrement par type de ce qu'un point concerne. C'est un **comptage d'arêtes**, pas une mesure
+ * d'importance : le corpus ne porte ni criticité, ni score d'impact, et on n'en fabrique pas. Un point
+ * qui concerne beaucoup d'objets est un point étendu, ce qui n'est pas la même chose qu'un point grave.
+ */
+export function concernCounts(ix: GraphIndex, pointId: string): { type: NodeType; n: number }[] {
+  const by = new Map<NodeType, number>();
+  for (const n of concernedBy(ix, pointId)) by.set(n.type, (by.get(n.type) ?? 0) + 1);
+  return [...by.entries()].map(([type, n]) => ({ type, n })).sort((a, b) => b.n - a.n);
+}
+
+/** La fiche qui instruit un point, s'il en a une (les points de doctrine encore ouverts en ont une). */
+export const sheetOf = (ix: GraphIndex, pointId: string): DecisionSheet | undefined =>
+  nodesIn<DecisionSheet>(ix, pointId, 'INSTRUCTS')[0];
 
 // ---- voisinage générique (panneau de détail) -----------------------------------------------
 export interface Neighbour { edge: GraphEdge; node: GraphNode; direction: 'out' | 'in' }

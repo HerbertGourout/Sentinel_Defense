@@ -5,8 +5,8 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { assertGraph, buildIndex } from '../src/graph/index';
-import { capabilities, flowsOf, indicatorsOf, pointsConcerning, search, servicesOfStep, servicesOfSub, stepsOf, subCapabilities, workflowsOf, workflowsOfSub } from '../src/graph/queries';
-import { capabilityMapLayout, focusLayout, overlaps, workflowLayout, type Layout } from '../src/graph/layout';
+import { architecturePoints, capabilities, concernCounts, concernedBy, flowsOf, indicatorsOf, pointsConcerning, search, servicesOfStep, servicesOfSub, sheetOf, stepsOf, subCapabilities, workflowsOf, workflowsOfSub } from '../src/graph/queries';
+import { capabilityMapLayout, focusLayout, overlaps, registryLayout, workflowLayout, type Layout } from '../src/graph/layout';
 import { DEFAULT_OPTIONS, orient, type Direction } from '../src/graph/viewOptions';
 import { layoutToSvg, svgSize } from '../src/graph/svg';
 import { PALETTES, cssVariables } from '../src/theme';
@@ -117,6 +117,49 @@ for (const d of DIRS) {
   check(rev ? at('CS01') > at('CS02') : at('CS01') < at('CS02'),
     `carte → ${d} : CS01 ${rev ? 'après' : 'avant'} CS02 dans le sens de lecture`);
 }
+
+console.log('registre des points d\'architecture');
+const pts = architecturePoints(ix);
+check(pts.length === ix.byType.get('ArchitecturePoint')!.length, `les ${pts.length} points sont tous au registre`);
+check(pts.every((p, i) => i === 0 || pts[i - 1].order <= p.order), "les points sont dans l'ordre du corpus");
+check(pts.every(p => concernedBy(ix, p.id).length > 0), 'chaque point concerne au moins un objet du graphe');
+
+const reg = registryLayout(ix);
+const cartes = reg.nodes.filter(n => n.kind === 'point');
+const natures = reg.nodes.filter(n => n.kind === 'phase');
+check(cartes.length === pts.length, `le registre pose une carte par point (${cartes.length})`);
+check(new Set(pts.map(p => p.kind)).size === natures.length, `${natures.length} natures, une bande par nature`);
+check(reg.edges.length === 0, "le registre n'invente aucun lien : les relations sont dans le panneau");
+check(overlaps(reg.nodes).length === 0, 'registre : aucun chevauchement');
+// chaque bande de nature couvre verticalement les cartes de son groupe, et elles seules
+for (const b of natures) {
+  const kind = String((b.data as { label: string }).label).split(' — ')[0];
+  const miennes = cartes.filter(c => (c.data as { kind: string }).kind === kind);
+  check(miennes.length > 0 && miennes.every(c => c.y >= b.y && c.y + c.h <= b.y + b.h),
+    `bande « ${kind} » : ses ${miennes.length} cartes sont dans sa hauteur, et aucune autre`);
+}
+
+// L'étendue affichée est un dénombrement d'arêtes du graphe, pas une note. `CONCERNS` a deux origines :
+// les points eux-mêmes et les fiches de décision — le registre ne compte que celles du point, sinon un
+// point instruit paraîtrait plus étendu du seul fait d'avoir une fiche.
+const total = pts.reduce((s, p) => s + concernedBy(ix, p.id).length, 0);
+const depuisPoints = ix.graph.edges.filter((e: { type: string; from: string }) =>
+  e.type === 'CONCERNS' && ix.byId.get(e.from)?.type === 'ArchitecturePoint');
+check(total === depuisPoints.length,
+  `étendue du registre : ${total} liens CONCERNS partant d'un point (sur ${ix.graph.edges.filter((e: { type: string }) => e.type === 'CONCERNS').length} au total, le reste part des fiches)`);
+check(cartes.every(c => {
+  const d = c.data as { num: string; concerne: { n: number }[] };
+  return d.concerne.reduce((s, x) => s + x.n, 0) === concernedBy(ix, `point:${d.num}`).length;
+}), 'chaque carte annonce exactement le nombre d\'objets qu\'elle concerne');
+const p8 = concernCounts(ix, 'point:8');
+check(p8.every((c, i) => i === 0 || p8[i - 1].n >= c.n), 'le dénombrement est trié du plus étendu au moins étendu');
+
+// une fiche de décision n'instruit qu'un point encore ouvert — même règle que build_graph.js
+const avecFiche = pts.filter(p => sheetOf(ix, p.id));
+check(avecFiche.length > 0 && avecFiche.every(p => p.kind !== 'Décision prise'),
+  `${avecFiche.length} points instruits par une fiche, aucun déjà tranché`);
+check(cartes.filter(c => (c.data as { instruit: boolean }).instruit).length === avecFiche.length,
+  'le registre signale la fiche de décision sur ces cartes-là, et sur aucune autre');
 
 console.log('export SVG');
 for (const mode of ['charte', 'sombre'] as const) {

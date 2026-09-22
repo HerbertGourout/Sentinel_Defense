@@ -9,8 +9,8 @@
  */
 import type { CSSProperties } from 'react';
 import { Handle, Position, type Node, type NodeProps } from '@xyflow/react';
-import { issuesLabel } from '../graph/layout';
-import { C, csPalette, type Palette } from '../theme';
+import { concernLabel, issuesLabel } from '../graph/layout';
+import { C, csPalette, paletteByName, type Palette } from '../theme';
 
 const Handles = () => (
   <>
@@ -171,8 +171,7 @@ export function StepNodeView({ data, selected }: NodeProps<StepNode>) {
 export type PhaseData = { label: string; palette: string };
 export type PhaseNode = Node<PhaseData, 'phase'>;
 export function PhaseNodeView({ data }: NodeProps<PhaseNode>) {
-  const pal = data.palette === 'governance' || data.palette === 'security' ? C.gov
-    : data.palette === 'human' ? C.human : data.palette === 'decision' ? C.decision : C.core;
+  const pal = paletteByName(data.palette);
   return (
     <div style={{
       ...box(pal, false, {
@@ -186,7 +185,43 @@ export function PhaseNodeView({ data }: NodeProps<PhaseNode>) {
   );
 }
 
+// ---- point d'architecture (registre) ---------------------------------------------------------
+// La carte dit **l'étendue** d'un point — combien d'objets il concerne, et lesquels — pas sa gravité :
+// le corpus ne porte aucune criticité, et l'écran n'en fabrique pas. Les nombres sont des dénombrements
+// d'arêtes `CONCERNS` calculés par graph/layout.ts, et `concernLabel` les met en mots pour l'écran
+// comme pour l'export SVG — les deux rendus disent la même chose.
+export type PointData = {
+  num: string; label: string; kind: string; detail: string; palette: string;
+  concerne: { type: string; n: number }[]; instruit: boolean;
+};
+export type PointNode = Node<PointData, 'point'>;
+export function PointNodeView({ data, selected }: NodeProps<PointNode>) {
+  const pal = paletteByName(data.palette);
+  return (
+    <div style={box(pal, selected, {
+      background: C.surface, borderColor: C.line, borderLeft: `3px solid ${pal.stroke}`,
+      display: 'flex', flexDirection: 'column', gap: 5,
+    })}>
+      <Handles />
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+        <Badge text={`Point ${data.num}`} pal={pal} />
+        {data.instruit && (
+          <span style={{ fontSize: 9.5, color: C.sentinel.stroke, fontWeight: 650, textTransform: 'uppercase', letterSpacing: .07, whiteSpace: 'nowrap' }}>
+            fiche de décision
+          </span>
+        )}
+      </div>
+      <div style={{ fontSize: 12, fontWeight: 600, color: C.ink, lineHeight: 1.25, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+        {data.label}
+      </div>
+      <div style={{ fontSize: 10, color: C.muted, marginTop: 'auto', fontVariantNumeric: 'tabular-nums' }}>
+        concerne {concernLabel(data.concerne)}
+      </div>
+    </div>
+  );
+}
+
 export const NODE_TYPES = {
   capability: CapabilityNodeView, band: BandNodeView, sub: SubNodeView, workflow: WorkflowNodeView,
-  service: ServiceNodeView, step: StepNodeView, phase: PhaseNodeView,
+  service: ServiceNodeView, step: StepNodeView, phase: PhaseNodeView, point: PointNodeView,
 };

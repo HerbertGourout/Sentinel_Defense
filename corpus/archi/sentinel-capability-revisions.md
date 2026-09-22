@@ -5,6 +5,48 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 22 septembre 2026 (suite 2) — Vue registre : ce que le corpus ne tranche pas, exposé comme une vue
+
+Origine : un audit extérieur de la plateforme, dont la recommandation n° 1 était d'afficher « des scores
+de criticité, confiance, maturité et impact » sur les objets clés. **Recommandation écartée, et l'audit
+révisé après discussion** : ces valeurs n'existent pas dans le corpus. « Criticité » n'y figure que comme
+vocabulaire métier — CS05.4 « évaluer la criticité » d'un signal de menace —, jamais comme mesure portée
+par un objet d'architecture. Les produire serait les inventer, et un score inventé ne tient pas une seule
+question devant l'institution : « sur quelle base CS09 est-elle à 4 ? » n'aurait pas de réponse.
+
+La part défendable de l'intuition a été retenue sous la forme que le corpus autorise : **le dénombrement**.
+Combien de workflows une capacité porte, combien d'objets un point concerne — ce sont des comptages
+d'arêtes, vérifiables, et ils répondent à « quels objets sont les plus structurants » sans rien fabriquer.
+
+### La vue
+
+Le registre existait déjà comme matière (22 points, arêtes `CONCERNS`) mais ne se lisait qu'objet par
+objet, depuis le panneau. Il devient une vue : cinq bandes de nature, 22 cartes, chacune annonçant ce
+qu'elle concerne. Nouveau `registryLayout` (couche pure, 17 contrôles), nouveau nœud `point`, bouton
+« Registre » dans la barre, et le bloc « Ce que le corpus ne tranche pas » de l'accueil y conduit.
+
+La carte dit **l'étendue** d'un point, jamais sa gravité. La distinction est écrite dans le code et dans
+les consignes, parce que c'est elle qui empêche la dérive vers la note.
+
+### Une distinction trouvée par un test qui échoue
+
+`CONCERNS` a deux origines : 97 arêtes partent des points, 52 des fiches de décision — 149 au total.
+Le registre ne compte que celles du point, sinon un point instruit paraîtrait plus étendu du seul fait
+d'avoir une fiche. Le premier test posé affirmait 149 et a échoué ; c'est lui qui a mis la distinction au
+jour, et elle est maintenant explicite dans le test et dans `queries.ts`.
+
+### Trois défauts corrigés au passage
+
+- **Le bandeau de titre masquait le premier rang** — visible seulement sur le registre, dont le contenu
+  atteint le haut du cadre. Une marge dans la mise en page ne suffisait pas : elle est en coordonnées du
+  schéma, donc écrasée par l'ajustement à la fenêtre. Corrigé au bon endroit — une marge haute en pixels
+  réels dans `fitViewOptions`, valable pour toutes les vues.
+- **Deux natures partageaient le jaune** (arbitrage et hypothèse) dans une vue dont le métier est
+  justement de distinguer les natures. Cinq natures, cinq teintes métier distinctes, aucune créée.
+- **La palette était résolue à trois endroits** (nœud React, mini-carte, export SVG), ce qui explique que
+  les phases d'un flux sortaient en gris à l'export depuis toujours. Un seul point de résolution
+  désormais, `paletteByName`, et la palette voyage par son nom dans la couche pure.
+
 ## 22 septembre 2026 (suite) — Explorateur : écran d'accueil, entrée en scène, voisinage au survol
 
 Trois ajouts à l'explorateur, plus trois défauts trouvés en regardant le rendu et corrigés au passage.

@@ -123,11 +123,13 @@ export function HomeScreen({ nav }: { nav: Nav }) {
         </section>
 
         <footer className="sd-home-foot">
-          <div>
-            <span className="sd-home-foot-t">Ce que le corpus ne tranche pas</span>
+          <div className="sd-home-foot-go" role="button" tabIndex={0} onClick={() => nav({ view: 'registre' })}
+            title="Ouvrir le registre des points d'architecture"
+            onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nav({ view: 'registre' }); } }}>
+            <span className="sd-home-foot-t">Ce que le corpus ne tranche pas →</span>
             <span className="sd-home-foot-d">
               {registre.map(([kind, n]) => accorde(kind, n)).join(' · ')}
-              {' '}— le registre des points d'architecture est tenu à jour et consultable dans l'explorateur.
+              {' '}— le registre des points d'architecture, chacun avec ce qu'il concerne dans le graphe.
             </span>
           </div>
           <div>

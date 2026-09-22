@@ -55,6 +55,8 @@ export function CommandRail(p: CommandRailProps) {
           title="Revenir à l'accueil">Accueil</button>
         <button className={p.state.view === 'map' ? 'on' : ''} onClick={() => p.nav({ view: 'map' })}
           title="Revenir à la carte des dix capacités">Carte</button>
+        <button className={p.state.view === 'registre' ? 'on' : ''} onClick={() => p.nav({ view: 'registre' })}
+          title="Les points d'architecture : ce que le corpus ne tranche pas">Registre</button>
         <select value={p.state.view === 'focus' ? p.state.cs : ''} aria-label="Focus capacité"
           onChange={(e: ChangeEvent<HTMLSelectElement>) => e.target.value && p.nav({ view: 'focus', cs: e.target.value })}>
           <option value="">Capacité…</option>
