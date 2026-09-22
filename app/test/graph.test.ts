@@ -85,8 +85,8 @@ for (const wf of ix.byType.get('Workflow') ?? []) {
 
 console.log("options d'affichage");
 const DIRS: Direction[] = ['TB', 'LR', 'RL', 'BT'];
-check(DEFAULT_OPTIONS.direction === null && DEFAULT_OPTIONS.curve === 'basis' && DEFAULT_OPTIONS.theme === 'charte',
-  "par défaut : sens naturel, tracé et charte d'origine");
+check(DEFAULT_OPTIONS.direction === null && DEFAULT_OPTIONS.curve === 'basis' && DEFAULT_OPTIONS.theme === 'sombre',
+  'par défaut : sens naturel de la vue, tracé arrondi, thème sombre');
 check(capabilityMapLayout(ix).direction === 'LR' && focusLayout(ix, 'CS01').direction === 'LR' && workflowLayout(ix, 'wf:brq').direction === 'TB',
   'sens naturel déclaré par chaque vue (carte et focus LR, flux TB)');
 
@@ -130,7 +130,7 @@ for (const mode of ['charte', 'sombre'] as const) {
 const oriented = layoutToSvg(orient(workflowLayout(ix, 'wf:orientation'), 'LR'), { title: 'Flux', colors: PALETTES.charte });
 check(oriented.includes('<rect') && !/x="-\d/.test(oriented), 'SVG réorienté : aucune coordonnée hors cadre');
 const css = cssVariables();
-check(css.includes(':root {') && css.includes('[data-theme="sombre"]') && css.includes(PALETTES.sombre.bg),
+check(css.includes(':root {') && css.includes('[data-theme="charte"]') && css.includes(PALETTES.charte.bg) && css.includes(PALETTES.sombre.bg),
   'variables CSS : les deux thèmes déclarés depuis PALETTES');
 
 console.log(failed ? `\n${failed} contrôle(s) en échec` : '\nTous les contrôles passent');

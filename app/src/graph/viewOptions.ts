@@ -19,8 +19,8 @@ export type ThemeMode = 'charte' | 'sombre';
 /** `direction: null` = sens naturel de la vue (celui dans lequel elle a été dessinée, voir layout.ts). */
 export interface ViewOptions { direction: Direction | null; curve: Curve; theme: ThemeMode }
 
-/** Valeurs par défaut : l'aspect d'origine de l'explorateur, à l'identique (`basis` = le tracé actuel). */
-export const DEFAULT_OPTIONS: ViewOptions = { direction: null, curve: 'basis', theme: 'charte' };
+/** Par défaut : sens naturel de la vue, tracé arrondi, et thème sombre — c'est là que la scène porte. */
+export const DEFAULT_OPTIONS: ViewOptions = { direction: null, curve: 'basis', theme: 'sombre' };
 
 export const DIRECTIONS: { value: Direction; label: string }[] = [
   { value: 'TB', label: 'Haut → bas' }, { value: 'LR', label: 'Gauche → droite' },

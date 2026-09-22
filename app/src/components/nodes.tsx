@@ -1,6 +1,11 @@
 /**
  * Nœuds React Flow de l'explorateur. Chaque composant reçoit les données calculées par graph/layout.ts.
- * Les poignées (handles) existent dans les deux orientations : gauche→droite (carte, focus) et haut→bas (flux).
+ *
+ * Les couleurs sont celles de la charte — donc des documents Word. Ce qui a été modernisé est le
+ * traitement : relief, bordure fine, lueur d'accent sur la sélection, élévation au survol. La
+ * sémantique ne bouge pas, l'habillage porte le style.
+ *
+ * Les poignées existent dans les deux orientations : gauche→droite (carte, focus) et haut→bas (flux).
  */
 import type { CSSProperties } from 'react';
 import { Handle, Position, type Node, type NodeProps } from '@xyflow/react';
@@ -16,13 +21,27 @@ const Handles = () => (
   </>
 );
 
+/** Boîte commune : relief discret au repos, anneau d'accent et élévation quand elle est sélectionnée. */
 const box = (pal: Palette, selected: boolean | undefined, extra: CSSProperties = {}): CSSProperties => ({
-  background: pal.fill, border: `1.5px solid ${pal.stroke}`, borderRadius: 6, padding: '8px 10px',
-  boxShadow: selected ? `0 0 0 3px ${C.accent}55` : '0 1px 2px rgba(11,18,32,.08)', width: '100%', height: '100%', boxSizing: 'border-box',
-  fontFamily: 'Calibri, Carlito, "Segoe UI", Arial, sans-serif', color: C.ink2, overflow: 'hidden', ...extra,
+  background: pal.fill,
+  border: `1px solid ${pal.stroke}`,
+  borderRadius: 10,
+  padding: '9px 12px',
+  boxShadow: selected
+    ? `0 0 0 3px ${C.glow}, 0 0 22px ${C.glow}, ${C.shadow3}`
+    : C.shadow1,
+  width: '100%', height: '100%', boxSizing: 'border-box',
+  fontFamily: 'var(--sd-ui)', color: C.ink2, overflow: 'hidden',
+  transition: 'box-shadow 180ms cubic-bezier(.2,.7,.3,1), transform 180ms cubic-bezier(.2,.7,.3,1), border-color 180ms',
+  transform: selected ? 'translateY(-1px)' : undefined,
+  ...extra,
 });
+
 const Badge = ({ text, pal }: { text: string; pal: Palette }) => (
-  <span style={{ background: pal.badge, color: C.white, fontSize: 10.5, fontWeight: 700, borderRadius: 3, padding: '1px 6px', letterSpacing: .3 }}>{text}</span>
+  <span style={{
+    background: pal.badge, color: C.white, fontSize: 10, fontWeight: 700, borderRadius: 999,
+    padding: '2px 8px', letterSpacing: .4, whiteSpace: 'nowrap',
+  }}>{text}</span>
 );
 
 // ---- capacité (carte, focus) ----------------------------------------------------------------
@@ -31,13 +50,16 @@ export type CapabilityNode = Node<CapabilityData, 'capability'>;
 export function CapabilityNodeView({ id, data, selected }: NodeProps<CapabilityNode>) {
   const pal = csPalette(id);
   return (
-    <div style={box(pal, selected)}>
+    <div style={box(pal, selected, {
+      background: `linear-gradient(160deg, ${pal.fill}, ${pal.band})`,
+      borderLeft: `3px solid ${pal.stroke}`,
+    })}>
       <Handles />
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
         <Badge text={id} pal={pal} />
-        <span style={{ fontSize: 10, color: C.muted }}>{data.kind} · {data.nSub} sous-capacités</span>
+        <span style={{ fontSize: 9.5, color: C.muted, textTransform: 'uppercase', letterSpacing: .08 }}>{data.kind} · {data.nSub}</span>
       </div>
-      <div style={{ fontSize: 12.5, fontWeight: 700, color: C.ink, lineHeight: 1.25 }}>{data.label}</div>
+      <div style={{ fontSize: 13, fontWeight: 650, color: C.ink, lineHeight: 1.24, letterSpacing: '-.01em' }}>{data.label}</div>
     </div>
   );
 }
@@ -47,12 +69,15 @@ export type BandNode = Node<CapabilityData, 'band'>;
 export function BandNodeView({ id, data, selected }: NodeProps<BandNode>) {
   const pal = csPalette(id);
   return (
-    <div style={box(pal, selected, { background: pal.band, display: 'flex', alignItems: 'center', gap: 12 })}>
+    <div style={box(pal, selected, {
+      background: `linear-gradient(100deg, ${pal.band}, ${pal.fill})`,
+      display: 'flex', alignItems: 'center', gap: 14, borderStyle: 'dashed',
+    })}>
       <Handles />
       <Badge text={id} pal={pal} />
       <div>
-        <div style={{ fontSize: 12.5, fontWeight: 700, color: C.ink }}>{data.label}</div>
-        <div style={{ fontSize: 10.5, color: C.muted }}>{data.kind} · {data.nSub} sous-capacités</div>
+        <div style={{ fontSize: 13, fontWeight: 650, color: C.ink, letterSpacing: '-.01em' }}>{data.label}</div>
+        <div style={{ fontSize: 10, color: C.muted, textTransform: 'uppercase', letterSpacing: .08, marginTop: 2 }}>{data.kind} · {data.nSub} sous-capacités</div>
       </div>
     </div>
   );
@@ -64,10 +89,15 @@ export type SubNode = Node<SubData, 'sub'>;
 export function SubNodeView({ data, selected }: NodeProps<SubNode>) {
   const pal = csPalette(data.sub);
   return (
-    <div style={box(pal, selected, { background: data.selected ? C.surface : pal.fill, borderWidth: data.selected ? 2.5 : 1.5 })}>
+    <div style={box(pal, selected, {
+      background: data.selected ? pal.band : C.surface,
+      borderColor: data.selected ? pal.stroke : C.line,
+      borderLeft: `3px solid ${pal.stroke}`,
+      boxShadow: data.selected && !selected ? `inset 0 0 0 1px ${pal.stroke}, ${C.shadow2}` : undefined,
+    })}>
       <Handles />
       <Badge text={data.sub} pal={pal} />
-      <div style={{ fontSize: 11.5, marginTop: 4, lineHeight: 1.25, color: C.ink }}>{data.label}</div>
+      <div style={{ fontSize: 11.5, marginTop: 6, lineHeight: 1.3, color: C.ink }}>{data.label}</div>
     </div>
   );
 }
@@ -78,13 +108,13 @@ export type WorkflowNode = Node<WorkflowData, 'workflow'>;
 export function WorkflowNodeView({ data, selected }: NodeProps<WorkflowNode>) {
   const pal = data.external ? C.link : C.core;
   return (
-    <div style={box(pal, selected, { background: C.surface })}>
+    <div style={box(pal, selected, { background: C.surface, borderColor: C.line, borderTop: `2px solid ${pal.stroke}` })}>
       <Handles />
-      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-        <Badge text={data.external ? 'workflow · autre capacité' : 'workflow'} pal={pal} />
-        <span style={{ fontSize: 10, color: C.muted }}>{data.nSteps} ét. · {data.nServices} serv.</span>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Badge text={data.external ? 'autre capacité' : 'workflow'} pal={pal} />
+        <span style={{ fontSize: 9.5, color: C.muted, fontVariantNumeric: 'tabular-nums' }}>{data.nSteps} ét. · {data.nServices} serv.</span>
       </div>
-      <div style={{ fontSize: 12, fontWeight: 700, marginTop: 4, color: C.ink }}>{data.label}</div>
+      <div style={{ fontSize: 12.5, fontWeight: 600, marginTop: 6, color: C.ink, lineHeight: 1.25 }}>{data.label}</div>
     </div>
   );
 }
@@ -94,12 +124,12 @@ export type ServiceData = { label: string; ref: string; workflow: string; valeur
 export type ServiceNode = Node<ServiceData, 'service'>;
 export function ServiceNodeView({ data, selected }: NodeProps<ServiceNode>) {
   return (
-    <div style={box(C.sentinel, selected)}>
+    <div style={box(C.sentinel, selected, {
+      background: C.surface, borderColor: C.line, borderLeft: `3px solid ${C.sentinel.stroke}`,
+    })}>
       <Handles />
-      <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-        <Badge text={`${data.workflow} ${data.ref}`} pal={C.sentinel} />
-      </div>
-      <div style={{ fontSize: 11.5, marginTop: 3, lineHeight: 1.2, color: C.ink }}>{data.label}</div>
+      <Badge text={`${data.workflow} ${data.ref}`} pal={C.sentinel} />
+      <div style={{ fontSize: 11.5, marginTop: 6, lineHeight: 1.28, color: C.ink }}>{data.label}</div>
     </div>
   );
 }
@@ -114,17 +144,25 @@ export type StepData = {
 export type StepNode = Node<StepData, 'step'>;
 export function StepNodeView({ data, selected }: NodeProps<StepNode>) {
   const pal = data.decision ? C.decision : data.governance ? C.gov : data.human ? C.human : C.core;
+  const accent = data.decision || data.governance || data.human;
   return (
-    <div style={box(pal, selected, { background: data.decision ? pal.fill : C.surface, borderStyle: data.decision ? 'dashed' : 'solid' })}>
+    <div style={box(pal, selected, {
+      background: data.decision ? `linear-gradient(160deg, ${pal.fill}, ${pal.band})` : C.surface,
+      borderColor: accent ? pal.stroke : C.line,
+      borderLeft: `3px solid ${pal.stroke}`,
+      borderStyle: data.decision ? 'dashed' : 'solid',
+    })}>
       <Handles />
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
         <Badge text={data.decision ? `◆ Décision ${data.num}` : `Étape ${data.num}`} pal={pal} />
-        {data.nature !== 'Étape métier' && !data.decision && <span style={{ fontSize: 10, color: pal.stroke, fontWeight: 700 }}>{data.nature}</span>}
+        {data.nature !== 'Étape métier' && !data.decision && (
+          <span style={{ fontSize: 9.5, color: pal.stroke, fontWeight: 650, textTransform: 'uppercase', letterSpacing: .07, whiteSpace: 'nowrap' }}>{data.nature}</span>
+        )}
       </div>
-      <div style={{ fontSize: 12, fontWeight: 700, marginTop: 3, color: C.ink, lineHeight: 1.2 }}>{data.label}</div>
+      <div style={{ fontSize: 12.5, fontWeight: 600, marginTop: 6, color: C.ink, lineHeight: 1.25 }}>{data.label}</div>
       {data.decision && data.issues.length > 0
-        ? <div style={{ fontSize: 10.5, color: pal.stroke, marginTop: 3, fontWeight: 700, lineHeight: 1.2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{issuesLabel(data.issues)}</div>
-        : data.desc && <div style={{ fontSize: 10.5, color: C.muted, marginTop: 2, lineHeight: 1.2, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{data.desc}</div>}
+        ? <div style={{ fontSize: 10.5, color: pal.stroke, marginTop: 5, fontWeight: 650, lineHeight: 1.2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{issuesLabel(data.issues)}</div>
+        : data.desc && <div style={{ fontSize: 10.5, color: C.muted, marginTop: 4, lineHeight: 1.3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{data.desc}</div>}
     </div>
   );
 }
@@ -133,14 +171,22 @@ export function StepNodeView({ data, selected }: NodeProps<StepNode>) {
 export type PhaseData = { label: string; palette: string };
 export type PhaseNode = Node<PhaseData, 'phase'>;
 export function PhaseNodeView({ data }: NodeProps<PhaseNode>) {
-  const pal = data.palette === 'governance' || data.palette === 'security' ? C.gov : data.palette === 'human' ? C.human : data.palette === 'decision' ? C.decision : C.core;
+  const pal = data.palette === 'governance' || data.palette === 'security' ? C.gov
+    : data.palette === 'human' ? C.human : data.palette === 'decision' ? C.decision : C.core;
   return (
-    <div style={{ ...box(pal, false, { background: pal.band, borderStyle: 'none', borderLeft: `4px solid ${pal.stroke}`, borderRadius: 3 }), fontSize: 11, color: C.ink2, lineHeight: 1.25 }}>
+    <div style={{
+      ...box(pal, false, {
+        background: 'transparent', border: 0, borderLeft: `2px solid ${pal.stroke}`,
+        borderRadius: 0, boxShadow: 'none', padding: '6px 0 6px 12px',
+      }),
+      fontSize: 10.5, color: C.muted, lineHeight: 1.35, textTransform: 'uppercase', letterSpacing: .07, fontWeight: 600,
+    }}>
       {data.label}
     </div>
   );
 }
 
 export const NODE_TYPES = {
-  capability: CapabilityNodeView, band: BandNodeView, sub: SubNodeView, workflow: WorkflowNodeView, service: ServiceNodeView, step: StepNodeView, phase: PhaseNodeView,
+  capability: CapabilityNodeView, band: BandNodeView, sub: SubNodeView, workflow: WorkflowNodeView,
+  service: ServiceNodeView, step: StepNodeView, phase: PhaseNodeView,
 };

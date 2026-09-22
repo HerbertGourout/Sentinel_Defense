@@ -15,7 +15,8 @@ export const MAX_FRACTION = 0.8;
 /** Sous cette largeur, les deux panneaux se superposent verticalement (mobile, tablette en portrait). */
 export const STACK_BELOW_PX = 900;
 
-export const DEFAULT_SPLIT: SplitState = { ratio: 0.5, mode: 'both' };
+/** La scène domine à l'ouverture : le panneau est vide tant que rien n'est sélectionné. */
+export const DEFAULT_SPLIT: SplitState = { ratio: 0.66, mode: 'both' };
 
 export const isSplitState = (v: unknown): v is SplitState => {
   const s = v as SplitState;

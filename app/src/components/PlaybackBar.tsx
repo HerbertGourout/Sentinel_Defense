@@ -43,7 +43,7 @@ export function PlaybackBar({ playback, prefs, onPrefs, compact = false }: Playb
 
       <span className="sd-pb-progress">
         <span className="sd-pb-count">{off ? `${total} étapes` : `Étape ${Math.max(shown, 0)} / ${total}`}</span>
-        <span className="sd-pb-bar"><span className="sd-pb-fill" style={{ width: `${off ? 100 : progress}%` }} /></span>
+        <span className="sd-pb-bar"><span className={off ? 'sd-pb-fill off' : 'sd-pb-fill'} style={{ width: `${off ? 100 : progress}%` }} /></span>
         {!compact && <span className="sd-pb-label">{off ? 'schéma entier' : current ? current.label : 'schéma vide'}</span>}
       </span>
 

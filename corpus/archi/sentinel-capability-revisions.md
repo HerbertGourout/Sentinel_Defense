@@ -5,6 +5,55 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 22 septembre 2026 — Explorateur : refonte visuelle, thème sombre par défaut
+
+Origine : demande d'une interface modernisée avec un effet de démonstration fort. Trois décisions prises
+en amont, parce qu'elles sont difficiles à défaire : **les teintes métier ne changent pas**, la
+typographie passe à Inter auto-hébergée, le thème sombre devient le défaut.
+
+### Le principe tenu
+
+Les huit teintes des nœuds — gris cœur de mission, vert habilitante, rouge gouvernance, ocre
+apprentissage, orange service, violet lien, jaune décision, bleu contrôle humain — **restent celles des
+documents Word**. Un lecteur qui passe du dossier à l'écran retrouve la même sémantique. Ce qui a été
+modernisé est l'habillage : nouveaux jetons `raised`, `sunken`, `glass`, `hairline`, `glow`,
+`shadow1..3`, `ring`, ajoutés aux deux thèmes sans toucher aux familles. C'est le parti des systèmes de
+visualisation sérieux : la donnée garde sa sémantique, le châssis porte le style.
+
+Le thème sombre est désormais posé sur `:root` et le clair est l'exception explicite
+(`data-theme="charte"`). Inter est déposée dans `app/public/fonts/` avec sa licence SIL OFL — **aucune
+requête externe**, ce qui reste compatible avec un environnement contrôlé ; l'export SVG et les
+documents Word restent en Calibri.
+
+### Ce qui a changé à l'écran
+
+Bandeau avec halo radial et capsules de volumétrie ; barre de commandes en verre avec boutons soudés ;
+scène à grille de points, vignette et profondeur ; **inspecteur en cartes** (chantier resté ouvert
+depuis la refonte précédente) avec en-tête collant et intitulés de propriétés lisibles au lieu des clés
+brutes ; rail de chapitres en relief ; sélection signalée par un anneau d'accent et une lueur ; mouvement
+partout, et `prefers-reduced-motion` respecté.
+
+### Deux défauts trouvés en regardant l'écran, pas le code
+
+Chromium étant désormais installé pour les schémas des documents, l'application a pu être **capturée et
+inspectée** au lieu d'être supposée correcte. Deux défauts réels sont apparus :
+
+1. **Le partage s'ouvrait toujours à 50/50**, quelle que soit la préférence. `SplitPane` mesurait son
+   conteneur *pendant* le rendu : au premier passage la référence n'est pas attachée, la mesure vaut
+   zéro et le calcul retombait au milieu. Mesure désormais conservée en état et observée
+   (`ResizeObserver`). La scène s'ouvre maintenant à 66 %, le panneau étant vide tant que rien n'est
+   sélectionné.
+2. **La mini-carte ne rendait aucun nœud** — un rectangle vide depuis l'origine. React Flow v12 attend
+   les dimensions sur le nœud lui-même, pas seulement dans son style : `width` et `height` ajoutés.
+
+Aucun des deux ne serait sorti d'un test ou d'une relecture de code.
+
+### Vérifications
+
+`npm test` 192/192 ✔ · `npm run typecheck` ✔ · `npm run build` ✔ · aucune erreur console à l'exécution ✔ ·
+captures des trois vues contrôlées à l'œil ✔ · `build_graph --check` inchangé — **le corpus n'a pas été
+touché**.
+
 ## 21 septembre 2026 (nuit, suite 10) — Note d'accompagnement : ce qui est remis, ce qui est demandé
 
 Origine : dernier élément de la préparation à la remise. Un dossier de quarante documents qui n'énonce

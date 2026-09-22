@@ -13,7 +13,8 @@ sentinel-blueprint/
 │   └── package.json        docx (documents Word), playwright (images, optionnel)
 ├── app/                    explorateur Vite + React + TypeScript + React Flow
 │   ├── src/graph/          couche de données pure : types, index, requêtes, mises en page
-│   ├── src/components/     rendu React Flow, nœuds, panneau de détail, barre d'outils
+│   ├── src/components/     rendu React Flow, nœuds, inspecteur, barre de commandes
+│   ├── public/fonts/       Inter (SIL OFL), auto-hébergée — aucune requête externe
 │   └── test/               tests sans navigateur (tsx) et aperçus SVG des mises en page
 ├── CLAUDE.md · AGENTS.md · .github/copilot-instructions.md
 └── README.md
@@ -51,6 +52,8 @@ Extensions VS Code utiles : *ESLint* / *Prettier* si vous en avez l'habitude, *M
 | **Rail narratif** | les phases du workflow lues comme des chapitres, sous le schéma ; le chapitre courant suit la sélection ou la révélation | clic sur un chapitre → sa première étape |
 | **Partage de l'espace** | poignée déplaçable entre le schéma et le panneau (souris, tactile, clavier), plein écran sur l'un ou l'autre, retour au 50/50 | préférences conservées dans le navigateur ; disposition empilée sous 900 px |
 | **Mode présentation** | le schéma occupe l'écran, seules restent les commandes de transport et le compteur | Échap pour sortir, Espace pour lire ou mettre en pause |
+
+L'explorateur s'ouvre en **thème sombre**, typographie Inter auto-hébergée. Les **huit teintes métier des nœuds restent celles des documents Word** — gris cœur de mission, vert habilitante, rouge gouvernance, ocre apprentissage, orange service, bleu contrôle humain : un lecteur qui passe du document à l'écran retrouve la même sémantique. Seul l'habillage — surfaces, profondeur, verre, lueurs, mouvement — a été modernisé. Le thème clair (charte stricte) reste à un clic, et `prefers-reduced-motion` est respecté.
 
 Rien n'est stocké côté application : toute donnée affichée vient de `corpus/graph/graph.json` (1 232 nœuds, 4 185 liens au 21 septembre 2026).
 

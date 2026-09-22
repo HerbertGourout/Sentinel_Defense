@@ -5,7 +5,7 @@
  * scène. Le fournisseur React Flow est posé par App, de sorte que la barre de commandes accède au zoom.
  */
 import { useMemo, type MouseEvent } from 'react';
-import { Background, Controls, MarkerType, MiniMap, ReactFlow, type Edge, type Node } from '@xyflow/react';
+import { Background, BackgroundVariant, Controls, MarkerType, MiniMap, ReactFlow, type Edge, type Node } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import type { LEdge, Layout } from '../graph/layout';
 import type { Curve, ViewOptions } from '../graph/viewOptions';
@@ -59,6 +59,9 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
     const inPath = !path || path.nodes.has(n.id);
     return {
       id: n.id, type: n.kind, position: { x: n.x, y: n.y }, data: n.data,
+      // dimensions portées par le nœud lui-même : React Flow en a besoin pour la mini-carte,
+      // qui ne mesure pas le DOM. Le style les reprend pour le rendu.
+      width: n.w, height: n.h,
       style: { width: n.w, height: n.h, opacity: on ? (inPath ? 1 : DIMMED) : 0, pointerEvents: on ? 'auto' : 'none' },
       selected: n.id === selectedId, draggable: n.kind !== 'phase', selectable: on && n.kind !== 'phase',
     };
@@ -97,9 +100,20 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
       onPaneClick={() => onSelect('')}
       proOptions={{ hideAttribution: true }}
     >
-      <Background color={colors.line} gap={24} />
+      <Background variant={BackgroundVariant.Dots} color={colors.line} gap={22} size={1.4} />
       {!bare && <Controls showInteractive={false} />}
-      {!bare && <MiniMap pannable zoomable nodeColor={() => colors.core.band} maskColor={options.theme === 'sombre' ? 'rgba(13,19,29,.7)' : 'rgba(243,245,248,.7)'} />}
+      {!bare && (
+        <MiniMap
+          pannable zoomable
+          nodeColor={(n) => {
+            const d = n.data as Record<string, unknown>;
+            if (n.type === 'step') return d.decision ? colors.decision.stroke : d.governance ? colors.gov.stroke : d.human ? colors.human.stroke : colors.core.stroke;
+            if (n.type === 'service') return colors.sentinel.stroke;
+            return colors.core.stroke;
+          }}
+          maskColor={options.theme === 'sombre' ? 'rgba(8,12,19,.74)' : 'rgba(243,245,248,.74)'}
+        />
+      )}
     </ReactFlow>
   );
 }

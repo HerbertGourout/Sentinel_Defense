@@ -1,6 +1,8 @@
 /**
- * Panneau de détail : propriétés du nœud sélectionné (texte du corpus, sans reformulation) et voisinage typé.
- * Cliquer un voisin navigue vers lui ; les boutons « Ouvrir » changent de vue.
+ * Inspecteur : propriétés du nœud sélectionné (texte du corpus, sans reformulation) et voisinage typé.
+ *
+ * Organisé en cartes — en-tête collant, résumé, propriétés, points d'architecture, relations — plutôt
+ * qu'en liste continue. Aucune donnée n'est ajoutée ni reformulée : seule la mise en forme change.
  */
 import { GRAPH } from '../graph/load';
 import { neighboursGrouped, pointsConcerning } from '../graph/queries';
@@ -42,17 +44,41 @@ const TYPE_LABEL: Record<GraphNode['type'], string> = {
 };
 // propriétés affichées en premier, par type ; le reste est listé de façon générique
 const HIDDEN = new Set(['id', 'type', 'label', 'ordreLecture', 'phases', 'slug', 'order', 'pal', 'zone', 'capability', 'workflow']);
-const LONG = new Set(['objectif', 'enonce', 'desc', 'subtitle', 'detail', 'def', 'pourquoi', 'perimetre', 'agents', 'ecart', 'corpus', 'contenu', 'produits', 'manques', 'manque', 'note', 'controles', 'acteurs', 'donnees', 'beneficiaires', 'hypothese', 'valeur', 'roles', 'question']);
+const LONG = new Set(['objectif', 'enonce', 'desc', 'subtitle', 'detail', 'def', 'pourquoi', 'perimetre', 'agents', 'ecart', 'corpus', 'contenu', 'produits', 'manques', 'manque', 'note', 'controles', 'acteurs', 'donnees', 'beneficiaires', 'hypothese', 'valeur', 'roles', 'question', 'couvert', 'nonCouvert', 'competent', 'eclairage', 'effets']);
+
+/** Intitulés lisibles des propriétés du corpus ; une clé absente s'affiche telle quelle. */
+const PROP_LABEL: Record<string, string> = {
+  desc: 'Description', objectif: 'Objectif', enonce: 'Énoncé', apport: 'Ce que la capacité apporte',
+  conditions: 'Conditions de réussite', hypothese: 'Hypothèse', maturite: 'Niveaux de maturité',
+  effets: 'Effets attendus', beneficiaires: 'Bénéficiaires', kind: 'Nature', num: 'Numéro',
+  nature: 'Nature', decision: 'Point de décision', governance: 'Verrou de gouvernance', human: 'Contrôle humain',
+  ref: 'Référence', bullets: 'Contenu', valeur: 'Valeur ajoutée', steps: 'Étapes enrichies',
+  title: 'Titre', subtitle: 'Sous-titre', acteurs: 'Acteurs', produits: 'Produits', donnees: 'Données',
+  controles: 'Contrôles', note: 'Note', nSteps: 'Étapes', nServices: 'Services', nDecisions: 'Décisions',
+  nBranches: 'Parcours', maillon: 'Maillon', famille: 'Famille', familleTB: 'Famille de tableaux',
+  sens: 'Sens', at: 'Point de mesure', wf: 'Plage de réalisation', question: 'Question posée',
+  couvert: 'Ce que le corpus couvre', nonCouvert: "Ce qu'il ne couvre pas", competent: 'Qui est compétent',
+  options: 'Options', eclairage: 'Ce que le corpus établit', effets_: 'Effets', point: "Point d'architecture",
+  detail: 'Détail', origine: 'Origine', corpus: 'Fondement dans le corpus', manques: 'Manques',
+  manque: 'Manque', contenu: 'Contenu', niveau: 'Niveau', roles: 'Rôles', perimetre: 'Périmètre',
+  agents: 'Agents', ecart: 'Écart', orig: 'Dénomination d\'origine', cs: 'Capacités', sub: 'Détail',
+  statut: 'Statut', def: 'Définition', pourquoi: 'Pourquoi', de: 'De', a: 'À', palette: 'Palette',
+  indicateurs: 'Indicateurs', parNature: 'Par nature', order: 'Ordre', external: 'Externe', key: 'Clé',
+};
+const labelOf = (k: string) => PROP_LABEL[k] ?? k;
 
 const Chip = ({ text, color }: { text: string; color: string }) => (
-  <span style={{ background: color, color: C.white, fontSize: 10.5, fontWeight: 700, borderRadius: 3, padding: '1px 6px', marginRight: 6 }}>{text}</span>
+  <span style={{
+    background: color, color: C.white, fontSize: 10, fontWeight: 700, borderRadius: 999,
+    padding: '2px 9px', marginRight: 8, letterSpacing: .3,
+  }}>{text}</span>
 );
 
 function Value({ v }: { v: unknown }) {
   if (Array.isArray(v)) {
     if (!v.length) return <em style={{ color: C.muted2 }}>non renseigné dans le corpus</em>;
-    if (typeof v[0] === 'object') return <ol style={{ margin: '2px 0 0 16px', padding: 0 }}>{(v as Record<string, unknown>[]).map((o, i) => <li key={i}><b>{String(o.nom ?? o.label ?? '')}</b> — {String(o.desc ?? '')}</li>)}</ol>;
-    return <ul style={{ margin: '2px 0 0 16px', padding: 0 }}>{v.map((x, i) => <li key={i}>{String(x)}</li>)}</ul>;
+    if (typeof v[0] === 'object') return <ol style={{ margin: '2px 0 0 16px', padding: 0, lineHeight: 1.5 }}>{(v as Record<string, unknown>[]).map((o, i) => <li key={i}><b style={{ color: C.ink }}>{String(o.nom ?? o.label ?? o.titre ?? '')}</b> — {String(o.desc ?? o.consequences ?? '')}</li>)}</ol>;
+    return <ul style={{ margin: '2px 0 0 16px', padding: 0, lineHeight: 1.5 }}>{v.map((x, i) => <li key={i}>{String(x)}</li>)}</ul>;
   }
   if (v && typeof v === 'object') return <span>{Object.entries(v as Record<string, unknown>).map(([k, x]) => `${k} ${String(x)}`).join(' · ')}</span>;
   if (v === '' || v === null || v === undefined) return <em style={{ color: C.muted2 }}>non renseigné dans le corpus</em>;
@@ -69,7 +95,16 @@ export interface DetailPanelProps {
 
 export function DetailPanel({ id, nav, isolated = '', onIsolate }: DetailPanelProps) {
   const n = GRAPH.byId.get(id);
-  if (!n) return <div className="sd-panel"><p style={{ color: C.muted }}>Sélectionnez un élément du schéma. Le panneau affiche le texte du corpus et les liens typés du graphe.</p></div>;
+  if (!n) {
+    return (
+      <div className="sd-panel">
+        <p className="sd-empty">
+          Sélectionnez un élément du schéma.<br />
+          L'inspecteur affiche le texte du corpus et les liens typés du graphe, sans rien reformuler.
+        </p>
+      </div>
+    );
+  }
   const pal = csPalette(csOf(n.id) || ('capability' in n ? String(n.capability) : ''));
   const props = Object.entries(n).filter(([k]) => !HIDDEN.has(k));
   const short = props.filter(([k, v]) => !LONG.has(k) && !Array.isArray(v) && typeof v !== 'object');
@@ -79,32 +114,49 @@ export function DetailPanel({ id, nav, isolated = '', onIsolate }: DetailPanelPr
 
   return (
     <div className="sd-panel">
-      <div style={{ marginBottom: 6 }}><Chip text={TYPE_LABEL[n.type]} color={pal.badge} /><span style={{ fontSize: 11, color: C.muted }}>{n.id}</span></div>
-      <h2 style={{ margin: '0 0 8px', fontSize: 15, color: C.ink, lineHeight: 1.25 }}>{n.label}</h2>
-      <div className="sd-actions">
-        {n.type === 'Capability' && <button onClick={() => nav({ view: 'focus', cs: n.id })}>Ouvrir le focus</button>}
-        {n.type === 'SubCapability' && <button onClick={() => nav({ view: 'focus', cs: n.capability, sub: n.id })}>Ouvrir dans le focus</button>}
-        {n.type === 'Workflow' && <button onClick={() => nav({ view: 'workflow', wf: n.id })}>Ouvrir le flux</button>}
-        {n.type === 'Step' && <button onClick={() => nav({ view: 'workflow', wf: `wf:${n.workflow}`, select: n.id })}>Voir dans le flux</button>}
-        {n.type === 'Step' && onIsolate && (
-          <button onClick={() => onIsolate(isolated === n.id ? '' : n.id)}>
-            {isolated === n.id ? 'Afficher tout le flux' : 'Isoler le chemin'}
-          </button>
-        )}
-        {n.type === 'Service' && <button onClick={() => nav({ view: 'workflow', wf: `wf:${n.workflow}`, select: `step:${n.workflow}:${n.steps[0]}` })}>Voir l'étape enrichie</button>}
+      <div className="sd-panel-head">
+        <div><Chip text={TYPE_LABEL[n.type]} color={pal.badge} /><span style={{ fontSize: 11, color: C.muted2, fontVariantNumeric: 'tabular-nums' }}>{n.id}</span></div>
+        <h2>{n.label}</h2>
+        <div className="sd-actions">
+          {n.type === 'Capability' && <button onClick={() => nav({ view: 'focus', cs: n.id })}>Ouvrir le focus</button>}
+          {n.type === 'SubCapability' && <button onClick={() => nav({ view: 'focus', cs: n.capability, sub: n.id })}>Ouvrir dans le focus</button>}
+          {n.type === 'Workflow' && <button onClick={() => nav({ view: 'workflow', wf: n.id })}>Ouvrir le flux</button>}
+          {n.type === 'Step' && <button onClick={() => nav({ view: 'workflow', wf: `wf:${n.workflow}`, select: n.id })}>Voir dans le flux</button>}
+          {n.type === 'Step' && onIsolate && (
+            <button onClick={() => onIsolate(isolated === n.id ? '' : n.id)}>
+              {isolated === n.id ? 'Afficher tout le flux' : 'Isoler le chemin'}
+            </button>
+          )}
+          {n.type === 'Service' && <button onClick={() => nav({ view: 'workflow', wf: `wf:${n.workflow}`, select: `step:${n.workflow}:${n.steps[0]}` })}>Voir l'étape enrichie</button>}
+        </div>
       </div>
-      {short.length > 0 && <dl className="sd-kv">{short.map(([k, v]) => <div key={k}><dt>{k}</dt><dd><Value v={v} /></dd></div>)}</dl>}
-      {long.map(([k, v]) => <section key={k}><h3>{k}</h3><div className="sd-text"><Value v={v} /></div></section>)}
-      {points.length > 0 && (
-        <section><h3>points d'architecture</h3>
-          <ul className="sd-links">{points.map(p => <li key={p.id}><a onClick={() => nav({ select: p.id })}>[{p.kind}] {p.label}</a></li>)}</ul>
-        </section>
+
+      {short.length > 0 && (
+        <div className="sd-card">
+          <h3>Propriétés</h3>
+          <dl className="sd-kv">{short.map(([k, v]) => <div key={k}><dt>{labelOf(k)}</dt><dd><Value v={v} /></dd></div>)}</dl>
+        </div>
       )}
-      <section>
-        <h3>liens du graphe</h3>
+
+      {long.map(([k, v]) => (
+        <div className="sd-card" key={k}>
+          <h3>{labelOf(k)}</h3>
+          <div className="sd-text"><Value v={v} /></div>
+        </div>
+      ))}
+
+      {points.length > 0 && (
+        <div className="sd-card">
+          <h3>Points d'architecture</h3>
+          <ul className="sd-links">{points.map(p => <li key={p.id}><a onClick={() => nav({ select: p.id })}><b style={{ color: C.gov.stroke }}>[{p.kind}]</b> {p.label}</a></li>)}</ul>
+        </div>
+      )}
+
+      <div className="sd-card">
+        <h3>Relations dans le graphe</h3>
         {groups.map(g => (
           <details key={g.key} open={g.items.length <= 8}>
-            <summary>{EDGE_LABEL[g.edge][g.direction === 'out' ? 0 : 1]} <span style={{ color: C.muted }}>({g.items.length})</span></summary>
+            <summary>{EDGE_LABEL[g.edge][g.direction === 'out' ? 0 : 1]} <span style={{ color: C.muted2, fontWeight: 400 }}>({g.items.length})</span></summary>
             <ul className="sd-links">
               {g.items.map(({ node, edge }) => (
                 <li key={node.id + edge.type}>
@@ -118,7 +170,7 @@ export function DetailPanel({ id, nav, isolated = '', onIsolate }: DetailPanelPr
             </ul>
           </details>
         ))}
-      </section>
+      </div>
     </div>
   );
 }

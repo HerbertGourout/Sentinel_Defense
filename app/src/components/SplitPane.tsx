@@ -22,6 +22,10 @@ export function SplitPane({ state, onChange, onReset, first, second, labels }: S
   const ref = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
   const [vertical, setVertical] = useState(() => orientationFor(typeof window === 'undefined' ? 1200 : window.innerWidth) === 'column');
+  // La taille du conteneur est mesurée puis conservée en état : lue seulement pendant le rendu, elle
+  // vaudrait zéro au premier passage (la ref n'est pas encore attachée) et le partage retomberait au
+  // milieu quelle que soit la préférence.
+  const [measured, setMeasured] = useState(0);
 
   useEffect(() => {
     const onResize = () => setVertical(orientationFor(window.innerWidth) === 'column');
@@ -30,11 +34,24 @@ export function SplitPane({ state, onChange, onReset, first, second, labels }: S
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const read = () => {
+      const box = el.getBoundingClientRect();
+      setMeasured(vertical ? box.height : box.width);
+    };
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [vertical]);
+
   const extent = useCallback(() => {
     const box = ref.current?.getBoundingClientRect();
-    if (!box) return { start: 0, size: 1 };
+    if (!box) return { start: 0, size: measured || 1 };
     return vertical ? { start: box.top, size: box.height } : { start: box.left, size: box.width };
-  }, [vertical]);
+  }, [vertical, measured]);
 
   const move = useCallback((clientPos: number) => {
     const { start, size } = extent();
@@ -64,8 +81,7 @@ export function SplitPane({ state, onChange, onReset, first, second, labels }: S
     onChange({ ...state, ratio: clampRatio(state.ratio + (e.key === fwd ? KEYBOARD_STEP : -KEYBOARD_STEP), size) });
   };
 
-  const { size } = extent();
-  const sizes = paneSizes(state, size);
+  const sizes = paneSizes(state, measured);
   const span = (value: number) => (vertical ? { height: `${value}%` } : { width: `${value}%` });
   const pct = Math.round(sizes.canvas);
 
