@@ -16,7 +16,9 @@ export function AppHeader({ nav }: { nav: Nav }) {
 
   return (
     <header className="sd-header">
-      <div className="sd-identity">
+      <div className="sd-identity" onClick={() => nav({ view: 'home' })} role="button" tabIndex={0}
+        title="Revenir à l'accueil"
+        onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nav({ view: 'home' }); } }}>
         <h1>SENTINEL DEFENSE</h1>
         <p>Blueprint d'architecture de capacités <span className="sd-dot">·</span> corpus du {meta.corpus}</p>
       </div>

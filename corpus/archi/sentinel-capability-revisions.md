@@ -5,6 +5,63 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 22 septembre 2026 (suite) — Explorateur : écran d'accueil, entrée en scène, voisinage au survol
+
+Trois ajouts à l'explorateur, plus trois défauts trouvés en regardant le rendu et corrigés au passage.
+Aucun n'a touché le corpus : ce sont des vues.
+
+### 1. Écran d'accueil (`app/src/components/HomeScreen.tsx`)
+
+L'application s'ouvrait sur la carte des capacités, c'est-à-dire au milieu d'une réponse. Elle s'ouvre
+maintenant sur la question — *quelles capacités souveraines l'État acquiert-il ?* —, les quatre niveaux
+avec leurs comptes, les dix capacités, trois portes d'entrée et l'état du registre des points
+d'architecture. Nouvel état de vue `{ view: 'home' }`, bouton « Accueil » dans la barre, identité du
+bandeau cliquable.
+
+**Tout ce qui est chiffré est compté dans le graphe au moment du rendu** : ni les 10 / 61 / 25 / 388, ni
+la répartition par nature, ni le registre ne sont écrits dans le composant. Un workflow ajouté au corpus
+met l'accueil à jour sans qu'on y touche, et aucun chiffre ne peut s'y désynchroniser — la leçon du
+comptage par remplacement de chaînes, qui avait laissé passer deux erreurs.
+
+### 2. Entrée en scène (`app/src/usePlayback.ts`)
+
+À l'ouverture d'une vue, le schéma se compose dans l'ordre du corpus en une passe rapide (52 ms par
+étape), puis se fige complet. Elle réutilise le découpage de la lecture progressive, ne modifie aucune
+préférence, s'interrompt à la moindre commande, et est **ignorée** sous `prefers-reduced-motion` ou
+au-delà de 90 étapes.
+
+### 3. Voisinage au survol — et pourquoi pas le chemin
+
+L'intention annoncée était d'éclairer, au survol d'une étape, *son chemin* : amont et aval. Implémentée
+avec `isolatePath`, puis **mesurée dans le navigateur sur les vingt et une étapes de `structuration`** :
+zéro nœud atténué sur quinze d'entre elles. La raison est structurelle et non un défaut de code — sur un
+flux linéaire, l'amont plus l'aval d'une étape, c'est le flux entier. L'effet ne distinguait rien, et
+doublait l'isolement déjà offert au clic.
+
+Remplacé par `stepNeighbourhood` (couche pure, neuf contrôles dans `test/ui.test.ts`) : l'étape, ce qui y
+entre et ce qui en sort, à un pas. Nouvelle mesure : les vingt et une étapes distinguent, et le relief
+suit la structure — la décision 3 éclaire ses six branches, la décision 10 ses deux, une étape linéaire
+son entrée et sa sortie. À retenir : l'effet était invisible **et** le code passait le typage ; seule la
+mesure du rendu l'a montré.
+
+### Trois défauts corrigés au passage
+
+- **Barre de commandes sur l'accueil** : les groupes « Affichage » et « Lecture » s'affichaient sans
+  schéma à piloter. Masqués hors des vues de schéma.
+- **Bouton actif survolé, libellé invisible** : `.sd-rail button:hover` a une spécificité supérieure à
+  `.sd-rail button.on` et repeignait le texte en `--sd-accent`, exactement la couleur du fond actif. Le
+  bouton courant devenait une pastille muette dès qu'on passait dessus, dans les deux thèmes. Défaut
+  antérieur à ces ajouts, révélé par l'accueil (qui ouvre avec un bouton actif sous le pointeur).
+- **Contraste sous le seuil AA en thème clair** : le libellé actif était peint en `--sd-bg`, soit 4,20:1
+  sur l'orange brûlé de la charte. Nouveau jeton `--sd-on-accent` (fond sombre en thème sombre, blanc en
+  charte) : 8,17:1 et 4,58:1, mesurés.
+
+### Accords
+
+Les libellés de nature venaient du graphe et étaient mis au pluriel par une règle approximative
+(« 2 hypothèse », « 5 décision prises », « 7 à confirmers »). Table d'accord explicite, avec repli sur le
+libellé du corpus pour une nature qui y serait ajoutée : jamais fausse, seulement moins fluide.
+
 ## 22 septembre 2026 — Explorateur : refonte visuelle, thème sombre par défaut
 
 Origine : demande d'une interface modernisée avec un effet de démonstration fort. Trois décisions prises

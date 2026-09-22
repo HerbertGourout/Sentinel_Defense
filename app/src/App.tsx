@@ -7,17 +7,19 @@ import { DetailPanel } from './components/DetailPanel';
 import { PhaseRail } from './components/PhaseRail';
 import { PresentationBar } from './components/PresentationBar';
 import { SplitPane } from './components/SplitPane';
+import { HomeScreen } from './components/HomeScreen';
 import { GRAPH } from './graph/load';
 import { capabilityMapLayout, focusLayout, workflowLayout } from './graph/layout';
 import type { Layout } from './graph/layout';
 import { activePhase, phaseCards } from './graph/phases';
-import { isolatePath, pathLabel } from './graph/paths';
+import { isolatePath, pathLabel, stepNeighbourhood } from './graph/paths';
 import { orient, type ViewOptions } from './graph/viewOptions';
 import { loadPrefs, savePrefs, type PlaybackPrefs, type Prefs } from './prefs';
 import { DEFAULT_SPLIT, togglePane, type SplitState } from './split';
 import { usePlayback } from './usePlayback';
 
 export type ViewState =
+  | { view: 'home' }
   | { view: 'map' }
   | { view: 'focus'; cs: string; sub?: string }
   | { view: 'workflow'; wf: string };
@@ -40,11 +42,13 @@ function viewFor(id: string, current: ViewState): ViewState {
 }
 
 export default function App() {
-  const [state, setState] = useState<ViewState>({ view: 'map' });
+  const [state, setState] = useState<ViewState>({ view: 'home' });
   const [selected, setSelected] = useState<string>('');
   const [presenting, setPresenting] = useState(false);
   // étape dont le chemin est isolé ; remis à zéro dès qu'on change de vue
   const [isolated, setIsolated] = useState('');
+  // étape survolée : son amont et son aval s'éclairent, le reste s'atténue légèrement
+  const [hovered, setHovered] = useState('');
   // préférences d'affichage (partage de l'espace, sens de lecture, thème, rythme) : relues au démarrage,
   // réécrites à chaque changement. Elles ne portent aucune donnée du corpus.
   const [prefs, setPrefs] = useState<Prefs>(loadPrefs);
@@ -61,6 +65,7 @@ export default function App() {
 
   const nav = useCallback<Nav>((patch) => {
     setState(prev => {
+      if (patch.view === 'home') return { view: 'home' };
       if (patch.view === 'map') return { view: 'map' };
       if (patch.view === 'focus' && patch.cs) return { view: 'focus', cs: patch.cs, sub: patch.sub };
       if (patch.view === 'workflow' && patch.wf) return { view: 'workflow', wf: patch.wf };
@@ -70,7 +75,7 @@ export default function App() {
     if (patch.select !== undefined) setSelected(patch.select);
     else if (patch.view === 'focus' && patch.cs) setSelected(patch.sub ?? patch.cs);
     else if (patch.view === 'workflow' && patch.wf) setSelected(patch.wf);
-    else if (patch.view === 'map') setSelected('');
+    else if (patch.view === 'map' || patch.view === 'home') setSelected('');
   }, []);
 
   // dans le focus, cliquer une sous-capacité déplie ses services
@@ -82,9 +87,9 @@ export default function App() {
 
   // la mise en page est calculée dans son sens naturel, puis réorientée si l'utilisateur l'a demandé
   const base = useMemo<Layout>(() => {
-    if (state.view === 'map') return capabilityMapLayout(GRAPH);
     if (state.view === 'focus') return focusLayout(GRAPH, state.cs, state.sub);
-    return workflowLayout(GRAPH, state.wf);
+    if (state.view === 'workflow') return workflowLayout(GRAPH, state.wf);
+    return capabilityMapLayout(GRAPH); // carte, et socle inutilisé sur l'accueil
   }, [state]);
   const layout = useMemo<Layout>(() => (options.direction ? orient(base, options.direction) : base), [base, options.direction]);
   const playback = usePlayback(layout, prefs.playback);
@@ -94,13 +99,20 @@ export default function App() {
   const phaseId = activePhase(phases, selected, playback.revealed.nodes);
 
   // chemin isolé : amont et aval de l'étape, calculés sur les arêtes du graphe
-  useEffect(() => { setIsolated(''); }, [state]);
+  useEffect(() => { setIsolated(''); setHovered(''); }, [state]);
   const path = useMemo(() => (isolated ? isolatePath(GRAPH, isolated) : undefined), [isolated]);
+  // l'isolement l'emporte sur le survol : on n'empile pas deux atténuations
+  const hoverPath = useMemo(() => {
+    if (isolated || !hovered) return undefined;
+    const p = stepNeighbourhood(GRAPH, hovered);
+    // un voisinage réduit à l'étape seule n'apprend rien : on n'atténue pas le reste pour rien
+    return p.upstream + p.downstream > 0 ? p : undefined;
+  }, [isolated, hovered]);
 
-  const title = state.view === 'map' ? 'Carte des capacités — dix capacités, flux entre capacités'
-    : state.view === 'focus' ? `${state.cs} — sous-capacités, workflows et services habilitants de la sous-capacité sélectionnée`
-    : `${GRAPH.byId.get(state.wf)?.label ?? ''} — flux étape par étape (décisions, branches, boucles)`;
-  const viewKey = (state.view === 'map' ? 'map' : state.view === 'focus' ? `focus:${state.cs}` : `wf:${state.wf}`)
+  const title = state.view === 'focus' ? `${state.cs} — sous-capacités, workflows et services habilitants de la sous-capacité sélectionnée`
+    : state.view === 'workflow' ? `${GRAPH.byId.get(state.wf)?.label ?? ''} — flux étape par étape (décisions, branches, boucles)`
+    : 'Carte des capacités — dix capacités, flux entre capacités';
+  const viewKey = (state.view === 'focus' ? `focus:${state.cs}` : state.view === 'workflow' ? `wf:${state.wf}` : state.view)
     + `:${layout.direction}:${presenting ? 'p' : 'n'}`;
 
   const stage = (
@@ -114,7 +126,8 @@ export default function App() {
       )}
       <div className="sd-stage">
         <FlowCanvas layout={layout} selectedId={selected} onSelect={onSelect} viewKey={viewKey}
-          options={options} revealed={playback.revealed} path={path} bare={presenting} />
+          options={options} revealed={playback.revealed} path={path}
+          hoverPath={hoverPath} onHover={setHovered} bare={presenting} />
       </div>
       <PhaseRail cards={phases} activeId={phaseId} onSelect={onSelect} />
     </div>
@@ -134,7 +147,7 @@ export default function App() {
           />
         )}
         <div className="sd-main">
-          {presenting ? stage : (
+          {state.view === 'home' ? <HomeScreen nav={nav} /> : presenting ? stage : (
             <SplitPane
               state={prefs.split}
               onChange={setSplit}

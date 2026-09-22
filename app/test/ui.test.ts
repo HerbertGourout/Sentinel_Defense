@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { assertGraph, buildIndex } from '../src/graph/index';
 import { capabilityMapLayout, focusLayout, issuesLabel, workflowLayout, type Layout } from '../src/graph/layout';
-import { isolatePath, pathLabel } from '../src/graph/paths';
+import { isolatePath, pathLabel, stepNeighbourhood } from '../src/graph/paths';
 import { layoutToSvg } from '../src/graph/svg';
 import { PALETTES } from '../src/theme';
 import { activePhase, firstStepOf, phaseCards, splitPhaseLabel } from '../src/graph/phases';
@@ -189,6 +189,29 @@ const vali = isolatePath(ix, 'step:validation:14B');
 check([...vali.edges].some(id => id.startsWith('loop:')), 'validation 14B : la boucle de retour fait partie du chemin');
 check(isolatePath(ix, 'CS01').nodes.size === 0, "isoler un nœud qui n'est pas une étape ne donne aucun chemin");
 check(pathLabel(ix, p8).startsWith('étape 8 —'), 'intitulé lisible du chemin');
+
+console.log('voisinage au survol');
+// la règle qui justifie ce second calcul : sur un flux linéaire, le chemin isolé est le flux entier,
+// donc il n'atténue rien. Le voisinage, lui, distingue toujours.
+const v8 = stepNeighbourhood(ix, 'step:structuration:8');
+check(p8.nodes.size >= struct.nodes.filter(n => n.kind === 'step').length,
+  `étape 8 : le chemin isolé couvre tout le flux (${p8.nodes.size} nœuds) — il ne distingue rien`);
+check(v8.nodes.size < p8.nodes.size, `le voisinage (${v8.nodes.size} nœuds) est strictement plus petit que le chemin (${p8.nodes.size})`);
+check(v8.nodes.has('step:structuration:7') && v8.nodes.has('step:structuration:9'),
+  'le voisinage contient le prédécesseur et le successeur directs');
+check(!v8.nodes.has('step:structuration:1') && !v8.nodes.has('step:structuration:14'),
+  "le voisinage s'arrête à un pas : ni l'entrée ni la sortie du flux");
+check(v8.upstream === 1 && v8.downstream === 1, `étape 8 : ${v8.upstream} entrant, ${v8.downstream} sortant`);
+check([...v8.edges].every(id => {
+  const [from, to] = id.replace(/^loop:/, '').split('>');
+  return v8.nodes.has(from) && v8.nodes.has(to);
+}), 'aucun lien du voisinage ne sort du voisinage');
+
+const v3 = stepNeighbourhood(ix, 'step:structuration:3');
+check(v3.downstream === 6, `la décision 3 ouvre ${v3.downstream} branches, toutes dans son voisinage`);
+const v1 = stepNeighbourhood(ix, 'step:structuration:1');
+check(v1.upstream === 0 && v1.downstream > 0, "la première étape n'a pas d'amont : le survol n'atténuera rien");
+check(stepNeighbourhood(ix, 'CS01').nodes.size === 0, "un nœud qui n'est pas une étape n'a pas de voisinage de flux");
 
 console.log(failed ? `\n${failed} contrôle(s) en échec` : '\nTous les contrôles passent');
 process.exit(failed ? 1 : 0);

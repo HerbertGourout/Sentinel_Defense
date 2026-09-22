@@ -45,10 +45,14 @@ const Group = ({ label, children }: { label: string; children: ReactNode }) => (
 export function CommandRail(p: CommandRailProps) {
   const { zoomIn, zoomOut, fitView, setViewport } = useReactFlow();
   const wfs = ofType<Workflow>(GRAPH, 'Workflow');
+  // l'accueil ne porte pas de schéma : afficher ses commandes d'affichage et de lecture n'aurait rien à piloter
+  const schema = p.state.view !== 'home';
 
   return (
     <div className="sd-rail" role="toolbar" aria-label="Commandes">
       <Group label="Parcourir">
+        <button className={p.state.view === 'home' ? 'on' : ''} onClick={() => p.nav({ view: 'home' })}
+          title="Revenir à l'accueil">Accueil</button>
         <button className={p.state.view === 'map' ? 'on' : ''} onClick={() => p.nav({ view: 'map' })}
           title="Revenir à la carte des dix capacités">Carte</button>
         <select value={p.state.view === 'focus' ? p.state.cs : ''} aria-label="Focus capacité"
@@ -63,7 +67,7 @@ export function CommandRail(p: CommandRailProps) {
         </select>
       </Group>
 
-      <Group label="Affichage">
+      {schema && <Group label="Affichage">
         <span className="sd-segmented" role="group" aria-label="Disposition">
           <button className={p.split.mode === 'canvas' ? 'on' : ''} onClick={() => p.onPane('canvas')} title="Schéma seul">Schéma</button>
           <button className={p.split.mode === 'both' ? 'on' : ''} onClick={p.onResetSplit} title="Partage 50 / 50">Partagé</button>
@@ -89,11 +93,11 @@ export function CommandRail(p: CommandRailProps) {
         </span>
         <ExportMenu layout={p.layout} title={p.title} theme={p.options.theme} />
         <button onClick={p.onPresent} title="Mode présentation — plein écran, commandes masquées (Échap pour sortir)">⛶ Présentation</button>
-      </Group>
+      </Group>}
 
-      <Group label="Lecture">
+      {schema && <Group label="Lecture">
         <PlaybackBar playback={p.playback} prefs={p.playbackPrefs} onPrefs={p.onPlaybackPrefs} />
-      </Group>
+      </Group>}
     </div>
   );
 }

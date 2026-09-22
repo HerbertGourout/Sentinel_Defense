@@ -63,6 +63,37 @@ export function isolatePath(ix: GraphIndex, stepId: string): PathSelection {
   return { from: stepId, nodes, edges, upstream: up.size, downstream: down.size };
 }
 
+/**
+ * Voisinage immédiat d'une étape : elle-même, ce qui y entre et ce qui en sort, à un pas.
+ *
+ * C'est la lecture du survol, et elle est volontairement différente de l'isolement. Sur un flux
+ * linéaire — la majorité des vingt-cinq — l'amont et l'aval d'une étape forment le flux entier :
+ * éclairer « le chemin » n'y distingue rien. Le voisinage répond à une question qui a toujours une
+ * réponse : *d'où vient cette étape, et où va-t-elle ?* Les boucles de retour comptent comme des
+ * liens, puisqu'elles sont un chemin réel du corpus.
+ */
+export function stepNeighbourhood(ix: GraphIndex, stepId: string): PathSelection {
+  const step = ix.byId.get(stepId);
+  if (!step || step.type !== 'Step') return { from: stepId, nodes: new Set(), edges: new Set(), upstream: 0, downstream: 0 };
+
+  const nodes = new Set<string>([stepId]);
+  const edges = new Set<string>();
+  const link = (e: { type: string; from: string; to: string }) => {
+    if (e.type !== 'FLOWS_TO' && e.type !== 'LOOPS_TO') return false;
+    edges.add(`${e.from}>${e.to}`);
+    if (e.type === 'LOOPS_TO') edges.add(`loop:${e.from}>${e.to}`);
+    return true;
+  };
+
+  let upstream = 0, downstream = 0;
+  for (const e of ix.inn.get(stepId) ?? []) if (link(e)) { if (!nodes.has(e.from)) upstream++; nodes.add(e.from); }
+  for (const e of ix.out.get(stepId) ?? []) if (link(e)) { if (!nodes.has(e.to)) downstream++; nodes.add(e.to); }
+
+  // la phase de l'étape reste lisible : c'est le chapitre dans lequel on se trouve
+  if (step.zone) nodes.add(step.zone);
+  return { from: stepId, nodes, edges, upstream, downstream };
+}
+
 /** Intitulé lisible du chemin isolé, pour le panneau et la barre. */
 export const pathLabel = (ix: GraphIndex, p: PathSelection): string => {
   const s = ix.byId.get(p.from) as Step | undefined;

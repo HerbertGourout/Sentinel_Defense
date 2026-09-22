@@ -73,30 +73,38 @@ export interface FlowCanvasProps {
   revealed: Revealed;
   /** chemin isolé : le reste du flux est atténué, jamais masqué (le contexte doit rester lisible) */
   path?: PathSelection;
+  /** chemin éclairé au survol d'une étape — atténuation plus légère que l'isolement, et transitoire */
+  hoverPath?: PathSelection;
+  /** signalé au survol d'une étape ; chaîne vide quand le pointeur quitte le nœud */
+  onHover?: (stepId: string) => void;
   /** en mode présentation, mini-map et contrôles du canevas s'effacent */
   bare?: boolean;
 }
 
 /** Opacité d'un élément : d'abord la révélation, puis l'atténuation hors chemin. */
 const DIMMED = 0.14;
+/** Le survol éclaire sans effacer : l'atténuation y est bien plus légère que l'isolement. */
+const HOVER_DIMMED = 0.3;
 
-export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, revealed, path, bare = false }: FlowCanvasProps) {
+export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, revealed, path, hoverPath, onHover, bare = false }: FlowCanvasProps) {
   const colors = PALETTES[options.theme];
   const reversed = layout.direction === 'RL' || layout.direction === 'BT';
 
   // la révélation progressive joue sur l'opacité : les positions ne bougent pas, le schéma ne « saute » jamais
   const nodes = useMemo<Node[]>(() => layout.nodes.map(n => {
     const on = revealed.nodes.has(n.id);
-    const inPath = !path || path.nodes.has(n.id);
+    const dim = path ? (path.nodes.has(n.id) ? 1 : DIMMED)
+      : hoverPath ? (hoverPath.nodes.has(n.id) ? 1 : HOVER_DIMMED)
+      : 1;
     return {
       id: n.id, type: n.kind, position: { x: n.x, y: n.y }, data: n.data,
       // dimensions portées par le nœud lui-même : React Flow en a besoin pour la mini-carte,
       // qui ne mesure pas le DOM. Le style les reprend pour le rendu.
       width: n.w, height: n.h,
-      style: { width: n.w, height: n.h, opacity: on ? (inPath ? 1 : DIMMED) : 0, pointerEvents: on ? 'auto' : 'none' },
+      style: { width: n.w, height: n.h, opacity: on ? dim : 0, pointerEvents: on ? 'auto' : 'none' },
       selected: n.id === selectedId, draggable: n.kind !== 'phase', selectable: on && n.kind !== 'phase',
     };
-  }), [layout, selectedId, revealed, path]);
+  }), [layout, selectedId, revealed, path, hoverPath]);
 
   const edges = useMemo<Edge[]>(() => layout.edges.map(e => {
     const h = e.orientation === 'h';
@@ -111,10 +119,14 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
       ...styled,
       style: {
         ...(styled.style ?? {}),
-        opacity: revealed.edges.has(e.id) ? (!path || path.edges.has(e.id) ? 1 : DIMMED) : 0,
+        opacity: revealed.edges.has(e.id)
+          ? (path ? (path.edges.has(e.id) ? 1 : DIMMED) : hoverPath ? (hoverPath.edges.has(e.id) ? 1 : HOVER_DIMMED) : 1)
+          : 0,
+        // le chemin survolé s'épaissit légèrement : l'œil le suit sans que rien ne disparaisse
+        ...(hoverPath?.edges.has(e.id) ? { strokeWidth: 2.6 } : {}),
       },
     };
-  }), [layout, options.curve, colors, reversed, revealed, path]);
+  }), [layout, options.curve, colors, reversed, revealed, path, hoverPath]);
 
   return (
     <ReactFlow
@@ -128,7 +140,9 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
       nodesConnectable={false}
       elementsSelectable
       onNodeClick={(_: MouseEvent, node: Node) => onSelect(node.id)}
-      onPaneClick={() => onSelect('')}
+      onNodeMouseEnter={(_: MouseEvent, node: Node) => onHover?.(node.type === 'step' ? node.id : '')}
+      onNodeMouseLeave={() => onHover?.('')}
+      onPaneClick={() => { onSelect(''); onHover?.(''); }}
       proOptions={{ hideAttribution: true }}
     >
       <Background variant={BackgroundVariant.Dots} color={colors.line} gap={22} size={1.4} />
