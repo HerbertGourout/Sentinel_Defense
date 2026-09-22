@@ -17,7 +17,7 @@ export interface LEdge {
 /** `direction` : le sens dans lequel la vue est dessinée ; `orient()` (viewOptions.ts) permet d'en changer. */
 export interface Layout { nodes: LNode[]; edges: LEdge[]; direction: Direction }
 
-const CAP_W = 250, CAP_H = 120, GAP_X = 70, GAP_Y = 60;
+const CAP_W = 260, CAP_H = 124, GAP_X = 96, GAP_Y = 56;
 
 // ---------------------------------------------------------------------------------------------
 // Vue 1 — carte des capacités : chaîne cœur de mission, bande habilitante, bandes transverses
@@ -61,8 +61,9 @@ export function capabilityMapLayout(ix: GraphIndex): Layout {
   const edges: LEdge[] = [];
   for (const c of all) for (const d of dependencies(ix, c.id)) {
     if (d.edge.all) continue; // « toutes » : lisible dans le panneau, illisible sur la carte
-    // seul le flux « produit » (la chaîne principale) porte son libellé sur la carte ; le reste se lit dans le panneau
-    edges.push({ id: `${c.id}>${d.to.id}:${d.edge.nature}`, from: c.id, to: d.to.id, label: d.edge.nature === 'produit' ? d.edge.quoi : undefined, style: styleOfNature(d.edge.nature), orientation: 'h' });
+    // Aucun libellé sur la carte : ce sont des phrases, illisibles au zoom d'ensemble et forcément
+    // recouvertes par les boîtes. Le texte entier se lit dans l'inspecteur, sur l'arête « Alimente ».
+    edges.push({ id: `${c.id}>${d.to.id}:${d.edge.nature}`, from: c.id, to: d.to.id, style: styleOfNature(d.edge.nature), orientation: 'h' });
   }
   return { nodes, edges, direction: 'LR' };
 }

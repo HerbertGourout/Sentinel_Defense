@@ -340,6 +340,17 @@ input[type="checkbox"] { accent-color: var(--sd-accent); }
 }
 .react-flow__attribution { display: none; }
 
+/* légende des natures de lien — remplace les libellés d'arête sur la vue d'ensemble */
+.sd-legend {
+  /* au-dessus des commandes de zoom de React Flow, qui occupent le coin bas-gauche */
+  position: absolute; left: 16px; bottom: 116px; z-index: 5;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 11px 14px; background: var(--sd-glass); backdrop-filter: blur(12px);
+  border: 1px solid var(--sd-hairline); border-radius: var(--sd-r-lg);
+  box-shadow: var(--sd-shadow2); animation: sd-rise var(--sd-t-slow) both;
+}
+.sd-legend-item { display: flex; align-items: center; gap: 9px; font-size: 11px; color: var(--sd-muted); white-space: nowrap; }
+
 /* ══ mouvement ═══════════════════════════════════════════════════════════════════════════ */
 @keyframes sd-pop { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
 @keyframes sd-rise { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }

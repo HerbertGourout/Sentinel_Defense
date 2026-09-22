@@ -11,14 +11,14 @@ import type { LEdge, Layout } from '../graph/layout';
 import type { Curve, ViewOptions } from '../graph/viewOptions';
 import type { Revealed } from '../graph/reveal';
 import type { PathSelection } from '../graph/paths';
-import { PALETTES, type Colors } from '../theme';
+import { PALETTES, csPalette, type Colors } from '../theme';
 import { NODE_TYPES } from './nodes';
 
 /** Tracé des liens : intitulés Mermaid à gauche, types d'arête React Flow à droite. */
 const EDGE_TYPE: Record<Curve, string> = { linear: 'straight', basis: 'smoothstep', cardinal: 'default', step: 'step' };
 
-const edgeStyle = (e: LEdge, c: Colors): Partial<Edge> => {
-  switch (e.style) {
+const edgeStyle = (style: LEdge['style'], c: Colors): Partial<Edge> => {
+  switch (style) {
     case 'produit': return { style: { stroke: c.core.stroke, strokeWidth: 1.8 } };
     case 'socle': return { style: { stroke: c.habil.stroke, strokeWidth: 1.6, strokeDasharray: '6 4' } };
     case 'retour': return { style: { stroke: c.learn.stroke, strokeWidth: 1.4, strokeDasharray: '2 4' } };
@@ -30,6 +30,37 @@ const edgeStyle = (e: LEdge, c: Colors): Partial<Edge> => {
     default: return { style: { stroke: c.muted2, strokeWidth: 1.2 } };
   }
 };
+
+/** Natures de dépendance de la carte. Elle remplace les libellés d'arête, illisibles au zoom d'ensemble ;
+ *  le texte complet de chaque dépendance reste dans l'inspecteur, sur l'arête « Alimente ». */
+const NATURES: { style: LEdge['style']; label: string }[] = [
+  { style: 'produit', label: 'Produit consommé en aval' },
+  { style: 'socle', label: 'Socle : la mémoire alimente' },
+  { style: 'retour', label: 'Boucle de retour' },
+  { style: 'orientation', label: 'Orientation' },
+  { style: 'transverse', label: 'Gouvernance transverse' },
+];
+
+function Legend({ colors, present }: { colors: Colors; present: Set<string> }) {
+  const shown = NATURES.filter(n => present.has(n.style));
+  if (shown.length < 2) return null;
+  return (
+    <div className="sd-legend">
+      {shown.map(n => {
+        const st = edgeStyle(n.style, colors).style as { stroke: string; strokeDasharray?: string };
+        return (
+          <span key={n.style} className="sd-legend-item">
+            <svg width="26" height="8" aria-hidden="true">
+              <line x1="0" y1="4" x2="26" y2="4" stroke={st.stroke} strokeWidth="2"
+                strokeDasharray={st.strokeDasharray} />
+            </svg>
+            {n.label}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
 
 export interface FlowCanvasProps {
   layout: Layout;
@@ -69,7 +100,7 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
 
   const edges = useMemo<Edge[]>(() => layout.edges.map(e => {
     const h = e.orientation === 'h';
-    const styled = edgeStyle(e, colors);
+    const styled = edgeStyle(e.style, colors);
     return {
       id: e.id, source: e.from, target: e.to, label: e.label,
       sourceHandle: h ? (reversed ? 'l' : 'r') : reversed ? 't' : 'b',
@@ -92,7 +123,7 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
       edges={edges}
       nodeTypes={NODE_TYPES}
       fitView
-      fitViewOptions={{ padding: 0.12, maxZoom: 1.2 }}
+      fitViewOptions={{ padding: 0.06, maxZoom: 1.35 }}
       minZoom={0.15}
       nodesConnectable={false}
       elementsSelectable
@@ -101,14 +132,19 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
       proOptions={{ hideAttribution: true }}
     >
       <Background variant={BackgroundVariant.Dots} color={colors.line} gap={22} size={1.4} />
+      {!bare && <Legend colors={colors} present={new Set(layout.edges.map(e => e.style))} />}
       {!bare && <Controls showInteractive={false} />}
       {!bare && (
         <MiniMap
           pannable zoomable
           nodeColor={(n) => {
+            // la mini-carte doit se lire comme une miniature du schéma : mêmes teintes métier
             const d = n.data as Record<string, unknown>;
             if (n.type === 'step') return d.decision ? colors.decision.stroke : d.governance ? colors.gov.stroke : d.human ? colors.human.stroke : colors.core.stroke;
             if (n.type === 'service') return colors.sentinel.stroke;
+            if (n.type === 'capability' || n.type === 'band') return csPalette(n.id, colors).stroke;
+            if (n.type === 'sub') return csPalette(String(d.sub ?? ''), colors).stroke;
+            if (n.type === 'phase') return colors.muted2;
             return colors.core.stroke;
           }}
           maskColor={options.theme === 'sombre' ? 'rgba(8,12,19,.74)' : 'rgba(243,245,248,.74)'}
