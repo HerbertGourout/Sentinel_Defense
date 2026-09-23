@@ -5,6 +5,52 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 23 septembre 2026 (suite 3) — Le mode présentation, pour une soutenance en salle
+
+Origine : l'explorateur va servir de support de présentation devant le ministère. Jusqu'ici il n'avait
+jamais été jugé autrement que sur un bureau, à 1680 px. Mesuré à 1920 × 1080, en pixels de projection,
+deux défauts bloquants sont apparus — et un troisième, de fond.
+
+### Le mode présentation n'avait jamais rien affiché
+
+Écran noir, seule la barre du bas visible. Hors partage d'espace, la scène est un enfant direct d'un
+conteneur en flex : sans base de largeur, elle se réduisait à **0 px**. React Flow ajustait dans un cadre
+vide, d'où un facteur de zoom de 0,24. Personne ne l'avait vu parce que personne n'avait ouvert ce mode.
+Zoom 0,90 après correction.
+
+### Les commandes de transport ne changeaient rien
+
+Avec « Tout » coché, l'affichage renvoyait le schéma entier quel que soit l'index : la barre d'espace et
+les flèches déplaçaient l'étape courante sans rien révéler. Prendre la main décoche désormais « Tout »,
+et la case suit ce qui est réellement affiché au lieu de le contredire.
+
+### Un flux de vingt étapes est illisible projeté
+
+Mesure : `orientation` tombe à **4,1 px** de texte, `structuration` à 5,7 px. C'est structurel — un flux
+de 2 072 px de haut ajusté d'un bloc à un écran de salle ne peut pas être lu.
+
+Correction : en présentation, la scène **suit la lecture chapitre par chapitre**. Les phases sont déjà
+dans le corpus et le rail les suit déjà ; `chapterBounds` (couche pure, 17 contrôles) donne l'emprise du
+chapitre courant, et la vue s'y cale. Le texte passe de 5,7 à **19–26 px**. L'étiquette de zone est
+volontairement exclue de l'emprise : posée tout à gauche de la mise en page, elle étirait le cadrage sur
+une bande vide, et le chapitre est de toute façon nommé dans le rail et dans la barre.
+
+C'est aussi la bonne unité de récit : on présente un processus chapitre par chapitre, pas étape isolée.
+
+### Confort de soutenance
+
+- **← et →** avancent d'une étape, comme Page précédente et Page suivante — ce qu'émet une télécommande
+  de présentation ;
+- **C** carte, **G** garanties, **R** registre, **1**–**0** capacité : changer de vue sans quitter le
+  plein écran, parce que sortir pour cliquer coupe le propos ;
+- un aide-mémoire des raccourcis dans la barre : le présentateur ne peut pas consulter une notice en salle.
+
+### Une leçon de méthode
+
+Aucun de ces trois défauts n'était visible sur un bureau, et aucun test ne les couvrait. Ils sont sortis
+d'une seule question — *dans quelles conditions cet écran sera-t-il regardé ?* — puis d'une mesure de la
+taille du texte réellement projeté. Juger un rendu suppose de savoir d'où il sera vu.
+
 ## 23 septembre 2026 (suite 2) — Revue des générateurs : cinq réserves, une source unique
 
 Après la réserve de maturité, revue systématique des cinq générateurs Word pour repérer les autres

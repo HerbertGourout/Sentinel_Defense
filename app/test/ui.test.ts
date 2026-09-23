@@ -10,7 +10,7 @@ import { capabilityMapLayout, focusLayout, issuesLabel, workflowLayout, type Lay
 import { isolatePath, pathLabel, stepNeighbourhood } from '../src/graph/paths';
 import { layoutToSvg } from '../src/graph/svg';
 import { PALETTES } from '../src/theme';
-import { activePhase, firstStepOf, phaseCards, splitPhaseLabel } from '../src/graph/phases';
+import { activePhase, firstStepOf, phaseCards, splitPhaseLabel, chapterBounds } from '../src/graph/phases';
 import { stepsOf } from '../src/graph/queries';
 import { orient } from '../src/graph/viewOptions';
 import { buildRevealSteps, revealAll, revealedAt } from '../src/graph/reveal';
@@ -161,6 +161,30 @@ check(issuesLabel([]) === '' && issuesLabel([{ label: '', to: '4' }]) === '→ 4
 const svgStruct = layoutToSvg(struct, { title: 'Structuration', colors: PALETTES.charte });
 check(svgStruct.includes('◆ Décision 10') && svgStruct.includes('6 parcours possibles'),
   'export SVG : glyphe ◆ et issues, comme la cellule de décision du document');
+
+console.log('cadrage par chapitre');
+// Ce qui justifie ce cadrage : un flux entier ajusté à un écran de salle est illisible. Le contrôle
+// compare l'emprise d'un chapitre à celle du flux entier — c'est le rapport qui fait la lisibilité.
+const cartes = phaseCards(ix, 'wf:structuration');
+const fluxStruct = workflowLayout(ix, 'wf:structuration');
+const tout = { h: Math.max(...fluxStruct.nodes.map(n => n.y + n.h)) - Math.min(...fluxStruct.nodes.map(n => n.y)) };
+check(cartes.length >= 3, `structuration : ${cartes.length} chapitres`);
+for (const c of cartes) {
+  const b = chapterBounds(fluxStruct.nodes, c)!;
+  check(!!b && b.height > 0 && b.height < tout.h,
+    `chapitre « ${c.title} » : ${Math.round(b.height)} px de haut contre ${Math.round(tout.h)} pour le flux entier`);
+  // l'emprise contient toutes les étapes du chapitre — et pas l'étiquette de phase, volontairement
+  const dedans = fluxStruct.nodes.filter(n => c.steps.includes(n.id));
+  check(dedans.every(n => n.x >= b.x && n.y >= b.y && n.x + n.w <= b.x + b.width && n.y + n.h <= b.y + b.height),
+    `chapitre « ${c.title} » : ses ${dedans.length} étapes tiennent dans l'emprise`);
+  const etiquette = fluxStruct.nodes.find(n => n.id === c.id);
+  check(!etiquette || etiquette.x < b.x, `chapitre « ${c.title} » : l'étiquette de zone reste hors de l'emprise`);
+}
+// les chapitres se suivent sans se chevaucher dans le sens de lecture
+const boites = cartes.map(c => chapterBounds(fluxStruct.nodes, c)!).sort((a, b) => a.y - b.y);
+check(boites.every((b, i) => i === 0 || b.y >= boites[i - 1].y),
+  'les chapitres se succèdent dans le sens de lecture du flux');
+check(chapterBounds([], cartes[0]) === undefined, 'aucune emprise sur une mise en page qui ne porte pas le chapitre');
 
 console.log('chemin isolé');
 const p8 = isolatePath(ix, 'step:structuration:8');

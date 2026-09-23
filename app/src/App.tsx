@@ -11,7 +11,7 @@ import { HomeScreen } from './components/HomeScreen';
 import { GRAPH } from './graph/load';
 import { capabilityMapLayout, focusLayout, guaranteesLayout, registryLayout, workflowLayout } from './graph/layout';
 import type { Layout } from './graph/layout';
-import { activePhase, phaseCards } from './graph/phases';
+import { activePhase, chapterBounds, phaseCards } from './graph/phases';
 import { isolatePath, pathLabel, stepNeighbourhood } from './graph/paths';
 import { orient, type ViewOptions } from './graph/viewOptions';
 import { loadPrefs, savePrefs, type PlaybackPrefs, type Prefs } from './prefs';
@@ -112,6 +112,20 @@ export default function App() {
   const phases = useMemo(() => (state.view === 'workflow' ? phaseCards(GRAPH, state.wf) : []), [state]);
   const phaseId = activePhase(phases, selected, playback.revealed.nodes);
 
+  /**
+   * En présentation, la scène suit la lecture chapitre par chapitre.
+   *
+   * Un flux de vingt étapes ajusté d'un bloc à un écran de salle tombe à quatre pixels de texte
+   * (mesuré). Cadrée sur le chapitre courant, chaque étape redevient lisible, et la vue avance comme
+   * le récit. Hors présentation, ou tant que « Tout » est coché, on ne touche pas au cadrage : le
+   * lecteur garde la vue d'ensemble et son zoom.
+   */
+  const focusBox = useMemo(() => {
+    if (!presenting || prefs.playback.showAll) return undefined;
+    const card = phases.find(c => c.id === phaseId);
+    return card ? chapterBounds(layout.nodes, card) : undefined;
+  }, [presenting, prefs.playback.showAll, phases, phaseId, layout]);
+
   // chemin isolé : amont et aval de l'étape, calculés sur les arêtes du graphe
   useEffect(() => { setIsolated(''); setHovered(''); }, [state]);
   const path = useMemo(() => (isolated ? isolatePath(GRAPH, isolated) : undefined), [isolated]);
@@ -143,7 +157,7 @@ export default function App() {
       <div className="sd-stage">
         <FlowCanvas layout={layout} selectedId={selected} onSelect={onSelect} viewKey={viewKey}
           options={options} revealed={playback.revealed} path={path}
-          hoverPath={hoverPath} onHover={setHovered} bare={presenting} />
+          hoverPath={hoverPath} onHover={setHovered} bare={presenting} focus={focusBox} />
       </div>
       <PhaseRail cards={phases} activeId={phaseId} onSelect={onSelect} />
     </div>
@@ -176,7 +190,7 @@ export default function App() {
         </div>
         {presenting && (
           <PresentationBar playback={playback} prefs={prefs.playback} onPrefs={setPlaybackPrefs}
-            title={title} onExit={() => setPresenting(false)} />
+            title={title} nav={nav} onExit={() => setPresenting(false)} />
         )}
       </div>
     </ReactFlowProvider>

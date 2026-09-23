@@ -333,6 +333,9 @@ input[type="checkbox"] { accent-color: var(--sd-accent); }
   background: var(--sd-glass); backdrop-filter: blur(16px);
   border-top: 1px solid var(--sd-hairline);
 }
+/* aide-mémoire des raccourcis : le présentateur ne peut pas consulter une documentation en salle */
+.sd-present-keys { font-size: 10.5px; color: var(--sd-muted2); white-space: nowrap; margin-right: 18px; }
+.sd-present-keys b { color: var(--sd-muted); font-weight: 700; font-family: var(--sd-ui); }
 .sd-present-title { font-size: 12.5px; font-weight: 600; color: var(--sd-ink); margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sd-present button {
   height: 30px; border: 1px solid var(--sd-hairline); background: var(--sd-raised); color: var(--sd-ink2);

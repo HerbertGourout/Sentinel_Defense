@@ -5,6 +5,7 @@
  * l'étape qui les ancre viennent des configurations du corpus, rien n'est écrit ici. Ce module ne fait
  * que les regrouper avec leurs étapes et découper le libellé pour l'affichage.
  */
+import type { LNode } from './layout';
 import type { GraphIndex, Phase } from './types';
 import { stepsOf } from './queries';
 
@@ -75,3 +76,28 @@ export function activePhase(cards: PhaseCard[], selectedId: string, revealed?: R
 
 /** Première étape d'une phase — cible du clic sur un chapitre. */
 export const firstStepOf = (card: PhaseCard): string => card.steps[0] ?? '';
+
+/**
+ * Emprise d'un chapitre dans une mise en page : l'étiquette de la phase et les étapes qu'elle couvre.
+ *
+ * Elle sert à cadrer la scène sur un chapitre en mode présentation. Un flux de vingt étapes tient sur
+ * plus de trois mille pixels de haut : ajusté d'un bloc à un écran de salle, son texte tombe à quatre
+ * pixels. Cadré chapitre par chapitre, il redevient lisible — et c'est aussi ainsi qu'on le raconte.
+ *
+ * Renvoie `undefined` si la mise en page ne porte aucun nœud du chapitre : on ne cadre pas sur du vide.
+ */
+export interface Bounds { x: number; y: number; width: number; height: number }
+
+export function chapterBounds(nodes: LNode[], card: PhaseCard): Bounds | undefined {
+  // Les étapes seules, sans l'étiquette de phase : celle-ci est posée tout à gauche de la mise en page,
+  // très loin des étapes d'un chapitre étroit, et l'inclure étirait l'emprise sur une large bande vide.
+  // Le chapitre est de toute façon nommé deux fois ailleurs — dans le rail et dans la barre de présentation.
+  const dedans = new Set<string>(card.steps);
+  const pris = nodes.filter(n => dedans.has(n.id));
+  if (!pris.length) return undefined;
+  const x = Math.min(...pris.map(n => n.x));
+  const y = Math.min(...pris.map(n => n.y));
+  const x2 = Math.max(...pris.map(n => n.x + n.w));
+  const y2 = Math.max(...pris.map(n => n.y + n.h));
+  return { x, y, width: x2 - x, height: y2 - y };
+}

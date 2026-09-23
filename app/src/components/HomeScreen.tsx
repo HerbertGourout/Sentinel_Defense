@@ -6,8 +6,8 @@
  */
 import { useMemo } from 'react';
 import { GRAPH } from '../graph/load';
-import { capabilities, capabilityCounts, ofType } from '../graph/queries';
-import type { ArchitecturePoint, Capability, NodeType, Workflow } from '../graph/types';
+import { capabilities, capabilityCounts, guaranteesOf, ofType } from '../graph/queries';
+import type { ArchitecturePoint, Capability, Guarantee, NodeType, Workflow } from '../graph/types';
 import { C, csPalette } from '../theme';
 import type { Nav } from '../App';
 
@@ -51,6 +51,14 @@ export function HomeScreen({ nav }: { nav: Nav }) {
   }, []);
 
   const compte = (t: NodeType) => GRAPH.byType.get(t)?.length ?? 0;
+
+  // les trois états de la matrice des garanties, comptés dans le graphe comme tout le reste de l'écran
+  const garanties = ofType<Guarantee>(GRAPH, 'Guarantee');
+  const etats = useMemo(() => {
+    const n = { portee: 0, deleguee: 0, aconfirmer: 0 };
+    for (const c of caps) for (const g of guaranteesOf(GRAPH, c.id)) n[g.status]++;
+    return n;
+  }, [caps]);
 
   // la répartition par nature est lue dans le graphe, jamais écrite ici : le corpus en porte trois
   // aujourd'hui (cœur de mission, habilitante, transverse) et peut en porter d'autres demain
@@ -125,6 +133,15 @@ export function HomeScreen({ nav }: { nav: Nav }) {
               et les services habilitants de chacune.
             </span>
             <span className="sd-home-door-go">Entrer par {caps[0]?.id} →</span>
+          </button>
+          <button className="sd-home-door" onClick={() => nav({ view: 'garanties' })}>
+            <span className="sd-home-door-t">Les garanties transverses</span>
+            <span className="sd-home-door-d">
+              Les {garanties.length} garanties du cadrage confrontées aux {caps.length} capacités :
+              {' '}{etats.portee} portées en propre, {etats.deleguee} assurées ailleurs,
+              {' '}{etats.aconfirmer} encore à confirmer.
+            </span>
+            <span className="sd-home-door-go">Ouvrir la matrice →</span>
           </button>
           <button className="sd-home-door" onClick={() => nav({ view: 'workflow', wf: wfs[0]?.id ?? '' })}>
             <span className="sd-home-door-t">Un processus, étape par étape</span>

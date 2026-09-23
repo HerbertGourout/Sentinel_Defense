@@ -4,13 +4,14 @@
  * Le composant ne porte plus aucune commande : elles sont réunies dans CommandRail, au-dessus de la
  * scène. Le fournisseur React Flow est posé par App, de sorte que la barre de commandes accède au zoom.
  */
-import { useMemo, type MouseEvent } from 'react';
-import { Background, BackgroundVariant, Controls, MarkerType, MiniMap, ReactFlow, type Edge, type Node } from '@xyflow/react';
+import { useEffect, useMemo, type MouseEvent } from 'react';
+import { Background, BackgroundVariant, Controls, MarkerType, MiniMap, ReactFlow, useReactFlow, type Edge, type Node } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import type { LEdge, Layout } from '../graph/layout';
 import type { Curve, ViewOptions } from '../graph/viewOptions';
 import type { Revealed } from '../graph/reveal';
 import type { PathSelection } from '../graph/paths';
+import type { Bounds } from '../graph/phases';
 import { PALETTES, csPalette, paletteByName, type Colors } from '../theme';
 import { NODE_TYPES } from './nodes';
 
@@ -79,6 +80,24 @@ export interface FlowCanvasProps {
   onHover?: (stepId: string) => void;
   /** en mode présentation, mini-map et contrôles du canevas s'effacent */
   bare?: boolean;
+  /** emprise à cadrer : la scène suit la lecture chapitre par chapitre (graph/phases.ts) */
+  focus?: Bounds;
+}
+
+/**
+ * Cadre la scène sur une emprise quand elle change, sans remonter le composant.
+ *
+ * `fitBounds` vient du contexte React Flow, dont le fournisseur est posé par App : ce petit composant
+ * existe pour appeler le crochet sans le faire dans FlowCanvas, qui rend `<ReactFlow>` lui-même.
+ */
+function FocusOn({ box }: { box?: Bounds }) {
+  const { fitBounds } = useReactFlow();
+  const { x, y, width, height } = box ?? { x: 0, y: 0, width: 0, height: 0 };
+  useEffect(() => {
+    if (!width || !height) return;
+    fitBounds({ x, y, width, height }, { padding: 0.16, duration: 420 });
+  }, [fitBounds, x, y, width, height]);
+  return null;
 }
 
 /** Opacité d'un élément : d'abord la révélation, puis l'atténuation hors chemin. */
@@ -86,7 +105,7 @@ const DIMMED = 0.14;
 /** Le survol éclaire sans effacer : l'atténuation y est bien plus légère que l'isolement. */
 const HOVER_DIMMED = 0.3;
 
-export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, revealed, path, hoverPath, onHover, bare = false }: FlowCanvasProps) {
+export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, revealed, path, hoverPath, onHover, bare = false, focus }: FlowCanvasProps) {
   const colors = PALETTES[options.theme];
   const reversed = layout.direction === 'RL' || layout.direction === 'BT';
 
@@ -151,6 +170,7 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
       onPaneClick={() => { onSelect(''); onHover?.(''); }}
       proOptions={{ hideAttribution: true }}
     >
+      <FocusOn box={focus} />
       <Background variant={BackgroundVariant.Dots} color={colors.line} gap={22} size={1.4} />
       {!bare && <Legend colors={colors} present={new Set(layout.edges.map(e => e.style))} />}
       {!bare && <Controls showInteractive={false} />}
