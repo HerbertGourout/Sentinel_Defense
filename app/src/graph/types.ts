@@ -85,6 +85,12 @@ export interface GraphMeta {
   name: string; version: string; corpus: string; generator: string; schema: string;
   nodeTypes: Record<string, number>; edgeTypes: Record<string, number>;
   nodes: number; edges: number; emptyTypes: string[];
+  /**
+   * Réserves qu'une propriété du corpus emporte avec elle — à lire en même temps que la valeur.
+   * Elles viennent du corpus (`fiches_content.js`), jamais de l'application : l'écran ne peut pas
+   * nuancer ce que la source n'a pas nuancé. Clé = nom de la propriété concernée (`maturite`).
+   */
+  notes?: Record<string, string>;
 }
 
 export interface Graph { meta: GraphMeta; nodes: GraphNode[]; edges: GraphEdge[] }

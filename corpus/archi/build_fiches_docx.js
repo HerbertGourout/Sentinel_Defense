@@ -13,7 +13,7 @@ const path = require('path');
 const { Document, Packer, Paragraph, PageBreak, Table, WidthType, AlignmentType, VerticalAlign } = require('docx');
 const K = require('./charte.js');
 const CT = require('./content.js');
-const { FICHES, GARANTIES, NIVEAUX, MATURITE } = require('./fiches_content.js');
+const { FICHES, GARANTIES, NIVEAUX, MATURITE, MATURITE_NOTE } = require('./fiches_content.js');
 const { build, DOCS } = require('./map_services.js');
 const { C, t, p, cell, row, h1, h2, body, badge, headRow, widths, txt, bullets, band, spacer, bd, NOB, TABLE_NOB, unsplittable } = K;
 
@@ -213,7 +213,7 @@ function fiche(cs, index) {
       cell(txt(desc, { size: 9 }), mW[2], { fill: target ? pal.fill : undefined }),
     ]));
   });
-  mRows.push(row([cell(txt("Échelle commune aux dix capacités. Le corpus de workflows et de services habilitants décrit la cible de niveau 4 (surlignée) ; le niveau 5 suppose la levée des points ouverts de la rubrique .9. Le niveau de départ de l'institution n'est pas établi par le corpus : cette échelle est une proposition, à calibrer avec elle.", { size: 8.5, italic: true, color: C.muted }), W, { span: 3, borders: NOB })]));
+  mRows.push(row([cell(txt(MATURITE_NOTE, { size: 8.5, italic: true, color: C.muted }), W, { span: 3, borders: NOB })]));
   out.push(unsplittable(new Table({ columnWidths: mW, width: { size: W, type: WidthType.DXA }, rows: mRows }), W, `${cs.id}.11   Niveaux de maturité — proposition à calibrer`));
   return out;
 }

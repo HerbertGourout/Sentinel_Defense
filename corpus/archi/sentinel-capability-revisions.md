@@ -5,6 +5,52 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 23 septembre 2026 (suite) — La réserve de l'échelle de maturité passe dans le graphe
+
+Dernières priorités révisées de l'audit : rendre visibles les parcours qui existent déjà, et alléger
+l'accueil. Une des deux a fait apparaître un manque de fond.
+
+### Une réserve qui n'existait que dans le document Word
+
+L'écran affiche les six niveaux de maturité d'une capacité. Le document Word, lui, les fait suivre d'une
+mention : *le niveau de départ de l'institution n'est pas établi par le corpus ; cette échelle est une
+proposition, à calibrer avec elle*. Cette phrase était écrite **en dur dans `build_fiches_docx.js`** et
+nulle part ailleurs. À l'écran, l'échelle se lisait donc sans sa réserve — et six niveaux présentés nus
+devant un lecteur du ministère se lisent comme une évaluation, ce qu'ils ne sont pas.
+
+La règle du dépôt interdit de rédiger la nuance dans l'application. La correction traverse les trois
+couches, dans cet ordre :
+
+1. **corpus** — `fiches_content.js` exporte `MATURITE_NOTE`, texte repris tel quel par le générateur
+   Word. Contrôle : `bash build.sh check` — **0 écart**, les documents restent byte-identiques.
+2. **graphe** — `schema.md` d'abord : `meta.notes` porte les réserves qu'une propriété emporte avec
+   elle, clé = nom de la propriété. Puis `build_graph.js` y verse `notes.maturite`.
+3. **application** — le panneau affiche la réserve sous la valeur, pour toute propriété qui en porte une.
+
+Ce n'est pas un cas particulier de la maturité : c'est un emplacement pour toutes les réserves de ce
+genre. Le principe est inscrit dans `schema.md` et dans les consignes — l'écran ne peut pas nuancer ce
+que la source n'a pas nuancé.
+
+### Inspecteur vide : les gestes de la vue courante
+
+Le panneau occupait la moitié de l'écran pour dire « sélectionnez un élément ». Il annonce désormais ce
+que la vue permet — survoler une étape, isoler un chemin, suivre un lien typé, lire ce qu'un point
+concerne. Quatre jeux d'indications, un par vue. Ce sont des indications sur l'interface, pas du contenu
+de corpus : la distinction est posée dans le composant.
+
+### Un rendu qui recrachait les noms de propriétés
+
+Les cartes « Entrée » et « Effet » d'une capacité affichaient `titre Entrée — … desc Le commandement…` :
+le repli générique des objets concaténait clé et valeur. La forme `{ titre, desc }` est maintenant rendue
+comme un intitulé suivi de sa précision, et les autres objets en liste de propriétés. Défaut ancien,
+visible sur les dix capacités, trouvé en regardant le panneau.
+
+### Accueil allégé
+
+La partie haute passe de six lignes de prose à une, la grille des capacités reçoit un titre. La substance
+n'est pas retirée, elle est déplacée là où elle porte : la règle « ni criticité ni maturité atteinte »
+accompagne désormais la grille qu'elle qualifie.
+
 ## 23 septembre 2026 — Empreinte structurelle des capacités : compter, ne pas noter
 
 Suite des priorités révisées de l'audit extérieur (voir l'entrée du 22 septembre, suite 2), après le

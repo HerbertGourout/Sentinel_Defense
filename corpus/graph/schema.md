@@ -10,6 +10,8 @@ agentique_content.js · analytique_content.js     ┘
 
 `graph.json` = `{ meta, nodes[], edges[] }`. Chaque nœud a `id`, `type`, `label` et des propriétés propres à son type ; chaque arête a `type`, `from`, `to` et des propriétés optionnelles. Les identifiants sont stables, lisibles et reprennent la numérotation du corpus (CS01–CS10, 25 workflows, `Cnn` pour les services).
 
+`meta.notes` porte les **réserves qu'une propriété du corpus emporte avec elle** — ce qu'il faut lire en même temps que la valeur pour ne pas la sur-interpréter. Une seule aujourd'hui : `notes.maturite`, qui dit que l'échelle des six niveaux est une proposition et que **le niveau atteint par l'institution n'est pas établi par le corpus** (`fiches_content.js`, `MATURITE_NOTE` ; même texte que la rubrique .11 des fiches Word). Une réserve s'ajoute ici lorsqu'elle existe déjà dans le corpus, jamais rédigée dans l'application : l'écran ne peut pas nuancer ce que la source n'a pas nuancé.
+
 ## Nœuds
 
 | Type | Identifiant | Source | Propriétés principales | Nombre |

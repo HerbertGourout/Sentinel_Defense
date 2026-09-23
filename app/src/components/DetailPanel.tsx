@@ -80,28 +80,88 @@ function Value({ v }: { v: unknown }) {
     if (typeof v[0] === 'object') return <ol style={{ margin: '2px 0 0 16px', padding: 0, lineHeight: 1.5 }}>{(v as Record<string, unknown>[]).map((o, i) => <li key={i}><b style={{ color: C.ink }}>{String(o.nom ?? o.label ?? o.titre ?? '')}</b> — {String(o.desc ?? o.consequences ?? '')}</li>)}</ol>;
     return <ul style={{ margin: '2px 0 0 16px', padding: 0, lineHeight: 1.5 }}>{v.map((x, i) => <li key={i}>{String(x)}</li>)}</ul>;
   }
-  if (v && typeof v === 'object') return <span>{Object.entries(v as Record<string, unknown>).map(([k, x]) => `${k} ${String(x)}`).join(' · ')}</span>;
+  if (v && typeof v === 'object') {
+    const o = v as Record<string, unknown>;
+    // forme « titre + description » (entrée et effet d'une capacité) : le titre porte le sens.
+    // Le repli générique recrachait les noms de propriétés du corpus — « titre Entrée — … desc … ».
+    if (typeof o.titre === 'string') {
+      return <><b style={{ color: C.ink }}>{o.titre}</b>{typeof o.desc === 'string' && o.desc ? <><br />{o.desc}</> : null}</>;
+    }
+    return <dl className="sd-kv">{Object.entries(o).map(([k, x]) => <div key={k}><dt>{labelOf(k)}</dt><dd>{String(x)}</dd></div>)}</dl>;
+  }
   if (v === '' || v === null || v === undefined) return <em style={{ color: C.muted2 }}>non renseigné dans le corpus</em>;
   return <span>{String(v)}</span>;
 }
 
+/**
+ * Ce que la vue courante permet, quand rien n'est sélectionné.
+ *
+ * L'inspecteur vide occupe la moitié de l'écran sur chaque vue : autant qu'il serve à faire connaître
+ * les gestes qui existent déjà — isoler un chemin, survoler une étape, suivre un lien typé. Ce sont des
+ * indications sur l'interface, jamais du contenu de corpus.
+ */
+const GESTES: Record<string, { titre: string; items: string[] }> = {
+  map: {
+    titre: 'Sur la carte',
+    items: [
+      'Cliquez une capacité pour lire son objectif, ses effets attendus et ses niveaux de maturité.',
+      "La nature de chaque dépendance est en légende ; son texte intégral est sur l'arête « Alimente » de l'inspecteur.",
+      'Depuis une capacité, « Ouvrir le focus » descend à ses sous-capacités.',
+    ],
+  },
+  focus: {
+    titre: 'Dans le focus',
+    items: [
+      'Cliquez une sous-capacité pour déplier les services habilitants qui la portent.',
+      "Un workflow marqué « autre capacité » appartient à une autre capacité et n'est pas compté dans la sienne.",
+      'Cliquez un workflow pour ouvrir son flux étape par étape.',
+    ],
+  },
+  workflow: {
+    titre: 'Dans un flux',
+    items: [
+      "Survolez une étape : ce qui y entre et ce qui en sort reste net, le reste s'atténue.",
+      'Cliquez une étape pour ses services habilitants, sa sous-capacité et ses points d\'architecture.',
+      '« Isoler le chemin » ne garde que son amont et son aval — utile sur une branche de décision.',
+      'Les chapitres sous le schéma suivent la sélection et la révélation progressive.',
+    ],
+  },
+  registre: {
+    titre: 'Dans le registre',
+    items: [
+      "Cliquez un point pour son texte intégral et les objets qu'il concerne, tous navigables.",
+      'Les nombres sont des dénombrements du graphe : ils disent l\'étendue d\'un point, pas sa gravité.',
+      'Un point marqué « fiche de décision » est instruit — question, options et conséquences — sans être tranché.',
+    ],
+  },
+};
+
 export interface DetailPanelProps {
   id: string;
   nav: Nav;
+  /** vue courante : l'inspecteur vide y adapte ce qu'il annonce */
+  view?: string;
   /** étape dont le chemin est isolé, s'il y en a une */
   isolated?: string;
   onIsolate?: (stepId: string) => void;
 }
 
-export function DetailPanel({ id, nav, isolated = '', onIsolate }: DetailPanelProps) {
+export function DetailPanel({ id, nav, view = '', isolated = '', onIsolate }: DetailPanelProps) {
   const n = GRAPH.byId.get(id);
   if (!n) {
+    const g = GESTES[view];
     return (
       <div className="sd-panel">
         <p className="sd-empty">
           Sélectionnez un élément du schéma.<br />
           L'inspecteur affiche le texte du corpus et les liens typés du graphe, sans rien reformuler.
         </p>
+        {g && (
+          <div className="sd-card sd-guide">
+            <h3>{g.titre}</h3>
+            <ul>{g.items.map((t, i) => <li key={i}>{t}</li>)}</ul>
+          </div>
+        )}
       </div>
     );
   }
@@ -142,6 +202,9 @@ export function DetailPanel({ id, nav, isolated = '', onIsolate }: DetailPanelPr
         <div className="sd-card" key={k}>
           <h3>{labelOf(k)}</h3>
           <div className="sd-text"><Value v={v} /></div>
+          {/* réserve portée par la propriété elle-même, écrite dans le corpus : une échelle de maturité
+              lue sans elle passerait pour une évaluation de l'institution, ce qu'elle n'est pas */}
+          {GRAPH.graph.meta.notes?.[k] && <p className="sd-reserve">{GRAPH.graph.meta.notes[k]}</p>}
         </div>
       ))}
 

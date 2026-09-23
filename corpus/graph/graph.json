@@ -56,7 +56,10 @@
    "LogicalService",
    "Technology",
    "RoadmapItem"
-  ]
+  ],
+  "notes": {
+   "maturite": "Échelle commune aux dix capacités. Le corpus de workflows et de services habilitants décrit la cible de niveau 4 (surlignée) ; le niveau 5 suppose la levée des points ouverts de la rubrique .9. Le niveau de départ de l'institution n'est pas établi par le corpus : cette échelle est une proposition, à calibrer avec elle."
+  }
  },
  "nodes": [
   {

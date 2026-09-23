@@ -287,6 +287,8 @@ const graph = {
     nodeTypes: count([...nodes.values()], 'type'), edgeTypes: count(edges, 'type'),
     nodes: nodes.size, edges: edges.length,
     emptyTypes: ['OrganizationUnit', 'DataAsset', 'LogicalService', 'Technology', 'RoadmapItem'],
+    // réserves qu'une propriété emporte avec elle : à lire en même temps que la valeur (voir schema.md)
+    notes: { maturite: FI.MATURITE_NOTE },
   },
   nodes: [...nodes.values()],
   edges,

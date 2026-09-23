@@ -273,6 +273,11 @@ const GARANTIES = [
 // l'institution n'est pas établi par le corpus.
 const NIVEAUX = ['Fragmenté', 'Numérisé', 'Standardisé', 'Intégré', 'Automatisé et mesuré', 'Résilient et souverain'];
 
+// Réserve portée par l'échelle elle-même. Elle était écrite en toutes lettres dans le générateur Word
+// (rubrique .11) et nulle part ailleurs : l'écran ne pouvait donc pas la dire sans l'inventer. Elle est
+// désormais à la source, reprise telle quelle par le document et par le graphe (`meta.notes.maturite`).
+const MATURITE_NOTE = "Échelle commune aux dix capacités. Le corpus de workflows et de services habilitants décrit la cible de niveau 4 (surlignée) ; le niveau 5 suppose la levée des points ouverts de la rubrique .9. Le niveau de départ de l'institution n'est pas établi par le corpus : cette échelle est une proposition, à calibrer avec elle.";
+
 const MATURITE = {
   CS01: [
     "Besoins transmis oralement ou par messagerie ; comptes rendus papier, téléphone et fichiers isolés ; l'origine d'une information est reconstituée après coup.",
@@ -356,4 +361,4 @@ const MATURITE = {
   ],
 };
 
-module.exports = { FICHES, GARANTIES, ACONF, NIVEAUX, MATURITE };
+module.exports = { FICHES, GARANTIES, ACONF, NIVEAUX, MATURITE, MATURITE_NOTE };

@@ -158,7 +158,7 @@ export default function App() {
               onReset={resetSplit}
               labels={{ first: 'le schéma', second: 'le panneau de détail' }}
               first={stage}
-              second={<aside className="sd-side"><DetailPanel id={selected} nav={nav} isolated={isolated} onIsolate={setIsolated} /></aside>}
+              second={<aside className="sd-side"><DetailPanel id={selected} nav={nav} view={state.view} isolated={isolated} onIsolate={setIsolated} /></aside>}
             />
           )}
         </div>

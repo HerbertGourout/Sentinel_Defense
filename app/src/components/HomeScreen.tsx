@@ -67,10 +67,7 @@ export function HomeScreen({ nav }: { nav: Nav }) {
           <p className="sd-home-eyebrow">Blueprint d'architecture de capacités · corpus du {meta.corpus}</p>
           <h1>Quelles capacités souveraines<br />l'État acquiert-il ?</h1>
           <p className="sd-home-lede">
-            Ce corpus répond à une question de décideur, pas à une question de mise en œuvre.
-            Il décrit <b>{compte('Capability')} capacités</b> formulées en effets, leur décomposition,
-            les processus qui les réalisent et les services qui les rendent possibles — sans inventer
-            un chiffre, et en nommant ce qu'il ne sait pas.
+            Une question de décideur, pas une question de mise en œuvre.
           </p>
         </header>
 
@@ -86,11 +83,11 @@ export function HomeScreen({ nav }: { nav: Nav }) {
         </section>
 
         <section className="sd-home-caps" aria-label="Les dix capacités">
+          <h2 className="sd-home-caps-t">Les {caps.length} capacités, et ce que chacune porte</h2>
           <p className="sd-home-caps-note">
-            Chaque capacité avec ce qu'elle porte — des dénombrements du graphe, pas des notes :
-            le corpus ne mesure ni criticité ni maturité atteinte, et l'écran n'en invente pas.
-            Les {compte('Workflow')} workflows et les {compte('Service').toLocaleString('fr-FR')} services
-            se répartissent sans recouvrement entre les {caps.length} capacités.
+            Des dénombrements du graphe, pas des notes : le corpus ne mesure ni criticité ni maturité
+            atteinte, et l'écran n'en invente pas. Les {compte('Workflow')} workflows et
+            les {compte('Service').toLocaleString('fr-FR')} services se répartissent sans recouvrement.
           </p>
           {caps.map(c => {
             const n = capabilityCounts(GRAPH, c.id);
