@@ -5,8 +5,8 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { assertGraph, buildIndex } from '../src/graph/index';
-import { architecturePoints, capabilities, capabilityCounts, concernCounts, concernedBy, flowsOf, indicatorsOf, pointsConcerning, search, servicesOfStep, servicesOfSub, sheetOf, sheetsConcerning, stepsOf, subCapabilities, workflowCounts, workflowsOf, workflowsOfSub } from '../src/graph/queries';
-import { capabilityMapLayout, focusLayout, overlaps, registryLayout, workflowLayout, type Layout } from '../src/graph/layout';
+import { architecturePoints, capabilities, capabilityCounts, concernCounts, concernedBy, flowsOf, guaranteeStatus, guaranteesOf, indicatorsOf, pointsConcerning, search, servicesOfStep, servicesOfSub, sheetOf, sheetsConcerning, stepsOf, subCapabilities, workflowCounts, workflowsOf, workflowsOfSub } from '../src/graph/queries';
+import { capabilityMapLayout, focusLayout, guaranteesLayout, overlaps, registryLayout, workflowLayout, type Layout } from '../src/graph/layout';
 import { DEFAULT_OPTIONS, orient, type Direction } from '../src/graph/viewOptions';
 import { layoutToSvg, svgSize } from '../src/graph/svg';
 import { PALETTES, cssVariables } from '../src/theme';
@@ -117,6 +117,36 @@ for (const d of DIRS) {
   check(rev ? at('CS01') > at('CS02') : at('CS01') < at('CS02'),
     `carte → ${d} : CS01 ${rev ? 'après' : 'avant'} CS02 dans le sens de lecture`);
 }
+
+console.log('garanties transverses');
+const gars = ix.byType.get('Guarantee') ?? [];
+check(gars.length === 7, `${gars.length} garanties du cadrage`);
+const mat = guaranteesLayout(ix);
+const cellules = mat.nodes.filter(n => n.kind === 'cell');
+// la matrice est complète par construction : autant de cellules que d'arêtes GUARANTEES du graphe
+check(cellules.length === ix.graph.edges.filter((e: { type: string }) => e.type === 'GUARANTEES').length,
+  `${cellules.length} cellules = autant que d'arêtes GUARANTEES — aucune case inventée, aucune oubliée`);
+check(cellules.length === capabilities(ix).length * gars.length,
+  `matrice pleine : ${capabilities(ix).length} capacités × ${gars.length} garanties`);
+check(overlaps(mat.nodes).length === 0, 'garanties : aucun chevauchement');
+check(mat.edges.length === 0, "la matrice ne trace aucun lien : elle se lit en lignes et en colonnes");
+// une cellule n'est pas un nœud du graphe : elle ne doit jamais prétendre en être un
+check(cellules.every(c => !ix.byId.has(c.id)), "aucune cellule n'usurpe l'identifiant d'un nœud du graphe");
+check(mat.nodes.filter(n => n.kind !== 'cell').every(n => ix.byId.has(n.id)),
+  'les en-têtes de la matrice sont, eux, de vrais nœuds — capacités et garanties');
+
+const etats = cellules.reduce((a: Record<string, number>, c) => {
+  const s = String((c.data as { statut: string }).statut); a[s] = (a[s] ?? 0) + 1; return a;
+}, {});
+check(etats.portee + etats.deleguee + etats.aconfirmer === cellules.length,
+  `états lus dans le texte du corpus : ${etats.portee} portées, ${etats.deleguee} assurées ailleurs, ${etats.aconfirmer} à confirmer`);
+check(guaranteeStatus('— (assurée par CS09).') === 'deleguee', "« — » se lit « assurée ailleurs »");
+check(guaranteeStatus('Formats : À confirmer avec les parties prenantes.') === 'aconfirmer',
+  '« À confirmer » se lit ainsi même au milieu d\'une phrase');
+check(guaranteeStatus('Chiffrement local (collecte, service C03).') === 'portee', 'un texte qui cite un service porte la garantie');
+// CS09 est la capacité de gouvernance : elle ne peut pas déléguer une garantie à elle-même
+check(guaranteesOf(ix, 'CS09').every(c => c.status !== 'deleguee'),
+  'CS09 ne délègue aucune garantie : elle est celle à qui les autres délèguent');
 
 console.log('réserves du corpus');
 // Une réserve est portée par le corpus, jamais rédigée par l'écran. Elle qualifie une propriété

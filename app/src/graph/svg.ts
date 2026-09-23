@@ -30,7 +30,7 @@ const palOf = (n: LNode, c: Colors): Palette => {
   if (n.kind === 'workflow') return d.external ? c.link : c.core;
   if (n.kind === 'step') return d.decision ? c.decision : d.governance ? c.gov : d.human ? c.human : c.core;
   // phases d'un flux et natures du registre : la palette voyage par son nom dans les données du nœud
-  if (n.kind === 'phase' || n.kind === 'point') return paletteByName(String(d.palette ?? ''), c);
+  if (n.kind === 'phase' || n.kind === 'point' || n.kind === 'cell') return paletteByName(String(d.palette ?? ''), c);
   return c.core;
 };
 const strokeOf = (style: string, c: Colors): string => ({
@@ -80,6 +80,7 @@ export function layoutToSvg(l: Layout, { title, colors: c }: SvgOptions): string
       : n.kind === 'service' ? `${d.workflow} ${d.ref}`
       : n.kind === 'step' ? (d.decision ? `◆ Décision ${d.num}` : `Étape ${d.num}`)
       : n.kind === 'point' ? `Point ${d.num}`
+      : n.kind === 'cell' ? String(d.mot ?? '')
       : n.kind === 'workflow' ? 'workflow' : '';
     const fill = n.kind === 'band' || n.kind === 'phase' ? p.band
       : n.kind === 'workflow' || (n.kind === 'step' && !d.decision) ? c.surface : p.fill;

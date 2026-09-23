@@ -3,14 +3,14 @@
  * Chaque vue reçoit des positions calculées : le rendu est stable d'une ouverture à l'autre,
  * et testable en dehors du navigateur (test/graph.test.ts).
  */
-import type { ArchitecturePoint, Capability, GraphEdge, GraphIndex, Service, Step, SubCapability, Workflow } from './types';
+import type { ArchitecturePoint, Capability, GraphEdge, GraphIndex, Guarantee, Service, Step, SubCapability, Workflow } from './types';
 import type { Direction } from './viewOptions';
 import {
-  architecturePoints, capabilities, concernCounts, dependencies, flowsOf, servicesOfSub, sheetOf,
-  stepsOf, subCapabilities, workflowsOf, workflowsOfSub,
+  architecturePoints, capabilities, concernCounts, dependencies, flowsOf, guaranteesOf, ofType,
+  servicesOfSub, sheetOf, stepsOf, subCapabilities, workflowsOf, workflowsOfSub,
 } from './queries';
 
-export type LayoutKind = 'capability' | 'sub' | 'workflow' | 'service' | 'step' | 'phase' | 'band' | 'point';
+export type LayoutKind = 'capability' | 'sub' | 'workflow' | 'service' | 'step' | 'phase' | 'band' | 'point' | 'cell';
 export interface LNode { id: string; kind: LayoutKind; x: number; y: number; w: number; h: number; data: Record<string, unknown> }
 export interface LEdge {
   id: string; from: string; to: string; label?: string;
@@ -176,7 +176,59 @@ export function workflowLayout(ix: GraphIndex, wfId: string): Layout {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Vue 4 — registre des points d'architecture : ce que le corpus ne tranche pas, par nature
+// Vue 4 — garanties transverses : la matrice dix capacités × sept garanties
+// ---------------------------------------------------------------------------------------------
+const G_ROW_W = 230, G_COL_W = 218, G_H = 104, G_GAP = 10, G_HEAD_H = 52;
+
+/**
+ * Les sept garanties du cadrage confrontées aux dix capacités — 70 cellules, autant que d'arêtes
+ * `GUARANTEES` du graphe : la matrice est complète par construction, aucune case n'est laissée vide
+ * faute de donnée. Chaque cellule affiche le texte du corpus et son état, lu dans ce texte
+ * (`guaranteeStatus`) : portée en propre, déléguée à une autre capacité, ou encore à confirmer.
+ *
+ * Les cellules ne sont pas des nœuds du graphe : elles ne sont donc pas sélectionnables. Le texte
+ * intégral se lit dans l'inspecteur, sur l'arête « Garanties assurées » de la capacité.
+ */
+/** Teintes metier des trois etats, et le mot qui les nomme — un seul endroit pour l'ecran et l'export. */
+const CELL_PALETTE: Record<string, string> = { portee: 'habil', deleguee: 'core', aconfirmer: 'governance' };
+const CELL_MOT: Record<string, string> = { portee: 'portee', deleguee: 'assuree ailleurs', aconfirmer: 'a confirmer' };
+
+export function guaranteesLayout(ix: GraphIndex): Layout {
+  const caps = capabilities(ix);
+  const gars = ofType<Guarantee>(ix, 'Guarantee');
+  const nodes: LNode[] = [];
+
+  // en-têtes de colonnes : les garanties, sélectionnables (ce sont de vrais nœuds)
+  gars.forEach((g, c) => nodes.push({
+    id: g.id, kind: 'phase', x: G_ROW_W + c * (G_COL_W + G_GAP), y: 0, w: G_COL_W, h: G_HEAD_H,
+    data: { label: g.label, palette: 'core' },
+  }));
+
+  caps.forEach((cs, r) => {
+    const y = G_HEAD_H + G_GAP + r * (G_H + G_GAP);
+    nodes.push({
+      id: cs.id, kind: 'capability', x: 0, y, w: G_ROW_W, h: G_H,
+      data: { label: cs.label, kind: cs.kind, objectif: cs.objectif, nSub: cs.ordreLecture.length },
+    });
+    const cells = guaranteesOf(ix, cs.id);
+    gars.forEach((g, c) => {
+      const cell = cells.find(x => x.guarantee.id === g.id);
+      if (!cell) return; // le graphe ne porte pas l'arête : on ne dessine rien plutôt que d'inventer
+      nodes.push({
+        id: `cell:${cs.id}:${g.id}`, kind: 'cell',
+        x: G_ROW_W + c * (G_COL_W + G_GAP), y, w: G_COL_W, h: G_H,
+        data: {
+          label: cell.text, statut: cell.status, cs: cs.id, garantie: g.label,
+          palette: CELL_PALETTE[cell.status], mot: CELL_MOT[cell.status],
+        },
+      });
+    });
+  });
+  return { nodes, edges: [], direction: 'LR' };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Vue 5 — registre des points d'architecture : ce que le corpus ne tranche pas, par nature
 // ---------------------------------------------------------------------------------------------
 const PT_W = 300, PT_H = 112, PT_GAP_X = 20, PT_GAP_Y = 22, PT_BAND_W = 200, PT_COLS = 3;
 

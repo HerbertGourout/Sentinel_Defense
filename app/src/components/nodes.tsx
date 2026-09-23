@@ -221,7 +221,41 @@ export function PointNodeView({ data, selected }: NodeProps<PointNode>) {
   );
 }
 
+// ---- cellule de la matrice des garanties -----------------------------------------------------
+// Trois états, lus dans le texte du corpus et non décidés ici : portée en propre, déléguée à une
+// autre capacité (« — »), ou encore à confirmer. La cellule n'est pas un nœud du graphe : elle ne se
+// sélectionne pas, et le texte intégral se lit sur l'arête « Garanties assurées » de la capacité.
+const ETAT: Record<string, { pal: Palette; mot: string }> = {
+  portee: { pal: C.habil, mot: 'portée' },
+  deleguee: { pal: C.core, mot: 'assurée ailleurs' },
+  aconfirmer: { pal: C.gov, mot: 'à confirmer' },
+};
+
+export type CellData = { label: string; statut: string; cs: string; garantie: string };
+export type CellNode = Node<CellData, 'cell'>;
+export function CellNodeView({ data }: NodeProps<CellNode>) {
+  const e = ETAT[data.statut] ?? ETAT.portee;
+  const faible = data.statut === 'deleguee';
+  return (
+    <div style={box(e.pal, false, {
+      background: faible ? 'transparent' : C.surface,
+      borderColor: faible ? C.line : e.pal.stroke,
+      borderStyle: faible ? 'dashed' : 'solid',
+      borderLeft: `3px solid ${e.pal.stroke}`,
+      padding: '7px 10px', display: 'flex', flexDirection: 'column', gap: 4,
+    })} title={`${data.cs} · ${data.garantie} — ${data.label}`}>
+      <span style={{ fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: .09, color: e.pal.stroke }}>
+        {e.mot}
+      </span>
+      <span style={{
+        fontSize: 10, lineHeight: 1.35, color: faible ? C.muted : C.ink2,
+        display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden',
+      }}>{data.label}</span>
+    </div>
+  );
+}
+
 export const NODE_TYPES = {
   capability: CapabilityNodeView, band: BandNodeView, sub: SubNodeView, workflow: WorkflowNodeView,
-  service: ServiceNodeView, step: StepNodeView, phase: PhaseNodeView, point: PointNodeView,
+  service: ServiceNodeView, step: StepNodeView, phase: PhaseNodeView, point: PointNodeView, cell: CellNodeView,
 };

@@ -9,7 +9,7 @@ import { PresentationBar } from './components/PresentationBar';
 import { SplitPane } from './components/SplitPane';
 import { HomeScreen } from './components/HomeScreen';
 import { GRAPH } from './graph/load';
-import { capabilityMapLayout, focusLayout, registryLayout, workflowLayout } from './graph/layout';
+import { capabilityMapLayout, focusLayout, guaranteesLayout, registryLayout, workflowLayout } from './graph/layout';
 import type { Layout } from './graph/layout';
 import { activePhase, phaseCards } from './graph/phases';
 import { isolatePath, pathLabel, stepNeighbourhood } from './graph/paths';
@@ -22,6 +22,7 @@ export type ViewState =
   | { view: 'home' }
   | { view: 'map' }
   | { view: 'registre' }
+  | { view: 'garanties' }
   | { view: 'focus'; cs: string; sub?: string }
   | { view: 'workflow'; wf: string };
 
@@ -77,6 +78,7 @@ export default function App() {
       if (patch.view === 'home') return { view: 'home' };
       if (patch.view === 'map') return { view: 'map' };
       if (patch.view === 'registre') return { view: 'registre' };
+      if (patch.view === 'garanties') return { view: 'garanties' };
       if (patch.view === 'focus' && patch.cs) return { view: 'focus', cs: patch.cs, sub: patch.sub };
       if (patch.view === 'workflow' && patch.wf) return { view: 'workflow', wf: patch.wf };
       if (patch.select !== undefined && !patch.view) return viewFor(patch.select, prev);
@@ -85,7 +87,7 @@ export default function App() {
     if (patch.select !== undefined) setSelected(patch.select);
     else if (patch.view === 'focus' && patch.cs) setSelected(patch.sub ?? patch.cs);
     else if (patch.view === 'workflow' && patch.wf) setSelected(patch.wf);
-    else if (patch.view === 'map' || patch.view === 'home' || patch.view === 'registre') setSelected('');
+    else if (patch.view === 'map' || patch.view === 'home' || patch.view === 'registre' || patch.view === 'garanties') setSelected('');
   }, []);
 
   // dans le focus, cliquer une sous-capacité déplie ses services
@@ -100,10 +102,11 @@ export default function App() {
     if (state.view === 'focus') return focusLayout(GRAPH, state.cs, state.sub);
     if (state.view === 'workflow') return workflowLayout(GRAPH, state.wf);
     if (state.view === 'registre') return registryLayout(GRAPH);
+    if (state.view === 'garanties') return guaranteesLayout(GRAPH);
     return capabilityMapLayout(GRAPH); // carte, et socle inutilisé sur l'accueil
   }, [state]);
   const layout = useMemo<Layout>(() => (options.direction ? orient(base, options.direction) : base), [base, options.direction]);
-  const playback = usePlayback(layout, prefs.playback);
+  const playback = usePlayback(layout, prefs.playback, setPlaybackPrefs);
 
   // chapitres de lecture : seules les vues de flux en portent
   const phases = useMemo(() => (state.view === 'workflow' ? phaseCards(GRAPH, state.wf) : []), [state]);
@@ -123,6 +126,7 @@ export default function App() {
   const title = state.view === 'focus' ? `${state.cs} — sous-capacités, workflows et services habilitants de la sous-capacité sélectionnée`
     : state.view === 'workflow' ? `${GRAPH.byId.get(state.wf)?.label ?? ''} — flux étape par étape (décisions, branches, boucles)`
     : state.view === 'registre' ? "Registre des points d'architecture — ce que le corpus ne tranche pas, par nature"
+    : state.view === 'garanties' ? 'Garanties transverses — les sept garanties du cadrage, capacité par capacité'
     : 'Carte des capacités — dix capacités, flux entre capacités';
   const viewKey = (state.view === 'focus' ? `focus:${state.cs}` : state.view === 'workflow' ? `wf:${state.wf}` : state.view)
     + `:${layout.direction}:${presenting ? 'p' : 'n'}`;

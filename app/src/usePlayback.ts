@@ -7,7 +7,7 @@
  *  — l'**entrée en scène**, une passe rapide et automatique à l'ouverture d'une vue, qui utilise le
  *    même découpage. Elle ne modifie aucune préférence et s'efface dès qu'elle est finie.
  */
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Layout } from './graph/layout';
 import { buildRevealSteps, revealAll, revealedAt, type Revealed, type RevealStep } from './graph/reveal';
 import type { PlaybackPrefs } from './prefs';
@@ -38,15 +38,32 @@ export interface Playback {
   replay: () => void;
 }
 
-export function usePlayback(layout: Layout, prefs: PlaybackPrefs): Playback {
+export function usePlayback(layout: Layout, prefs: PlaybackPrefs, onPrefs?: (p: Partial<PlaybackPrefs>) => void): Playback {
   const steps = useMemo(() => buildRevealSteps(layout), [layout]);
   const total = steps.length;
   const [index, setIndex] = useState(total - 1);
   const [playing, setPlaying] = useState(false);
   const [intro, setIntro] = useState(false);
+  // vrai quand « Tout » vient d'être décoché par une commande de transport, et non par l'utilisateur :
+  // l'effet de changement de vue ne doit alors pas repositionner l'étape courante.
+  const transport = useRef(false);
+
+  /**
+   * Prendre la main sur la lecture décoche « Tout ».
+   *
+   * Sans cela, `revealed` renvoyait le schéma entier quoi que fasse l'étape courante : en présentation,
+   * la flèche gauche et la barre d'espace changeaient l'index sans rien changer à l'écran. La case
+   * suit maintenant ce qui est réellement affiché, au lieu de le contredire.
+   */
+  const prendreLaMain = useCallback(() => {
+    if (!prefs.showAll || !onPrefs) return;
+    transport.current = true;
+    onPrefs({ showAll: false });
+  }, [prefs.showAll, onPrefs]);
 
   // changement de vue (ou de sens de lecture) : entrée en scène, ou état voulu par les préférences
   useEffect(() => {
+    if (transport.current) { transport.current = false; return; }
     if (prefs.showAll) {
       if (prefersReducedMotion() || steps.length > INTRO_MAX_STEPS) {
         setIntro(false); setIndex(steps.length - 1); setPlaying(false);
@@ -68,15 +85,15 @@ export function usePlayback(layout: Layout, prefs: PlaybackPrefs): Playback {
     return () => clearTimeout(t);
   }, [playing, index, total, prefs.speedMs, intro]);
 
-  // toute action de l'utilisateur interrompt l'entrée en scène
-  const stopIntro = useCallback(() => setIntro(false), []);
-  const play = useCallback(() => { stopIntro(); setPlaying(true); }, [stopIntro]);
-  const pause = useCallback(() => { stopIntro(); setPlaying(false); }, [stopIntro]);
-  const toggle = useCallback(() => { stopIntro(); setPlaying(p => !p); }, [stopIntro]);
-  const reset = useCallback(() => { stopIntro(); setPlaying(false); setIndex(-1); }, [stopIntro]);
-  const next = useCallback(() => { stopIntro(); setPlaying(false); setIndex(i => Math.min(i + 1, total - 1)); }, [stopIntro, total]);
-  const prev = useCallback(() => { stopIntro(); setPlaying(false); setIndex(i => Math.max(i - 1, -1)); }, [stopIntro]);
-  const replay = useCallback(() => { stopIntro(); setIndex(-1); setPlaying(true); }, [stopIntro]);
+  // toute action de l'utilisateur interrompt l'entrée en scène et prend la main sur « Tout »
+  const main = useCallback(() => { setIntro(false); prendreLaMain(); }, [prendreLaMain]);
+  const play = useCallback(() => { main(); setPlaying(true); }, [main]);
+  const pause = useCallback(() => { main(); setPlaying(false); }, [main]);
+  const toggle = useCallback(() => { main(); setPlaying(p => !p); }, [main]);
+  const reset = useCallback(() => { main(); setPlaying(false); setIndex(-1); }, [main]);
+  const next = useCallback(() => { main(); setPlaying(false); setIndex(i => Math.min(i + 1, total - 1)); }, [main, total]);
+  const prev = useCallback(() => { main(); setPlaying(false); setIndex(i => Math.max(i - 1, -1)); }, [main]);
+  const replay = useCallback(() => { main(); setIndex(-1); setPlaying(true); }, [main]);
 
   const revealed = useMemo(
     () => (prefs.showAll && !intro ? revealAll(layout) : revealedAt(steps, index)),

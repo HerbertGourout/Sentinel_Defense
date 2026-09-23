@@ -135,9 +135,13 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
       edges={edges}
       nodeTypes={NODE_TYPES}
       fitView
-      // marge haute en pixels réels : le bandeau de titre est posé en surimpression au-dessus de la
+      // Marge haute en pixels réels : le bandeau de titre est posé en surimpression au-dessus de la
       // scène et masquait le premier rang des vues dont le contenu touche le haut du cadre (registre).
-      fitViewOptions={{ padding: { top: '62px', right: '2%', bottom: '2%', left: '2%' }, maxZoom: 1.35 }}
+      // En présentation il n'y a pas de bandeau, et le schéma doit occuper tout ce qu'il peut : la
+      // borne de zoom y est relevée, sans quoi un schéma peu dense reste petit sur un écran de salle.
+      fitViewOptions={bare
+        ? { padding: '2%', maxZoom: 2.2 }
+        : { padding: { top: '62px', right: '2%', bottom: '2%', left: '2%' }, maxZoom: 1.35 }}
       minZoom={0.15}
       nodesConnectable={false}
       elementsSelectable

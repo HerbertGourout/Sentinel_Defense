@@ -18,8 +18,13 @@ export interface PresentationBarProps {
 export function PresentationBar({ playback, prefs, onPrefs, title, onExit }: PresentationBarProps) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement) return;
       if (e.key === 'Escape') { e.preventDefault(); onExit(); return; }
-      if (e.key === ' ' && !(e.target instanceof HTMLInputElement)) { e.preventDefault(); playback.toggle(); }
+      if (e.key === ' ') { e.preventDefault(); playback.toggle(); return; }
+      // avancer d'une étape en parlant : le geste attendu devant une salle, et celui que produit
+      // une télécommande de présentation (qui émet Page suivante / Page précédente).
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); playback.next(); return; }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); playback.prev(); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);

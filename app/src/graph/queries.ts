@@ -3,7 +3,7 @@
  * l'application n'a jamais à « savoir » le corpus, elle le lit.
  */
 import type {
-  ArchitecturePoint, Capability, DecisionSheet, EdgeType, GraphEdge, GraphIndex, GraphNode, Indicator,
+  ArchitecturePoint, Capability, DecisionSheet, EdgeType, GraphEdge, GraphIndex, GraphNode, Guarantee, Indicator,
   NodeType, Service, Step, SubCapability, Workflow,
 } from './types';
 
@@ -67,6 +67,34 @@ export const flowsOf = (ix: GraphIndex, wfId: string): { flow: GraphEdge[]; loop
 };
 
 export const indicatorsOf = (ix: GraphIndex, wfId: string): Indicator[] => nodesIn<Indicator>(ix, wfId, 'MEASURES');
+
+// ---- garanties transverses -------------------------------------------------------------------
+/**
+ * État d'une garantie pour une capacité, tel que le corpus l'écrit — trois cas, lus dans le texte
+ * de l'arête `GUARANTEES` et non décidés ici :
+ *  — `portee`     : la capacité porte la garantie en propre, et cite l'étape ou le service qui la tient ;
+ *  — `deleguee`   : « — », la capacité ne la porte pas en propre (elle est assurée ailleurs, le plus
+ *                   souvent par CS09) ; le texte dit par qui ;
+ *  — `aconfirmer` : le corpus ne permet pas encore de l'établir, en tout ou en partie.
+ *
+ * Aucun quatrième cas n'est inventé : un texte qui ne dit rien de tout cela est compté « portée »,
+ * puisque c'est ce que le corpus affirme en l'écrivant.
+ */
+export type GuaranteeStatus = 'portee' | 'deleguee' | 'aconfirmer';
+export const guaranteeStatus = (text: string): GuaranteeStatus =>
+  text.trim().startsWith('—') ? 'deleguee' : /À confirmer/.test(text) ? 'aconfirmer' : 'portee';
+
+export interface GuaranteeCell { guarantee: Guarantee; text: string; status: GuaranteeStatus }
+
+/** Les garanties d'une capacité, dans l'ordre des sept du cadrage. */
+export function guaranteesOf(ix: GraphIndex, csId: string): GuaranteeCell[] {
+  const ordre = ofType<Guarantee>(ix, 'Guarantee');
+  const par = new Map<string, string>();
+  for (const e of ix.out.get(csId) ?? []) if (e.type === 'GUARANTEES') par.set(e.to, e.text ?? '');
+  return ordre
+    .filter(g => par.has(g.id))
+    .map(g => ({ guarantee: g, text: par.get(g.id)!, status: guaranteeStatus(par.get(g.id)!) }));
+}
 
 // ---- registre des points d'architecture ----------------------------------------------------
 /**

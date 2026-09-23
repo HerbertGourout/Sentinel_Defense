@@ -324,6 +324,10 @@ input[type="checkbox"] { accent-color: var(--sd-accent); }
 /* ══ mode présentation ═══════════════════════════════════════════════════════════════════ */
 .sd-app.presenting { background: var(--sd-bg); }
 .sd-app.presenting .sd-main { border: 0; }
+/* Hors partage d'espace, la scène est un enfant direct de `.sd-main`, qui est en flex : sans base de
+   largeur elle se réduisait à 0 px — React Flow ajustait alors dans un cadre vide et le mode
+   présentation n'affichait rien du tout. */
+.sd-app.presenting .sd-canvas { flex: 1; width: 100%; }
 .sd-present {
   display: flex; align-items: center; gap: 16px; padding: 11px 22px;
   background: var(--sd-glass); backdrop-filter: blur(16px);
