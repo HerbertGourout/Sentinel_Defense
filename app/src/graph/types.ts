@@ -85,10 +85,13 @@ export interface GraphMeta {
   name: string; version: string; corpus: string; generator: string; schema: string;
   nodeTypes: Record<string, number>; edgeTypes: Record<string, number>;
   nodes: number; edges: number; emptyTypes: string[];
+  /** Les quatre couches que le ministère seul peut construire, et les types qu'elles rempliront. */
+  emptyLayers?: { titre: string; types: string[] }[];
   /**
-   * Réserves qu'une propriété du corpus emporte avec elle — à lire en même temps que la valeur.
-   * Elles viennent du corpus (`fiches_content.js`), jamais de l'application : l'écran ne peut pas
-   * nuancer ce que la source n'a pas nuancé. Clé = nom de la propriété concernée (`maturite`).
+   * Réserves du corpus — à lire en même temps que la valeur qu'elles qualifient.
+   * Elles viennent de `corpus/reserves.js`, jamais de l'application : l'écran ne peut pas nuancer ce
+   * que la source n'a pas nuancé. Une clé est un nom de propriété (`maturite`), un type de nœud
+   * (`Capability`, `Indicator`, `DecisionSheet`) ou une clé de `meta` (`emptyTypes`).
    */
   notes?: Record<string, string>;
 }

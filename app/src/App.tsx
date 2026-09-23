@@ -28,7 +28,12 @@ export type ViewState =
 export type NavPatch = Partial<{ view: ViewState['view']; cs: string; sub: string; wf: string; select: string }>;
 export type Nav = (patch: NavPatch) => void;
 
-/** Vue « naturelle » d'un nœud quand il est sélectionné depuis le panneau ou la recherche. */
+/**
+ * Vue « naturelle » d'un nœud quand il est sélectionné depuis le panneau ou la recherche.
+ *
+ * Le cas par défaut ne peut pas rester sur l'accueil : celui-ci n'a pas d'inspecteur, et une recherche
+ * portant sur un indicateur, une garantie ou un point d'architecture n'aurait alors aucun effet visible.
+ */
 function viewFor(id: string, current: ViewState): ViewState {
   const n = GRAPH.byId.get(id);
   if (!n) return current;
@@ -38,7 +43,10 @@ function viewFor(id: string, current: ViewState): ViewState {
     case 'Workflow': return { view: 'workflow', wf: n.id };
     case 'Step': return { view: 'workflow', wf: `wf:${n.workflow}` };
     case 'Service': return current.view === 'focus' ? current : { view: 'workflow', wf: `wf:${n.workflow}` };
-    default: return current;
+    // ces types vivent dans un flux : on y emmène le lecteur plutôt que de le laisser sans contexte
+    case 'Indicator': case 'Phase': return { view: 'workflow', wf: `wf:${n.workflow}` };
+    case 'ArchitecturePoint': return { view: 'registre' };
+    default: return current.view === 'home' ? { view: 'map' } : current;
   }
 }
 

@@ -118,6 +118,31 @@ for (const d of DIRS) {
     `carte → ${d} : CS01 ${rev ? 'après' : 'avant'} CS02 dans le sens de lecture`);
 }
 
+console.log('réserves du corpus');
+// Une réserve est portée par le corpus, jamais rédigée par l'écran. Elle qualifie une propriété
+// (maturite), un type de nœud (Capability, Indicator, DecisionSheet) ou une clé de meta (emptyTypes).
+const notes = ix.graph.meta.notes ?? {};
+for (const clef of ['maturite', 'Capability', 'Indicator', 'DecisionSheet', 'emptyTypes']) {
+  check(typeof notes[clef] === 'string' && notes[clef].length > 40, `réserve « ${clef} » publiée dans meta.notes`);
+}
+check(notes.maturite.includes("n'est pas établi par le corpus"),
+  "la réserve de maturité dit que le niveau atteint n'est pas établi");
+check(notes.Indicator.includes('doctrine'),
+  'la réserve des indicateurs renvoie les cibles à la doctrine, pas à l\'outil');
+// une réserve de type doit désigner un type qui existe, sinon elle ne s'afficherait jamais
+const TYPES = new Set([...ix.byType.keys()]);
+for (const clef of Object.keys(notes)) {
+  const propriete = ix.graph.nodes.some(n => clef in (n as object));
+  check(TYPES.has(clef as never) || propriete || clef in ix.graph.meta,
+    `« ${clef} » désigne un type, une propriété ou une clé de meta qui existe`);
+}
+const layers = ix.graph.meta.emptyLayers ?? [];
+check(layers.length === 4, `${layers.length} couches déclarées vides, décrites`);
+check(layers.flatMap(l => l.types).sort().join() === [...ix.graph.meta.emptyTypes].sort().join(),
+  'les couches couvrent exactement les types déclarés vides, sans en oublier ni en inventer');
+check(ix.graph.meta.emptyTypes.every(t => !TYPES.has(t as never)),
+  'aucun nœud des types déclarés vides : le dépôt reste générique');
+
 console.log('empreinte structurelle des capacités');
 // Ces nombres sont des dénombrements d'arêtes, pas des notes. Ce qui les rend défendables devant
 // l'institution, c'est qu'ils se recomposent : la somme retombe sur les totaux affichés à l'accueil.

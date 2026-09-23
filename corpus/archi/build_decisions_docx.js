@@ -15,6 +15,7 @@ const { Document, Packer, Table, WidthType, AlignmentType } = require('docx');
 const K = require('./charte.js');
 const CT = require('./content.js');
 const { DECISIONS } = require('./decisions_content.js');
+const { notes: RESERVES } = require('../reserves.js');
 const { C, t, p, cell, row, h1, h2, body, badge, headRow, widths, txt, band, spacer } = K;
 
 const OUT = path.join(__dirname, 'SENTINEL_DEFENSE_Capability_Architecture_Fiches_Decision.docx');
@@ -43,7 +44,7 @@ A.push(body([
   t('Chacune établit ce que le corpus couvre — avec ses références de service vérifiées —, ce qu\'il ne couvre pas, qui est compétent pour décider, les options ouvertes et leurs conséquences sur la carte des capacités. La rubrique « Ce que le corpus établit » est le seul endroit où ce document se prononce, et uniquement sur des faits vérifiables dans le corpus : c\'est un constat, pas une recommandation.', { size: 9.5 }),
 ], { after: 140 }));
 A.push(body([
-  t('Écrire un processus à la place de l\'autorité compétente exposerait ce dossier à deux issues également mauvaises : être approuvé sans examen, ou être jugé hors périmètre. Les quatre questions ci-dessous sont posées pour être tranchées ailleurs.', { size: 9.5, italic: true, color: C.muted }),
+  t(RESERVES.DecisionSheet, { size: 9.5, italic: true, color: C.muted }),
 ], { after: 160 }));
 
 const sw = widths(W, [6, 40, 20, 34]);

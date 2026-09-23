@@ -208,6 +208,12 @@ export function DetailPanel({ id, nav, view = '', isolated = '', onIsolate }: De
         </div>
       ))}
 
+      {/* réserve portée par le type lui-même : un sens d'indicateur sans elle se lit comme un engagement,
+          une fiche de décision comme une question restée sans réponse */}
+      {GRAPH.graph.meta.notes?.[n.type] && (
+        <div className="sd-card"><p className="sd-reserve">{GRAPH.graph.meta.notes[n.type]}</p></div>
+      )}
+
       {points.length > 0 && (
         <div className="sd-card">
           <h3>Points d'architecture</h3>

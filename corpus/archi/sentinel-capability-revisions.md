@@ -5,6 +5,57 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 23 septembre 2026 (suite 2) — Revue des générateurs : cinq réserves, une source unique
+
+Après la réserve de maturité, revue systématique des cinq générateurs Word pour repérer les autres
+mentions du même genre : une phrase que le document dit et que l'écran ne dit pas. Le repère retenu est
+celui qui avait fonctionné — une note en italique et en gris, c'est-à-dire une remarque de l'auteur sur
+la valeur voisine. Vingt-six notes en italique, dont **cinq réserves** ; le reste est de la mise en forme
+de données du corpus ou des phrases calculées.
+
+### Les cinq
+
+| Réserve | Où elle était | Ce qu'elle empêche de croire |
+|---|---|---|
+| `maturite` | fiches, rubrique .11 | que les six niveaux évaluent l'institution |
+| `Indicator` | `mermaid2docx.js`, bas de chaque tableau d'indicateurs | qu'un sens « à réduire » soit un engagement chiffré |
+| `DecisionSheet` | fiches de décision, introduction | que quatre questions ouvertes soient un oubli |
+| `Capability` | Étape 1, sous la table des capacités | que « transverse » et « habilitante » soient interchangeables |
+| `emptyTypes` | note d'accompagnement, section 6 | que les couches vides se remplissent n'importe comment |
+
+La plus importante est celle des indicateurs : le graphe porte 129 indicateurs avec un **sens** (à
+réduire, à augmenter) et aucune cible. L'écran affichait le sens sans la phrase qui le qualifie —
+« les cibles sont à fixer par l'institution : elles relèvent de la doctrine, non de l'outil ».
+
+### Ce qui a été fait
+
+`corpus/reserves.js` devient la source unique. Les cinq générateurs et `build_graph.js` la lisent ; le
+graphe publie `meta.notes`, indexée par propriété, par type de nœud ou par clé de `meta`. Les quatre
+couches de la section 6 de la note, elles aussi enfermées dans un générateur, sont publiées en
+`meta.emptyLayers` : l'accueil peut enfin dire ce que le ministère construira, dans les mots du corpus,
+au lieu de la paraphrase que l'écran en faisait.
+
+Aucune chaîne n'a été retapée : elles ont été extraites des générateurs par script, précisément pour ne
+pas risquer un écart d'un caractère. Contrôle : `bash build.sh check` — **0 écart**.
+
+Une seule modification de texte, signalée : « Les quatre questions **ci-dessous** sont posées » devient
+« **Ces quatre questions** sont posées ». « Ci-dessous » est une deixis de document ; la même phrase doit
+servir à l'écran, où il n'y a pas de « dessous ». Le sens ne change pas. Le document des fiches de
+décision n'est pas sous contrôle byte-identique (il n'a pas de référence déposée).
+
+### Deux défauts trouvés en chemin, tous deux dans la recherche
+
+- **La liste de résultats était recouverte par la barre de commandes.** `isolation: isolate` sur le
+  bandeau enferme le `z-index` de la liste dans le bandeau ; la barre, plus bas dans le document,
+  passait par-dessus. Les premiers résultats n'étaient pas cliquables. Le bandeau reçoit un rang propre.
+- **Une recherche lancée depuis l'accueil ne faisait rien** pour un nœud sans vue naturelle — indicateur,
+  garantie, point d'architecture, tableau de bord. `viewFor` renvoyait la vue courante, c'est-à-dire
+  l'accueil, qui n'a pas d'inspecteur : le clic était silencieux. Les indicateurs et les phases mènent
+  maintenant à leur flux, les points d'architecture au registre, le reste à la carte.
+
+Les deux ont été trouvés parce qu'une sonde Playwright n'arrivait pas à cliquer un résultat de recherche.
+Aucun test ne les couvrait, et aucune relecture ne les aurait montrés.
+
 ## 23 septembre 2026 (suite) — La réserve de l'échelle de maturité passe dans le graphe
 
 Dernières priorités révisées de l'audit : rendre visibles les parcours qui existent déjà, et alléger

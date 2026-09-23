@@ -147,12 +147,18 @@ export function HomeScreen({ nav }: { nav: Nav }) {
             </span>
           </div>
           <div>
-            <span className="sd-home-foot-t">Ce qui est remis</span>
+            <span className="sd-home-foot-t">Ce qui est remis, et ce qui reste au ministère</span>
             <span className="sd-home-foot-d">
               {meta.nodes.toLocaleString('fr-FR')} objets et {meta.edges.toLocaleString('fr-FR')} relations typées,
-              dérivés mécaniquement d'une source unique. Dépôt générique et non classifié : aucune unité réelle,
-              aucun nom, aucun système en service.
+              dérivés mécaniquement d'une source unique. {meta.emptyLayers?.length ?? 0} couches restent
+              déclarées vides :
             </span>
+            {meta.emptyLayers && (
+              <ul className="sd-home-foot-l">
+                {meta.emptyLayers.map(l => <li key={l.types.join()}>{l.titre}</li>)}
+              </ul>
+            )}
+            {meta.notes?.emptyTypes && <span className="sd-home-foot-d">{meta.notes.emptyTypes}</span>}
           </div>
         </footer>
       </div>

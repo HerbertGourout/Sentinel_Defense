@@ -1,0 +1,41 @@
+'use strict';
+/**
+ * SENTINEL DEFENSE — réserves du corpus : ce qu'il dit de lui-même.
+ *
+ * Une **réserve** est ce qu'il faut lire en même temps qu'une valeur pour ne pas la sur-interpréter.
+ * Elles étaient écrites en toutes lettres dans les générateurs Word, et nulle part ailleurs : les
+ * documents les portaient, l'écran non — une échelle de maturité ou un sens d'indicateur s'y lisaient
+ * donc comme une évaluation ou un engagement, ce qu'ils ne sont pas.
+ *
+ * Ce module est la source unique. Les générateurs Word et `graph/build_graph.js` la lisent ; le graphe
+ * la publie dans `meta.notes`, indexée par nom de propriété, par type de nœud, ou par clé de graphe
+ * (voir graph/schema.md). L'application affiche, elle ne rédige pas : une réserve qui manque à l'écran
+ * manque ici.
+ */
+
+const notes = {
+  // Capability.maturite — l'échelle est une proposition, le niveau atteint n'est pas établi
+  maturite: "Échelle commune aux dix capacités. Le corpus de workflows et de services habilitants décrit la cible de niveau 4 (surlignée) ; le niveau 5 suppose la levée des points ouverts de la rubrique .9. Le niveau de départ de l'institution n'est pas établi par le corpus : cette échelle est une proposition, à calibrer avec elle.",
+
+  // type Capability — clé de lecture des trois natures, et ce que le cadrage initial n'a pas retenu
+  Capability: "Lecture des types — Cœur de mission : produit directement un effet opérationnel. Habilitante : conditionne la durée et la profondeur de toutes les autres. Transverse : s'applique à chaque étape de chaque capacité. Les notions « partage et continuité opérationnelle » et « disponibilité et résilience » du cadrage initial sont portées en sous-capacités (CS01.3, CS09.2, CS09.6) et non en capacités de niveau 1.",
+
+  // type Indicator — le corpus donne un sens (à réduire, à augmenter), jamais une cible chiffrée
+  Indicator: "Les cibles sont à fixer par l'institution : elles relèvent de la doctrine, non de l'outil.",
+
+  // type DecisionSheet — pourquoi quatre manques sont instruits et non écrits
+  DecisionSheet: "Écrire un processus à la place de l'autorité compétente exposerait ce dossier à deux issues également mauvaises : être approuvé sans examen, ou être jugé hors périmètre. Ces quatre questions sont posées pour être tranchées ailleurs.",
+
+  // meta.emptyTypes — d'où viennent les couches que le ministère construira
+  emptyTypes: "Ces quatre couches se construisent sur le gabarit du modèle de données remis, à partir des textes officiels publiés — et non à partir de documents transmis à titre privé.",
+};
+
+/** Les quatre couches que le ministère seul peut construire, et les types du graphe qu'elles rempliront. */
+const couchesMinistere = [
+  { titre: "L'organisation réelle : quelles unités portent quelles sous-capacités, qui contribue à quels processus.", types: ["OrganizationUnit"] },
+  { titre: "Le patrimoine de données : quelles données sont produites et consommées à chaque étape.", types: ["DataAsset"] },
+  { titre: "L'architecture logique et technique : quels services applicatifs réalisent les services habilitants, sur quelles technologies.", types: ["LogicalService", "Technology"] },
+  { titre: "La trajectoire : quelles sous-capacités sont livrées, dans quel ordre et à quelle échéance.", types: ["RoadmapItem"] },
+];
+
+module.exports = { notes, couchesMinistere };

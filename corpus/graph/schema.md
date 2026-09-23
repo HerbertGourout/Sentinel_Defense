@@ -10,7 +10,19 @@ agentique_content.js · analytique_content.js     ┘
 
 `graph.json` = `{ meta, nodes[], edges[] }`. Chaque nœud a `id`, `type`, `label` et des propriétés propres à son type ; chaque arête a `type`, `from`, `to` et des propriétés optionnelles. Les identifiants sont stables, lisibles et reprennent la numérotation du corpus (CS01–CS10, 25 workflows, `Cnn` pour les services).
 
-`meta.notes` porte les **réserves qu'une propriété du corpus emporte avec elle** — ce qu'il faut lire en même temps que la valeur pour ne pas la sur-interpréter. Une seule aujourd'hui : `notes.maturite`, qui dit que l'échelle des six niveaux est une proposition et que **le niveau atteint par l'institution n'est pas établi par le corpus** (`fiches_content.js`, `MATURITE_NOTE` ; même texte que la rubrique .11 des fiches Word). Une réserve s'ajoute ici lorsqu'elle existe déjà dans le corpus, jamais rédigée dans l'application : l'écran ne peut pas nuancer ce que la source n'a pas nuancé.
+`meta.notes` porte les **réserves du corpus** — ce qu'il faut lire en même temps qu'une valeur pour ne pas la sur-interpréter. La source unique est `corpus/reserves.js` ; les générateurs Word et cet export la lisent, de sorte que le document et l'écran disent la même phrase. Une clé est un **nom de propriété**, un **type de nœud** ou une **clé de `meta`** :
+
+| Clé | Portée | Ce qu'elle dit |
+|---|---|---|
+| `maturite` | propriété `Capability.maturite` | l'échelle des six niveaux est une proposition ; **le niveau atteint par l'institution n'est pas établi** |
+| `Capability` | type | clé de lecture des trois natures, et ce que le cadrage initial n'a pas retenu en niveau 1 |
+| `Indicator` | type | le corpus donne un **sens** (à réduire, à augmenter), jamais une cible chiffrée : les cibles relèvent de la doctrine |
+| `DecisionSheet` | type | pourquoi quatre manques sont **instruits et non écrits** à la place de l'autorité compétente |
+| `emptyTypes` | clé de `meta` | d'où se construisent les couches vides : textes officiels publiés, pas documents transmis à titre privé |
+
+`meta.emptyLayers` accompagne `emptyTypes` : les quatre couches que le ministère seul peut construire (section 6 de la note d'accompagnement), chacune avec les types du graphe qu'elle remplira.
+
+Une réserve s'ajoute dans `reserves.js` lorsqu'elle existe déjà dans le corpus, **jamais rédigée dans l'application** : l'écran ne peut pas nuancer ce que la source n'a pas nuancé.
 
 ## Nœuds
 

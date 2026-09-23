@@ -14,6 +14,7 @@ const {
   PageBreak, HeadingLevel, TabStopType, convertInchesToTwip, convertMillimetersToTwip,
 } = require('docx');
 const CT = require('./content.js');
+const { notes: RESERVES } = require('../reserves.js');
 
 const OUT = path.join(__dirname, 'SENTINEL_DEFENSE_Capability_Architecture_Etape1.docx');
 const CFG = {
@@ -189,7 +190,7 @@ for (const c of CT.L1) {
   ]));
 }
 A.push(new Table({ columnWidths: l1W, width: { size: W, type: WidthType.DXA }, rows: l1Rows }));
-A.push(p(t('Lecture des types — Cœur de mission : produit directement un effet opérationnel. Habilitante : conditionne la durée et la profondeur de toutes les autres. Transverse : s\'applique à chaque étape de chaque capacité. Les notions « partage et continuité opérationnelle » et « disponibilité et résilience » du cadrage initial sont portées en sous-capacités (CS01.3, CS09.2, CS09.6) et non en capacités de niveau 1.', { size: 8.5, italic: true, color: C.muted }), { before: 100, after: 0, line: 240 }));
+A.push(p(t(RESERVES.Capability, { size: 8.5, italic: true, color: C.muted }), { before: 100, after: 0, line: 240 }));
 
 // =========================================================================
 // SECTION B — diagramme capability map (A3 paysage)

@@ -66,7 +66,9 @@ button, select, input { font: inherit; font-family: var(--sd-ui); }
     radial-gradient(760px 190px at 13% -60%, var(--sd-glow), transparent 68%),
     var(--sd-surface);
   border-bottom: 1px solid var(--sd-hairline);
-  isolation: isolate;
+  /* `isolation` enferme le z-index de la liste de résultats dans le bandeau : sans un rang propre
+     supérieur à celui de la barre de commandes, la barre recouvrait les premiers résultats. */
+  isolation: isolate; z-index: 30;
 }
 .sd-header::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
@@ -431,7 +433,9 @@ input[type="checkbox"] { accent-color: var(--sd-accent); }
 
 .sd-home-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; padding-top: 24px; border-top: 1px solid var(--sd-hairline); }
 .sd-home-foot-t { display: block; font-size: 9.5px; text-transform: uppercase; letter-spacing: .14em; color: var(--sd-muted2); font-weight: 650; margin-bottom: 6px; }
-.sd-home-foot-d { font-size: 11.5px; line-height: 1.6; color: var(--sd-muted); }
+.sd-home-foot-d { display: block; font-size: 11.5px; line-height: 1.6; color: var(--sd-muted); }
+.sd-home-foot-l { margin: 6px 0; padding-left: 16px; font-size: 11px; line-height: 1.55; color: var(--sd-muted2); }
+.sd-home-foot-l li::marker { color: var(--sd-accent); }
 /* le registre est une porte d'entrée, pas une note de bas de page */
 .sd-home-foot-go { cursor: pointer; border-radius: var(--sd-r); margin: -10px -12px; padding: 10px 12px; transition: background var(--sd-t), transform var(--sd-t); }
 .sd-home-foot-go:hover { background: var(--sd-raised); transform: translateY(-1px); }

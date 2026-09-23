@@ -29,6 +29,8 @@ const {
 // jszip est une dépendance de docx : on la résout depuis docx, qu'elle soit imbriquée (node_modules/docx/node_modules)
 // ou remontée à la racine (node_modules/jszip) selon la version de npm.
 const JSZip = require(require.resolve('jszip', { paths: [path.dirname(require.resolve('docx'))] }));
+// reserves du corpus : meme texte au document, au graphe et a l'ecran (voir ../reserves.js)
+const { notes: RESERVES } = require(path.join(__dirname, '..', 'reserves.js'));
 
 // =====================================================================
 // CONFIG PAR DÉFAUT (surchargée par config.json puis par --flags)
@@ -771,7 +773,7 @@ const indicatorsBlock = !(cfg.indicators || []).length ? [] : (() => {
       p([
         t('▼', { size: 8, color: C.sentinel.stroke }), t('  à réduire       ', { size: 8.5, color: C.muted }),
         t('▲', { size: 8, color: C.human.stroke }), t('  à augmenter       ', { size: 8.5, color: C.muted }),
-        t(cfg.indicatorsNote || 'Les cibles sont à fixer par l\'institution : elles relèvent de la doctrine, non de l\'outil.',
+        t(cfg.indicatorsNote || RESERVES.Indicator,
           { size: 8.5, color: C.muted, italic: true }),
       ], { before: 46, after: 0, line: 208 }),
     ], CONTENT_W, { valign: VerticalAlign.TOP })])] });

@@ -17,6 +17,7 @@ const K = require('./charte.js');
 const CT = require('./content.js');
 const { DECISIONS } = require('./decisions_content.js');
 const N = require('./note_content.js');
+const { notes: RESERVES, couchesMinistere: COUCHES } = require('../reserves.js');
 const { build, DOCS } = require('./map_services.js');
 const { C, t, p, cell, row, h1, h2, body, badge, headRow, widths, txt, band, spacer, bullets } = K;
 
@@ -171,13 +172,8 @@ B.push(new Table({ columnWidths: pw, width: { size: W, type: WidthType.DXA }, ro
 // ---------------------------------------------------------------- 6. ce que le ministère construit
 B.push(h1('6', 'Ce que le ministère seul peut construire'));
 for (const s of N.CONSTRUIRE) B.push(body(rich(s)));
-B.push(...bullets([
-  "L'organisation réelle : quelles unités portent quelles sous-capacités, qui contribue à quels processus.",
-  "Le patrimoine de données : quelles données sont produites et consommées à chaque étape.",
-  "L'architecture logique et technique : quels services applicatifs réalisent les services habilitants, sur quelles technologies.",
-  "La trajectoire : quelles sous-capacités sont livrées, dans quel ordre et à quelle échéance.",
-], { size: 9.5 }));
-B.push(p(t("Ces quatre couches se construisent sur le gabarit du modèle de données remis, à partir des textes officiels publiés — et non à partir de documents transmis à titre privé.", { size: 8.5, italic: true, color: C.muted }), { before: 80, after: 0, line: 240 }));
+B.push(...bullets(COUCHES.map(c => c.titre), { size: 9.5 }));
+B.push(p(t(RESERVES.emptyTypes, { size: 8.5, italic: true, color: C.muted }), { before: 80, after: 0, line: 240 }));
 
 // ---------------------------------------------------------------- 7. traçabilité
 B.push(h1('7', 'Traçabilité et vérifiabilité'));

@@ -31,6 +31,7 @@ const FD = require(path.join(ROOT, 'archi/flows/flows_design.js'));
 const AG = require(path.join(ROOT, 'archi/agentique/agentique_content.js'));
 const AN = require(path.join(ROOT, 'archi/analytique/analytique_content.js'));
 const DEC = require(path.join(ROOT, 'archi/decisions_content.js'));
+const RES = require(path.join(ROOT, 'reserves.js'));
 const ANDATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'archi/analytique/analytique_data.json'), 'utf8'));
 
 const CHECK_ONLY = process.argv.includes('--check');
@@ -287,8 +288,10 @@ const graph = {
     nodeTypes: count([...nodes.values()], 'type'), edgeTypes: count(edges, 'type'),
     nodes: nodes.size, edges: edges.length,
     emptyTypes: ['OrganizationUnit', 'DataAsset', 'LogicalService', 'Technology', 'RoadmapItem'],
-    // réserves qu'une propriété emporte avec elle : à lire en même temps que la valeur (voir schema.md)
-    notes: { maturite: FI.MATURITE_NOTE },
+    // les quatre couches que le ministère construira, et les types qu'elles rempliront (section 6 de la note)
+    emptyLayers: RES.couchesMinistere,
+    // réserves qu'une valeur emporte avec elle : à lire en même temps qu'elle (voir schema.md)
+    notes: RES.notes,
   },
   nodes: [...nodes.values()],
   edges,
