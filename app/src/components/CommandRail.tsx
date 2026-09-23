@@ -8,7 +8,7 @@
 import type { ChangeEvent, ReactNode } from 'react';
 import { useReactFlow } from '@xyflow/react';
 import { GRAPH } from '../graph/load';
-import { capabilities, ofType } from '../graph/queries';
+import { capabilities, capabilityCounts, ofType, workflowCounts } from '../graph/queries';
 import type { Workflow } from '../graph/types';
 import type { Layout } from '../graph/layout';
 import { CURVES, DIRECTIONS, THEMES, type Curve, type Direction, type ThemeMode, type ViewOptions } from '../graph/viewOptions';
@@ -60,12 +60,28 @@ export function CommandRail(p: CommandRailProps) {
         <select value={p.state.view === 'focus' ? p.state.cs : ''} aria-label="Focus capacité"
           onChange={(e: ChangeEvent<HTMLSelectElement>) => e.target.value && p.nav({ view: 'focus', cs: e.target.value })}>
           <option value="">Capacité…</option>
-          {capabilities(GRAPH).map(c => <option key={c.id} value={c.id}>{c.id} — {c.label}</option>)}
+          {capabilities(GRAPH).map(c => {
+            const n = capabilityCounts(GRAPH, c.id);
+            return (
+              <option key={c.id} value={c.id}>
+                {c.id} — {c.label} · {n.subs} sous-cap. · {n.workflows} wf · {n.services} serv.
+                {n.open > 0 ? ` · ${n.open} point${n.open > 1 ? 's' : ''} ouvert${n.open > 1 ? 's' : ''}` : ''}
+              </option>
+            );
+          })}
         </select>
         <select value={p.state.view === 'workflow' ? p.state.wf : ''} aria-label="Flux d'un workflow"
           onChange={(e: ChangeEvent<HTMLSelectElement>) => e.target.value && p.nav({ view: 'workflow', wf: e.target.value })}>
           <option value="">Workflow…</option>
-          {wfs.map(w => <option key={w.id} value={w.id}>{w.label}</option>)}
+          {wfs.map(w => {
+            const n = workflowCounts(GRAPH, w.id);
+            return (
+              <option key={w.id} value={w.id}>
+                {w.label} · {n.steps} étapes · {n.services} serv.
+                {n.points > 0 ? ` · ${n.points} point${n.points > 1 ? 's' : ''}` : ''}
+              </option>
+            );
+          })}
         </select>
       </Group>
 

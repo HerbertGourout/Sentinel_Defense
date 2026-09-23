@@ -6,7 +6,7 @@
  */
 import { useMemo } from 'react';
 import { GRAPH } from '../graph/load';
-import { capabilities, ofType } from '../graph/queries';
+import { capabilities, capabilityCounts, ofType } from '../graph/queries';
 import type { ArchitecturePoint, Capability, NodeType, Workflow } from '../graph/types';
 import { C, csPalette } from '../theme';
 import type { Nav } from '../App';
@@ -86,13 +86,30 @@ export function HomeScreen({ nav }: { nav: Nav }) {
         </section>
 
         <section className="sd-home-caps" aria-label="Les dix capacités">
-          {caps.map(c => (
-            <button key={c.id} className="sd-home-cap" onClick={() => nav({ view: 'focus', cs: c.id })}
-              style={{ borderLeftColor: csPalette(c.id).stroke }} title={(c as Capability).objectif}>
-              <span className="sd-home-cap-id" style={{ background: csPalette(c.id).badge }}>{c.id}</span>
-              <span className="sd-home-cap-label">{c.label}</span>
-            </button>
-          ))}
+          <p className="sd-home-caps-note">
+            Chaque capacité avec ce qu'elle porte — des dénombrements du graphe, pas des notes :
+            le corpus ne mesure ni criticité ni maturité atteinte, et l'écran n'en invente pas.
+            Les {compte('Workflow')} workflows et les {compte('Service').toLocaleString('fr-FR')} services
+            se répartissent sans recouvrement entre les {caps.length} capacités.
+          </p>
+          {caps.map(c => {
+            const n = capabilityCounts(GRAPH, c.id);
+            return (
+              <button key={c.id} className="sd-home-cap" onClick={() => nav({ view: 'focus', cs: c.id })}
+                style={{ borderLeftColor: csPalette(c.id).stroke }} title={(c as Capability).objectif}>
+                <span className="sd-home-cap-head">
+                  <span className="sd-home-cap-id" style={{ background: csPalette(c.id).badge }}>{c.id}</span>
+                  <span className="sd-home-cap-kind">{c.kind}</span>
+                </span>
+                <span className="sd-home-cap-label">{c.label}</span>
+                <span className="sd-home-cap-counts">
+                  <b>{n.subs}</b> sous-cap. <b>{n.workflows}</b> workflow{n.workflows > 1 ? 's' : ''}
+                  {n.external > 0 && <i> (+{n.external} d'autres)</i>} <b>{n.services}</b> services
+                  {n.open > 0 && <em><b>{n.open}</b> point{n.open > 1 ? 's' : ''} ouvert{n.open > 1 ? 's' : ''}</em>}
+                </span>
+              </button>
+            );
+          })}
         </section>
 
         <section className="sd-home-doors" aria-label="Portes d'entrée">

@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { assertGraph, buildIndex } from '../src/graph/index';
-import { architecturePoints, capabilities, concernCounts, concernedBy, flowsOf, indicatorsOf, pointsConcerning, search, servicesOfStep, servicesOfSub, sheetOf, stepsOf, subCapabilities, workflowsOf, workflowsOfSub } from '../src/graph/queries';
+import { architecturePoints, capabilities, capabilityCounts, concernCounts, concernedBy, flowsOf, indicatorsOf, pointsConcerning, search, servicesOfStep, servicesOfSub, sheetOf, sheetsConcerning, stepsOf, subCapabilities, workflowCounts, workflowsOf, workflowsOfSub } from '../src/graph/queries';
 import { capabilityMapLayout, focusLayout, overlaps, registryLayout, workflowLayout, type Layout } from '../src/graph/layout';
 import { DEFAULT_OPTIONS, orient, type Direction } from '../src/graph/viewOptions';
 import { layoutToSvg, svgSize } from '../src/graph/svg';
@@ -117,6 +117,37 @@ for (const d of DIRS) {
   check(rev ? at('CS01') > at('CS02') : at('CS01') < at('CS02'),
     `carte → ${d} : CS01 ${rev ? 'après' : 'avant'} CS02 dans le sens de lecture`);
 }
+
+console.log('empreinte structurelle des capacités');
+// Ces nombres sont des dénombrements d'arêtes, pas des notes. Ce qui les rend défendables devant
+// l'institution, c'est qu'ils se recomposent : la somme retombe sur les totaux affichés à l'accueil.
+const empreintes = capabilities(ix).map(c => ({ id: c.id, ...capabilityCounts(ix, c.id) }));
+check(empreintes.reduce((s, e) => s + e.workflows, 0) === (ix.byType.get('Workflow')?.length ?? 0),
+  `les workflows propres des capacités font les ${ix.byType.get('Workflow')?.length} du corpus, sans recouvrement`);
+check(empreintes.reduce((s, e) => s + e.services, 0) === (ix.byType.get('Service')?.length ?? 0),
+  `les services des capacités font les ${ix.byType.get('Service')?.length} du corpus, sans recouvrement`);
+check(empreintes.reduce((s, e) => s + e.subs, 0) === (ix.byType.get('SubCapability')?.length ?? 0),
+  `les sous-capacités font les ${ix.byType.get('SubCapability')?.length} du corpus`);
+check(empreintes.every(e => e.open <= e.points), 'les points ouverts sont un sous-ensemble des points concernés');
+// `CONCERNS` part aussi des fiches de décision : sans filtre de type, une fiche était rendue parmi les
+// points et comptée comme un point ouvert, puisqu'elle ne porte pas de nature.
+check(capabilities(ix).every(c => pointsConcerning(ix, c.id).every(p => p.type === 'ArchitecturePoint')),
+  'aucune fiche de décision ne se glisse parmi les points d\'architecture');
+check(sheetsConcerning(ix, 'CS09').length === 1 && pointsConcerning(ix, 'CS09').length === 14,
+  `CS09 : 14 points d'architecture et 1 fiche, comptés séparément`);
+const cs01 = empreintes.find(e => e.id === 'CS01')!;
+check(cs01.subs === 7 && cs01.workflows === 4 && cs01.services === 58,
+  `CS01 : ${cs01.subs} sous-capacités, ${cs01.workflows} workflows, ${cs01.services} services`);
+// CS10 appelle des workflows d'autres capacités : la vue focus les marque « autre capacité », le compte
+// les sépare — les additionner ferait compter deux fois le même workflow entre deux capacités.
+const cs10 = empreintes.find(e => e.id === 'CS10')!;
+check(cs10.external > 0 && cs10.workflows < cs10.external,
+  `CS10 : ${cs10.workflows} workflow propre et ${cs10.external} d'autres capacités, comptés à part`);
+check(empreintes.find(e => e.id === 'CS03')!.open === 0, "CS03 ne porte aucun point ouvert : l'écran n'affichera rien");
+
+const wStruct = workflowCounts(ix, 'wf:structuration');
+check(wStruct.steps === stepsOf(ix, 'wf:structuration').length && wStruct.services === 14,
+  `structuration : ${wStruct.steps} étapes, ${wStruct.services} services, ${wStruct.points} point concerné`);
 
 console.log('registre des points d\'architecture');
 const pts = architecturePoints(ix);

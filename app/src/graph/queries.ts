@@ -69,8 +69,19 @@ export const flowsOf = (ix: GraphIndex, wfId: string): { flow: GraphEdge[]; loop
 export const indicatorsOf = (ix: GraphIndex, wfId: string): Indicator[] => nodesIn<Indicator>(ix, wfId, 'MEASURES');
 
 // ---- registre des points d'architecture ----------------------------------------------------
+/**
+ * Points d'architecture qui concernent un objet.
+ *
+ * Le filtre de type n'est pas décoratif : `CONCERNS` part **aussi** des fiches de décision (52 arêtes
+ * sur 149). Sans lui, une fiche était rendue parmi les points — et comptée comme un point ouvert,
+ * puisqu'elle ne porte pas de nature.
+ */
 export const pointsConcerning = (ix: GraphIndex, id: string): ArchitecturePoint[] =>
-  nodesIn<ArchitecturePoint>(ix, id, 'CONCERNS').sort((a, b) => a.order - b.order);
+  nodesIn<ArchitecturePoint>(ix, id, 'CONCERNS', 'ArchitecturePoint').sort((a, b) => a.order - b.order);
+
+/** Fiches de décision qui concernent un objet — l'autre origine de `CONCERNS`. */
+export const sheetsConcerning = (ix: GraphIndex, id: string): DecisionSheet[] =>
+  nodesIn<DecisionSheet>(ix, id, 'CONCERNS', 'DecisionSheet').sort((a, b) => a.order - b.order);
 
 /** Tous les points, dans l'ordre du corpus. */
 export const architecturePoints = (ix: GraphIndex): ArchitecturePoint[] =>
@@ -90,6 +101,42 @@ export function concernCounts(ix: GraphIndex, pointId: string): { type: NodeType
   for (const n of concernedBy(ix, pointId)) by.set(n.type, (by.get(n.type) ?? 0) + 1);
   return [...by.entries()].map(([type, n]) => ({ type, n })).sort((a, b) => b.n - a.n);
 }
+
+/**
+ * Empreinte structurelle d'une capacité : des **dénombrements d'arêtes**, rien d'autre.
+ *
+ * Le corpus ne porte ni criticité, ni score de confiance, ni indice d'impact, et l'écran n'en fabrique
+ * pas. Ce qu'on peut dire sans rien inventer, c'est ce que la capacité porte — et le dire hiérarchise
+ * déjà la lecture. Une capacité étendue n'est pas une capacité critique : le lecteur en juge.
+ *
+ * `workflows` ne compte que les workflows **propres** à la capacité (arête `REALIZED_BY` partant d'elle),
+ * `external` ceux d'une autre capacité appelés par une de ses sous-capacités — la même distinction que
+ * la vue focus, qui les marque « autre capacité ». Les deux comptes se partitionnent : la somme des
+ * workflows propres fait les 25 du corpus, celle des services les 388.
+ */
+export interface CapabilityCounts {
+  subs: number; workflows: number; external: number; services: number; points: number; open: number;
+}
+export function capabilityCounts(ix: GraphIndex, csId: string): CapabilityCounts {
+  const subs = nodesOut<SubCapability>(ix, csId, 'HAS_SUBCAPABILITY');
+  const own = workflowsOf(ix, csId);
+  const ownIds = new Set(own.map(w => w.id));
+  const external = new Set<string>();
+  for (const s of subs) for (const { wf } of workflowsOfSub(ix, s.id)) if (!ownIds.has(wf.id)) external.add(wf.id);
+  const services = own.reduce((n, w) => n + servicesOfWorkflow(ix, w.id).length, 0);
+  const pts = pointsConcerning(ix, csId);
+  return {
+    subs: subs.length, workflows: own.length, external: external.size, services,
+    points: pts.length, open: pts.filter(p => p.kind !== 'Décision prise').length,
+  };
+}
+
+/** Empreinte d'un workflow : étapes, services habilitants, points d'architecture qui le concernent. */
+export const workflowCounts = (ix: GraphIndex, wfId: string): { steps: number; services: number; points: number } => ({
+  steps: stepsOf(ix, wfId).length,
+  services: servicesOfWorkflow(ix, wfId).length,
+  points: pointsConcerning(ix, wfId).length,
+});
 
 /** La fiche qui instruit un point, s'il en a une (les points de doctrine encore ouverts en ont une). */
 export const sheetOf = (ix: GraphIndex, pointId: string): DecisionSheet | undefined =>

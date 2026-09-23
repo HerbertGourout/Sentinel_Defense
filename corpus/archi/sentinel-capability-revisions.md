@@ -5,6 +5,39 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 23 septembre 2026 — Empreinte structurelle des capacités : compter, ne pas noter
+
+Suite des priorités révisées de l'audit extérieur (voir l'entrée du 22 septembre, suite 2), après le
+registre : la grille des dix capacités et les sélecteurs enrichis.
+
+### Ce qui est affiché, et pourquoi c'est défendable
+
+Chaque capacité porte désormais son empreinte : sous-capacités, workflows propres, services, points
+d'architecture encore ouverts. Les sélecteurs « Capacité » et « Workflow » portent la même chose, de
+sorte qu'un choix s'annonce avant d'être fait.
+
+Le critère qui rend ces nombres soutenables devant l'institution n'est pas qu'ils soient exacts — c'est
+qu'ils **se recomposent**. La somme des workflows propres des dix capacités fait les 25 du corpus ; la
+somme de leurs services fait les 388 ; celle des sous-capacités, 61. Ce sont les mêmes totaux que la
+bannière des quatre niveaux. Trois contrôles le vérifient, et ce sont eux qui empêchent la dérive : un
+indice composite, lui, ne se recompose sur rien.
+
+Un workflow appelé par une sous-capacité d'une **autre** capacité est compté à part (« +6 d'autres » pour
+CS10) et non additionné, sinon le même workflow serait compté deux fois entre deux capacités. C'est la
+distinction que la vue focus fait déjà en marquant ces nœuds « autre capacité ».
+
+### Un défaut antérieur révélé par le comptage
+
+`pointsConcerning` ne filtrait pas le type de l'origine. Or `CONCERNS` part **aussi** des fiches de
+décision — 52 arêtes sur 149. Conséquence : une fiche était rendue **dans la liste des points
+d'architecture** du panneau de détail, et comptée comme un point ouvert puisqu'elle ne porte pas de
+nature. CS09 annonçait 12 points ouverts au lieu de 11, le workflow `collecte` 7 au lieu de 5.
+
+Le défaut existait depuis que les fiches de décision ont été introduites et n'avait été vu ni à la
+relecture ni par les tests. Il est apparu parce qu'un nombre affiché à l'écran ne correspondait pas à
+celui qu'un comptage direct du graphe donnait — c'est l'argument pour afficher des comptes : ils se
+contredisent. Corrigé, avec `sheetsConcerning` pour l'autre origine et deux contrôles.
+
 ## 22 septembre 2026 (suite 2) — Vue registre : ce que le corpus ne tranche pas, exposé comme une vue
 
 Origine : un audit extérieur de la plateforme, dont la recommandation n° 1 était d'afficher « des scores
