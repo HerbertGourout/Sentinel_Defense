@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
     "test": "tsx test/graph.test.ts && tsx test/ui.test.ts",
-    "graph": "node ../corpus/graph/build_graph.js"
+    "graph": "node ../corpus/graph/build_graph.js",
+    "presentation": "npm run build && vite preview"
   },
   "dependencies": {
     "@xyflow/react": "^12.8.0",

@@ -61,6 +61,43 @@ L'explorateur s'ouvre dans la **charte claire** — celle des documents Word rem
 
 Rien n'est stocké côté application : toute donnée affichée vient de `corpus/graph/graph.json` (1 232 nœuds, 4 185 liens au 21 septembre 2026).
 
+## Présenter avec l'explorateur
+
+Le jour de la soutenance, servir le dossier **construit** plutôt que le serveur de développement : il
+démarre immédiatement, ne recompile rien pendant la séance, et ne met en jeu aucun outil de
+développement.
+
+```bash
+cd app
+npm run presentation      # construit, puis sert http://127.0.0.1:4173
+```
+
+`app/dist` fait environ 2 Mo — trois fichiers et les deux polices. Il **ne fait aucune requête vers
+l'extérieur** : ni police, ni bibliothèque, ni télémétrie. C'est vérifié en recette, et c'est la raison
+pour laquelle Inter est déposée dans le dépôt. L'écoute est limitée à la boucle locale (`127.0.0.1`) :
+rien n'est exposé sur le réseau de la salle.
+
+Le pilotage au clavier, une fois en plein écran :
+
+| Touche | Effet |
+|---|---|
+| `⛶ Présentation`, puis `Échap` | entrer, puis sortir du plein écran |
+| `←` `→` (ou Page précédente / suivante) | reculer, avancer d'une étape ; dans un flux, la vue suit le chapitre |
+| `Espace` | lancer ou arrêter le déroulé automatique |
+| `C` `G` `R` | carte · garanties · registre, sans quitter le plein écran |
+| `1` … `9` `0` | capacité CS01 à CS10 |
+
+Une télécommande de présentation émet Page précédente / Page suivante : elle pilote donc le déroulé
+sans aucune configuration.
+
+Deux points à régler avant d'entrer en salle :
+
+- **le thème** — la charte claire est le défaut, c'est celle des documents Word ; sur un projecteur peu
+  lumineux, la transposition sombre passe parfois mieux. Le choix est conservé dans le navigateur, donc
+  à refaire si vous présentez depuis une autre machine ou un autre profil ;
+- **la définition** — les mesures de lisibilité ont été faites en 1920 × 1080. Plus bas, vérifier un
+  flux long (`orientation`, 22 étapes) : c'est le cas le plus exigeant.
+
 ## Régénérer les documents Word
 
 ```bash
