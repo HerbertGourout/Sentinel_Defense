@@ -93,7 +93,7 @@ export function BandNodeView({ id, data, selected }: NodeProps<BandNode>) {
 }
 
 // ---- sous-capacité (focus) -------------------------------------------------------------------
-export type SubData = { label: string; sub: string; selected: boolean };
+export type SubData = { label: string; desc?: string; sub: string; selected: boolean };
 export type SubNode = Node<SubData, 'sub'>;
 export function SubNodeView({ data, selected }: NodeProps<SubNode>) {
   const pal = csPalette(data.sub);
@@ -106,24 +106,81 @@ export function SubNodeView({ data, selected }: NodeProps<SubNode>) {
     })}>
       <Handles />
       <Badge text={data.sub} pal={pal} />
-      <div style={{ fontSize: 11.5, marginTop: 6, lineHeight: 1.3, color: C.ink }}>{data.label}</div>
+      <div style={{ fontSize: 12, fontWeight: 600, marginTop: 6, lineHeight: 1.28, color: C.ink }}>{data.label}</div>
+      {data.desc && (
+        <div style={{ fontSize: 10, color: C.muted, marginTop: 3, lineHeight: 1.32, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+          {data.desc}
+        </div>
+      )}
     </div>
   );
 }
 
-// ---- workflow (focus) ------------------------------------------------------------------------
-export type WorkflowData = { label: string; key: string; nSteps: number; nServices: number; external: boolean };
+// ---- segment de workflow (vue capacité) -------------------------------------------------------
+// Reprend la carte de réalisation du document Word : « SENTINEL DEFENSE », l'intitulé du workflow et
+// sa plage d'étapes, puis les services habilitants énumérés — cinq, puis le nombre restant. C'est là
+// que le dossier dit ce que la plateforme apporte à cette sous-capacité.
+export type WorkflowData = {
+  label: string; key: string; nSteps: number; nServices: number; external: boolean;
+  spec?: string; services?: string[]; reste?: number;
+};
 export type WorkflowNode = Node<WorkflowData, 'workflow'>;
 export function WorkflowNodeView({ data, selected }: NodeProps<WorkflowNode>) {
-  const pal = data.external ? C.link : C.core;
+  const pal = data.external ? C.link : C.sentinel;
+  const liste = data.services ?? [];
   return (
-    <div style={box(pal, selected, { background: C.surface, ...sides(C.line), borderTopWidth: 2, borderTopStyle: 'solid', borderTopColor: pal.stroke })}>
+    <div style={box(pal, selected, {
+      background: C.surface, ...sides(C.line),
+      borderTopWidth: 2, borderTopStyle: 'solid', borderTopColor: pal.stroke,
+      display: 'flex', flexDirection: 'column', gap: 3,
+    })}>
       <Handles />
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Badge text={data.external ? 'autre capacité' : 'workflow'} pal={pal} />
-        <span style={{ fontSize: 9.5, color: C.muted, fontVariantNumeric: 'tabular-nums' }}>{data.nSteps} ét. · {data.nServices} serv.</span>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+        <span style={{ fontSize: 9, fontWeight: 750, letterSpacing: .12, textTransform: 'uppercase', color: pal.stroke }}>
+          {data.external ? 'autre capacité' : 'Sentinel Defense'}
+        </span>
+        {data.spec && <span style={{ fontSize: 9.5, color: C.muted, whiteSpace: 'nowrap' }}>{data.spec}</span>}
       </div>
-      <div style={{ fontSize: 12.5, fontWeight: 600, marginTop: 6, color: C.ink, lineHeight: 1.25 }}>{data.label}</div>
+      <div style={{ fontSize: 12, fontWeight: 650, color: C.ink, lineHeight: 1.22 }}>{data.label}</div>
+      {liste.map(t => (
+        <div key={t} style={{ fontSize: 10, color: C.ink2, lineHeight: 1.3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <span style={{ color: pal.stroke, fontWeight: 700 }}>•</span> {t}
+        </div>
+      ))}
+      {!!data.reste && (
+        <div style={{ fontSize: 10, color: C.muted, fontStyle: 'italic' }}>+ {data.reste} autres services — voir le workflow</div>
+      )}
+      {!liste.length && (
+        <span style={{ fontSize: 9.5, color: C.muted, fontVariantNumeric: 'tabular-nums' }}>{data.nSteps} ét. · {data.nServices} serv.</span>
+      )}
+    </div>
+  );
+}
+
+// ---- entrée et effet souverain (vue capacité) --------------------------------------------------
+// Les deux nœuds qui ouvrent et ferment le schéma du document de capacité. L'effet est le seul endroit
+// où le dossier énonce ce que la capacité produit : il porte donc l'accent.
+export type EffectData = { titre: string; desc: string; lien: string; sortie: boolean };
+export type EffectNode = Node<EffectData, 'effect'>;
+export function EffectNodeView({ data }: NodeProps<EffectNode>) {
+  const pal = data.sortie ? C.habil : C.core;
+  return (
+    <div style={box(pal, false, {
+      background: data.sortie ? pal.band : C.surface,
+      ...sides(pal.stroke),
+      borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: pal.stroke,
+      display: 'flex', flexDirection: 'column', gap: 5,
+    })}>
+      <Handles />
+      <div style={{ fontSize: 12, fontWeight: 700, color: C.ink, lineHeight: 1.25 }}>{data.titre}</div>
+      {data.desc && (
+        <div style={{ fontSize: 10, color: C.ink2, lineHeight: 1.35, display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+          {data.desc}
+        </div>
+      )}
+      {data.lien && (
+        <div style={{ fontSize: 9.5, color: pal.stroke, fontWeight: 650, marginTop: 'auto' }}>{data.lien}</div>
+      )}
     </div>
   );
 }
@@ -267,5 +324,5 @@ export function CellNodeView({ data }: NodeProps<CellNode>) {
 
 export const NODE_TYPES = {
   capability: CapabilityNodeView, band: BandNodeView, sub: SubNodeView, workflow: WorkflowNodeView,
-  service: ServiceNodeView, step: StepNodeView, phase: PhaseNodeView, point: PointNodeView, cell: CellNodeView,
+  service: ServiceNodeView, step: StepNodeView, phase: PhaseNodeView, point: PointNodeView, cell: CellNodeView, effect: EffectNodeView,
 };

@@ -161,6 +161,13 @@ export function orient(layout: Layout, target: Direction): Layout {
     nodes.push(place(ph, rankAt[ri], margin, ph.w, ph.h));
   }
 
-  const edges: LEdge[] = layout.edges.map(e => ({ ...e, orientation: newH ? 'h' : 'v' }));
+  // Une arête garde son rapport au sens de lecture : celles qui suivaient le flux le suivent encore,
+  // celles qui lui étaient perpendiculaires le restent. La vue capacité en dépend — sa chaîne de
+  // sous-capacités suit le sens choisi, et ses liens vers les segments de workflow le traversent.
+  const axeNaturel: LEdge['orientation'] = isHorizontal(layout.direction) ? 'h' : 'v';
+  const edges: LEdge[] = layout.edges.map(e => {
+    const suitLeFlux = e.orientation === axeNaturel;
+    return { ...e, orientation: (suitLeFlux === newH ? 'h' : 'v') as LEdge['orientation'] };
+  });
   return { nodes, edges, direction: target };
 }

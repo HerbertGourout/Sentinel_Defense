@@ -68,6 +68,47 @@ export const flowsOf = (ix: GraphIndex, wfId: string): { flow: GraphEdge[]; loop
 
 export const indicatorsOf = (ix: GraphIndex, wfId: string): Indicator[] => nodesIn<Indicator>(ix, wfId, 'MEASURES');
 
+/**
+ * Cadre d'une capacité : ce qui la déclenche, et l'effet souverain qu'elle produit.
+ *
+ * Ce sont les deux nœuds qui ouvrent et ferment le schéma du document Word de capacité
+ * (`corpus/archi/flows/build_capa_flows.js`). Le document y énonce ce que la capacité apporte — les
+ * effets attendus — et les capacités qui l'alimentent ou qu'elle alimente. Tout vient du graphe :
+ * `entree` et `effet` de la capacité, sa liste d'`effets`, et ses arêtes `DEPENDS_ON`.
+ *
+ * `lien` ne cite que les capacités concernées ; le texte de chaque dépendance reste sur l'arête
+ * « Alimente » de l'inspecteur, où le document le met aussi.
+ */
+export interface CapabilityFraming {
+  entree: { titre: string; desc: string; lien: string };
+  effet: { titre: string; desc: string; lien: string };
+}
+export function capabilityFraming(ix: GraphIndex, csId: string): CapabilityFraming {
+  const cs = get<Capability>(ix, csId);
+  const liste = (ids: string[]) => [...new Set(ids)].sort().join(' · ');
+  /**
+   * Les dépendances génériques (« toutes les capacités → CS10 », marquées `all` à l'export) sont
+   * écartées, comme le fait le document : cet apport-là est porté par le cadre transverse, pas par
+   * l'effet propre de la capacité. Les inclure faisait dire à CS01 « fournit à toutes les capacités »
+   * là où le document dit « fournit à CS02 ».
+   */
+  const amont = (ix.inn.get(csId) ?? []).filter(e => e.type === 'DEPENDS_ON' && e.nature !== 'transverse' && !e.all);
+  const aval = (ix.out.get(csId) ?? []).filter(e => e.type === 'DEPENDS_ON' && !e.all);
+  const nomme = (es: typeof amont, bout: 'from' | 'to') => liste(es.map(e => e[bout]));
+  return {
+    entree: {
+      titre: cs.entree?.titre ?? '',
+      desc: cs.entree?.desc ?? '',
+      lien: amont.length ? `Reçoit de ${nomme(amont, 'from')}` : '',
+    },
+    effet: {
+      titre: cs.effet?.titre ?? '',
+      desc: cs.effets.join(' · '),
+      lien: aval.length ? `Fournit à ${nomme(aval, 'to')}` : '',
+    },
+  };
+}
+
 // ---- garanties transverses -------------------------------------------------------------------
 /**
  * État d'une garantie pour une capacité, tel que le corpus l'écrit — trois cas, lus dans le texte

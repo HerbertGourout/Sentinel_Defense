@@ -5,6 +5,54 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 24 septembre 2026 (suite) — La vue capacité reprend le schéma du document
+
+Constat de l'utilisateur : **les schémas de l'écran mettent moins en avant que les documents Word ce que
+SENTINEL DEFENSE apporte**, et l'écran doit représenter les documents fidèlement, sans surcharge.
+
+Vérification faite sur la source (`archi/flows/CS01.mmd`, produit par `build_capa_flows.js`), le constat
+est exact et plus profond qu'un défaut de mise en avant : **les deux schémas n'étaient pas le même**.
+
+| | Document Word de capacité | Vue « focus » de l'écran |
+|---|---|---|
+| structure | chaîne : entrée → sous-capacités dans l'ordre de lecture → effet souverain | quatre colonnes en éventail |
+| ce qui est produit | **nœud d'effet souverain** portant les effets attendus | rien dans le schéma |
+| ce qui déclenche | **nœud d'entrée** | rien dans le schéma |
+| services | énumérés dans la carte du segment de workflow | colonne à part, seulement pour la sous-capacité choisie |
+
+L'effet souverain est précisément l'endroit où le dossier énonce l'apport. Il n'existait à l'écran que
+dans l'inspecteur, donc seulement pour qui cliquait la capacité.
+
+### Ce qui a été fait
+
+`focusLayout` reprend le schéma du document : nœud d'entrée, chaîne des sous-capacités dans l'ordre de
+lecture du corpus, nœud d'effet souverain qui énumère les effets attendus, et pour chaque sous-capacité
+ses segments de workflow — « SENTINEL DEFENSE », l'intitulé, la plage d'étapes, cinq services puis le
+nombre restant, exactement comme la carte du document. Onze contrôles.
+
+Deux écarts avec le document, assumés et commentés dans le code :
+
+- les **décisions de parcours** d'une capacité (D1 et ses branches) sont dans `flows_design.js` mais pas
+  dans le graphe : on ne les dessine pas plutôt que de les réinventer dans l'application. C'est le
+  candidat naturel à une prochaine évolution du schéma ;
+- les phrases « Reçoit de … » et « Fournit à … » ne citent que les capacités, le texte de chaque
+  dépendance restant sur l'arête « Alimente » de l'inspecteur, où le document le met aussi.
+
+Un piège évité de justesse : la dépendance générique « toutes les capacités → CS10 » est expansée en dix
+arêtes à l'export (`all: true`). Prises telles quelles, elles faisaient dire à CS01 « fournit à toutes
+les capacités » là où le document dit « fournit à CS02 » — le document l'écarte du nœud d'effet, cet
+apport-là étant porté par le cadre transverse. Un contrôle fige la phrase exacte.
+
+### Deux effets de bord, tous deux bénéfiques
+
+- **La colonne de services disparaît** : les services sont énumérés dans le segment, comme dans le
+  document. La mise en page ne dépend donc plus de la sous-capacité choisie — ce qui supprime à la
+  racine le déplacement au clic signalé la veille, au lieu de le compenser.
+- **`orient()` préservait mal les orientations.** Il forçait toutes les arêtes sur l'axe de lecture ;
+  la vue capacité en mêle deux par fidélité (chaîne verticale, liens pointillés horizontaux vers les
+  segments). Une arête garde désormais son rapport au sens de lecture : celles qui le suivaient le
+  suivent, celles qui le traversaient le traversent encore.
+
 ## 24 septembre 2026 — Six gênes signalées à l'usage, six causes distinctes
 
 Constats d'un utilisateur qui prépare une soutenance. Aucun n'était visible depuis le code ; chacun a
