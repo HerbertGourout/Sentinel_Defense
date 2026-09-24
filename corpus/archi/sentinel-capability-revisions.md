@@ -5,6 +5,60 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 24 septembre 2026 — Six gênes signalées à l'usage, six causes distinctes
+
+Constats d'un utilisateur qui prépare une soutenance. Aucun n'était visible depuis le code ; chacun a
+demandé une mesure pour trouver sa cause, et aucune n'était celle qu'on aurait devinée.
+
+### « Le schéma se déplace quand je clique sur une carte »
+
+Ce n'est pas la vue qui bouge — son facteur de zoom et sa translation sont inchangés, mesurés. Ce sont
+**les nœuds**. `focusLayout` centrait toutes ses colonnes sur une hauteur calculée à partir de la colonne
+de services de la sous-capacité **choisie** : en choisir une plus fournie déplaçait d'un coup la capacité,
+les sept sous-capacités et les workflows — 168 px sur CS01, les douze nœuds. La hauteur de référence est
+désormais celle de la plus longue colonne de la capacité, donc constante : 0 nœud déplacé.
+
+`autoPanOnNodeFocus` de React Flow, qui recadre la vue sur le nœud qui prend le focus, est désactivé par
+la même occasion : il n'était pas en cause ici, mais il l'aurait été au premier clic près d'un bord.
+
+### « Du texte apparaît avant le graphe »
+
+React Flow n'applique le `style` d'une arête **qu'à son tracé**. Le libellé garde son opacité propre :
+pendant la révélation, les « Oui » et « Non » d'une décision flottaient sur un schéma encore vide,
+opacité 1 sur un trait à 0. L'opacité est maintenant passée aussi au libellé et à son fond. Contrôle :
+0 libellé visible sans son arête.
+
+### « Les capacités du menu n'ont aucun lien avec les workflows »
+
+Juste : la liste des 25 workflows ne disait pas de quelle capacité ils relèvent, alors que le graphe le
+sait — une arête `REALIZED_BY` par workflow, et la répartition est exacte. Ils sont groupés par capacité
+(4 · 2 · 1 · 2 · 2 · 2 · 1 · 2 · 8 · 1 = 25).
+
+### « Le fond est noir une seconde puis redevient blanc »
+
+La feuille de style posait le thème sombre sur `:root` et l'application basculait sur la charte dans un
+effet, après le premier rendu. Pour qui travaille en charte, chaque rafraîchissement passait donc par
+une image sombre.
+
+Deux corrections, et un changement de défaut demandé : **la charte claire devient le thème par défaut**
+— c'est celle des documents Word remis à l'institution — et c'est elle que porte `:root`, de sorte que le
+premier rendu est déjà le bon. `main.tsx` pose l'attribut **avant** le premier rendu, pas dans un effet.
+Un test vérifie que `:root` porte bien le thème par défaut : la propriété qui empêche le clignotement.
+
+### Une légende pendant la présentation
+
+Demandée à l'essai. En déroulant un flux, une légende nomme en grand le chapitre courant puis l'étape
+qui vient d'apparaître — deux textes du corpus, rien de rédigé à l'écran. Une étape sur deux ne révèle
+que des liens : la fonction remonte alors à la dernière qui a fait apparaître un nœud, sinon la légende
+clignoterait à chaque pas. Elle ne s'affiche pas quand le schéma est montré en entier : il n'y aurait
+rien de « courant » à désigner.
+
+### Une alerte de la console, trouvée en chemin
+
+React avertissait à chaque rendu : `borderColor` est un raccourci pour les quatre côtés, et les nœuds
+posent un accent `borderLeftColor`. Mêler les deux laisse l'ordre d'application indéterminé. Tous les
+raccourcis de bordure sont remplacés par des propriétés nommées côté par côté. Console propre.
+
 ## 23 septembre 2026 (suite 3) — Le mode présentation, pour une soutenance en salle
 
 Origine : l'explorateur va servir de support de présentation devant le ministère. Jusqu'ici il n'avait

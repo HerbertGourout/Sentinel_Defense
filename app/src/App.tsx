@@ -17,6 +17,7 @@ import { orient, type ViewOptions } from './graph/viewOptions';
 import { loadPrefs, savePrefs, type PlaybackPrefs, type Prefs } from './prefs';
 import { DEFAULT_SPLIT, togglePane, type SplitState } from './split';
 import { usePlayback } from './usePlayback';
+import { revealedLabels } from './graph/reveal';
 
 export type ViewState =
   | { view: 'home' }
@@ -145,9 +146,30 @@ export default function App() {
   const viewKey = (state.view === 'focus' ? `focus:${state.cs}` : state.view === 'workflow' ? `wf:${state.wf}` : state.view)
     + `:${layout.direction}:${presenting ? 'p' : 'n'}`;
 
+  /**
+   * Légende de présentation : ce que l'étape courante vient de faire apparaître, en toutes lettres.
+   *
+   * En salle, le schéma se lit de loin mais le commentaire manque. La légende nomme le chapitre puis
+   * l'étape révélée — deux textes du corpus, rien de rédigé ici. Elle ne s'affiche qu'en présentation,
+   * et seulement quand on déroule : schéma entier, elle n'aurait rien de courant à désigner.
+   */
+  const legende = useMemo(() => {
+    if (!presenting || prefs.playback.showAll) return null;
+    const labels = revealedLabels(layout, playback.steps, playback.index);
+    const chapitre = phases.find(c => c.id === phaseId);
+    if (!labels.length && !chapitre) return null;
+    return { chapitre: chapitre ? `${chapitre.rank} · ${chapitre.title}`.replace(/^ · /, '') : '', labels };
+  }, [presenting, prefs.playback.showAll, layout, playback.steps, playback.index, phases, phaseId]);
+
   const stage = (
     <div className="sd-canvas">
       {!presenting && <div className="sd-title">{title}</div>}
+      {legende && (legende.chapitre || legende.labels.length > 0) && (
+        <div className="sd-legende">
+          {legende.chapitre && <span className="sd-legende-ch">{legende.chapitre}</span>}
+          {legende.labels.length > 0 && <span className="sd-legende-t">{legende.labels.join(' · ')}</span>}
+        </div>
+      )}
       {path && (
         <div className="sd-isolated">
           Chemin isolé — {pathLabel(GRAPH, path)}

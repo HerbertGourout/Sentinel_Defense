@@ -21,10 +21,19 @@ const Handles = () => (
   </>
 );
 
+/**
+ * Couleur des bordures autres que celle de gauche.
+ *
+ * `borderColor` est un raccourci pour les quatre côtés : le poser en même temps que l'accent
+ * `borderLeftColor` que portent la plupart des nœuds laisse React arbitrer l'ordre d'application, et
+ * il en avertit. On nomme donc les côtés un par un — l'accent de gauche reste maître de sa couleur.
+ */
+const sides = (c: string): CSSProperties => ({ borderTopColor: c, borderRightColor: c, borderBottomColor: c });
+
 /** Boîte commune : relief discret au repos, anneau d'accent et élévation quand elle est sélectionnée. */
 const box = (pal: Palette, selected: boolean | undefined, extra: CSSProperties = {}): CSSProperties => ({
   background: pal.fill,
-  border: `1px solid ${pal.stroke}`,
+  borderWidth: 1, borderStyle: 'solid', ...sides(pal.stroke), borderLeftColor: pal.stroke,
   borderRadius: 10,
   padding: '9px 12px',
   boxShadow: selected
@@ -52,7 +61,7 @@ export function CapabilityNodeView({ id, data, selected }: NodeProps<CapabilityN
   return (
     <div style={box(pal, selected, {
       background: `linear-gradient(160deg, ${pal.fill}, ${pal.band})`,
-      borderLeft: `3px solid ${pal.stroke}`,
+      borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: pal.stroke,
     })}>
       <Handles />
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
@@ -91,8 +100,8 @@ export function SubNodeView({ data, selected }: NodeProps<SubNode>) {
   return (
     <div style={box(pal, selected, {
       background: data.selected ? pal.band : C.surface,
-      borderColor: data.selected ? pal.stroke : C.line,
-      borderLeft: `3px solid ${pal.stroke}`,
+      ...sides(data.selected ? pal.stroke : C.line),
+      borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: pal.stroke,
       boxShadow: data.selected && !selected ? `inset 0 0 0 1px ${pal.stroke}, ${C.shadow2}` : undefined,
     })}>
       <Handles />
@@ -108,7 +117,7 @@ export type WorkflowNode = Node<WorkflowData, 'workflow'>;
 export function WorkflowNodeView({ data, selected }: NodeProps<WorkflowNode>) {
   const pal = data.external ? C.link : C.core;
   return (
-    <div style={box(pal, selected, { background: C.surface, borderColor: C.line, borderTop: `2px solid ${pal.stroke}` })}>
+    <div style={box(pal, selected, { background: C.surface, ...sides(C.line), borderTopWidth: 2, borderTopStyle: 'solid', borderTopColor: pal.stroke })}>
       <Handles />
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <Badge text={data.external ? 'autre capacité' : 'workflow'} pal={pal} />
@@ -125,7 +134,7 @@ export type ServiceNode = Node<ServiceData, 'service'>;
 export function ServiceNodeView({ data, selected }: NodeProps<ServiceNode>) {
   return (
     <div style={box(C.sentinel, selected, {
-      background: C.surface, borderColor: C.line, borderLeft: `3px solid ${C.sentinel.stroke}`,
+      background: C.surface, ...sides(C.line), borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: C.sentinel.stroke,
     })}>
       <Handles />
       <Badge text={`${data.workflow} ${data.ref}`} pal={C.sentinel} />
@@ -148,8 +157,8 @@ export function StepNodeView({ data, selected }: NodeProps<StepNode>) {
   return (
     <div style={box(pal, selected, {
       background: data.decision ? `linear-gradient(160deg, ${pal.fill}, ${pal.band})` : C.surface,
-      borderColor: accent ? pal.stroke : C.line,
-      borderLeft: `3px solid ${pal.stroke}`,
+      ...sides(accent ? pal.stroke : C.line),
+      borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: pal.stroke,
       borderStyle: data.decision ? 'dashed' : 'solid',
     })}>
       <Handles />
@@ -175,7 +184,8 @@ export function PhaseNodeView({ data }: NodeProps<PhaseNode>) {
   return (
     <div style={{
       ...box(pal, false, {
-        background: 'transparent', border: 0, borderLeft: `2px solid ${pal.stroke}`,
+        background: 'transparent', borderWidth: 0,
+        borderLeftWidth: 2, borderLeftStyle: 'solid', borderLeftColor: pal.stroke,
         borderRadius: 0, boxShadow: 'none', padding: '6px 0 6px 12px',
       }),
       fontSize: 10.5, color: C.muted, lineHeight: 1.35, textTransform: 'uppercase', letterSpacing: .07, fontWeight: 600,
@@ -199,7 +209,7 @@ export function PointNodeView({ data, selected }: NodeProps<PointNode>) {
   const pal = paletteByName(data.palette);
   return (
     <div style={box(pal, selected, {
-      background: C.surface, borderColor: C.line, borderLeft: `3px solid ${pal.stroke}`,
+      background: C.surface, ...sides(C.line), borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: pal.stroke,
       display: 'flex', flexDirection: 'column', gap: 5,
     })}>
       <Handles />
@@ -239,9 +249,9 @@ export function CellNodeView({ data }: NodeProps<CellNode>) {
   return (
     <div style={box(e.pal, false, {
       background: faible ? 'transparent' : C.surface,
-      borderColor: faible ? C.line : e.pal.stroke,
+      ...sides(faible ? C.line : e.pal.stroke),
       borderStyle: faible ? 'dashed' : 'solid',
-      borderLeft: `3px solid ${e.pal.stroke}`,
+      borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: e.pal.stroke,
       padding: '7px 10px', display: 'flex', flexDirection: 'column', gap: 4,
     })} title={`${data.cs} · ${data.garantie} — ${data.label}`}>
       <span style={{ fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: .09, color: e.pal.stroke }}>

@@ -93,3 +93,27 @@ export function revealedAt(steps: RevealStep[], index: number): Revealed {
 export function revealAll(layout: Layout): Revealed {
   return { nodes: new Set(layout.nodes.map(n => n.id)), edges: new Set(layout.edges.map(e => e.id)) };
 }
+
+/**
+ * Intitulés de ce qui vient d'apparaître — légende du mode présentation.
+ *
+ * Le libellé d'une `RevealStep` ne porte que des numéros (« 11A · 11B ») : utile sous un compteur,
+ * muet pour une salle. On relit donc les nœuds dans la mise en page pour en donner les intitulés du
+ * corpus, sans rien reformuler.
+ *
+ * Une étape sur deux ne fait apparaître que des liens : on remonte alors à la dernière qui a fait
+ * apparaître des nœuds, sinon la légende clignoterait à chaque pas. C'est une fonction du seul index,
+ * pas d'un état mémorisé — deux appels au même index donnent le même texte.
+ */
+export function revealedLabels(layout: Layout, steps: RevealStep[], index: number): string[] {
+  const byId = new Map(layout.nodes.map(n => [n.id, n]));
+  for (let i = Math.min(index, steps.length - 1); i >= 0; i--) {
+    const labels = steps[i].nodes
+      .map(id => byId.get(id))
+      .filter((n): n is LNode => !!n && n.kind !== 'phase' && n.kind !== 'band')
+      .map(n => String((n.data as { label?: unknown }).label ?? ''))
+      .filter(Boolean);
+    if (labels.length) return labels;
+  }
+  return [];
+}

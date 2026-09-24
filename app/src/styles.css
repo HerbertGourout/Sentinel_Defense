@@ -1,8 +1,8 @@
 /* SENTINEL DEFENSE — explorateur du Blueprint.
    Les variables --sd-* sont produites par src/theme.ts (cssVariables) et posées par main.tsx.
    Les huit teintes métier sont celles des documents Word ; tout le reste — surfaces, profondeur,
-   verre, lueurs, mouvement — est l'habillage de l'écran. Le thème sombre est le défaut ;
-   data-theme="charte" bascule sur la charte claire. */
+   verre, lueurs, mouvement — est l'habillage de l'écran. La charte claire est le défaut — c'est celle
+   des documents Word ; data-theme="sombre" bascule sur la transposition sombre. */
 
 /* Inter, déposée dans le dépôt : aucune requête externe, compatible environnement contrôlé.
    L'export SVG et les documents Word restent en Calibri/Carlito. */
@@ -27,11 +27,12 @@
   --sd-t-fast: 120ms cubic-bezier(.2,.7,.3,1);
   --sd-t: 220ms cubic-bezier(.2,.7,.3,1);
   --sd-t-slow: 420ms cubic-bezier(.2,.7,.3,1);
-  /* texte posé sur l'accent : le fond sombre convient à l'accent clair du thème sombre (8,2:1) */
-  --sd-on-accent: var(--sd-bg);
+  /* texte posé sur l'accent : l'accent de la charte est un orange brûlé, le blanc y tient le seuil AA
+     (4,6:1) là où le fond clair ne l'atteint pas (4,1:1) */
+  --sd-on-accent: var(--sd-white);
 }
-/* l'accent de la charte est un orange brûlé : le blanc y tient le seuil AA (4,6:1), le fond clair non (4,1:1) */
-:root[data-theme="charte"] { --sd-on-accent: var(--sd-white); }
+/* en thème sombre l'accent est clair : c'est le fond sombre qui contraste (8,2:1) */
+:root[data-theme="sombre"] { --sd-on-accent: var(--sd-bg); }
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; }
@@ -195,10 +196,25 @@ input[type="checkbox"] { accent-color: var(--sd-accent); }
 /* vignette : concentre le regard au centre de la scène */
 .sd-stage::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3;
-  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.20) 100%);
+  background: radial-gradient(120% 90% at 50% 45%, transparent 62%, rgba(11,18,32,.07) 100%);
   opacity: .9;
 }
-:root[data-theme="charte"] .sd-stage::after { background: radial-gradient(120% 90% at 50% 45%, transparent 62%, rgba(11,18,32,.07) 100%); }
+:root[data-theme="sombre"] .sd-stage::after { background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.20) 100%); }
+
+/* légende de présentation : le chapitre et l'étape qui vient d'apparaître, lisibles de loin */
+.sd-legende {
+  position: absolute; z-index: 5; top: 26px; left: 34px; right: 34px;
+  display: flex; flex-direction: column; gap: 5px; pointer-events: none;
+  animation: sd-slide-down var(--sd-t) both;
+}
+.sd-legende-ch {
+  font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--sd-accent);
+}
+.sd-legende-t {
+  font-size: 26px; font-weight: 650; letter-spacing: -.015em; line-height: 1.2;
+  color: var(--sd-ink); max-width: 62%;
+}
 
 .sd-title {
   position: absolute; z-index: 5; top: 14px; left: 16px;

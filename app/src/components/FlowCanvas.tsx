@@ -128,19 +128,25 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
   const edges = useMemo<Edge[]>(() => layout.edges.map(e => {
     const h = e.orientation === 'h';
     const styled = edgeStyle(e.style, colors);
+    // React Flow n'applique `style` qu'au tracé : le libellé d'une arête garde son opacité propre.
+    // Sans le lui passer aussi, les « Oui » et « Non » d'une décision flottaient sur un schéma encore
+    // vide pendant la révélation — du texte avant le graphe.
+    const op = revealed.edges.has(e.id)
+      ? (path ? (path.edges.has(e.id) ? 1 : DIMMED) : hoverPath ? (hoverPath.edges.has(e.id) ? 1 : HOVER_DIMMED) : 1)
+      : 0;
     return {
       id: e.id, source: e.from, target: e.to, label: e.label,
       sourceHandle: h ? (reversed ? 'l' : 'r') : reversed ? 't' : 'b',
       targetHandle: h ? (reversed ? 'r' : 'l') : reversed ? 'b' : 't',
       type: EDGE_TYPE[options.curve],
       markerEnd: { type: MarkerType.ArrowClosed, width: 16, height: 16, color: (styled.style as { stroke: string }).stroke },
-      labelStyle: { fontSize: 10, fill: colors.ink2 }, labelBgStyle: { fill: colors.surface, fillOpacity: .9 }, labelBgPadding: [4, 2] as [number, number],
+      labelStyle: { fontSize: 10, fill: colors.ink2, opacity: op },
+      labelBgStyle: { fill: colors.surface, fillOpacity: op * 0.9 },
+      labelBgPadding: [4, 2] as [number, number],
       ...styled,
       style: {
         ...(styled.style ?? {}),
-        opacity: revealed.edges.has(e.id)
-          ? (path ? (path.edges.has(e.id) ? 1 : DIMMED) : hoverPath ? (hoverPath.edges.has(e.id) ? 1 : HOVER_DIMMED) : 1)
-          : 0,
+        opacity: op,
         // le chemin survolé s'épaissit légèrement : l'œil le suit sans que rien ne disparaisse
         ...(hoverPath?.edges.has(e.id) ? { strokeWidth: 2.6 } : {}),
       },
@@ -162,6 +168,9 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
         ? { padding: '2%', maxZoom: 2.2 }
         : { padding: { top: '62px', right: '2%', bottom: '2%', left: '2%' }, maxZoom: 1.35 }}
       minZoom={0.15}
+      // React Flow recadre la vue sur le nœud qui prend le focus : un clic près du bord faisait
+      // glisser tout le schéma. On ne déplace la vue que lorsque le lecteur le demande.
+      autoPanOnNodeFocus={false}
       nodesConnectable={false}
       elementsSelectable
       onNodeClick={(_: MouseEvent, node: Node) => onSelect(node.id)}

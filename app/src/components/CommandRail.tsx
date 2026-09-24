@@ -8,8 +8,7 @@
 import type { ChangeEvent, ReactNode } from 'react';
 import { useReactFlow } from '@xyflow/react';
 import { GRAPH } from '../graph/load';
-import { capabilities, capabilityCounts, ofType, workflowCounts } from '../graph/queries';
-import type { Workflow } from '../graph/types';
+import { capabilities, capabilityCounts, workflowCounts, workflowsOf } from '../graph/queries';
 import type { Layout } from '../graph/layout';
 import { CURVES, DIRECTIONS, THEMES, type Curve, type Direction, type ThemeMode, type ViewOptions } from '../graph/viewOptions';
 import type { PlaybackPrefs } from '../prefs';
@@ -44,7 +43,10 @@ const Group = ({ label, children }: { label: string; children: ReactNode }) => (
 
 export function CommandRail(p: CommandRailProps) {
   const { zoomIn, zoomOut, fitView, setViewport } = useReactFlow();
-  const wfs = ofType<Workflow>(GRAPH, 'Workflow');
+  // les 25 workflows se répartissent entre les dix capacités sans recouvrement : on les présente ainsi
+  const parCapacite = capabilities(GRAPH)
+    .map(cs => ({ cs, list: workflowsOf(GRAPH, cs.id) }))
+    .filter(g => g.list.length > 0);
   // l'accueil ne porte pas de schéma : afficher ses commandes d'affichage et de lecture n'aurait rien à piloter
   const schema = p.state.view !== 'home';
 
@@ -75,15 +77,21 @@ export function CommandRail(p: CommandRailProps) {
         <select value={p.state.view === 'workflow' ? p.state.wf : ''} aria-label="Flux d'un workflow"
           onChange={(e: ChangeEvent<HTMLSelectElement>) => e.target.value && p.nav({ view: 'workflow', wf: e.target.value })}>
           <option value="">Workflow…</option>
-          {wfs.map(w => {
-            const n = workflowCounts(GRAPH, w.id);
-            return (
-              <option key={w.id} value={w.id}>
-                {w.label} · {n.steps} étapes · {n.services} serv.
-                {n.points > 0 ? ` · ${n.points} point${n.points > 1 ? 's' : ''}` : ''}
-              </option>
-            );
-          })}
+          {/* groupés par la capacité qui les porte : la liste disait les workflows sans dire de quoi
+              ils relèvent, alors que le graphe le sait (une arête REALIZED_BY par workflow) */}
+          {parCapacite.map(({ cs, list }) => (
+            <optgroup key={cs.id} label={`${cs.id} — ${cs.label}`}>
+              {list.map(w => {
+                const n = workflowCounts(GRAPH, w.id);
+                return (
+                  <option key={w.id} value={w.id}>
+                    {w.label} · {n.steps} étapes · {n.services} serv.
+                    {n.points > 0 ? ` · ${n.points} point${n.points > 1 ? 's' : ''}` : ''}
+                  </option>
+                );
+              })}
+            </optgroup>
+          ))}
         </select>
       </Group>
 

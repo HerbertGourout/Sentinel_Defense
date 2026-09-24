@@ -85,8 +85,8 @@ for (const wf of ix.byType.get('Workflow') ?? []) {
 
 console.log("options d'affichage");
 const DIRS: Direction[] = ['TB', 'LR', 'RL', 'BT'];
-check(DEFAULT_OPTIONS.direction === null && DEFAULT_OPTIONS.curve === 'basis' && DEFAULT_OPTIONS.theme === 'sombre',
-  'par défaut : sens naturel de la vue, tracé arrondi, thème sombre');
+check(DEFAULT_OPTIONS.direction === null && DEFAULT_OPTIONS.curve === 'basis' && DEFAULT_OPTIONS.theme === 'charte',
+  'par défaut : sens naturel de la vue, tracé arrondi, charte claire — celle des documents Word');
 check(capabilityMapLayout(ix).direction === 'LR' && focusLayout(ix, 'CS01').direction === 'LR' && workflowLayout(ix, 'wf:brq').direction === 'TB',
   'sens naturel déclaré par chaque vue (carte et focus LR, flux TB)');
 
@@ -259,8 +259,14 @@ for (const mode of ['charte', 'sombre'] as const) {
 const oriented = layoutToSvg(orient(workflowLayout(ix, 'wf:orientation'), 'LR'), { title: 'Flux', colors: PALETTES.charte });
 check(oriented.includes('<rect') && !/x="-\d/.test(oriented), 'SVG réorienté : aucune coordonnée hors cadre');
 const css = cssVariables();
-check(css.includes(':root {') && css.includes('[data-theme="charte"]') && css.includes(PALETTES.charte.bg) && css.includes(PALETTES.sombre.bg),
+check(css.includes(':root {') && css.includes('[data-theme="sombre"]') && css.includes(PALETTES.charte.bg) && css.includes(PALETTES.sombre.bg),
   'variables CSS : les deux thèmes déclarés depuis PALETTES');
+// Le premier rendu, avant toute lecture des préférences, prend ce que porte `:root`. Si `:root` ne
+// portait pas le thème par défaut, la page s'afficherait dans l'autre puis basculerait — le
+// clignotement d'une seconde constaté à chaque rafraîchissement.
+const racine = css.slice(0, css.indexOf('\n'));
+check(racine.includes(PALETTES[DEFAULT_OPTIONS.theme].bg) && !racine.includes('data-theme'),
+  `:root porte le thème par défaut (${DEFAULT_OPTIONS.theme}) : aucun clignotement au chargement`);
 
 console.log(failed ? `\n${failed} contrôle(s) en échec` : '\nTous les contrôles passent');
 process.exit(failed ? 1 : 0);

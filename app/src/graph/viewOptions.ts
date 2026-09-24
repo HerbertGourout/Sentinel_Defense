@@ -20,7 +20,9 @@ export type ThemeMode = 'charte' | 'sombre';
 export interface ViewOptions { direction: Direction | null; curve: Curve; theme: ThemeMode }
 
 /** Par défaut : sens naturel de la vue, tracé arrondi, et thème sombre — c'est là que la scène porte. */
-export const DEFAULT_OPTIONS: ViewOptions = { direction: null, curve: 'basis', theme: 'sombre' };
+// La charte claire est le theme par defaut : c'est celle des documents Word remis a l'institution,
+// et c'est elle que porte `:root` — le premier rendu est donc deja le bon, sans transition visible.
+export const DEFAULT_OPTIONS: ViewOptions = { direction: null, curve: 'basis', theme: 'charte' };
 
 export const DIRECTIONS: { value: Direction; label: string }[] = [
   { value: 'TB', label: 'Haut → bas' }, { value: 'LR', label: 'Gauche → droite' },

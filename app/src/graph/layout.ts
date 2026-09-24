@@ -95,7 +95,16 @@ export function focusLayout(ix: GraphIndex, csId: string, selectedSub?: string):
   const colSubH = subs.length * (SUB_H + 24) - 24;
   const colWfH = wfList.length * (WF_H + 24) - 24;
   const colSvcH = services.length * (SVC_H + 14) - 14;
-  const H = Math.max(colSubH, colWfH, colSvcH, CAP_H);
+  /**
+   * Hauteur de référence : calculée sur la **plus longue** colonne de services de la capacité, et non
+   * sur celle de la sous-capacité choisie.
+   *
+   * Toutes les colonnes sont centrées sur cette hauteur. Quand elle dépendait de la sélection, choisir
+   * une sous-capacité plus fournie déplaçait d'un coup la capacité, les sept sous-capacités et les
+   * workflows — mesuré à 168 px sur CS01. Le schéma sautait sous le curseur à chaque clic.
+   */
+  const colSvcMax = Math.max(0, ...subs.map(s => servicesOfSub(ix, s.id).length * (SVC_H + 14) - 14));
+  const H = Math.max(colSubH, colWfH, colSvcMax, CAP_H);
 
   nodes.push({ id: cs.id, kind: 'capability', x: 0, y: (H - CAP_H) / 2, w: CAP_W, h: CAP_H, data: cap(cs) });
   const xSub = CAP_W + COL_GAP, xWf = xSub + SUB_W + COL_GAP, xSvc = xWf + WF_W + COL_GAP;

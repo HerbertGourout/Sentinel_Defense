@@ -90,9 +90,11 @@ export function cssVariables(): string {
     ...SCALARS.map(k => `--sd-${k}: ${colors[k]};`),
     ...PALETTE_KEYS.flatMap(k => (['fill', 'stroke', 'badge', 'band'] as const).map(p => `--sd-${k}-${p}: ${colors[k][p]};`)),
   ].join(' ');
-  // le thème sombre est celui par défaut : il est posé sur :root, le clair est l'exception explicite
-  return `:root { ${block(PALETTES.sombre)} color-scheme: dark; }\n`
-    + `:root[data-theme="charte"] { ${block(PALETTES.charte)} color-scheme: light; }`;
+  // La charte est posée sur :root, le sombre est l'exception explicite. L'ordre compte : le tout
+  // premier rendu, avant que les préférences ne soient lues, prend ce que porte `:root` — le poser sur
+  // le thème par défaut supprime le clignotement au rafraîchissement.
+  return `:root { ${block(PALETTES.charte)} color-scheme: light; }\n`
+    + `:root[data-theme="sombre"] { ${block(PALETTES.sombre)} color-scheme: dark; }`;
 }
 
 /** Palette d'une capacité : CS03 habilitante (vert), CS09 gouvernance (rouge), CS10 apprentissage (ocre), sinon cœur de mission. */
