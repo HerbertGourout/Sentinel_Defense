@@ -87,13 +87,12 @@ console.log("options d'affichage");
 const DIRS: Direction[] = ['TB', 'LR', 'RL', 'BT'];
 check(DEFAULT_OPTIONS.direction === null && DEFAULT_OPTIONS.curve === 'basis' && DEFAULT_OPTIONS.theme === 'charte',
   'par défaut : sens naturel de la vue, tracé arrondi, charte claire — celle des documents Word');
-check(capabilityMapLayout(ix).direction === 'LR' && focusLayout(ix, 'CS01').direction === 'TB' && workflowLayout(ix, 'wf:brq').direction === 'TB',
-  'sens naturel déclaré par chaque vue (carte LR ; capacité et flux TB, comme les documents)');
+check(capabilityMapLayout(ix).direction === 'LR' && focusLayout(ix, 'CS01').direction === 'LR' && workflowLayout(ix, 'wf:brq').direction === 'TB',
+  'sens naturel déclaré par chaque vue (carte et capacité LR, flux TB)');
 
-// `melange` : la vue mêle deux orientations d'arête, par fidélité au document (voir plus bas)
-const views: { name: string; layout: Layout; melange?: boolean }[] = [
+const views: { name: string; layout: Layout }[] = [
   { name: 'carte', layout: capabilityMapLayout(ix) },
-  { name: 'focus CS01', layout: focusLayout(ix, 'CS01'), melange: true },
+  { name: 'focus CS01', layout: focusLayout(ix, 'CS01') },
   { name: 'flux orientation', layout: workflowLayout(ix, 'wf:orientation') },
   { name: 'flux validation', layout: workflowLayout(ix, 'wf:validation') },
 ];
@@ -101,14 +100,16 @@ for (const v of views) {
   check(orient(v.layout, v.layout.direction) === v.layout, `${v.name} : le sens naturel ne recalcule rien`);
   for (const d of DIRS) {
     const o = orient(v.layout, d);
-    // Le sens d'une vue donne l'orientation de ses arêtes. La vue capacité fait exception, par
-    // fidélité au document : la chaîne des sous-capacités suit le sens de lecture, et les liens
-    // pointillés vers les segments de workflow lui sont perpendiculaires. On vérifie donc les deux
-    // familles séparément plutôt que d'imposer une orientation unique.
+    // Une réorientation conserve le **rapport** de chaque arête au sens de lecture : celles qui le
+    // suivaient le suivent encore, celles qui le traversaient le traversent encore. La vue capacité
+    // en dépend — son arbre se lit dans le sens choisi, et l'entrée comme l'effet souverain
+    // encadrent la capacité perpendiculairement.
+    const axeNaturel = v.layout.direction === 'LR' || v.layout.direction === 'RL' ? 'h' : 'v';
     const axe = d === 'LR' || d === 'RL' ? 'h' : 'v';
     const perpendiculaire = axe === 'h' ? 'v' : 'h';
+    const avant = new Map(v.layout.edges.map(e => [e.id, e.orientation]));
     const accordees = o.edges.every(e =>
-      e.orientation === (e.style === 'link' && v.melange ? perpendiculaire : axe));
+      e.orientation === (avant.get(e.id) === axeNaturel ? axe : perpendiculaire));
     const ok = o.nodes.length === v.layout.nodes.length && o.edges.length === v.layout.edges.length
       && o.direction === d && overlaps(o.nodes).length === 0 && accordees;
     check(ok, `${v.name} → ${d} : ${o.nodes.length} nœuds replacés, aucun chevauchement, arêtes accordées`);
@@ -126,14 +127,14 @@ for (const d of DIRS) {
     `carte → ${d} : CS01 ${rev ? 'après' : 'avant'} CS02 dans le sens de lecture`);
 }
 
-console.log('cadre d\'une capacité — entrée et effet souverain');
-// La vue capacité reprend le schéma du document Word : ces deux nœuds l'ouvrent et le ferment, et
-// c'est là que le dossier énonce ce que la capacité produit.
+console.log("cadre d'une capacité — entrée et effet souverain");
+// L'arbre de lecture ne change pas. Ce que le document Word de capacité dit en plus est ajouté :
+// ce qui déclenche la capacité, et l'effet souverain qu'elle produit.
 const cadre01 = capabilityFraming(ix, 'CS01');
 check(cadre01.entree.titre.startsWith('Entrée —') && cadre01.effet.titre.startsWith('Effet souverain —'),
   'CS01 : les deux nœuds portent les intitulés du corpus');
 check(cadre01.effet.desc === (ix.byId.get('CS01') as { effets: string[] }).effets.join(' · '),
-  'l\'effet énumère les effets attendus de la capacité, sans reformulation');
+  "l'effet énumère les effets attendus de la capacité, sans reformulation");
 // le document écarte du nœud d'effet l'apport générique « toutes les capacités → CS10 »
 check(cadre01.effet.lien === 'Fournit à CS02', `CS01 : ${cadre01.effet.lien} — la dépendance générique reste hors du nœud d'effet`);
 check(cadre01.entree.lien === 'Reçoit de CS05 · CS07', `CS01 : ${cadre01.entree.lien}`);
@@ -143,26 +144,34 @@ check(capabilities(ix).every(c => {
 }), 'les dix capacités ont une entrée et un effet souverain');
 
 const f01 = focusLayout(ix, 'CS01');
-check(f01.nodes.filter(n => n.kind === 'effect').length === 2, 'la vue capacité est encadrée par ses deux nœuds');
-check(f01.nodes.filter(n => n.kind === 'sub').length === subCapabilities(ix, 'CS01').length,
-  'les sous-capacités y sont toutes, dans l\'ordre de lecture du corpus');
-// la chaîne : entrée → sous-capacités dans l'ordre → effet, sans saut
-const chaine = f01.edges.filter(e => e.style === 'flow').map(e => `${e.from}>${e.to}`);
-const attendu = ['entry:CS01', ...subCapabilities(ix, 'CS01').map(s => s.id), 'effect:CS01'];
-check(chaine.join() === attendu.slice(0, -1).map((a, i) => `${a}>${attendu[i + 1]}`).join(),
-  `chaîne complète de l'entrée à l'effet (${chaine.length} liens)`);
-// chaque segment de workflow est rattaché à sa sous-capacité et énumère ses services
-const segments = f01.nodes.filter(n => n.kind === 'workflow');
-check(segments.length > 0 && segments.every(n => {
-  const d = n.data as { services: string[]; reste: number; spec: string };
-  return Array.isArray(d.services) && typeof d.spec === 'string';
-}), `${segments.length} segments de workflow, chacun avec sa plage d'étapes et ses services`);
-check(f01.nodes.every(n => n.kind !== 'service'),
-  'les services ne sont plus une colonne : ils sont énumérés dans le segment, comme dans le document');
-// cliquer une sous-capacité ne doit plus rien déplacer : la mise en page ne dépend pas de la sélection
+const cadres = f01.nodes.filter(n => n.kind === 'effect');
+check(cadres.length === 2, 'la capacité est encadrée par son entrée et son effet souverain');
+const boite = (id: string) => f01.nodes.find(n => n.id === id)!;
+check(boite(`entry:CS01`).y < boite('CS01').y && boite('CS01').y < boite(`effect:CS01`).y,
+  "l'entrée est au-dessus de la capacité, l'effet au-dessous");
+check(cadres.every(n => !ix.byId.has(n.id)), "aucun cadre n'usurpe l'identifiant d'un nœud du graphe");
+// l'arbre de lecture est intact : capacité, sous-capacités, workflows, services de la sélection
+check(f01.nodes.some(n => n.kind === 'sub') && f01.nodes.some(n => n.kind === 'workflow')
+  && f01.nodes.some(n => n.kind === 'service'),
+  "l'arbre de lecture est conservé : sous-capacités, workflows et services habilitants");
+
+// cliquer une sous-capacité ne doit déplacer ni la capacité, ni les sous-capacités, ni les workflows
 const a1 = focusLayout(ix, 'CS01', 'CS01.1'), a2 = focusLayout(ix, 'CS01', 'CS01.5');
-check(a1.nodes.every((n, i) => n.x === a2.nodes[i].x && n.y === a2.nodes[i].y),
-  'la sélection d\'une sous-capacité ne déplace aucun nœud');
+const fixe = (l: Layout) => l.nodes.filter(n => n.kind !== 'service').map(n => `${n.id}@${n.x},${n.y}`).join('|');
+check(fixe(a1) === fixe(a2), "la sélection d'une sous-capacité ne déplace aucun nœud de l'arbre");
+
+// chaque étape d'un flux porte le service qui l'enrichit — la colonne SENTINEL DEFENSE du document
+const flux01 = workflowLayout(ix, 'wf:structuration');
+const etapes = flux01.nodes.filter(n => n.kind === 'step');
+const avecService = etapes.filter(n => ((n.data as { services: unknown[] }).services ?? []).length > 0);
+check(etapes.every(n => {
+  const pose = ((n.data as { services: unknown[] }).services ?? []).length;
+  return pose === servicesOfStep(ix, n.id).length;
+}), `structuration : les ${avecService.length} étapes enrichies sur ${etapes.length} portent exactement leurs services`);
+check(avecService.every(n => {
+  const v = (n.data as { services: { ref: string; label: string; valeur: string }[] }).services[0];
+  return /^C\d\d$/.test(v.ref) && v.label.length > 0;
+}), "chaque service cité l'est par sa référence Cnn et son intitulé du corpus");
 
 console.log('garanties transverses');
 const gars = ix.byType.get('Guarantee') ?? [];

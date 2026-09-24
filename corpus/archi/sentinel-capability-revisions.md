@@ -5,6 +5,40 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 24 septembre 2026 (suite 2) — Enrichir les vues, pas les remplacer
+
+Correction d'une erreur d'appréciation de ma part. Le constat de départ était juste — l'écran mettait
+moins en avant que les documents ce que SENTINEL DEFENSE apporte — mais j'en avais tiré la mauvaise
+conclusion : refaire la vue capacité à l'image du schéma Word, en abandonnant l'arbre de lecture.
+
+Ce n'était pas la demande. **La logique en arbre est celle de l'écran, elle convient, et elle reste.**
+Ce qui manquait est ajouté par-dessus, à sa place, dans les deux vues.
+
+### Vue capacité — l'arbre est restauré, et encadré
+
+Retour au dendrogramme : capacité → sous-capacités → workflows → services de la sous-capacité choisie.
+S'y ajoutent, dans la colonne de la capacité, les deux nœuds que le document pose :
+
+- au-dessus, l'**entrée** — ce qui déclenche la capacité, et de qui elle reçoit ;
+- au-dessous, l'**effet souverain** — les effets attendus, et à qui elle fournit.
+
+C'est le seul endroit où le dossier énonce l'apport ; il n'existait à l'écran que dans l'inspecteur.
+
+### Vue workflow — chaque étape porte son apport
+
+Le document de workflow met, à droite de chaque étape, une cellule SENTINEL DEFENSE : le service
+habilitant, ses points, et sa **valeur ajoutée** en italique après un filet tireté orange. L'écran
+reprend l'essentiel au pied de l'étape — référence `Cnn`, intitulé, valeur ajoutée, même filet tireté —
+plutôt qu'en seconde colonne : la forme du flux ne change pas, et l'apport cesse d'être réservé à qui
+clique. Quatorze étapes de `structuration` sur vingt et une en portent un ; un contrôle vérifie que
+chaque étape affiche exactement les services que le graphe lui rattache.
+
+### Ce qui reste de l'essai précédent
+
+`capabilityFraming` (l'entrée et l'effet d'une capacité, composés depuis le graphe) et la correction de
+`orient()` — une arête garde son rapport au sens de lecture, au lieu d'être forcée sur l'axe — sont
+conservés : la première sert le cadre, la seconde est un défaut réel, indépendant de la mise en page.
+
 ## 24 septembre 2026 (suite) — La vue capacité reprend le schéma du document
 
 Constat de l'utilisateur : **les schémas de l'écran mettent moins en avant que les documents Word ce que

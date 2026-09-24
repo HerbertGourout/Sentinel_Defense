@@ -3,11 +3,11 @@
  * Chaque vue reçoit des positions calculées : le rendu est stable d'une ouverture à l'autre,
  * et testable en dehors du navigateur (test/graph.test.ts).
  */
-import type { ArchitecturePoint, Capability, GraphEdge, GraphIndex, Guarantee, Service, Step, SubCapability } from './types';
+import type { ArchitecturePoint, Capability, GraphEdge, GraphIndex, Guarantee, Service, Step, SubCapability, Workflow } from './types';
 import type { Direction } from './viewOptions';
 import {
-  architecturePoints, capabilities, capabilityFraming, concernCounts, dependencies, flowsOf,
-  guaranteesOf, ofType, servicesOfSub, sheetOf, stepsOf, subCapabilities, workflowsOfSub,
+  architecturePoints, capabilities, capabilityFraming, concernCounts, dependencies, flowsOf, guaranteesOf, ofType, servicesOfStep, servicesOfSub, sheetOf, stepsOf,
+  subCapabilities, workflowsOf, workflowsOfSub,
 } from './queries';
 
 export type LayoutKind = 'capability' | 'sub' | 'workflow' | 'service' | 'step' | 'phase' | 'band' | 'point' | 'cell' | 'effect';
@@ -76,94 +76,77 @@ const styleOfNature = (n?: string): LEdge['style'] =>
 const cap = (c: Capability) => ({ label: c.label, kind: c.kind, objectif: c.objectif, nSub: c.ordreLecture.length });
 
 // ---------------------------------------------------------------------------------------------
-// Vue 2 — capacité : entrée → sous-capacités dans l'ordre de lecture → effet souverain
+// Vue 2 — focus sur une capacité : capacité → sous-capacités → workflows → services (de la sous-capacité choisie)
 // ---------------------------------------------------------------------------------------------
 /**
- * Cette vue **reprend le schéma du document Word de capacité** (`corpus/archi/flows/build_capa_flows.js`,
- * documents « SENTINEL_DEFENSE_Capacite_CSxx »), et non une disposition propre à l'écran.
- *
- * Le document lit une capacité comme une chaîne : un nœud d'**entrée** dit ce qui déclenche, les
- * sous-capacités s'enchaînent dans l'ordre de lecture du corpus, et un nœud d'**effet souverain** dit
- * ce qui est produit. Chaque sous-capacité est reliée en pointillé à ses **segments de workflow**, qui
- * énumèrent les services habilitants. C'est là que le dossier énonce ce que la plateforme apporte ;
- * l'écran le montrait seulement dans l'inspecteur, donc le disait moins que le document.
- *
- * Deux écarts assumés avec le document, et leur raison :
- *  — les **décisions de parcours** (D1 et ses branches) sont dans `flows_design.js` mais pas dans le
- *    graphe : on ne les dessine pas plutôt que de les réinventer ici ;
- *  — les phrases « Reçoit de … » et « Fournit à … » sont réduites aux capacités citées, le texte
- *    complet de chaque dépendance restant sur l'arête « Alimente » de l'inspecteur.
+ * La lecture en arbre est celle de l'écran et ne change pas. Ce que le document Word de capacité dit
+ * en plus — **ce qui déclenche la capacité et l'effet souverain qu'elle produit** — encadre désormais
+ * la capacité dans sa colonne. L'effet est le seul endroit où le dossier énonce l'apport : il n'était
+ * visible que dans l'inspecteur, donc seulement pour qui cliquait.
  */
-const SUB_W = 360, SUB_H = 104, SEG_W = 380, SEG_GAP = 14, ROW_GAP = 30, COL_GAP = 90;
-const FRAME_H = 130;
-/** Services énumérés dans un segment, comme le document ; au-delà, il annonce le reste. */
-const SEG_SERVICES = 5;
-const segHeight = (n: number) => 52 + Math.min(n, SEG_SERVICES) * 15 + (n > SEG_SERVICES ? 15 : 0);
+const SUB_W = 300, SUB_H = 92, WF_W = 260, WF_H = 78, SVC_W = 300, SVC_H = 70, COL_GAP = 110;
+const FRAME_H = 150, FRAME_GAP = 20;
 
 export function focusLayout(ix: GraphIndex, csId: string, selectedSub?: string): Layout & { selectedSub: string } {
   const cs = ix.byId.get(csId) as Capability;
   const subs = subCapabilities(ix, csId);
   const sel = selectedSub && subs.some(s => s.id === selectedSub) ? selectedSub : subs[0]?.id ?? '';
-  const cadre = capabilityFraming(ix, csId);
+  const wfs = workflowsOf(ix, csId);
+  // workflows d'autres capacités appelés par une sous-capacité (ex. CS02.4 → qualification) : ajoutés après, marqués « externe »
+  const extra = new Map<string, Workflow>();
+  for (const s of subs) for (const { wf } of workflowsOfSub(ix, s.id)) if (!wfs.some(w => w.id === wf.id)) extra.set(wf.id, wf);
+  const wfList = [...wfs, ...extra.values()];
+  const services = sel ? servicesOfSub(ix, sel) : [];
 
   const nodes: LNode[] = [];
-  const edges: LEdge[] = [];
-  const xSeg = SUB_W + COL_GAP;
+  const colSubH = subs.length * (SUB_H + 24) - 24;
+  const colWfH = wfList.length * (WF_H + 24) - 24;
+  const colSvcH = services.length * (SVC_H + 14) - 14;
+  /**
+   * Hauteur de référence : calculée sur la **plus longue** colonne de services de la capacité, et non
+   * sur celle de la sous-capacité choisie.
+   *
+   * Toutes les colonnes sont centrées sur cette hauteur. Quand elle dépendait de la sélection, choisir
+   * une sous-capacité plus fournie déplaçait d'un coup la capacité, les sept sous-capacités et les
+   * workflows — mesuré à 168 px sur CS01. Le schéma sautait sous le curseur à chaque clic.
+   */
+  const colSvcMax = Math.max(0, ...subs.map(s => servicesOfSub(ix, s.id).length * (SVC_H + 14) - 14));
+  const H = Math.max(colSubH, colWfH, colSvcMax, CAP_H);
 
+  const yCap = (H - CAP_H) / 2;
+  nodes.push({ id: cs.id, kind: 'capability', x: 0, y: yCap, w: CAP_W, h: CAP_H, data: cap(cs) });
+
+  // entrée au-dessus, effet souverain au-dessous : le cadre que pose le document de capacité
+  const cadre = capabilityFraming(ix, csId);
   const entryId = `entry:${cs.id}`, effectId = `effect:${cs.id}`;
   nodes.push({
-    id: entryId, kind: 'effect', x: 0, y: 0, w: SUB_W, h: FRAME_H,
-    data: { titre: cadre.entree.titre, desc: cadre.entree.desc, lien: cadre.entree.lien, sortie: false },
+    id: entryId, kind: 'effect', x: 0, y: yCap - FRAME_GAP - FRAME_H, w: CAP_W, h: FRAME_H,
+    data: { ...cadre.entree, sortie: false },
   });
-
-  let y = FRAME_H + ROW_GAP;
-  let precedent = entryId;
-  for (const sub of subs) {
-    const segments = workflowsOfSub(ix, sub.id);
-    const services = servicesOfSub(ix, sub.id);
-    const hauteurs = segments.map(seg => segHeight(services.filter(v => v.workflow === seg.wf.key).length));
-    const colH = hauteurs.reduce((a, b) => a + b + SEG_GAP, -SEG_GAP);
-    const rowH = Math.max(SUB_H, colH);
-
-    nodes.push({
-      id: sub.id, kind: 'sub', x: 0, y: y + (rowH - SUB_H) / 2, w: SUB_W, h: SUB_H,
-      data: { label: sub.label, desc: sub.desc, sub: sub.id, selected: sub.id === sel },
-    });
-    edges.push({ id: `${precedent}>${sub.id}`, from: precedent, to: sub.id, style: 'flow', orientation: 'v' });
-    precedent = sub.id;
-
-    let ys = y + (rowH - Math.max(colH, 0)) / 2;
-    segments.forEach((seg, k) => {
-      const mine = services.filter(v => v.workflow === seg.wf.key);
-      const id = `seg:${sub.id}:${seg.wf.key}`;
-      nodes.push({
-        id, kind: 'workflow', x: xSeg, y: ys, w: SEG_W, h: hauteurs[k],
-        data: {
-          label: seg.wf.label, key: seg.wf.key, spec: seg.spec, wf: seg.wf.id,
-          nSteps: seg.wf.nSteps, nServices: seg.wf.nServices, external: false,
-          services: mine.slice(0, SEG_SERVICES).map(v => `${v.ref} · ${v.label}`),
-          reste: Math.max(0, mine.length - SEG_SERVICES),
-        },
-      });
-      edges.push({ id: `${sub.id}>${id}`, from: sub.id, to: id, style: 'link', orientation: 'h' });
-      ys += hauteurs[k] + SEG_GAP;
-    });
-    y += rowH + ROW_GAP;
-  }
-
   nodes.push({
-    id: effectId, kind: 'effect', x: 0, y, w: SUB_W, h: FRAME_H,
-    data: { titre: cadre.effet.titre, desc: cadre.effet.desc, lien: cadre.effet.lien, sortie: true },
+    id: effectId, kind: 'effect', x: 0, y: yCap + CAP_H + FRAME_GAP, w: CAP_W, h: FRAME_H,
+    data: { ...cadre.effet, sortie: true },
   });
-  edges.push({ id: `${precedent}>${effectId}`, from: precedent, to: effectId, style: 'flow', orientation: 'v' });
+  const xSub = CAP_W + COL_GAP, xWf = xSub + SUB_W + COL_GAP, xSvc = xWf + WF_W + COL_GAP;
+  subs.forEach((s, i) => nodes.push({ id: s.id, kind: 'sub', x: xSub, y: (H - colSubH) / 2 + i * (SUB_H + 24), w: SUB_W, h: SUB_H, data: { label: s.label, sub: s.id, selected: s.id === sel } }));
+  wfList.forEach((w, i) => nodes.push({ id: w.id, kind: 'workflow', x: xWf, y: (H - colWfH) / 2 + i * (WF_H + 24), w: WF_W, h: WF_H, data: { label: w.label, key: w.key, nSteps: w.nSteps, nServices: w.nServices, external: extra.has(w.id) } }));
+  services.forEach((sv, i) => nodes.push({ id: sv.id, kind: 'service', x: xSvc, y: (H - colSvcH) / 2 + i * (SVC_H + 14), w: SVC_W, h: SVC_H, data: { label: sv.label, ref: sv.ref, workflow: sv.workflow, valeur: sv.valeur } }));
 
-  return { nodes, edges, direction: 'TB', selectedSub: sel };
+  const edges: LEdge[] = [];
+  edges.push({ id: `${entryId}>${cs.id}`, from: entryId, to: cs.id, style: 'flow', orientation: 'v' });
+  edges.push({ id: `${cs.id}>${effectId}`, from: cs.id, to: effectId, style: 'flow', orientation: 'v' });
+  for (const s of subs) edges.push({ id: `${cs.id}>${s.id}`, from: cs.id, to: s.id, style: 'link', orientation: 'h' });
+  for (const s of subs) for (const { wf, spec } of workflowsOfSub(ix, s.id)) {
+    edges.push({ id: `${s.id}>${wf.id}`, from: s.id, to: wf.id, label: s.id === sel ? spec : undefined, style: s.id === sel ? 'flow' : 'link', orientation: 'h' });
+  }
+  for (const sv of services) edges.push({ id: `wf:${sv.workflow}>${sv.id}`, from: `wf:${sv.workflow}`, to: sv.id, style: 'flow', orientation: 'h' });
+  return { nodes, edges, direction: 'LR', selectedSub: sel };
 }
 
 // ---------------------------------------------------------------------------------------------
 // Vue 3 — flux d'un workflow : une ligne par numéro d'étape, branches côte à côte, boucles en pointillé
 // ---------------------------------------------------------------------------------------------
-const STEP_W = 320, STEP_H = 96, STEP_GAP_X = 40, STEP_GAP_Y = 56, PHASE_W = 220;
+const STEP_W = 320, STEP_H = 132, STEP_GAP_X = 40, STEP_GAP_Y = 56, PHASE_W = 220;
 
 export function workflowLayout(ix: GraphIndex, wfId: string): Layout {
   const steps = stepsOf(ix, wfId);
@@ -203,6 +186,9 @@ export function workflowLayout(ix: GraphIndex, wfId: string): Layout {
         data: {
           num: s.num, label: s.label, desc: s.desc, decision: s.decision, governance: s.governance, human: s.human, nature: s.nature,
           issues: s.decision ? issuesOf.get(id) ?? [] : [],
+          // colonne SENTINEL DEFENSE du document de workflow : le service qui enrichit l'étape, et sa
+          // valeur ajoutée. C'est là que le dossier dit ce que la plateforme apporte, étape par étape.
+          services: servicesOfStep(ix, id).map(v => ({ ref: v.ref, label: v.label, valeur: v.valeur })),
         },
       });
     });

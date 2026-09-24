@@ -138,7 +138,7 @@ export default function App() {
     return p.upstream + p.downstream > 0 ? p : undefined;
   }, [isolated, hovered]);
 
-  const title = state.view === 'focus' ? `${state.cs} — de l'entrée à l'effet souverain : sous-capacités dans l'ordre de lecture et segments de workflow`
+  const title = state.view === 'focus' ? `${state.cs} — entrée, sous-capacités, workflows et services habilitants ; effet souverain produit`
     : state.view === 'workflow' ? `${GRAPH.byId.get(state.wf)?.label ?? ''} — flux étape par étape (décisions, branches, boucles)`
     : state.view === 'registre' ? "Registre des points d'architecture — ce que le corpus ne tranche pas, par nature"
     : state.view === 'garanties' ? 'Garanties transverses — les sept garanties du cadrage, capacité par capacité'

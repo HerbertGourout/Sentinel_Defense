@@ -172,9 +172,12 @@ export function EffectNodeView({ data }: NodeProps<EffectNode>) {
       display: 'flex', flexDirection: 'column', gap: 5,
     })}>
       <Handles />
-      <div style={{ fontSize: 12, fontWeight: 700, color: C.ink, lineHeight: 1.25 }}>{data.titre}</div>
+      <div style={{
+        fontSize: 11.5, fontWeight: 700, color: C.ink, lineHeight: 1.28,
+        display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden',
+      }}>{data.titre}</div>
       {data.desc && (
-        <div style={{ fontSize: 10, color: C.ink2, lineHeight: 1.35, display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+        <div style={{ fontSize: 10, color: C.ink2, lineHeight: 1.35, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
           {data.desc}
         </div>
       )}
@@ -200,12 +203,41 @@ export function ServiceNodeView({ data, selected }: NodeProps<ServiceNode>) {
   );
 }
 
+/**
+ * Ce que la plateforme apporte à une étape : le service habilitant et sa valeur ajoutée.
+ *
+ * C'est la **colonne SENTINEL DEFENSE** du document de workflow, reprise au pied de l'étape plutôt
+ * qu'en seconde colonne : la forme du flux ne change pas, et l'apport cesse d'être réservé à qui
+ * clique. Le filet tireté orange et l'italique de la valeur sont ceux du document.
+ */
+function Apport({ services }: { services?: { ref: string; label: string; valeur: string }[] }) {
+  const s = services?.[0];
+  if (!s) return null;
+  return (
+    <div style={{
+      marginTop: 'auto', paddingTop: 5,
+      borderTopWidth: 1, borderTopStyle: 'dashed', borderTopColor: C.sentinel.stroke,
+    }}>
+      <div style={{ fontSize: 9.5, lineHeight: 1.25, color: C.ink2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <b style={{ color: C.sentinel.stroke, fontWeight: 750 }}>{s.ref}</b> {s.label}
+        {services && services.length > 1 && <span style={{ color: C.muted }}> +{services.length - 1}</span>}
+      </div>
+      {s.valeur && (
+        <div style={{ fontSize: 9, lineHeight: 1.25, color: C.muted, fontStyle: 'italic', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          {s.valeur}
+        </div>
+      )}
+    </div>
+  );
+}
+
 // ---- étape (flux d'un workflow) --------------------------------------------------------------
 // Une décision porte le glyphe ◆ et la liste de ses issues, comme la cellule de décision des
 // documents Word (mermaid2docx.js) : l'écran et le document disent la même chose.
 export type StepData = {
   num: string; label: string; desc: string; decision: boolean; governance: boolean; human: boolean; nature: string;
   issues: { label: string; to: string }[];
+  services?: { ref: string; label: string; valeur: string }[];
 };
 export type StepNode = Node<StepData, 'step'>;
 export function StepNodeView({ data, selected }: NodeProps<StepNode>) {
@@ -217,6 +249,7 @@ export function StepNodeView({ data, selected }: NodeProps<StepNode>) {
       ...sides(accent ? pal.stroke : C.line),
       borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: pal.stroke,
       borderStyle: data.decision ? 'dashed' : 'solid',
+      display: 'flex', flexDirection: 'column',
     })}>
       <Handles />
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
@@ -229,6 +262,7 @@ export function StepNodeView({ data, selected }: NodeProps<StepNode>) {
       {data.decision && data.issues.length > 0
         ? <div style={{ fontSize: 10.5, color: pal.stroke, marginTop: 5, fontWeight: 650, lineHeight: 1.2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{issuesLabel(data.issues)}</div>
         : data.desc && <div style={{ fontSize: 10.5, color: C.muted, marginTop: 4, lineHeight: 1.3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{data.desc}</div>}
+      <Apport services={data.services} />
     </div>
   );
 }
