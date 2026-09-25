@@ -4,6 +4,7 @@
  * Organisé en cartes — en-tête collant, résumé, propriétés, points d'architecture, relations — plutôt
  * qu'en liste continue. Aucune donnée n'est ajoutée ni reformulée : seule la mise en forme change.
  */
+import { useState } from 'react';
 import { GRAPH } from '../graph/load';
 import { neighboursGrouped, pointsConcerning } from '../graph/queries';
 import type { EdgeType, GraphNode } from '../graph/types';
@@ -136,6 +137,23 @@ const GESTES: Record<string, { titre: string; items: string[] }> = {
   },
 };
 
+/**
+ * Copier l'adresse de ce qui est affiché — pour la coller dans un document du dossier.
+ *
+ * L'adresse est celle de la barre du navigateur : elle désigne la vue **et** le nœud sélectionné.
+ * `navigator.clipboard` exige un contexte sécurisé ; `127.0.0.1` en est un, mais l'appel est protégé.
+ */
+function CopierLeLien() {
+  const [copie, setCopie] = useState(false);
+  return (
+    <button type="button" title="Copier l'adresse de cette vue"
+      onClick={async () => {
+        try { await navigator.clipboard.writeText(window.location.href); setCopie(true); setTimeout(() => setCopie(false), 2000); }
+        catch { /* presse-papiers indisponible : l'adresse reste lisible dans la barre */ }
+      }}>{copie ? 'Lien copié' : 'Copier le lien'}</button>
+  );
+}
+
 export interface DetailPanelProps {
   id: string;
   nav: Nav;
@@ -178,16 +196,17 @@ export function DetailPanel({ id, nav, view = '', isolated = '', onIsolate }: De
         <div><Chip text={TYPE_LABEL[n.type]} color={pal.badge} /><span style={{ fontSize: 11, color: C.muted2, fontVariantNumeric: 'tabular-nums' }}>{n.id}</span></div>
         <h2>{n.label}</h2>
         <div className="sd-actions">
-          {n.type === 'Capability' && <button onClick={() => nav({ view: 'focus', cs: n.id })}>Ouvrir le focus</button>}
-          {n.type === 'SubCapability' && <button onClick={() => nav({ view: 'focus', cs: n.capability, sub: n.id })}>Ouvrir dans le focus</button>}
-          {n.type === 'Workflow' && <button onClick={() => nav({ view: 'workflow', wf: n.id })}>Ouvrir le flux</button>}
-          {n.type === 'Step' && <button onClick={() => nav({ view: 'workflow', wf: `wf:${n.workflow}`, select: n.id })}>Voir dans le flux</button>}
+          {n.type === 'Capability' && <a href={nav.href({ view: 'focus', cs: n.id })}>Ouvrir le focus</a>}
+          {n.type === 'SubCapability' && <a href={nav.href({ view: 'focus', cs: n.capability, sub: n.id })}>Ouvrir dans le focus</a>}
+          {n.type === 'Workflow' && <a href={nav.href({ view: 'workflow', wf: n.id })}>Ouvrir le flux</a>}
+          {n.type === 'Step' && <a href={nav.href({ view: 'workflow', wf: `wf:${n.workflow}`, select: n.id })}>Voir dans le flux</a>}
           {n.type === 'Step' && onIsolate && (
             <button onClick={() => onIsolate(isolated === n.id ? '' : n.id)}>
               {isolated === n.id ? 'Afficher tout le flux' : 'Isoler le chemin'}
             </button>
           )}
-          {n.type === 'Service' && <button onClick={() => nav({ view: 'workflow', wf: `wf:${n.workflow}`, select: `step:${n.workflow}:${n.steps[0]}` })}>Voir l'étape enrichie</button>}
+          {n.type === 'Service' && <a href={nav.href({ view: 'workflow', wf: `wf:${n.workflow}`, select: `step:${n.workflow}:${n.steps[0]}` })}>Voir l'étape enrichie</a>}
+          <CopierLeLien />
         </div>
       </div>
 
@@ -217,7 +236,7 @@ export function DetailPanel({ id, nav, view = '', isolated = '', onIsolate }: De
       {points.length > 0 && (
         <div className="sd-card">
           <h3>Points d'architecture</h3>
-          <ul className="sd-links">{points.map(p => <li key={p.id}><a onClick={() => nav({ select: p.id })}><b style={{ color: C.gov.stroke }}>[{p.kind}]</b> {p.label}</a></li>)}</ul>
+          <ul className="sd-links">{points.map(p => <li key={p.id}><a href={nav.href({ select: p.id })}><b style={{ color: C.gov.stroke }}>[{p.kind}]</b> {p.label}</a></li>)}</ul>
         </div>
       )}
 
@@ -229,7 +248,7 @@ export function DetailPanel({ id, nav, view = '', isolated = '', onIsolate }: De
             <ul className="sd-links">
               {g.items.map(({ node, edge }) => (
                 <li key={node.id + edge.type}>
-                  <a onClick={() => nav({ select: node.id })}>{node.type === 'Service' ? `${node.workflow} ${node.ref} — ` : node.type === 'Step' ? `${node.workflow} ét. ${node.num} — ` : ''}{node.label}</a>
+                  <a href={nav.href({ select: node.id })}>{node.type === 'Service' ? `${node.workflow} ${node.ref} — ` : node.type === 'Step' ? `${node.workflow} ét. ${node.num} — ` : ''}{node.label}</a>
                   {edge.spec && <span className="sd-edge"> · {edge.spec}</span>}
                   {edge.quoi && <span className="sd-edge"> · {edge.quoi}</span>}
                   {edge.text && <div className="sd-edge">{edge.text}</div>}

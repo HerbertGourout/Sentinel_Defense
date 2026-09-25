@@ -18,6 +18,10 @@ import {
   DEFAULT_SPLIT, MAX_FRACTION, MIN_PANE_PX, clampRatio, orientationFor, paneSizes, ratioFromPointer, togglePane,
 } from '../src/split';
 import { DEFAULT_PLAYBACK, SPEED_MAX_MS, SPEED_MIN_MS, mergePrefs, speedLabel } from '../src/prefs';
+import {
+  HOME, ID_SAFE, applyPatch, fromHash, isDeselection, opensElsewhere, resolveRoute, routeFromHash,
+  selectIn, toHash,
+} from '../src/route';
 
 const file = fileURLToPath(new URL('../../corpus/graph/graph.json', import.meta.url));
 const ix = buildIndex(assertGraph(JSON.parse(readFileSync(file, 'utf8'))));
@@ -58,6 +62,92 @@ check(mergePrefs({ playback: { speedMs: 99999 } }).playback.speedMs === SPEED_MA
 check(mergePrefs({ playback: { autoplay: 'oui' } }).playback.autoplay === DEFAULT_PLAYBACK.autoplay, 'case non booléenne rejetée');
 check(mergePrefs('{}').playback.showAll === DEFAULT_PLAYBACK.showAll, 'stockage corrompu : valeurs par défaut');
 check(speedLabel(1000) === '1.0x' && speedLabel(200) === '5.0x' && speedLabel(3000) === '0.3x', 'vitesse affichée en multiplicateur');
+
+console.log("adresse (route.ts)");
+// Un échantillon qui couvre les six vues, la sous-capacité, les neuf familles d'identifiants du corpus
+// et la forme « rien de désigné ». L'aller-retour exact est ce qui rend une adresse collable.
+const ADRESSES = [
+  '#/', '#/carte', '#/garanties', '#/registre',
+  '#/capacite/CS01', '#/capacite/CS06/CS06.2',
+  '#/flux/orientation', '#/flux/structuration',
+  '#/carte?n=CS04', '#/registre?n=point:22', '#/garanties?n=gar:souverainete',
+  '#/flux/structuration?n=step:structuration:11A',
+  '#/flux/orientation?n=svc:orientation:C01',
+  '#/flux/orientation?n=ind:orientation:1',
+  '#/flux/orientation?n=zone:orientation:1',
+  '#/capacite/CS01/CS01.3?n=svc:orientation:C01',
+  '#/registre?n=fd:1',
+  '#/flux/orientation?n=',
+];
+for (const a of ADRESSES) check(toHash(fromHash(a)) === a, `aller-retour exact : ${a}`);
+
+check(toHash(fromHash('#/capacite/CS01?n=CS01')) === '#/capacite/CS01',
+  'une sélection qui redit le sujet de la vue est retirée de l\'adresse');
+check(toHash(fromHash('#/flux/orientation?n=wf:orientation')) === '#/flux/orientation', 'idem pour un flux');
+for (const a of [...ADRESSES, '', '#', '#/carte/xyz']) {
+  const une = toHash(fromHash(a));
+  check(toHash(fromHash(une)) === une, `normalisation idempotente : « ${a} » → ${une}`);
+}
+
+// Un « où » illisible ne mène nulle part ; un « quoi » illisible est abandonné seul.
+for (const a of ['', '#', '#/', '#/inconnu', '#/capacite', '#/flux', '#/carte/xyz', '#/capacite/CS 01', '#/flux/%'])
+  check(fromHash(a).state.view === 'home', `adresse invalide « ${a} » : repli sur l'accueil`);
+const abime = fromHash('#/carte?n=nœud interdit');
+check(abime.state.view === 'map' && abime.sel === '',
+  'sélection illisible abandonnée seule : la vue est conservée');
+
+// Replis sémantiques, contre le vrai graphe.
+check(resolveRoute(ix, fromHash('#/capacite/CS42')).state.view === 'home',
+  'capacité absente du graphe : accueil — focusLayout déréférence le nœud sans contrôle');
+check(resolveRoute(ix, fromHash('#/flux/inexistant')).state.view === 'home', 'workflow absent : accueil');
+const melange = resolveRoute(ix, fromHash('#/capacite/CS01/CS06.2'));
+check(melange.state.view === 'focus' && (melange.state as { sub?: string }).sub === undefined,
+  'sous-capacité d\'une autre capacité : abandonnée, on reste sur le focus');
+check(resolveRoute(ix, fromHash('#/carte?n=CS99')).sel === '', 'nœud absent : sélection abandonnée');
+check(resolveRoute(ix, fromHash('#/capacite/CS01')).sel === 'CS01', 'à l\'arrivée, le sujet de la vue est désigné');
+
+// Le contrôle qui garantit l'absence d'encodage : si le corpus introduit un identifiant accentué ou
+// espacé, il échoue en nommant le coupable.
+const impurs = ix.graph.nodes.filter(n => !ID_SAFE.test(n.id));
+check(impurs.length === 0,
+  `les ${ix.graph.nodes.length} identifiants tiennent dans une adresse sans encodage${impurs.length ? ' — ' + impurs.slice(0, 3).map(n => n.id).join(', ') : ''}`);
+
+// Conservation d'identité : l'invariant qui empêche la mise en page d'être recalculée et l'entrée en
+// scène de rejouer à chaque clic.
+const r0 = resolveRoute(ix, fromHash('#/flux/structuration'));
+const r1 = applyPatch(ix, r0, { select: 'step:structuration:8' });
+check(r1.state === r0.state,
+  'désigner un nœud ne remplace pas l\'objet de vue : la mise en page n\'est pas recalculée');
+check(r1 !== r0 && r1.sel === 'step:structuration:8', 'mais la sélection a bien changé');
+check(applyPatch(ix, r1, { select: 'step:structuration:8' }) === r1,
+  'désigner deux fois le même nœud rend la route inchangée : aucun rendu, aucune écriture d\'adresse');
+check(selectIn(ix, r0, '').sel === '' && selectIn(ix, r0, '').state === r0.state,
+  'un clic sur le fond de la scène désélectionne sans changer de vue');
+check(routeFromHash(ix, '#/flux/structuration', r0) === r0,
+  'une adresse qui décrit la route courante rend l\'objet courant : pas de boucle de rendu');
+
+// Sémantique de navigation, désormais testable hors navigateur.
+const focus = resolveRoute(ix, fromHash('#/capacite/CS01/CS01.3'));
+check((applyPatch(ix, focus, { view: 'focus', cs: 'CS01' }).state as { sub?: string }).sub === undefined,
+  'rouvrir le focus d\'une capacité replie la sous-capacité — comportement d\'origine, rendu visible');
+check(applyPatch(ix, HOME, { select: 'step:orientation:5' }).state.view === 'workflow',
+  'désigner une étape depuis l\'accueil emmène dans son flux');
+check(toHash(applyPatch(ix, HOME, { select: 'point:22' })) === '#/registre?n=point:22',
+  'un point d\'architecture ouvre le registre');
+const surLaCarte = resolveRoute(ix, fromHash('#/carte'));
+check(applyPatch(ix, surLaCarte, { select: 'CS04' }).state.view === 'map',
+  'sur la carte, désigner une capacité ne quitte pas la carte');
+check((selectIn(ix, focus, 'CS01.5').state as { sub?: string }).sub === 'CS01.5',
+  'dans le focus, cliquer une sous-capacité déplie ses services');
+check(applyPatch(ix, HOME, { select: 'gar:souverainete' }).state.view === 'map',
+  'une garantie, qui n\'a pas de vue propre, emmène à la carte plutôt que de ne rien faire');
+
+const clic = { button: 0, ctrlKey: false, metaKey: false, shiftKey: false, altKey: false };
+check(!opensElsewhere(clic), 'clic simple : c\'est l\'explorateur qui navigue');
+check(opensElsewhere({ ...clic, ctrlKey: true }) && opensElsewhere({ ...clic, metaKey: true })
+   && opensElsewhere({ ...clic, button: 1 }), 'clic modifié ou bouton du milieu : le navigateur ouvre ailleurs');
+check(isDeselection(r1, selectIn(ix, r1, '')), 'désélection : l\'entrée d\'historique est remplacée');
+check(!isDeselection(r1, applyPatch(ix, r1, { view: 'map' })), 'changer de vue empile bien une entrée');
 
 console.log('révélation progressive');
 const views: { name: string; layout: Layout }[] = [

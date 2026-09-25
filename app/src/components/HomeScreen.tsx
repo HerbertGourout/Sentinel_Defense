@@ -100,7 +100,7 @@ export function HomeScreen({ nav }: { nav: Nav }) {
           {caps.map(c => {
             const n = capabilityCounts(GRAPH, c.id);
             return (
-              <button key={c.id} className="sd-home-cap" onClick={() => nav({ view: 'focus', cs: c.id })}
+              <a key={c.id} className="sd-home-cap" href={nav.href({ view: 'focus', cs: c.id })}
                 style={{ borderLeftColor: csPalette(c.id).stroke }} title={(c as Capability).objectif}>
                 <span className="sd-home-cap-head">
                   <span className="sd-home-cap-id" style={{ background: csPalette(c.id).badge }}>{c.id}</span>
@@ -112,29 +112,29 @@ export function HomeScreen({ nav }: { nav: Nav }) {
                   {n.external > 0 && <i> (+{n.external} d'autres)</i>} <b>{n.services}</b> services
                   {n.open > 0 && <em><b>{n.open}</b> point{n.open > 1 ? 's' : ''} ouvert{n.open > 1 ? 's' : ''}</em>}
                 </span>
-              </button>
+              </a>
             );
           })}
         </section>
 
         <section className="sd-home-doors" aria-label="Portes d'entrée">
-          <button className="sd-home-door" onClick={() => nav({ view: 'map' })}>
+          <a className="sd-home-door" href={nav.href({ view: 'map' })}>
             <span className="sd-home-door-t">La carte des capacités</span>
             <span className="sd-home-door-d">
               Les {compte('Capability')} capacités par nature — {natures} — et les flux qui les relient,
               du produit consommé en aval à la boucle de retour.
             </span>
             <span className="sd-home-door-go">Ouvrir la carte →</span>
-          </button>
-          <button className="sd-home-door" onClick={() => nav({ view: 'focus', cs: caps[0]?.id ?? 'CS01' })}>
+          </a>
+          <a className="sd-home-door" href={nav.href({ view: 'focus', cs: caps[0]?.id ?? 'CS01' })}>
             <span className="sd-home-door-t">Le détail d'une capacité</span>
             <span className="sd-home-door-d">
               Une capacité, ses sous-capacités dans l'ordre de lecture, les workflows qui la réalisent
               et les services habilitants de chacune.
             </span>
             <span className="sd-home-door-go">Entrer par {caps[0]?.id} →</span>
-          </button>
-          <button className="sd-home-door" onClick={() => nav({ view: 'garanties' })}>
+          </a>
+          <a className="sd-home-door" href={nav.href({ view: 'garanties' })}>
             <span className="sd-home-door-t">Les garanties transverses</span>
             <span className="sd-home-door-d">
               Les {garanties.length} garanties du cadrage confrontées aux {caps.length} capacités :
@@ -142,27 +142,27 @@ export function HomeScreen({ nav }: { nav: Nav }) {
               {' '}{etats.aconfirmer} encore à confirmer.
             </span>
             <span className="sd-home-door-go">Ouvrir la matrice →</span>
-          </button>
-          <button className="sd-home-door" onClick={() => nav({ view: 'workflow', wf: wfs[0]?.id ?? '' })}>
+          </a>
+          <a className="sd-home-door" href={nav.href({ view: 'workflow', wf: wfs[0]?.id ?? '' })}>
             <span className="sd-home-door-t">Un processus, étape par étape</span>
             <span className="sd-home-door-d">
               {compte('Workflow')} workflows, {compte('Step').toLocaleString('fr-FR')} étapes avec leurs décisions,
               leurs contrôles humains et leurs verrous de gouvernance.
             </span>
             <span className="sd-home-door-go">Entrer par « {wfs[0]?.label} » →</span>
-          </button>
+          </a>
         </section>
 
         <footer className="sd-home-foot">
-          <div className="sd-home-foot-go" role="button" tabIndex={0} onClick={() => nav({ view: 'registre' })}
-            title="Ouvrir le registre des points d'architecture"
-            onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nav({ view: 'registre' }); } }}>
+          {/* un vrai lien : ni role, ni tabIndex, ni onKeyDown à tenir à jour */}
+          <a className="sd-home-foot-go" href={nav.href({ view: 'registre' })}
+            title="Ouvrir le registre des points d'architecture">
             <span className="sd-home-foot-t">Ce que le corpus ne tranche pas →</span>
             <span className="sd-home-foot-d">
               {registre.map(([kind, n]) => accorde(kind, n)).join(' · ')}
               {' '}— le registre des points d'architecture, chacun avec ce qu'il concerne dans le graphe.
             </span>
-          </div>
+          </a>
           <div>
             <span className="sd-home-foot-t">Ce qui est remis, et ce qui reste au ministère</span>
             <span className="sd-home-foot-d">

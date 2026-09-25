@@ -14,7 +14,7 @@ import { CURVES, DIRECTIONS, THEMES, type Curve, type Direction, type ThemeMode,
 import type { PlaybackPrefs } from '../prefs';
 import type { SplitState } from '../split';
 import type { Playback } from '../usePlayback';
-import type { Nav, ViewState } from '../App';
+import type { Nav, NavPatch, ViewState } from '../App';
 import { ExportMenu } from './ExportMenu';
 import { PlaybackBar } from './PlaybackBar';
 
@@ -33,6 +33,11 @@ export interface CommandRailProps {
   onPlaybackPrefs: (patch: Partial<PlaybackPrefs>) => void;
   onPresent: () => void;
 }
+
+/** Une destination de la barre : même boîte qu'un bouton, mais c'est un lien. */
+const Lien = ({ nav, to, titre, children }: { nav: Nav; to: NavPatch; titre: string; children: ReactNode }) => (
+  <a className="sd-btn" href={nav.href(to)} title={titre} aria-current={nav.at(to) ? 'page' : undefined}>{children}</a>
+);
 
 const Group = ({ label, children }: { label: string; children: ReactNode }) => (
   <section className="sd-rail-group" aria-label={label}>
@@ -53,14 +58,12 @@ export function CommandRail(p: CommandRailProps) {
   return (
     <div className="sd-rail" role="toolbar" aria-label="Commandes">
       <Group label="Parcourir">
-        <button className={p.state.view === 'home' ? 'on' : ''} onClick={() => p.nav({ view: 'home' })}
-          title="Revenir à l'accueil">Accueil</button>
-        <button className={p.state.view === 'map' ? 'on' : ''} onClick={() => p.nav({ view: 'map' })}
-          title="Revenir à la carte des dix capacités">Carte</button>
-        <button className={p.state.view === 'garanties' ? 'on' : ''} onClick={() => p.nav({ view: 'garanties' })}
-          title="Les sept garanties transverses confrontees aux dix capacites">Garanties</button>
-        <button className={p.state.view === 'registre' ? 'on' : ''} onClick={() => p.nav({ view: 'registre' })}
-          title="Les points d'architecture : ce que le corpus ne tranche pas">Registre</button>
+        {/* Quatre destinations, donc quatre liens : Ctrl+clic les ouvre dans un onglet, et l'état
+            actif n'a plus qu'une source, `aria-current`, lue aussi par les lecteurs d'écran. */}
+        <Lien nav={p.nav} to={{ view: 'home' }} titre="Revenir à l'accueil">Accueil</Lien>
+        <Lien nav={p.nav} to={{ view: 'map' }} titre="Revenir à la carte des dix capacités">Carte</Lien>
+        <Lien nav={p.nav} to={{ view: 'garanties' }} titre="Les sept garanties transverses confrontées aux dix capacités">Garanties</Lien>
+        <Lien nav={p.nav} to={{ view: 'registre' }} titre="Les points d'architecture : ce que le corpus ne tranche pas">Registre</Lien>
         <select value={p.state.view === 'focus' ? p.state.cs : ''} aria-label="Focus capacité"
           onChange={(e: ChangeEvent<HTMLSelectElement>) => e.target.value && p.nav({ view: 'focus', cs: e.target.value })}>
           <option value="">Capacité…</option>

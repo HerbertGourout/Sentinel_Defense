@@ -8,6 +8,7 @@ import { useState, type ChangeEvent } from 'react';
 import { GRAPH } from '../graph/load';
 import { capabilities, search } from '../graph/queries';
 import type { Nav } from '../App';
+import { opensElsewhere } from '../route';
 
 export function AppHeader({ nav }: { nav: Nav }) {
   const [q, setQ] = useState('');
@@ -16,12 +17,11 @@ export function AppHeader({ nav }: { nav: Nav }) {
 
   return (
     <header className="sd-header">
-      <div className="sd-identity" onClick={() => nav({ view: 'home' })} role="button" tabIndex={0}
-        title="Revenir à l'accueil"
-        onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nav({ view: 'home' }); } }}>
+      {/* un vrai lien plutôt qu'un div muni de role/tabIndex/onKeyDown : le navigateur fait le reste */}
+      <a className="sd-identity" href={nav.href({ view: 'home' })} title="Revenir à l'accueil">
         <h1>SENTINEL DEFENSE</h1>
         <p>Blueprint d'architecture de capacités <span className="sd-dot">·</span> corpus du {meta.corpus}</p>
-      </div>
+      </a>
 
       <div className="sd-kpis" aria-label="Volumétrie du graphe">
         <span className="sd-kpi"><b>{meta.nodes.toLocaleString('fr-FR')}</b> nœuds</span>
@@ -35,7 +35,12 @@ export function AppHeader({ nav }: { nav: Nav }) {
         {hits.length > 0 && (
           <ul className="sd-hits">
             {hits.map(h => (
-              <li key={h.id}><a onClick={() => { setQ(''); nav({ select: h.id }); }}><b>{h.type}</b> {h.id} — {h.label}</a></li>
+              // le champ ne se vide que si le clic navigue ici : un Ctrl+clic ouvre un onglet et laisse la recherche en place
+              <li key={h.id}>
+                <a href={nav.href({ select: h.id })} onClick={e => { if (!opensElsewhere(e)) setQ(''); }}>
+                  <b>{h.type}</b> {h.id} — {h.label}
+                </a>
+              </li>
             ))}
           </ul>
         )}

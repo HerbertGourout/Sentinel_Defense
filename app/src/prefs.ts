@@ -5,6 +5,10 @@
  * schéma (partage de l'espace, sens de lecture, tracé, thème, rythme de la révélation). Le graphe reste
  * la seule source de ce qui est affiché.
  *
+ * Frontière avec `route.ts`, à tenir : ici la **façon de regarder**, persistée dans le navigateur et
+ * jamais dans l'URL ; là-bas **ce qu'on regarde**, dans l'adresse et jamais persisté. Un lien collé doit
+ * s'ouvrir sur la même vue chez son destinataire, avec les préférences de celui-ci.
+ *
  * `mergePrefs` est pure et testée : elle valide ce qui a été relu et retombe sur les valeurs par défaut
  * champ par champ, de sorte qu'un stockage corrompu ou d'une version antérieure ne casse rien.
  */

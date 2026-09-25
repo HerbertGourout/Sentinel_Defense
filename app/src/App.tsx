@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ReactFlowProvider } from '@xyflow/react';
 import { AppHeader } from './components/AppHeader';
 import { CommandRail } from './components/CommandRail';
@@ -18,43 +18,37 @@ import { loadPrefs, savePrefs, type PlaybackPrefs, type Prefs } from './prefs';
 import { DEFAULT_SPLIT, togglePane, type SplitState } from './split';
 import { usePlayback } from './usePlayback';
 import { revealedLabels } from './graph/reveal';
+import {
+  applyPatch, isDeselection, routeFromHash, selectIn, toHash, viewHash,
+  type NavPatch, type Route,
+} from './route';
 
-export type ViewState =
-  | { view: 'home' }
-  | { view: 'map' }
-  | { view: 'registre' }
-  | { view: 'garanties' }
-  | { view: 'focus'; cs: string; sub?: string }
-  | { view: 'workflow'; wf: string };
-
-export type NavPatch = Partial<{ view: ViewState['view']; cs: string; sub: string; wf: string; select: string }>;
-export type Nav = (patch: NavPatch) => void;
+// `ViewState` et `NavPatch` vivent désormais dans route.ts, avec la logique de navigation devenue
+// pure et testable. On les ré-exporte : les composants continuent de les importer depuis '../App'.
+export type { ViewState, NavPatch } from './route';
 
 /**
- * Vue « naturelle » d'un nœud quand il est sélectionné depuis le panneau ou la recherche.
+ * Naviguer, et savoir où mène chaque navigation.
  *
- * Le cas par défaut ne peut pas rester sur l'accueil : celui-ci n'a pas d'inspecteur, et une recherche
- * portant sur un indicateur, une garantie ou un point d'architecture n'aurait alors aucun effet visible.
+ * `href` et `at` sont calculés par la **même** fonction que l'effet du clic (`applyPatch`) : il devient
+ * impossible qu'un lien pointe ailleurs que là où il conduit. C'est ce qui permet de convertir les
+ * commandes en vrais liens sans faire redescendre la route en propriété dans cinq composants.
  */
-function viewFor(id: string, current: ViewState): ViewState {
-  const n = GRAPH.byId.get(id);
-  if (!n) return current;
-  switch (n.type) {
-    case 'Capability': return current.view === 'map' ? current : { view: 'focus', cs: n.id };
-    case 'SubCapability': return { view: 'focus', cs: n.capability, sub: n.id };
-    case 'Workflow': return { view: 'workflow', wf: n.id };
-    case 'Step': return { view: 'workflow', wf: `wf:${n.workflow}` };
-    case 'Service': return current.view === 'focus' ? current : { view: 'workflow', wf: `wf:${n.workflow}` };
-    // ces types vivent dans un flux : on y emmène le lecteur plutôt que de le laisser sans contexte
-    case 'Indicator': case 'Phase': return { view: 'workflow', wf: `wf:${n.workflow}` };
-    case 'ArchitecturePoint': return { view: 'registre' };
-    default: return current.view === 'home' ? { view: 'map' } : current;
-  }
+export interface Nav {
+  (patch: NavPatch): void;
+  /** adresse de cette navigation, pour en faire un lien ouvrable dans un onglet */
+  href: (patch: NavPatch) => string;
+  /** vrai si cette navigation mène à la vue déjà affichée, pour `aria-current` */
+  at: (patch: NavPatch) => boolean;
 }
 
 export default function App() {
-  const [state, setState] = useState<ViewState>({ view: 'home' });
-  const [selected, setSelected] = useState<string>('');
+  // L'adresse porte la navigation : le bouton Précédent du navigateur rejoue le parcours, et chaque vue
+  // s'ouvre dans un onglet. L'initialiseur lit le fragment **avant le premier rendu**, de sorte qu'une
+  // adresse collée ouvre directement la bonne vue, sans passer par l'accueil.
+  const [route, setRoute] = useState<Route>(() => routeFromHash(GRAPH, window.location.hash));
+  const state = route.state;
+  const selected = route.sel;
   const [presenting, setPresenting] = useState(false);
   // étape dont le chemin est isolé ; remis à zéro dès qu'on change de vue
   const [isolated, setIsolated] = useState('');
@@ -74,28 +68,57 @@ export default function App() {
   const resetSplit = useCallback(() => setPrefs(p => ({ ...p, split: DEFAULT_SPLIT })), []);
   const onPane = useCallback((pane: 'canvas' | 'text') => setPrefs(p => ({ ...p, split: togglePane(p.split, pane) })), []);
 
-  const nav = useCallback<Nav>((patch) => {
-    setState(prev => {
-      if (patch.view === 'home') return { view: 'home' };
-      if (patch.view === 'map') return { view: 'map' };
-      if (patch.view === 'registre') return { view: 'registre' };
-      if (patch.view === 'garanties') return { view: 'garanties' };
-      if (patch.view === 'focus' && patch.cs) return { view: 'focus', cs: patch.cs, sub: patch.sub };
-      if (patch.view === 'workflow' && patch.wf) return { view: 'workflow', wf: patch.wf };
-      if (patch.select !== undefined && !patch.view) return viewFor(patch.select, prev);
-      return prev;
-    });
-    if (patch.select !== undefined) setSelected(patch.select);
-    else if (patch.view === 'focus' && patch.cs) setSelected(patch.sub ?? patch.cs);
-    else if (patch.view === 'workflow' && patch.wf) setSelected(patch.wf);
-    else if (patch.view === 'map' || patch.view === 'home' || patch.view === 'registre' || patch.view === 'garanties') setSelected('');
+  const aller = useCallback((patch: NavPatch) => setRoute(prev => applyPatch(GRAPH, prev, patch)), []);
+  const nav = useMemo<Nav>(() => Object.assign(aller, {
+    href: (patch: NavPatch) => toHash(applyPatch(GRAPH, route, patch)),
+    at: (patch: NavPatch) => viewHash(applyPatch(GRAPH, route, patch).state) === viewHash(route.state),
+  }), [aller, route]);
+
+  // désigner sur la scène : un clic sur un nœud ne change pas de vue, sauf une sous-capacité en focus
+  const onSelect = useCallback((id: string) => setRoute(prev => selectIn(GRAPH, prev, id)), []);
+
+  // Lecture de l'adresse : Précédent, Suivant, et toute modification manuelle de la barre d'adresse.
+  useEffect(() => {
+    const onHash = () => setRoute(prev => routeFromHash(GRAPH, window.location.hash, prev));
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  // dans le focus, cliquer une sous-capacité déplie ses services
-  const onSelect = useCallback((id: string) => {
-    const n = GRAPH.byId.get(id);
-    if (n?.type === 'SubCapability' && state.view === 'focus') setState({ view: 'focus', cs: state.cs, sub: id });
-    setSelected(id);
+  /**
+   * Écriture de l'adresse. Deux verrous empêchent la boucle : on n'écrit pas si l'adresse porte déjà la
+   * route, et `routeFromHash` rend l'objet précédent lui-même quand l'adresse décrit la même route —
+   * React abandonne alors le rendu.
+   *
+   * Tout empile une entrée d'historique, sauf la normalisation initiale et une désélection pure : un
+   * clic sur le fond de la scène ne doit pas saturer le bouton Précédent.
+   */
+  const ecrite = useRef(route);
+  useEffect(() => {
+    const h = toHash(route);
+    const avant = ecrite.current;
+    ecrite.current = route;
+    if (window.location.hash === h) return;
+    if (avant === route || isDeselection(avant, route)) {
+      try { window.history.replaceState(null, '', h); return; } catch { /* file:// : on empile */ }
+    }
+    window.location.hash = h;
+  }, [route]);
+
+  /**
+   * Le titre de l'onglet suit la vue.
+   *
+   * Sans cela, dix onglets ouverts depuis les liens porteraient tous « SENTINEL DEFENSE — Blueprint »
+   * et seraient indiscernables. Le libellé vient du corpus, jamais d'une reformulation.
+   */
+  useEffect(() => {
+    const nomme = (id: string) => GRAPH.byId.get(id)?.label ?? '';
+    const court = state.view === 'home' ? "Blueprint d'architecture de capacités"
+      : state.view === 'map' ? 'Carte des capacités'
+      : state.view === 'garanties' ? 'Garanties transverses'
+      : state.view === 'registre' ? "Registre des points d'architecture"
+      : state.view === 'focus' ? `${state.sub ?? state.cs} ${nomme(state.sub ?? state.cs)}`.trim()
+      : nomme(state.wf);
+    document.title = court ? `${court} — SENTINEL DEFENSE` : 'SENTINEL DEFENSE';
   }, [state]);
 
   // la mise en page est calculée dans son sens naturel, puis réorientée si l'utilisateur l'a demandé
@@ -128,7 +151,7 @@ export default function App() {
   }, [presenting, prefs.playback.showAll, phases, phaseId, layout]);
 
   // chemin isolé : amont et aval de l'étape, calculés sur les arêtes du graphe
-  useEffect(() => { setIsolated(''); setHovered(''); }, [state]);
+  useEffect(() => { setIsolated(''); setHovered(''); }, [viewHash(state)]);
   const path = useMemo(() => (isolated ? isolatePath(GRAPH, isolated) : undefined), [isolated]);
   // l'isolement l'emporte sur le survol : on n'empile pas deux atténuations
   const hoverPath = useMemo(() => {

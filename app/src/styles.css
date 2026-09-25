@@ -126,18 +126,22 @@ button, select, input { font: inherit; font-family: var(--sd-ui); }
   font-size: 9px; text-transform: uppercase; letter-spacing: .13em;
   color: var(--sd-muted2); margin-right: 2px; white-space: nowrap; font-weight: 600;
 }
-.sd-rail select, .sd-rail button {
+/* Les commandes qui mènent quelque part sont de vrais liens ; celles qui basculent un état restent
+   des boutons. Les deux portent la même boîte. */
+.sd-rail select, .sd-rail button, .sd-rail a.sd-btn {
   height: 29px; border: 1px solid var(--sd-hairline); background: var(--sd-raised);
   color: var(--sd-ink2); border-radius: var(--sd-r); padding: 0 11px; font-size: 12px;
   cursor: pointer; box-shadow: var(--sd-shadow1);
   transition: border-color var(--sd-t-fast), color var(--sd-t-fast), background var(--sd-t-fast), transform var(--sd-t-fast);
 }
+.sd-rail a.sd-btn { display: inline-flex; align-items: center; text-decoration: none; font-family: var(--sd-ui); }
 .sd-rail select { max-width: 215px; }
-.sd-rail button:hover:not(:disabled), .sd-rail select:hover { border-color: var(--sd-accent); color: var(--sd-accent); transform: translateY(-1px); }
-.sd-rail button:active:not(:disabled) { transform: translateY(0); }
+.sd-rail button:hover:not(:disabled), .sd-rail select:hover, .sd-rail a.sd-btn:hover { border-color: var(--sd-accent); color: var(--sd-accent); transform: translateY(-1px); }
+.sd-rail button:active:not(:disabled), .sd-rail a.sd-btn:active { transform: translateY(0); }
 /* le survol l'emportait sur l'état actif et repeignait le libellé en --sd-accent, c'est-à-dire dans la
    couleur du fond : le bouton courant devenait une pastille muette dès qu'on passait dessus. */
-.sd-rail button.on, .sd-rail button.on:hover:not(:disabled) {
+.sd-rail button.on, .sd-rail button.on:hover:not(:disabled),
+.sd-rail a.sd-btn[aria-current="page"], .sd-rail a.sd-btn[aria-current="page"]:hover {
   background: var(--sd-accent); color: var(--sd-on-accent); border-color: var(--sd-accent);
   box-shadow: 0 0 0 3px var(--sd-glow), var(--sd-shadow1); font-weight: 600;
 }
@@ -286,6 +290,9 @@ input[type="checkbox"] { accent-color: var(--sd-accent); }
 .sd-panel details[open] > summary::before { transform: rotate(90deg); }
 .sd-panel summary:hover { color: var(--sd-accent); }
 .sd-empty { color: var(--sd-muted); line-height: 1.6; padding: 24px 4px 4px; }
+/* Un lien qui porte l'apparence d'un autre élément n'hérite ni de la couleur ni du soulignement. */
+.sd-actions a, .sd-home-cap, .sd-home-door, .sd-identity, .sd-home-foot-go { color: inherit; text-decoration: none; }
+.sd-identity, .sd-home-foot-go { display: block; }
 /* l'inspecteur vide fait connaître les gestes de la vue courante plutôt que d'occuper l'écran pour rien */
 .sd-guide ul { margin: 0; padding-left: 17px; }
 .sd-guide li { font-size: 11.5px; line-height: 1.55; color: var(--sd-muted); margin-bottom: 7px; }

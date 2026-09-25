@@ -61,6 +61,44 @@ L'explorateur s'ouvre dans la **charte claire** — celle des documents Word rem
 
 Rien n'est stocké côté application : toute donnée affichée vient de `corpus/graph/graph.json` (1 232 nœuds, 4 185 liens au 21 septembre 2026).
 
+## Une adresse par vue
+
+Chaque vue, et chaque objet désigné dans une vue, a une adresse : elle s'écrit dans la barre du
+navigateur, se colle dans un document du dossier, et rouvre exactement ce qu'on regardait.
+
+| Vue | Adresse |
+|---|---|
+| Accueil | `#/` |
+| Carte des capacités | `#/carte` |
+| Garanties transverses | `#/garanties` |
+| Registre des points d'architecture | `#/registre` |
+| Focus d'une capacité | `#/capacite/CS01` |
+| Focus, sous-capacité dépliée | `#/capacite/CS01/CS01.3` |
+| Flux d'un workflow | `#/flux/orientation` |
+| Objet désigné dans la vue | suffixe `?n=` — `#/flux/structuration?n=step:structuration:11A` |
+
+Les identifiants du corpus s'écrivent tels quels, sans encodage : une adresse reste lisible dans un
+document. Trois conséquences à l'usage :
+
+- **Précédent et Suivant** du navigateur rejouent le parcours de lecture — y compris en plein écran,
+  où `Alt+←` revient à la vue précédente sans sortir de la présentation. Un clic sur le fond de la
+  scène, qui ne fait que désigner « rien », n'empile pas d'entrée : l'historique reste celui du
+  raisonnement, pas celui des clics.
+- **Tout ce qui navigue est un vrai lien** : cartes de l'accueil, barre de commandes, résultats de
+  recherche, liens typés de l'inspecteur. Donc Ctrl+clic (⌘+clic) ouvre un onglet, le clic du milieu
+  aussi, le menu contextuel propose « copier l'adresse du lien », et la touche Tab les atteint tous —
+  la liste des relations, principal moyen de parcourir le corpus, est parcourable au clavier seul. Le
+  bouton **« Copier le lien »** de l'inspecteur reprend l'adresse courante en un geste.
+- **Une adresse qui ne désigne rien retombe sur l'accueil**, jamais sur un écran blanc : capacité
+  inconnue, workflow absent du corpus, sous-capacité rattachée ailleurs. L'adresse est normalisée à
+  l'ouverture, sans empiler d'entrée.
+
+Le fragment (`#/…`) plutôt que des chemins réels est un choix de déploiement : le serveur ne voit
+jamais le fragment, donc `app/dist` reste servable **par n'importe quel serveur statique**, sans règle
+de réécriture à demander à l'hébergeur. L'adresse porte *ce que l'on regarde* ; les préférences
+d'affichage — thème, disposition, sens de lecture — restent dans le navigateur et ne voyagent pas dans
+le lien, pour qu'un lien collé s'ouvre de la même façon chez son destinataire.
+
 ## Présenter avec l'explorateur
 
 Le jour de la soutenance, servir le dossier **construit** plutôt que le serveur de développement : il
@@ -96,6 +134,7 @@ Le pilotage au clavier, une fois en plein écran :
 | `Espace` | lancer ou arrêter le déroulé automatique |
 | `C` `G` `R` | carte · garanties · registre, sans quitter le plein écran |
 | `1` … `9` `0` | capacité CS01 à CS10 |
+| `Alt+←` `Alt+→` | vue précédente, vue suivante — l'historique du navigateur, sans sortir du plein écran |
 
 Une télécommande de présentation émet Page précédente / Page suivante : elle pilote donc le déroulé
 sans aucune configuration.
