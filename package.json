@@ -1,0 +1,16 @@
+{
+  "name": "sentinel-blueprint",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SENTINEL DEFENSE — corpus d'architecture de capacités et explorateur. Ce fichier ne porte aucune dépendance : il relaie seulement les commandes vers corpus/ et app/, pour qu'elles fonctionnent depuis la racine du dépôt.",
+  "scripts": {
+    "presentation": "npm --prefix app run presentation",
+    "dev": "npm --prefix app run dev",
+    "build": "npm --prefix app run build",
+    "test": "npm --prefix app run test",
+    "typecheck": "npm --prefix app run typecheck",
+    "graph": "node corpus/graph/build_graph.js",
+    "corpus": "bash corpus/build.sh",
+    "install:all": "npm --prefix corpus install && npm --prefix app install"
+  }
+}

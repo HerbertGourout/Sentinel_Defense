@@ -68,8 +68,18 @@ démarre immédiatement, ne recompile rien pendant la séance, et ne met en jeu 
 développement.
 
 ```bash
-cd app
-npm run presentation      # construit, puis sert http://127.0.0.1:4173
+npm run presentation      # depuis la racine : construit, puis sert http://127.0.0.1:4173
+```
+
+Le `package.json` de la racine ne porte aucune dépendance : il relaie les commandes vers `app/` et
+`corpus/`, pour qu'elles fonctionnent d'où que l'on soit dans le dépôt. `npm run dev`, `npm test`,
+`npm run build` et `npm run corpus` s'y appellent de la même façon.
+
+Le port est fixe et strict : si la commande répond **« Port 4173 is already in use »**, c'est qu'un
+serveur d'une session précédente tourne encore. Sous Windows :
+
+```powershell
+Get-NetTCPConnection -LocalPort 4173 -State Listen | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
 ```
 
 `app/dist` fait environ 2 Mo — trois fichiers et les deux polices. Il **ne fait aucune requête vers
