@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { cssVariables } from './theme';
 import { loadPrefs } from './prefs';
 import './styles.css';
@@ -19,6 +20,9 @@ document.documentElement.dataset.theme = loadPrefs().view.theme;
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    {/* dernier recours : ce que le garde-fou de la scène ne peut pas rattraper — la barre elle-même */}
+    <ErrorBoundary scope="l'application">
+      <App />
+    </ErrorBoundary>
   </StrictMode>,
 );

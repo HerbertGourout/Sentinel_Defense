@@ -57,7 +57,7 @@ button, select, input { font: inherit; font-family: var(--sd-ui); }
 *::-webkit-scrollbar-thumb { background: var(--sd-line); border-radius: var(--sd-r-pill); border: 3px solid transparent; background-clip: content-box; }
 *::-webkit-scrollbar-thumb:hover { background: var(--sd-muted2); background-clip: content-box; }
 
-.sd-app { display: flex; flex-direction: column; height: 100%; background: var(--sd-bg); }
+.sd-app { display: flex; flex-direction: column; height: 100%; background: var(--sd-bg); position: relative; }
 
 /* ══ bande 1 — identité, volumétrie, recherche ═══════════════════════════════════════════ */
 .sd-header {
@@ -205,10 +205,18 @@ input[type="checkbox"] { accent-color: var(--sd-accent); }
 }
 :root[data-theme="sombre"] .sd-stage::after { background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.20) 100%); }
 
-/* légende de présentation : le chapitre et l'étape qui vient d'apparaître, lisibles de loin */
+/* Légende de présentation : le chapitre et l'étape qui vient d'apparaître, lisibles de loin.
+   Une cartouche et non du texte nu : la réserve du cadrage (LEGEND_HEADROOM) écarte le chapitre, mais
+   elle ne peut rien contre une boucle de retour ou une branche qui remonte dans la bande. Le fond
+   garantit la lisibilité dans tous les cas ; il épouse le texte au lieu de barrer toute la scène. */
 .sd-legende {
-  position: absolute; z-index: 5; top: 26px; left: 34px; right: 34px;
+  position: absolute; z-index: 5; top: 26px; left: 34px;
+  max-width: min(62%, calc(100% - 68px));
   display: flex; flex-direction: column; gap: 5px; pointer-events: none;
+  padding: 11px 18px 13px;
+  background: var(--sd-glass); backdrop-filter: blur(14px);
+  border: 1px solid var(--sd-hairline); border-radius: var(--sd-r-lg);
+  box-shadow: var(--sd-shadow2);
   animation: sd-slide-down var(--sd-t) both;
 }
 .sd-legende-ch {
@@ -217,7 +225,7 @@ input[type="checkbox"] { accent-color: var(--sd-accent); }
 }
 .sd-legende-t {
   font-size: 26px; font-weight: 650; letter-spacing: -.015em; line-height: 1.2;
-  color: var(--sd-ink); max-width: 62%;
+  color: var(--sd-ink);
 }
 
 .sd-title {
@@ -475,6 +483,47 @@ input[type="checkbox"] { accent-color: var(--sd-accent); }
   .sd-home-levels, .sd-home-doors { grid-template-columns: repeat(2, 1fr); }
   .sd-home-foot { grid-template-columns: 1fr; }
   .sd-home-hero h1 { font-size: 32px; }
+}
+
+/* ══ lien d'évitement ════════════════════════════════════════════════════════════════════ */
+/* Hors de l'écran tant qu'il n'a pas le focus, mais jamais `display:none` : ce qui est masqué ainsi
+   n'est plus atteignable au clavier, et le lien d'évitement perdrait sa raison d'être. */
+.sd-skip {
+  position: absolute; z-index: 60; top: 10px; left: 12px;
+  transform: translateY(-200%);
+  height: 30px; padding: 0 14px;
+  border: 1px solid var(--sd-accent); border-radius: var(--sd-r);
+  background: var(--sd-accent); color: var(--sd-on-accent);
+  font-size: 12px; font-weight: 650; cursor: pointer; box-shadow: var(--sd-shadow2);
+  transition: transform var(--sd-t);
+}
+.sd-skip:focus { transform: none; }
+
+/* ══ garde-fou ═══════════════════════════════════════════════════════════════════════════ */
+.sd-panne { flex: 1; display: grid; place-items: center; padding: 40px 24px; background: var(--sd-bg); }
+.sd-panne-in {
+  max-width: 520px; display: flex; flex-direction: column; gap: 12px;
+  padding: 26px 28px; border: 1px solid var(--sd-hairline); border-left: 3px solid var(--sd-gov-stroke);
+  border-radius: var(--sd-r-lg); background: var(--sd-raised); box-shadow: var(--sd-shadow2);
+}
+.sd-panne-t { font-size: 16px; font-weight: 650; color: var(--sd-ink); letter-spacing: -.01em; }
+.sd-panne-d { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--sd-muted); }
+.sd-panne-go { display: flex; gap: 8px; margin-top: 2px; }
+.sd-panne-go button {
+  height: 30px; padding: 0 14px; font-size: 12px; cursor: pointer;
+  border: 1px solid var(--sd-hairline); border-radius: var(--sd-r);
+  background: var(--sd-surface); color: var(--sd-ink2);
+  transition: border-color var(--sd-t-fast), color var(--sd-t-fast);
+}
+.sd-panne-go button:hover { border-color: var(--sd-accent); color: var(--sd-accent); }
+.sd-panne-go .sd-panne-b1 { background: var(--sd-accent); border-color: var(--sd-accent); color: var(--sd-on-accent); font-weight: 650; }
+.sd-panne-go .sd-panne-b1:hover { color: var(--sd-on-accent); filter: brightness(1.06); }
+.sd-panne-x summary { cursor: pointer; font-size: 11px; color: var(--sd-muted2); }
+.sd-panne-x summary:hover { color: var(--sd-accent); }
+.sd-panne-x pre {
+  margin: 8px 0 0; padding: 10px 12px; overflow: auto;
+  border-radius: var(--sd-r-sm); background: var(--sd-sunken);
+  font-size: 11px; line-height: 1.5; color: var(--sd-muted); white-space: pre-wrap;
 }
 
 /* ══ mouvement ═══════════════════════════════════════════════════════════════════════════ */

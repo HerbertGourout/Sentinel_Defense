@@ -93,6 +93,17 @@ document. Trois conséquences à l'usage :
   inconnue, workflow absent du corpus, sous-capacité rattachée ailleurs. L'adresse est normalisée à
   l'ouverture, sans empiler d'entrée.
 
+Deux filets tendus sous l'ensemble :
+
+- **une exception de rendu n'efface plus l'écran.** Elle est cantonnée à la zone qui l'a levée : la
+  barre de commandes et l'en-tête survivent, donc on change de vue et on reprend — et changer de vue
+  efface l'erreur de lui-même. Un message sobre, le détail technique replié pour un signalement, et
+  deux issues : revenir à l'accueil, ou recharger. En séance, c'est la différence entre une reprise
+  en deux secondes et une page vide ;
+- **un lien d'évitement** en tête de page, premier arrêt de la touche Tab : il porte le focus
+  directement sur le panneau de détail. React Flow rend chaque nœud focalisable, de sorte que
+  cinquante-trois arrêts séparaient la barre de l'inspecteur — 77 tabulations mesurées, ramenées à 2.
+
 Le fragment (`#/…`) plutôt que des chemins réels est un choix de déploiement : le serveur ne voit
 jamais le fragment, donc `app/dist` reste servable **par n'importe quel serveur statique**, sans règle
 de réécriture à demander à l'hébergeur. L'adresse porte *ce que l'on regarde* ; les préférences

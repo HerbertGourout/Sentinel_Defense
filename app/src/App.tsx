@@ -8,10 +8,11 @@ import { PhaseRail } from './components/PhaseRail';
 import { PresentationBar } from './components/PresentationBar';
 import { SplitPane } from './components/SplitPane';
 import { HomeScreen } from './components/HomeScreen';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { GRAPH } from './graph/load';
 import { capabilityMapLayout, focusLayout, guaranteesLayout, registryLayout, workflowLayout } from './graph/layout';
 import type { Layout } from './graph/layout';
-import { activePhase, chapterBounds, phaseCards } from './graph/phases';
+import { activePhase, chapterBounds, LEGEND_HEADROOM, phaseCards } from './graph/phases';
 import { isolatePath, pathLabel, stepNeighbourhood } from './graph/paths';
 import { orient, type ViewOptions } from './graph/viewOptions';
 import { loadPrefs, savePrefs, type PlaybackPrefs, type Prefs } from './prefs';
@@ -147,7 +148,8 @@ export default function App() {
   const focusBox = useMemo(() => {
     if (!presenting || prefs.playback.showAll) return undefined;
     const card = phases.find(c => c.id === phaseId);
-    return card ? chapterBounds(layout.nodes, card) : undefined;
+    // la réserve laisse la légende au-dessus du chapitre plutôt que par-dessus ses premières étapes
+    return card ? chapterBounds(layout.nodes, card, LEGEND_HEADROOM) : undefined;
   }, [presenting, prefs.playback.showAll, phases, phaseId, layout]);
 
   // chemin isolé : amont et aval de l'étape, calculés sur les arêtes du graphe
@@ -211,6 +213,19 @@ export default function App() {
   return (
     <ReactFlowProvider>
       <div className={`sd-app${presenting ? ' presenting' : ''}`}>
+        {/*
+          Lien d'évitement. React Flow rend chaque nœud focalisable : sur un flux, cinquante-trois
+          arrêts séparent la barre de commandes de l'inspecteur, et la liste des liens typés — le
+          principal moyen de parcourir le corpus — était hors de portée pour qui navigue au clavier.
+          C'est un bouton et non un lien : il ne mène nulle part, il déplace le focus. Une ancre
+          `href="#…"` serait de toute façon lue comme une adresse de vue et ramènerait à l'accueil.
+        */}
+        {!presenting && state.view !== 'home' && (
+          <button type="button" className="sd-skip"
+            onClick={() => document.getElementById('sd-inspecteur')?.focus()}>
+            Aller au panneau de détail
+          </button>
+        )}
         {!presenting && <AppHeader nav={nav} />}
         {!presenting && (
           <CommandRail
@@ -221,17 +236,28 @@ export default function App() {
             onPresent={() => setPresenting(true)}
           />
         )}
+        {/*
+          L'erreur est cantonnée à la scène : l'en-tête et la barre de commandes survivent, donc on
+          change de vue et on reprend. L'adresse sert de clé de reprise — naviguer ailleurs efface
+          l'erreur de lui-même.
+        */}
         <div className="sd-main">
-          {state.view === 'home' ? <HomeScreen nav={nav} /> : presenting ? stage : (
-            <SplitPane
-              state={prefs.split}
-              onChange={setSplit}
-              onReset={resetSplit}
-              labels={{ first: 'le schéma', second: 'le panneau de détail' }}
-              first={stage}
-              second={<aside className="sd-side"><DetailPanel id={selected} nav={nav} view={state.view} isolated={isolated} onIsolate={setIsolated} /></aside>}
-            />
-          )}
+          <ErrorBoundary scope="la scène" resetKey={toHash(route)}>
+            {state.view === 'home' ? <HomeScreen nav={nav} /> : presenting ? stage : (
+              <SplitPane
+                state={prefs.split}
+                onChange={setSplit}
+                onReset={resetSplit}
+                labels={{ first: 'le schéma', second: 'le panneau de détail' }}
+                first={stage}
+                second={
+                  <aside className="sd-side" id="sd-inspecteur" tabIndex={-1}>
+                    <DetailPanel id={selected} nav={nav} view={state.view} isolated={isolated} onIsolate={setIsolated} />
+                  </aside>
+                }
+              />
+            )}
+          </ErrorBoundary>
         </div>
         {presenting && (
           <PresentationBar playback={playback} prefs={prefs.playback} onPrefs={setPlaybackPrefs}

@@ -10,7 +10,7 @@ import { capabilityMapLayout, focusLayout, issuesLabel, workflowLayout, type Lay
 import { isolatePath, pathLabel, stepNeighbourhood } from '../src/graph/paths';
 import { layoutToSvg } from '../src/graph/svg';
 import { PALETTES } from '../src/theme';
-import { activePhase, firstStepOf, phaseCards, splitPhaseLabel, chapterBounds } from '../src/graph/phases';
+import { activePhase, firstStepOf, phaseCards, splitPhaseLabel, chapterBounds, LEGEND_HEADROOM } from '../src/graph/phases';
 import { stepsOf } from '../src/graph/queries';
 import { orient } from '../src/graph/viewOptions';
 import { buildRevealSteps, revealAll, revealedAt } from '../src/graph/reveal';
@@ -275,6 +275,27 @@ const boites = cartes.map(c => chapterBounds(fluxStruct.nodes, c)!).sort((a, b) 
 check(boites.every((b, i) => i === 0 || b.y >= boites[i - 1].y),
   'les chapitres se succèdent dans le sens de lecture du flux');
 check(chapterBounds([], cartes[0]) === undefined, 'aucune emprise sur une mise en page qui ne porte pas le chapitre');
+
+// Réserve de la légende de présentation. Mesuré à l'écran : sans elle, la première étape du chapitre
+// et son bandeau de zone passaient sous la légende 38 fois sur 39 étapes du flux `orientation`.
+check(LEGEND_HEADROOM > 0 && LEGEND_HEADROOM < 0.5, `réserve de légende : ${LEGEND_HEADROOM}`);
+for (const c of cartes) {
+  const nu = chapterBounds(fluxStruct.nodes, c)!;
+  const avec = chapterBounds(fluxStruct.nodes, c, LEGEND_HEADROOM)!;
+  check(avec.y < nu.y, `chapitre « ${c.title} » : la réserve s'ajoute au-dessus`);
+  check(Math.abs(avec.y + avec.height - (nu.y + nu.height)) < 1e-6,
+    `chapitre « ${c.title} » : le bas de l'emprise ne bouge pas`);
+  check(avec.x === nu.x && avec.width === nu.width,
+    `chapitre « ${c.title} » : la réserve ne touche pas à la largeur`);
+  check(Math.abs(avec.height - nu.height * (1 + LEGEND_HEADROOM)) < 1e-6,
+    `chapitre « ${c.title} » : la réserve vaut ${Math.round(LEGEND_HEADROOM * 100)} % de la hauteur`);
+  // les étapes restent dedans : on n'a rien rogné
+  const dedans = fluxStruct.nodes.filter(n => c.steps.includes(n.id));
+  check(dedans.every(n => n.y >= avec.y && n.y + n.h <= avec.y + avec.height),
+    `chapitre « ${c.title} » : ses ${dedans.length} étapes tiennent toujours dans l'emprise réservée`);
+}
+check(chapterBounds(fluxStruct.nodes, cartes[0], 0)!.y === chapterBounds(fluxStruct.nodes, cartes[0])!.y,
+  'sans réserve, l\'emprise est inchangée — le défaut ne change rien pour les autres appelants');
 
 console.log('chemin isolé');
 const p8 = isolatePath(ix, 'step:structuration:8');

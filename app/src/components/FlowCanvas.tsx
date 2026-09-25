@@ -89,14 +89,34 @@ export interface FlowCanvasProps {
  *
  * `fitBounds` vient du contexte React Flow, dont le fournisseur est posé par App : ce petit composant
  * existe pour appeler le crochet sans le faire dans FlowCanvas, qui rend `<ReactFlow>` lui-même.
+ *
+ * Défaut mesuré que cet effet corrige : sortir de la présentation puis y revenir laissait le flux entier
+ * à 0,26 de zoom — 82 px par étape contre 433 une fois cadré —, **et même une flèche ne le récupérait
+ * pas** tant qu'on ne franchissait pas un chapitre. En soutenance, sortir une fois pour répondre à une
+ * question perdait le cadrage pour de bon.
+ *
+ * Deux causes enchaînées. D'abord `active` : en présentation la scène quitte le `SplitPane` et change de
+ * place dans l'arbre, donc React **remonte** `<ReactFlow>` ; l'emprise, elle, est la même qu'avant la
+ * sortie, de sorte que sans `active` dans les dépendances l'effet ne se rejouait pas. Ensuite la course :
+ * au remontage React Flow procède à son propre ajustement initial **après** avoir mesuré les nœuds, et
+ * celui-ci écrase le nôtre sans laisser de trace. D'où la fenêtre de reprise ci-dessous — on repose le
+ * cadrage à 250 ms puis à 700 ms. Les trois appels visent la même emprise et s'animent vers elle : à
+ * l'œil, un seul mouvement. `useNodesInitialized` serait plus élégant, mais il ne passe jamais à vrai
+ * ici (vérifié) et l'effet ne se déclenchait plus du tout.
  */
-function FocusOn({ box }: { box?: Bounds }) {
+const REPRISES_MS = [250, 700];
+
+function FocusOn({ box, active }: { box?: Bounds; active: boolean }) {
   const { fitBounds } = useReactFlow();
   const { x, y, width, height } = box ?? { x: 0, y: 0, width: 0, height: 0 };
   useEffect(() => {
-    if (!width || !height) return;
-    fitBounds({ x, y, width, height }, { padding: 0.16, duration: 420 });
-  }, [fitBounds, x, y, width, height]);
+    if (!active || !width || !height) return;
+    const cible = { x, y, width, height };
+    const poser = () => fitBounds(cible, { padding: 0.16, duration: 420 });
+    poser();
+    const minuteries = REPRISES_MS.map(ms => setTimeout(poser, ms));
+    return () => minuteries.forEach(clearTimeout);
+  }, [fitBounds, active, x, y, width, height]);
   return null;
 }
 
@@ -179,7 +199,7 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
       onPaneClick={() => { onSelect(''); onHover?.(''); }}
       proOptions={{ hideAttribution: true }}
     >
-      <FocusOn box={focus} />
+      <FocusOn box={focus} active={bare} />
       <Background variant={BackgroundVariant.Dots} color={colors.line} gap={22} size={1.4} />
       {!bare && <Legend colors={colors} present={new Set(layout.edges.map(e => e.style))} />}
       {!bare && <Controls showInteractive={false} />}

@@ -88,7 +88,25 @@ export const firstStepOf = (card: PhaseCard): string => card.steps[0] ?? '';
  */
 export interface Bounds { x: number; y: number; width: number; height: number }
 
-export function chapterBounds(nodes: LNode[], card: PhaseCard): Bounds | undefined {
+/**
+ * Bande libre réservée **au-dessus** d'un chapitre cadré, en fraction de sa hauteur.
+ *
+ * En présentation, la légende — le chapitre et l'étape qui vient d'apparaître — est posée en haut à
+ * gauche de la scène. Mesuré sur les 39 étapes du flux `orientation` : sans réserve, la première
+ * étape du chapitre et son bandeau de zone passaient sous elle à pleine opacité **38 fois sur 39**,
+ * texte sur texte, illisibles l'un et l'autre.
+ *
+ * La réserve s'exprime en fraction parce que c'est ce qui est juste : `fitBounds` n'accepte qu'un
+ * padding numérique et symétrique (`FitBoundsOptions.padding?: number`), donc la bande se réserve sur
+ * l'emprise, pas sur le cadrage. Quand la hauteur est la dimension contraignante — le cas d'un
+ * chapitre en colonne — le zoom vaut `H / (h · (1 + 2p))`, donc une bande de `L` pixels vaut
+ * `L · h · (1 + 2p) / H` unités de mise en page : **proportionnelle à la hauteur du chapitre**. Avec
+ * une légende de deux lignes dégagée (≈ 110 px), `p = 0,16` et une scène de ≈ 1 024 px, il vient
+ * ≈ 0,14 ; on retient 0,18, marge de sécurité comprise pour les écrans moins hauts.
+ */
+export const LEGEND_HEADROOM = 0.18;
+
+export function chapterBounds(nodes: LNode[], card: PhaseCard, headroom = 0): Bounds | undefined {
   // Les étapes seules, sans l'étiquette de phase : celle-ci est posée tout à gauche de la mise en page,
   // très loin des étapes d'un chapitre étroit, et l'inclure étirait l'emprise sur une large bande vide.
   // Le chapitre est de toute façon nommé deux fois ailleurs — dans le rail et dans la barre de présentation.
@@ -99,5 +117,7 @@ export function chapterBounds(nodes: LNode[], card: PhaseCard): Bounds | undefin
   const y = Math.min(...pris.map(n => n.y));
   const x2 = Math.max(...pris.map(n => n.x + n.w));
   const y2 = Math.max(...pris.map(n => n.y + n.h));
-  return { x, y, width: x2 - x, height: y2 - y };
+  // la réserve s'ajoute vers le haut seulement : le chapitre descend sous la légende, il ne rétrécit pas
+  const marge = (y2 - y) * headroom;
+  return { x, y: y - marge, width: x2 - x, height: y2 - y + marge };
 }
