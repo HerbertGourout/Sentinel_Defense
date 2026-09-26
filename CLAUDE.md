@@ -36,7 +36,7 @@ npm run typecheck                                  # tsc strict (src + test + vi
 npx tsx test/preview.ts                            # aperçus SVG des mises en page sans navigateur
 ```
 
-`bash corpus/build.sh check` compare les documents Word régénérés aux références déposées dans `corpus/docx/ref/` (byte-identiques hors métadonnées) : toute modification de `mermaid2docx.js` doit passer ce contrôle. Un **écart** sur un document ayant une référence fait échouer le contrôle ; un document **sans référence** (nouveau, pas encore validé par l'institution — aujourd'hui `continuite`) est signalé sans faire échouer.
+`bash corpus/build.sh check` compare les documents Word régénérés aux références déposées dans `corpus/docx/ref/` (byte-identiques hors métadonnées) : toute modification de `mermaid2docx.js` doit passer ce contrôle. Un **écart** sur un document ayant une référence fait échouer le contrôle ; un document **sans référence** (nouveau, pas encore validé par l'institution — aucun aujourd'hui : les 25 ont la leur) est signalé sans faire échouer. `docx/ref/capability/` n'est pas lu par ce contrôle : c'est le dépôt des documents d'architecture régénérés, à rafraîchir avec `bash build.sh docs`.
 
 ## Organisation du code de l'application
 

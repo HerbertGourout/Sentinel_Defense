@@ -283,7 +283,7 @@ for (const e of edges) {
 const count = (arr, key) => arr.reduce((a, x) => { a[x[key]] = (a[x[key]] || 0) + 1; return a; }, {});
 const graph = {
   meta: {
-    name: 'SENTINEL DEFENSE — Blueprint Graph Model', version: '1.0', corpus: '21 septembre 2026',
+    name: 'SENTINEL DEFENSE — Blueprint Graph Model', version: '1.0', corpus: '26 septembre 2026',
     generator: 'corpus/graph/build_graph.js', schema: 'corpus/graph/schema.md',
     nodeTypes: count([...nodes.values()], 'type'), edgeTypes: count(edges, 'type'),
     nodes: nodes.size, edges: edges.length,

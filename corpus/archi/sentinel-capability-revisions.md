@@ -5,6 +5,78 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 26 septembre 2026 — Les documents d'architecture rattrapés par les trois workflows du 21
+
+Point de départ : un jeu de documents déposé dans `docx/ref/capability/` — Étape 1, Fiches, Architecture
+analytique, et les dix flux de capacité CS01 à CS10, chacun en double (`_1`, copies byte-identiques) —,
+datés des 20 et 21 septembre, c'est-à-dire **avant** l'écriture de `continuite`, `homologation` et
+`habilitations`. Demande : les analyser et les mettre réellement à jour.
+
+### Ce que la comparaison a montré
+
+Texte extrait de chaque ancien document et confronté au document régénéré du jour :
+
+- **CS01 à CS08** : identiques au caractère près. Rien à faire.
+- **CS09, CS10, Étape 1, Fiches, Analytique** : les documents régénérés avaient bien intégré les trois
+  workflows — segments, services, indicateurs, points 6, 7 et 16 passés à « Décision prise ».
+- Mais **une couche de prose écrite à la main était restée à l'état du 20 septembre** — 22 workflows,
+  320 services, 111 indicateurs — dans cinq générateurs, et le bilan analytique imprimait
+  « undefined relève de la plateforme ». Autrement dit : les chiffres calculés suivaient le corpus, les
+  phrases qui les commentaient non.
+
+### Ce qui était périmé, et où (sources seulement — les `.docx` sont dérivés)
+
+| Source | Ce qui était écrit | Ce qui est écrit |
+|---|---|---|
+| `fiches_content.js`, CS09 énoncé | « Cinq workflows la réalisent ; deux de ses sept sous-capacités n'ont pas encore de workflow » | huit workflows, dont trois écrits pour combler des manques ; sept sous-capacités couvertes, CS09.7 diffuse |
+| `fiches_content.js`, CS09 garantie *résilience* | « sauvegarde et reprise : À confirmer avec les parties prenantes » | sauvegarde, réplication souveraine, restaurabilité, exercice de reprise, restauration ordonnée (`continuite`, étapes 5 à 8 et 14) |
+| `fiches_content.js`, CS09 conditions | « le cycle de vie administratif des habilitations n'est pas couvert » ; « cinq workflows et 25 étapes de gouvernance réparties dans les autres » | couvert par `habilitations` (point 7 fermé), réserves hors corpus rappelées ; huit workflows et **dix-huit** étapes de gouvernance hors CS09 — le 25 d'origine était le total sur les 22 workflows d'alors (18 + 7), lu dans les exports |
+| `fiches_content.js`, CS10 énoncé | « vingt-deux workflows » | vingt-cinq |
+| `content.js`, matrice, ligne `acces` | « le cycle de vie administratif des habilitations n'est pas couvert » | porté par `habilitations` (point 7 fermé) ; `acces` en vérifie l'application |
+| `build_archi_docx.js` | cartouche « 22 documents A3 », « 320 services » ; « Aucun workflow existant signale un manque » ; « Aucun nouveau workflow n'est créé. Les vingt-deux… » ; « État au 21 septembre… 320 services… points 16 à 20 à instruire » | dénombrements **lus dans les exports** (`N_WF`, `N_SVC`) ; aucune sous-capacité sans workflow, CS09.7 diffuse ; vingt-deux du cadrage plus trois après analyse des manques ; état au 26 septembre, points 6, 7, 16 fermés, 17 à 20 à instruire, fiches de décision pour 8, 13, 14, 19 |
+| `build_fiches_docx.js` | « assemblées depuis les vingt-deux workflows » | nombre lu dans les exports |
+| `build_analytique_docx.js` | « 22 workflows », « cent onze indicateurs » (trois fois), « 320 services » ; bilan : `${cnt.plateforme}` → **undefined** | `N_WF`, `N_IND`, `N_SVC` lus dans les données ; le bilan n'énumère que les statuts présents — le tableau 16 était passé à « partiel » le 21, vidant la catégorie « plateforme » |
+| `build_agentique_docx.js`, `agentique_content.js` | « 320 services des 22 workflows », « Vingt-deux workflows » ; « cinq mécanismes que le corpus ne porte pas » ; préalable « trancher le cycle de vie des agents (point 16) » ; T9 sans `habilitations` ni `homologation` | dénombrements lus ; cinq mécanismes révélés, un comblé depuis (point 16 fermé) ; préalable réduit à l'orchestration ; périmètre et écart de T9 complétés — les décisions d'habilitation et d'homologation restent humaines (étapes citées), aucun agent n'y décide |
+| `build_capa_flows.js` | commentaires « 22 workflows » | 25 |
+| `build_graph.js` | `corpus: '21 septembre 2026'` | 26 septembre 2026 |
+
+Principe appliqué partout où c'était possible : **un dénombrement imprimé est lu dans les exports du
+générateur, jamais recopié**. Ce document a porté « 22 workflows » pendant cinq jours après l'ajout de
+trois workflows ; ce ne pourra plus arriver pour ces chiffres-là. Les nombres en toutes lettres qui
+restent dans la prose (« vingt-deux du cadrage initial », « vingt-trois tableaux ») sont des faits
+historiques ou des constantes du document analysé, pas des états du corpus.
+
+### Effets dérivés
+
+- La garantie *résilience* de CS09 passe de « à confirmer » à « portée en propre » : la matrice des
+  garanties compte désormais **50 portées, 12 assurées ailleurs, 8 à confirmer** (49, 12 et 9 avant).
+  Le test de l'explorateur qui lit ces états dans le texte du corpus passe ; le README est aligné.
+- Versions : Étape 1 **v1.5**, Fiches **v1.4**, Architecture analytique **v1.1**, Modèle agentique
+  **v1.1**, toutes datées du 26 septembre 2026 ; les mentions « fait suite à » se citent mutuellement à
+  ces versions. Note d'accompagnement et fiches de décision restent en v1.0 : leur contenu ne change pas.
+- Le document des fiches de décision, régénéré, rattrape une modification de `decisions_content.js` du
+  23 septembre qui n'avait jamais été reconstruite (« Ces quatre questions »). Les `.docx` de `archi/`
+  ne sont pas suivis par git : rien ne signale qu'ils traînent derrière leurs sources. La seule voie sûre
+  est `bash build.sh docs` avant tout dépôt.
+- `bash build.sh check` : 0 écart sur les 25 documents de workflow, tous référencés — `continuite` a
+  sa référence depuis le 21 ; `CLAUDE.md` le disait encore « sans référence ».
+
+### Ce qui n'a pas bougé
+
+Les 25 documents de workflow, les dix flux de capacité CS01 à CS10 (régénérés byte-identiques : leurs
+sources n'ont pas changé), le graphe en nombre de nœuds et d'arêtes (1 232 et 4 185), le corpus des
+`.mmd`. Aucune donnée métier ajoutée ; aucune valeur inventée — le 18 des étapes de gouvernance est
+compté dans `dump/*.json` (`governance`).
+
+### Le dossier `docx/ref/capability/`
+
+Rafraîchi avec les documents régénérés du jour, byte-identiques à ceux de `archi/`, `archi/analytique/`,
+`archi/agentique/` et `archi/flows/`. Les doubles `_1` sont conservés tels que déposés (copies
+identiques, sans rôle). Trois documents qui manquaient au dépôt initial y sont ajoutés pour que
+l'ensemble soit complet : modèle d'exploitation agentique, fiches de décision, note d'accompagnement.
+Ce dossier n'est pas lu par `build.sh check` (qui ne contrôle que les workflows) : il se rafraîchit
+avec `bash build.sh docs`, puis copie.
+
 ## 24 septembre 2026 (suite 2) — Enrichir les vues, pas les remplacer
 
 Correction d'une erreur d'appréciation de ma part. Le constat de départ était juste — l'écran mettait

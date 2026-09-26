@@ -6,9 +6,9 @@
  * Pour chaque capacité CS01…CS10 :
  *   1. assemble un flowchart Mermaid (CSxx.mmd) et sa configuration (CSxx.config.json) à partir de
  *      content.js (niveaux 1 et 2), map_services.js (rattachement niveau 2 → niveau 4), des exports
- *      --dump des 22 workflows (étapes, contrôles, décisions, boucles, indicateurs) et de flows_design.js
+ *      --dump des 25 workflows (étapes, contrôles, décisions, boucles, indicateurs) et de flows_design.js
  *      (ordre de lecture, phases, décisions de parcours, nœuds d'entrée et d'effet) ;
- *   2. appelle mermaid2docx.js — le générateur des 22 workflows — avec un vocabulaire adapté
+ *   2. appelle mermaid2docx.js — le générateur des 25 workflows — avec un vocabulaire adapté
  *      (« Sous-capacité », « Workflow W01 », « Réalise → », « Contrôles ») pour produire le Word.
  *
  * Colonne de gauche : la chaîne de la capacité — entrée, sous-capacités (niveau 2), décisions de

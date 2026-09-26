@@ -11,15 +11,20 @@ const { Document, Packer, Paragraph, PageBreak, Table, WidthType, AlignmentType,
 const K = require('../charte.js');
 const CT = require('../content.js');
 const AG = require('./agentique_content.js');
+// dénombrements lus dans les exports, jamais recopiés : ce document a imprimé « 22 workflows » et
+// « 320 services » après le passage à 25 et à 388
+const { DOCS, build } = require('../map_services.js');
+const N_WF = Object.keys(DOCS).length;
+const N_SVC = Object.values(build().dumps).reduce((a, d) => a + d.services.length, 0);
 const { C, t, p, cell, row, h1, h2, body, badge, headRow, widths, txt, bullets, band, spacer, bd, NOB, TABLE_NOB, unsplittable } = K;
 
 const OUT = path.join(__dirname, 'SENTINEL_DEFENSE_Capability_Architecture_Modele_Agentique.docx');
 const CFG = {
   title: "Capability Architecture SENTINEL DEFENSE — Modèle d'exploitation agentique",
-  version: 'v1.0', classification: 'DIFFUSION RESTREINTE',
+  version: 'v1.1', classification: 'DIFFUSION RESTREINTE',
   org: 'SENTINEL DEFENSE  ·  DIRECTION DE LA TRANSFORMATION DATA', orgShort: 'SENTINEL DEFENSE',
   proposedBy: 'HIDIYA', proposedByDesc: 'Cabinet de conseil stratégique en innovation logicielle et intelligence artificielle',
-  date: '20 septembre 2026',
+  date: '26 septembre 2026',
 };
 const W = K.A4L_W, W3 = K.A3L_W;
 const PAL = { cmd: { fill: 'DCE6F2', stroke: '1F4E79', badge: '1F4E79' }, team: C.sentinel, gov: C.gov, lrn: C.learn };
@@ -33,7 +38,7 @@ A.push(p(t("Rebasage du modèle agentique sur les dix capacités souveraines", {
 A.push(p(t("Comment la plateforme s'organise pour réaliser CS01 à CS10 — équipes d'agents, mission gouvernée, plateforme commune, autorité humaine", { size: 13, italic: true, color: C.muted }), { after: 200 }));
 A.push(p([t('Version ', { size: 9, color: C.muted }), t(CFG.version, { size: 9, bold: true, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }),
   t(CFG.date, { size: 9, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }), t(CFG.classification, { size: 9, bold: true, color: C.ink }),
-  t("    ·    Fait suite à la Capability Map (étape 1, v1.3), aux fiches (étape 2, v1.2) et aux dix flux de capacité", { size: 9, color: C.muted })], { after: 240 }));
+  t("    ·    Fait suite à la Capability Map (étape 1, v1.5), aux fiches (étape 2, v1.4) et aux dix flux de capacité", { size: 9, color: C.muted })], { after: 240 }));
 
 // ---- 1. synthèse
 A.push(h1('1', "Synthèse — ce qu'est le modèle agentique, où il se situe, ce que le rebasage change"));
@@ -41,14 +46,14 @@ for (const para of AG.SYNTHESE) {
   A.push(body(para.map((s, i) => t(s, { size: 10.5, color: C.ink2, bold: i % 2 === 1 }))));
 }
 A.push(h2("Source analysée et méthode"));
-A.push(body(t("Quatre diagrammes d'un modèle d'exploitation agentique produit indépendamment — organisation des équipes d'agents (diagramme 2), correspondance capacités-équipes (3), plateforme cognitive partagée (5) et vue de synthèse ministérielle (9) — construits sur les dix-sept workflows initiaux, donc sans orientation, alertes, analyse géospatiale, logistique ni incident, et avec une numérotation propre (C1–C10, W01–W17). Chaque équipe, chaque agent et chaque service de plateforme a été confronté aux 320 services habilitants des 22 workflows (exports du générateur) : 203 références citées dans ce document, toutes vérifiées. Ce qui existe est cité ; ce qui n'existe pas est inscrit au registre des points d'architecture.", { size: 10, color: C.ink2 })));
+A.push(body(t(`Quatre diagrammes d'un modèle d'exploitation agentique produit indépendamment — organisation des équipes d'agents (diagramme 2), correspondance capacités-équipes (3), plateforme cognitive partagée (5) et vue de synthèse ministérielle (9) — construits sur les dix-sept workflows initiaux, donc sans orientation, alertes, analyse géospatiale, logistique ni incident, et avec une numérotation propre (C1–C10, W01–W17). Chaque équipe, chaque agent et chaque service de plateforme a été confronté aux services habilitants des vingt-deux workflows d'alors (exports du générateur) : 203 références citées dans ce document, toutes vérifiées. Le corpus en compte aujourd'hui ${N_WF}, pour ${N_SVC} services : les trois workflows ajoutés — continuite, homologation, habilitations — sont pris en compte dans les tableaux 3, 4 et 5. Ce qui existe est cité ; ce qui n'existe pas est inscrit au registre des points d'architecture.`, { size: 10, color: C.ink2 })));
 const posW = widths(W, [18, 82]);
 A.push(new Table({ columnWidths: posW, width: { size: W, type: WidthType.DXA }, rows: [
   ['Niveau 1 · 2', "Capacités et sous-capacités souveraines — ce que l'État acquiert. Invariant.", C.core],
-  ['Niveau 3', "Vingt-deux workflows — comment les processus se déroulent. Stable.", C.habil],
-  ['Niveau 4', "320 services habilitants — ce que la plateforme apporte à chaque étape. Stable ; c'est ici que les technologies apparaissent.", C.habil],
+  ['Niveau 3', `${N_WF} workflows — comment les processus se déroulent. Stable.`, C.habil],
+  ['Niveau 4', `${N_SVC} services habilitants — ce que la plateforme apporte à chaque étape. Stable ; c'est ici que les technologies apparaissent.`, C.habil],
   ["Modèle d'exploitation agentique", "Comment la plateforme s'organise pour réaliser les niveaux 1 à 4 : équipes, missions, plateforme commune, cycle de vie. Option de réalisation — ce document.", C.sentinel],
-  ['Architecture logique', "Domaines, services logiques, interfaces, responsabilités techniques — sans choix de produits. Étape suivante ; les 320 services en sont la matière.", C.core],
+  ['Architecture logique', `Domaines, services logiques, interfaces, responsabilités techniques — sans choix de produits. Étape suivante ; les ${N_SVC} services en sont la matière.`, C.core],
   ['Architecture technique', "Produits, infrastructure, déploiement. Hors périmètre.", C.core],
 ].map(([a, b, pal]) => row([cell(txt(a, { bold: true, size: 9, color: C.ink }), posW[0], { fill: pal.fill }), cell(txt(b, { size: 9 }), posW[1])])) }));
 
@@ -85,7 +90,7 @@ Cc.push(p([t('Bilan du rebasage  ', { size: 9, bold: true, color: C.ink }),
 
 Cc.push(new Paragraph({ children: [new PageBreak()] }));
 Cc.push(h1('4', "La plateforme cognitive partagée lue depuis les services habilitants"));
-Cc.push(body(t("Les onze couches du diagramme 5 sont confrontées au corpus : pour chacune, ce que les 320 services portent déjà — souvent l'essentiel —, ce qui n'existe pas, et le niveau d'architecture auquel la couche appartient. Le vocabulaire technique est conservé ici parce que ce tableau s'adresse aux architectes : il est la première matière de l'architecture logique. Les 320 services, regroupés par famille, en fourniront le contenu ; le modèle agentique en fournit le principe d'organisation.", { size: 10, color: C.ink2 })));
+Cc.push(body(t(`Les onze couches du diagramme 5 sont confrontées au corpus : pour chacune, ce que les ${N_SVC} services portent déjà — souvent l'essentiel —, ce qui n'existe pas, et le niveau d'architecture auquel la couche appartient. Le vocabulaire technique est conservé ici parce que ce tableau s'adresse aux architectes : il est la première matière de l'architecture logique. Les ${N_SVC} services, regroupés par famille, en fourniront le contenu ; le modèle agentique en fournit le principe d'organisation.`, { size: 10, color: C.ink2 })));
 const pW = widths(W, [4, 15, 25, 30, 18, 8]);
 const pRows = [headRow(['N°', 'Couche', 'Ce qu\'elle contient (modèle agentique)', 'Ce que le corpus porte déjà — services habilitants', 'Ce qui n\'existe pas dans le corpus', 'Niveau'], pW)];
 for (const L of AG.PLATFORM) {
@@ -136,7 +141,7 @@ Cc.push(p([t('Message de conclusion, en vocabulaire institutionnel  ', { size: 9
   t("SENTINEL DEFENSE est une organisation numérique souveraine, pas un assistant conversationnel. Chaque demande devient une mission gouvernée ; des équipes numériques spécialisées, une par capacité souveraine, sont mobilisées selon la mission et son risque, s'appuient sur une plateforme commune, conservent leurs preuves et restent soumises aux politiques de sécurité. Les autorités humaines valident, arbitrent et décident : le ministère conserve la maîtrise des données, des modèles, des agents, des infrastructures et de toutes les décisions sensibles.", { size: 9.5, color: C.ink2, italic: true })],
   { before: 40, after: 0, line: 245, border: { left: { style: 'single', size: 18, color: C.sentinel.stroke, space: 8 } }, indent: { left: 120 } }));
 Cc.push(p([t('Suite  ', { size: 9, bold: true, color: C.ink }),
-  t("L'architecture logique — domaines, services logiques, interfaces, responsabilités techniques, sans choix de produits — peut être dérivée des 320 services habilitants regroupés par famille, avec la même garantie de cohérence que le reste du corpus, le tableau 4 servant de principe d'organisation. Préalables : décrire l'orchestration (point 17) et trancher le cycle de vie des agents (point 16).", { size: 9, color: C.ink2 })], { before: 80, after: 0, line: 240 }));
+  t(`L'architecture logique — domaines, services logiques, interfaces, responsabilités techniques, sans choix de produits — peut être dérivée des ${N_SVC} services habilitants regroupés par famille, avec la même garantie de cohérence que le reste du corpus, le tableau 4 servant de principe d'organisation. Préalable : décrire l'orchestration (point 17) ; le cycle de vie des agents, autre préalable d'alors, est désormais décrit par le workflow homologation (point 16 fermé).`, { size: 9, color: C.ink2 })], { before: 80, after: 0, line: 240 }));
 
 // ============================================================ ASSEMBLAGE
 const doc = new Document({

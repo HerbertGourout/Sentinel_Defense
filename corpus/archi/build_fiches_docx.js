@@ -6,7 +6,7 @@
  * Assemble, pour chaque capacité : énoncé, apports, garanties, sous-capacités et services habilitants
  * (niveau 2 → niveau 4), workflows réalisateurs, contrôles, indicateurs, dépendances, conditions et
  * points ouverts, état de couverture. Tout ce qui n'est pas narratif est lu dans content.js,
- * map_services.js et les exports --dump des 22 workflows.
+ * map_services.js et les exports --dump des 25 workflows.
  */
 const fs = require('fs');
 const path = require('path');
@@ -21,10 +21,10 @@ const { C, t, p, cell, row, h1, h2, body, badge, headRow, widths, txt, bullets, 
 const OUT = path.join(__dirname, 'SENTINEL_DEFENSE_Capability_Architecture_Etape2_Fiches.docx');
 const CFG = {
   title: 'Capability Architecture SENTINEL DEFENSE — Fiches de capacité',
-  version: 'v1.3', classification: 'DIFFUSION RESTREINTE',
+  version: 'v1.4', classification: 'DIFFUSION RESTREINTE',
   org: 'SENTINEL DEFENSE  ·  DIRECTION DE LA TRANSFORMATION DATA', orgShort: 'SENTINEL DEFENSE',
   proposedBy: 'HIDIYA', proposedByDesc: 'Cabinet de conseil stratégique en innovation logicielle et intelligence artificielle',
-  date: '21 septembre 2026',
+  date: '26 septembre 2026',
 };
 const W = K.A4L_W;
 const { byCS, dumps } = build();
@@ -226,7 +226,7 @@ A.push(p(t('Fiches de capacité CS01 à CS10', { size: 30, bold: true, color: C.
 A.push(p(t('Dix capacités souveraines, décrites jusqu\'aux services habilitants qui les réalisent', { size: 14, italic: true, color: C.muted }), { after: 200 }));
 A.push(p([t('Version ', { size: 9, color: C.muted }), t(CFG.version, { size: 9, bold: true, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }),
   t(CFG.date, { size: 9, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }), t(CFG.classification, { size: 9, bold: true, color: C.ink }),
-  t('    ·    Fait suite au document d\'étape 1 — Capability Map validée    ·    v1.3 : points 21 et 22 (architecture analytique) en rubrique .9 ; v1.2 : points 16 à 20 ; v1.1 : rubrique .11, points 13 à 15', { size: 9, color: C.muted })], { after: 240 }));
+  t('    ·    Fait suite au document d\'étape 1 — Capability Map validée    ·    v1.4 : énoncés, garanties et conditions de CS09 et CS10 alignés sur les trois workflows ajoutés (continuite, homologation, habilitations) ; v1.3 : points 21 et 22 (architecture analytique) en rubrique .9 ; v1.2 : points 16 à 20 ; v1.1 : rubrique .11, points 13 à 15', { size: 9, color: C.muted })], { after: 240 }));
 
 A.push(h1('0', 'Guide de lecture des fiches'));
 A.push(body(t('Chaque fiche suit la même structure en onze rubriques, de sorte qu\'un lecteur puisse comparer les capacités entre elles et retrouver, pour chacune, la même information au même endroit.', { size: 10.5 })));
@@ -246,7 +246,7 @@ const GUIDE = [
 const guW = widths(W, [22, 78]);
 A.push(new Table({ columnWidths: guW, width: { size: W, type: WidthType.DXA }, rows: GUIDE.map(([a, b]) => row([
   cell(txt(a, { bold: true, size: 9.5, color: C.ink }), guW[0], { fill: C.bg }), cell(txt(b, { size: 9.5 }), guW[1])])) }));
-A.push(body(t('Les quatre arbitrages laissés ouverts à l\'issue de l\'étape 1 — production et BRQ, périmètre de la gestion des alertes, rattachement de la logistique, dualité de l\'assistance IA — sont traités avec le rattachement principal retenu dans la Capability Map ; chaque fiche concernée porte l\'hypothèse de travail en rubrique .9. Aucun contenu métier n\'est inventé : les rubriques .4 à .8 sont assemblées mécaniquement depuis les vingt-deux workflows.', { size: 10 }), { before: 160 }));
+A.push(body(t('Les quatre arbitrages laissés ouverts à l\'issue de l\'étape 1 — production et BRQ, périmètre de la gestion des alertes, rattachement de la logistique, dualité de l\'assistance IA — sont traités avec le rattachement principal retenu dans la Capability Map ; chaque fiche concernée porte l\'hypothèse de travail en rubrique .9. Aucun contenu métier n\'est inventé : les rubriques .4 à .8 sont assemblées mécaniquement depuis les ' + Object.keys(dumps).length + ' workflows.', { size: 10 }), { before: 160 }));
 
 // synthèse de couverture
 A.push(h1('0 bis', 'Vue d\'ensemble — couverture des dix capacités'));

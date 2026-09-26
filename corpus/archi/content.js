@@ -271,7 +271,7 @@ const MATRIX = [
     produits: "Décision d'accès explicable ; journal ; révocation automatique.",
     donnees: "Identités ; missions ; habilitations ; classification.",
     controles: "Décision 8. Journalisation systématique (étape 10). Surveillance continue et révocation (étape 11).",
-    note: "Hors cadrage initial. Le cycle de vie administratif des habilitations (arrivée, mutation, départ) n'est pas couvert." },
+    note: "Hors cadrage initial. Le cycle de vie administratif des habilitations (arrivée, mutation, départ) est porté par le workflow habilitations (point 7 fermé) ; acces en vérifie l'application à chaque demande d'accès." },
   { wf: 'audit', titre: "Audit et traçabilité des actions", cs: 'CS09', sous: 'CS09.3', contrib: 'CS10',
     acteurs: "Utilisateur (acteur tracé) ; auditeur ou investigateur (" + ACONF + ").",
     produits: "Journal d'audit ; versions avant et après ; chronologie restituée avec acteurs et décisions.",

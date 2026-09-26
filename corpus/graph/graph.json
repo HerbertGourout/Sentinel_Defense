@@ -2,7 +2,7 @@
  "meta": {
   "name": "SENTINEL DEFENSE — Blueprint Graph Model",
   "version": "1.0",
-  "corpus": "21 septembre 2026",
+  "corpus": "26 septembre 2026",
   "generator": "corpus/graph/build_graph.js",
   "schema": "corpus/graph/schema.md",
   "nodeTypes": {
@@ -1237,7 +1237,7 @@
     "Incidents de sécurité confinés avant d'être compris, périmètre exposé reconstitué en minutes",
     "IA gouvernée : l'IA ne voit jamais plus que l'utilisateur, ses résultats sont contrôlés avant usage"
    ],
-   "enonce": "CS09 est la capacité transverse de gouvernance : elle s'applique à chaque étape de chaque capacité de mission. Elle gère identités, missions, habilitations et besoin d'en connaître ; applique classification, compartimentation et diffusion contrôlée ; journalise, audite et restitue la chaîne de responsabilité ; détecte, confine et traite les incidents de sécurité ; contrôle les usages de l'IA sous autorité humaine ; et doit assurer la disponibilité, la sauvegarde, la reprise et la souveraineté de l'hébergement ainsi que la sécurisation des données, des échanges et des secrets. Cinq workflows la réalisent ; deux de ses sept sous-capacités n'ont pas encore de workflow et sont signalées comme telles.",
+   "enonce": "CS09 est la capacité transverse de gouvernance : elle s'applique à chaque étape de chaque capacité de mission. Elle gère identités, missions, habilitations et besoin d'en connaître ; applique classification, compartimentation et diffusion contrôlée ; journalise, audite et restitue la chaîne de responsabilité ; détecte, confine et traite les incidents de sécurité ; contrôle les usages de l'IA sous autorité humaine ; assure la disponibilité, la sauvegarde, la reprise et la souveraineté de l'hébergement ; et sécurise les données, les échanges et les secrets. Huit workflows la réalisent, dont trois écrits pour combler des manques identifiés à l'étape 1 — continuité et reprise de la plateforme, homologation des agents et des outils, cycle de vie des habilitations. Ses sept sous-capacités sont toutes couvertes ; CS09.7 reste diffuse et le dit.",
    "apport": [
     "Chaque information n'est accessible qu'à ceux qui en ont le droit et le besoin, et à eux seuls : triple contrôle de classification, d'habilitation et de besoin d'en connaître avant toute diffusion.",
     "Aucune action n'est anonyme : acteur, objet, contexte, action et versions sont journalisés, immuables et restituables en chronologie complète.",
@@ -1246,8 +1246,8 @@
    ],
    "conditions": [
     "CS09.6 est désormais portée par le workflow continuite ; deux réserves demeurent, hors corpus : les durées d'interruption et pertes de données admissibles (continuite, étape 2) relèvent de la doctrine de l'institution, et l'exploitant de la plateforme n'est pas désigné (point 11). CS09.7 (sécurisation des secrets) reste diffuse : elle apparaît comme service habilitant sans constituer un processus.",
-    "Le cycle de vie administratif des habilitations — arrivée, mutation, montée d'habilitation, départ — n'est pas couvert : acces vérifie les droits, aucun workflow ne les attribue ni ne les retire.",
-    "CS09 concentre cinq workflows et 25 étapes de gouvernance réparties dans les autres : ses sous-capacités doivent rester fermement délimitées pour ne pas devenir un fourre-tout."
+    "Le cycle de vie administratif des habilitations — arrivée, mutation, montée d'habilitation, départ — est couvert par le workflow habilitations (point 7 fermé) ; les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution, et l'articulation avec les systèmes de gestion du personnel reste à établir (point 10).",
+    "CS09 concentre huit workflows, et dix-huit étapes de gouvernance ou de sécurité sont réparties dans les workflows des autres capacités : ses sous-capacités doivent rester fermement délimitées pour ne pas devenir un fourre-tout."
    ],
    "hypothese": "Le workflow d'assistance IA est rattaché à CS09.5 pour son volet de contrôle ; son volet d'assistance contribue à CS02, CS04 et CS06. Ce rattachement traduit l'intention de gouvernance et devra être expliqué pour ne pas laisser croire que l'IA n'est qu'une contrainte.",
    "maturite": [
@@ -1383,7 +1383,7 @@
     "Performance mesurée : délais, qualité, faux positifs, disponibilité",
     "Montée en maturité nationale et souveraineté sur les modèles"
    ],
-   "enonce": "CS10 fait progresser le dispositif à partir de ses résultats réels. Elle collecte les résultats de mission, les compare aux objectifs, analyse les causes, identifie les améliorations, les soumet à validation institutionnelle, puis fait évoluer référentiels, règles d'analyse, règles de détection, assistants IA et procédures, diffuse les enseignements et enrichit la mémoire nationale. Transverse, elle est alimentée par le retour d'expérience de chaque capacité — indicateurs de pilotage des vingt-deux workflows, faux positifs des alertes, récurrences logistiques, incidents de sécurité, corrections humaines, satisfaction des besoins de renseignement — et restitue ses évolutions à CS02, CS05 et CS09.",
+   "enonce": "CS10 fait progresser le dispositif à partir de ses résultats réels. Elle collecte les résultats de mission, les compare aux objectifs, analyse les causes, identifie les améliorations, les soumet à validation institutionnelle, puis fait évoluer référentiels, règles d'analyse, règles de détection, assistants IA et procédures, diffuse les enseignements et enrichit la mémoire nationale. Transverse, elle est alimentée par le retour d'expérience de chaque capacité — indicateurs de pilotage des vingt-cinq workflows, faux positifs des alertes, récurrences logistiques, incidents de sécurité, corrections humaines, satisfaction des besoins de renseignement — et restitue ses évolutions à CS02, CS05 et CS09.",
    "apport": [
     "Aucun enseignement n'est perdu : chaque mission, chaque alerte, chaque incident laisse une trace exploitée.",
     "L'amélioration est continue mais jamais incontrôlée : toute évolution des référentiels, des règles ou des modèles passe par une validation institutionnelle.",
@@ -11871,7 +11871,7 @@
    "produits": "Décision d'accès explicable ; journal ; révocation automatique.",
    "donnees": "Identités ; missions ; habilitations ; classification.",
    "controles": "Décision 8. Journalisation systématique (étape 10). Surveillance continue et révocation (étape 11).",
-   "note": "Hors cadrage initial. Le cycle de vie administratif des habilitations (arrivée, mutation, départ) n'est pas couvert.",
+   "note": "Hors cadrage initial. Le cycle de vie administratif des habilitations (arrivée, mutation, départ) est porté par le workflow habilitations (point 7 fermé) ; acces en vérifie l'application à chaque demande d'accès.",
    "nSteps": 13,
    "nServices": 10,
    "nDecisions": 1,
@@ -17537,9 +17537,9 @@
    "orig": "Security, Trust & Governance",
    "cs": "CS09",
    "pal": "gov",
-   "perimetre": "CS09.1, CS09.2, CS09.3, CS09.5 — acces, diffusion, audit, ia ; CS09.4 (incident) à ajouter ; CS09.6 et CS09.7 portés par la plateforme.",
+   "perimetre": "CS09.1, CS09.2, CS09.3, CS09.5 — acces, habilitations, diffusion, audit, ia, homologation ; CS09.4 (incident) à ajouter ; CS09.6 (continuite) et CS09.7 portés par la plateforme.",
    "agents": "Identity Context → acces C01–C02 · Policy → acces C06 · Access Control → acces C03–C04, C07 · Classification → acces C05, diffusion C02 · Redaction → diffusion C08 · Audit → audit C01–C09, acces C08 · AI Safety → ia C01, C04–C05 · à ajouter : diffusion contrôlée → diffusion C01–C19 ; réponse à incident → incident C01–C22",
-   "ecart": "Le traitement d'incident (CS09.4 — 22 services, workflow absent des 17 initiaux) n'a pas d'agent : à ajouter à T9 ou à porter par la couche d'observabilité de la plateforme (gestion des incidents et anomalies). Disponibilité et reprise (CS09.6) et secrets (CS09.7) relèvent de la plateforme (couches 9 et 11), pas d'une équipe. Validation des exceptions (diffusion, étape 8B) et clôture d'incident (incident, étapes 14 et 17) restent humaines."
+   "ecart": "Le traitement d'incident (CS09.4 — 22 services, workflow absent des 17 initiaux) n'a pas d'agent : à ajouter à T9 ou à porter par la couche d'observabilité de la plateforme (gestion des incidents et anomalies). Disponibilité et reprise (CS09.6 — désormais décrite par le workflow continuite) et secrets (CS09.7) relèvent de la plateforme (couches 11 et 9), pas d'une équipe. Le cycle de vie des habilitations (habilitations, point 7 fermé) et l'homologation des agents (homologation, point 16 fermé) sont instruits et décidés par des autorités humaines — habilitations, étapes 7, 8, 13 et 14 ; homologation, étapes 8, 9, 14 et 17 — : aucun agent n'y décide. Validation des exceptions (diffusion, étape 8B) et clôture d'incident (incident, étapes 14 et 17) restent humaines."
   },
   {
    "id": "team:T10",
@@ -18614,7 +18614,7 @@
    "type": "GUARANTEES",
    "from": "CS09",
    "to": "gar:resilience",
-   "text": "Rappel des versions diffusées et retrait des copies hors ligne à la reconnexion (incident, service C09) ; sauvegarde et reprise : À confirmer avec les parties prenantes."
+   "text": "Rappel des versions diffusées et retrait des copies hors ligne à la reconnexion (incident, service C09) ; sauvegarde complète du patrimoine, réplication souveraine et contrôle de restaurabilité (continuite, étapes 5 à 7) ; exercice de reprise et mesure des écarts (continuite, étape 8) ; restauration ordonnée par priorité (continuite, étape 14)."
   },
   {
    "type": "GUARANTEES",
