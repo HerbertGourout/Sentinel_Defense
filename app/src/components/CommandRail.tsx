@@ -58,12 +58,13 @@ export function CommandRail(p: CommandRailProps) {
   return (
     <div className="sd-rail" role="toolbar" aria-label="Commandes">
       <Group label="Parcourir">
-        {/* Quatre destinations, donc quatre liens : Ctrl+clic les ouvre dans un onglet, et l'état
+        {/* Cinq destinations, donc cinq liens : Ctrl+clic les ouvre dans un onglet, et l'état
             actif n'a plus qu'une source, `aria-current`, lue aussi par les lecteurs d'écran. */}
         <Lien nav={p.nav} to={{ view: 'home' }} titre="Revenir à l'accueil">Accueil</Lien>
         <Lien nav={p.nav} to={{ view: 'map' }} titre="Revenir à la carte des dix capacités">Carte</Lien>
         <Lien nav={p.nav} to={{ view: 'garanties' }} titre="Les sept garanties transverses confrontées aux dix capacités">Garanties</Lien>
         <Lien nav={p.nav} to={{ view: 'registre' }} titre="Les points d'architecture : ce que le corpus ne tranche pas">Registre</Lien>
+        <Lien nav={p.nav} to={{ view: 'phase0' }} titre="Phase 0 — préfiguration et expérimentation : composantes, jalons, livrables">Phase 0</Lien>
         <select value={p.state.view === 'focus' ? p.state.cs : ''} aria-label="Focus capacité"
           onChange={(e: ChangeEvent<HTMLSelectElement>) => e.target.value && p.nav({ view: 'focus', cs: e.target.value })}>
           <option value="">Capacité…</option>
@@ -104,7 +105,10 @@ export function CommandRail(p: CommandRailProps) {
           <button className={p.split.mode === 'both' ? 'on' : ''} onClick={p.onResetSplit} title="Partage 50 / 50">Partagé</button>
           <button className={p.split.mode === 'text' ? 'on' : ''} onClick={() => p.onPane('text')} title="Texte seul">Texte</button>
         </span>
+        {/* un calendrier se lit de gauche à droite : le réorienter mettrait des mois l'un sur l'autre */}
         <select value={p.options.direction ?? p.layout.direction} aria-label="Sens de lecture"
+          disabled={p.state.view === 'phase0'}
+          title={p.state.view === 'phase0' ? 'Le calendrier de la Phase 0 se lit de gauche à droite' : undefined}
           onChange={e => p.onOptions({ direction: e.target.value as Direction })}>
           {DIRECTIONS.map(d => <option key={d.value} value={d.value}>{d.label}</option>)}
         </select>

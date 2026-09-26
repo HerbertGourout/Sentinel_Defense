@@ -9,7 +9,7 @@
  */
 import type { CSSProperties } from 'react';
 import { Handle, Position, type Node, type NodeProps } from '@xyflow/react';
-import { concernLabel, issuesLabel } from '../graph/layout';
+import { concernLabel, issuesLabel, reachLabel } from '../graph/layout';
 import { C, csPalette, paletteByName, type Palette } from '../theme';
 
 const Handles = () => (
@@ -356,7 +356,82 @@ export function CellNodeView({ data }: NodeProps<CellNode>) {
   );
 }
 
+// ---- Phase 0 : composante, jalon, livrable -----------------------------------------------------
+// La barre d'une composante couvre ses mois ; elle dit sa **portée** sur le cadre d'architecture
+// (points instruits, workflows éprouvés, indicateurs de ligne de base) — des dénombrements d'arêtes
+// mis en mots par `reachLabel`, comme `concernLabel` pour le registre. Aucun montant : le budget
+// n'est pas dans le graphe.
+const clamp = (n: number): CSSProperties => ({ display: '-webkit-box', WebkitLineClamp: n, WebkitBoxOrient: 'vertical', overflow: 'hidden' });
+const mois = (a: number, b: number) => (a === b ? `M${a}` : `M${a}–M${b}`);
+
+export type WorkstreamData = { label: string; num: string; debut: number; fin: number; objectif: string; portee: { type: string; n: number }[]; palette: string };
+export type WorkstreamNode = Node<WorkstreamData, 'workstream'>;
+export function WorkstreamNodeView({ data, selected }: NodeProps<WorkstreamNode>) {
+  const pal = paletteByName(data.palette);
+  const large = data.fin > data.debut;
+  return (
+    <div style={box(pal, selected, {
+      background: `linear-gradient(100deg, ${pal.band}, ${C.surface})`,
+      ...sides(pal.stroke), borderLeftWidth: 4, borderLeftStyle: 'solid', borderLeftColor: pal.stroke,
+      display: 'flex', flexDirection: 'column', gap: 4,
+    })}>
+      <Handles />
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <Badge text={`${data.num} · ${mois(data.debut, data.fin)}`} pal={pal} />
+        {large && <span style={{ fontSize: 10, color: C.muted, ...clamp(1) }}>{data.objectif}</span>}
+      </div>
+      <div style={{ fontSize: 12.5, fontWeight: 650, color: C.ink, lineHeight: 1.24, ...clamp(2) }}>{data.label}</div>
+      {data.portee.length > 0 && (
+        <div style={{ fontSize: 10, color: C.muted, marginTop: 'auto', fontVariantNumeric: 'tabular-nums', ...clamp(1) }}>
+          {reachLabel(data.portee)}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export type GateData = { label: string; mois: number; condition: string; palette: string };
+export type GateNode = Node<GateData, 'gate'>;
+export function GateNodeView({ data, selected }: NodeProps<GateNode>) {
+  const pal = paletteByName(data.palette);
+  const dash = data.label.indexOf(' — ');
+  return (
+    <div style={box(pal, selected, {
+      background: `linear-gradient(160deg, ${pal.fill}, ${pal.band})`,
+      ...sides(pal.stroke), borderStyle: 'dashed', borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: pal.stroke,
+      display: 'flex', flexDirection: 'column', gap: 3,
+    })}>
+      <Handles />
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+        <Badge text={`◆ ${dash >= 0 ? data.label.slice(0, dash) : 'Jalon'}`} pal={pal} />
+        <span style={{ fontSize: 10, color: pal.stroke, fontWeight: 700 }}>M{data.mois}</span>
+      </div>
+      <div style={{ fontSize: 12, fontWeight: 650, color: C.ink, lineHeight: 1.24, ...clamp(2) }}>
+        {dash >= 0 ? data.label.slice(dash + 3) : data.label}
+      </div>
+      <div style={{ fontSize: 10, color: C.ink2, lineHeight: 1.3, ...clamp(1) }}>{data.condition}</div>
+    </div>
+  );
+}
+
+export type DeliverableData = { label: string; num: string; contenu: string; palette: string };
+export type DeliverableNode = Node<DeliverableData, 'deliverable'>;
+export function DeliverableNodeView({ data, selected }: NodeProps<DeliverableNode>) {
+  const pal = paletteByName(data.palette);
+  return (
+    <div style={box(pal, selected, {
+      background: C.surface, ...sides(C.line), borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: pal.stroke,
+      padding: '6px 10px', display: 'flex', flexDirection: 'column', gap: 2,
+    })} title={data.contenu}>
+      <Handles />
+      <span style={{ fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: .09, color: pal.stroke }}>Livrable {data.num}</span>
+      <span style={{ fontSize: 11, fontWeight: 600, color: C.ink, lineHeight: 1.22, ...clamp(2) }}>{data.label}</span>
+    </div>
+  );
+}
+
 export const NODE_TYPES = {
   capability: CapabilityNodeView, band: BandNodeView, sub: SubNodeView, workflow: WorkflowNodeView,
   service: ServiceNodeView, step: StepNodeView, phase: PhaseNodeView, point: PointNodeView, cell: CellNodeView, effect: EffectNodeView,
+  workstream: WorkstreamNodeView, gate: GateNodeView, deliverable: DeliverableNodeView,
 };

@@ -13,6 +13,7 @@ Une seule source (`corpus/`), tout le reste est dérivé : `corpus/dump/*.json`,
 - Aucun chiffre inventé, aucun score, aucune unité réelle, aucun nom, aucun système en service. Vide = « non renseigné dans le corpus ».
 - Français institutionnel ; « aide à la décision », « suivi d'exécution », « services habilitants ». Libellés du corpus sans reformulation.
 - Le modèle agentique est une option de réalisation ; la carte des capacités est invariante.
+- La Phase 0 (`corpus/archi/projet_content.js`) est une proposition rattachée au cadre, pas la trajectoire : `RoadmapItem` reste vide, aucun montant n'entre dans le graphe, aucun pays ni lieu n'est nommé.
 - Les types `OrganizationUnit`, `DataAsset`, `LogicalService`, `Technology`, `RoadmapItem` restent vides dans ce dépôt (couches construites au ministère).
 
 ## Commandes

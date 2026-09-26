@@ -10,9 +10,9 @@ import { SplitPane } from './components/SplitPane';
 import { HomeScreen } from './components/HomeScreen';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { GRAPH } from './graph/load';
-import { capabilityMapLayout, focusLayout, guaranteesLayout, registryLayout, workflowLayout } from './graph/layout';
+import { capabilityMapLayout, focusLayout, guaranteesLayout, phase0Layout, registryLayout, workflowLayout } from './graph/layout';
 import type { Layout } from './graph/layout';
-import { activePhase, chapterBounds, LEGEND_HEADROOM, phaseCards } from './graph/phases';
+import { activePhase, atLeast, chapterBounds, gateCards, LEGEND_HEADROOM, phaseCards } from './graph/phases';
 import { isolatePath, pathLabel, stepNeighbourhood } from './graph/paths';
 import { orient, type ViewOptions } from './graph/viewOptions';
 import { loadPrefs, savePrefs, type PlaybackPrefs, type Prefs } from './prefs';
@@ -117,6 +117,7 @@ export default function App() {
       : state.view === 'map' ? 'Carte des capacités'
       : state.view === 'garanties' ? 'Garanties transverses'
       : state.view === 'registre' ? "Registre des points d'architecture"
+      : state.view === 'phase0' ? 'Phase 0 — préfiguration et expérimentation'
       : state.view === 'focus' ? `${state.sub ?? state.cs} ${nomme(state.sub ?? state.cs)}`.trim()
       : nomme(state.wf);
     document.title = court ? `${court} — SENTINEL DEFENSE` : 'SENTINEL DEFENSE';
@@ -128,14 +129,40 @@ export default function App() {
     if (state.view === 'workflow') return workflowLayout(GRAPH, state.wf);
     if (state.view === 'registre') return registryLayout(GRAPH);
     if (state.view === 'garanties') return guaranteesLayout(GRAPH);
+    if (state.view === 'phase0') return phase0Layout(GRAPH);
     return capabilityMapLayout(GRAPH); // carte, et socle inutilisé sur l'accueil
   }, [state]);
-  const layout = useMemo<Layout>(() => (options.direction ? orient(base, options.direction) : base), [base, options.direction]);
+  // un calendrier se lit de gauche à droite : réorienté, deux mois tomberaient l'un sur l'autre
+  const layout = useMemo<Layout>(
+    () => (options.direction && state.view !== 'phase0' ? orient(base, options.direction) : base),
+    [base, options.direction, state.view],
+  );
   const playback = usePlayback(layout, prefs.playback, setPlaybackPrefs);
 
-  // chapitres de lecture : seules les vues de flux en portent
-  const phases = useMemo(() => (state.view === 'workflow' ? phaseCards(GRAPH, state.wf) : []), [state]);
-  const phaseId = activePhase(phases, selected, playback.revealed.nodes);
+  // chapitres de lecture : les phases d'un flux, les jalons de la Phase 0
+  const phases = useMemo(
+    () => (state.view === 'workflow' ? phaseCards(GRAPH, state.wf) : state.view === 'phase0' ? gateCards(GRAPH) : []),
+    [state],
+  );
+  // Phase 0 : la lecture avance jalon par jalon, et le jalon courant est celui du pas de lecture —
+  // pas celui de la sélection, sinon cliquer un livrable d'un jalon passé déplacerait le cadrage
+  const parJalon = state.view === 'phase0' && !prefs.playback.showAll;
+  const phaseId = parJalon ? phases[playback.index]?.id ?? '' : activePhase(phases, selected, playback.revealed.nodes);
+
+  // une adresse qui désigne un objet de la Phase 0 ouvre la lecture sur son jalon
+  const { goTo } = playback;
+  useEffect(() => {
+    if (state.view !== 'phase0' || !selected) return;
+    const i = phases.findIndex(c => c.steps.includes(selected));
+    if (i > 0) goTo(i);
+    // uniquement à l'arrivée sur la vue (`phases` ne change qu'avec elle) : ensuite, c'est la lecture qui mène
+  }, [phases]);
+
+  // cliquer un chapitre : dans un flux, désigner sa première étape ; dans la Phase 0, y amener aussi la lecture
+  const onChapter = useCallback((id: string) => {
+    onSelect(id);
+    if (state.view === 'phase0') goTo(phases.findIndex(c => c.steps.includes(id)));
+  }, [onSelect, state.view, goTo, phases]);
 
   /**
    * En présentation, la scène suit la lecture chapitre par chapitre.
@@ -146,11 +173,14 @@ export default function App() {
    * lecteur garde la vue d'ensemble et son zoom.
    */
   const focusBox = useMemo(() => {
-    if (!presenting || prefs.playback.showAll) return undefined;
+    // la Phase 0 se lit cadrée jalon par jalon, en présentation comme à l'écran
+    if ((!presenting && state.view !== 'phase0') || prefs.playback.showAll) return undefined;
     const card = phases.find(c => c.id === phaseId);
     // la réserve laisse la légende au-dessus du chapitre plutôt que par-dessus ses premières étapes
-    return card ? chapterBounds(layout.nodes, card, LEGEND_HEADROOM) : undefined;
-  }, [presenting, prefs.playback.showAll, phases, phaseId, layout]);
+    const b = card ? chapterBounds(layout.nodes, card, LEGEND_HEADROOM) : undefined;
+    // un jalon d'un seul mois serait cadré au zoom maximal : on le garde à l'échelle des autres
+    return b && state.view === 'phase0' ? atLeast(b, 760, 520) : b;
+  }, [presenting, state.view, prefs.playback.showAll, phases, phaseId, layout]);
 
   // chemin isolé : amont et aval de l'étape, calculés sur les arêtes du graphe
   useEffect(() => { setIsolated(''); setHovered(''); }, [viewHash(state)]);
@@ -167,6 +197,7 @@ export default function App() {
     : state.view === 'workflow' ? `${GRAPH.byId.get(state.wf)?.label ?? ''} — flux étape par étape (décisions, branches, boucles)`
     : state.view === 'registre' ? "Registre des points d'architecture — ce que le corpus ne tranche pas, par nature"
     : state.view === 'garanties' ? 'Garanties transverses — les sept garanties du cadrage, capacité par capacité'
+    : state.view === 'phase0' ? 'Phase 0 — préfiguration et expérimentation : composantes, jalons et livrables, mois par mois'
     : 'Carte des capacités — dix capacités, flux entre capacités';
   const viewKey = (state.view === 'focus' ? `focus:${state.cs}` : state.view === 'workflow' ? `wf:${state.wf}` : state.view)
     + `:${layout.direction}:${presenting ? 'p' : 'n'}`;
@@ -180,11 +211,12 @@ export default function App() {
    */
   const legende = useMemo(() => {
     if (!presenting || prefs.playback.showAll) return null;
-    const labels = revealedLabels(layout, playback.steps, playback.index);
+    // Phase 0 : un pas fait apparaître tout un jalon — le chapitre suffit, la liste serait illisible
+    const labels = state.view === 'phase0' ? [] : revealedLabels(layout, playback.steps, playback.index);
     const chapitre = phases.find(c => c.id === phaseId);
     if (!labels.length && !chapitre) return null;
     return { chapitre: chapitre ? `${chapitre.rank} · ${chapitre.title}`.replace(/^ · /, '') : '', labels };
-  }, [presenting, prefs.playback.showAll, layout, playback.steps, playback.index, phases, phaseId]);
+  }, [presenting, prefs.playback.showAll, layout, playback.steps, playback.index, phases, phaseId, state.view]);
 
   const stage = (
     <div className="sd-canvas">
@@ -206,7 +238,7 @@ export default function App() {
           options={options} revealed={playback.revealed} path={path}
           hoverPath={hoverPath} onHover={setHovered} bare={presenting} focus={focusBox} />
       </div>
-      <PhaseRail cards={phases} activeId={phaseId} onSelect={onSelect} />
+      <PhaseRail cards={phases} activeId={phaseId} onSelect={onChapter} />
     </div>
   );
 

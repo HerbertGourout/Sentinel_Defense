@@ -60,9 +60,27 @@ export interface DecisionSheet extends Base<'DecisionSheet'> {
   eclairage: string; effets: string; point: number; cs: string; order: number;
 }
 
+/**
+ * Phase 0 du dossier de projet (projet_content.js) : une proposition, pas la trajectoire — `RoadmapItem`
+ * reste vide. Le budget n'est pas dans le graphe.
+ */
+export interface Programme extends Base<'Programme'> {
+  sousTitre: string; duree: number; raison: string;
+  raisons: { titre: string; texte: string }[];
+  resultats: { titre: string; couvre: string; livrables: string[] }[];
+  sortie: string;
+}
+export interface Workstream extends Base<'Workstream'> {
+  objectif: string; activites: string; livrables: string; debut: number; fin: number; order: number;
+}
+export interface Deliverable extends Base<'Deliverable'> { contenu: string; order: number }
+/** `mois` est calculé par build_graph.js : fin de la dernière composante qui produit ce que le jalon exige. */
+export interface Gate extends Base<'Gate'> { condition: string; mois: number; order: number }
+
 export type GraphNode =
   | Capability | SubCapability | Workflow | Phase | Step | Service | Indicator | Guarantee
-  | Maillon | DashboardFamily | Dashboard | E2EIndicator | AgentTeam | PlatformLayer | ArchitecturePoint | DecisionSheet;
+  | Maillon | DashboardFamily | Dashboard | E2EIndicator | AgentTeam | PlatformLayer | ArchitecturePoint | DecisionSheet
+  | Programme | Workstream | Deliverable | Gate;
 
 export type NodeType = GraphNode['type'];
 
@@ -70,7 +88,8 @@ export type EdgeType =
   | 'HAS_SUBCAPABILITY' | 'DEPENDS_ON' | 'GUARANTEES' | 'REALIZED_BY' | 'CONTRIBUTES_TO'
   | 'HAS_PHASE' | 'HAS_STEP' | 'FLOWS_TO' | 'LOOPS_TO' | 'HAS_SERVICE' | 'SUPPORTS' | 'REALIZES' | 'ENABLES'
   | 'MEASURES' | 'IN_FAMILY' | 'ON_MAILLON' | 'MAILLON_OF' | 'BUILT_ON' | 'SPANS' | 'GROUNDED_ON'
-  | 'RESPONSIBLE_FOR' | 'CONCERNS' | 'INSTRUCTS';
+  | 'RESPONSIBLE_FOR' | 'CONCERNS' | 'INSTRUCTS'
+  | 'HAS_WORKSTREAM' | 'HAS_GATE' | 'PRODUCES' | 'REQUIRES' | 'ADDRESSES' | 'EXERCISES' | 'BASELINES';
 
 export interface GraphEdge {
   type: EdgeType;
@@ -94,6 +113,8 @@ export interface GraphMeta {
    * (`Capability`, `Indicator`, `DecisionSheet`) ou une clé de `meta` (`emptyTypes`).
    */
   notes?: Record<string, string>;
+  /** Le constat qui ouvre le dossier de projet : il ne se rattache à aucun nœud. */
+  constat?: { titre: string; intro: string; difficultes: { titre: string; texte: string }[]; conclusion: string };
 }
 
 export interface Graph { meta: GraphMeta; nodes: GraphNode[]; edges: GraphEdge[] }

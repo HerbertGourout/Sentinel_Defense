@@ -7,7 +7,8 @@
  */
 import type { LNode } from './layout';
 import type { GraphIndex, Phase } from './types';
-import { stepsOf } from './queries';
+import { gateWindows, stepsOf } from './queries';
+import { PH0_PALETTE } from './layout';
 
 export interface PhaseCard {
   id: string;
@@ -20,6 +21,8 @@ export interface PhaseCard {
   /** étapes rattachées à la phase, dans l'ordre du workflow */
   steps: string[];
   order: number;
+  /** nœud dont la largeur borne le cadrage du chapitre (Phase 0 : le bandeau du jalon) */
+  clipTo?: string;
 }
 
 /**
@@ -53,6 +56,32 @@ export function phaseCards(ix: GraphIndex, wfId: string): PhaseCard[] {
     steps: steps.filter(s => s.zone === p.id).map(s => s.id),
     order: p.order,
   }));
+}
+
+/**
+ * La Phase 0 lue en chapitres : un chapitre par jalon.
+ *
+ * Un chapitre couvre la fenêtre qui mène au jalon — du mois qui suit le jalon précédent au mois du
+ * jalon — et rassemble le jalon, les livrables qu'il exige et les composantes qui **s'engagent** dans
+ * cette fenêtre. C'est l'ordre de la révélation (le calendrier, de gauche à droite) : le chapitre
+ * courant est donc toujours celui du dernier mois révélé. Le jalon vient en tête, c'est lui que
+ * désigne un clic sur le chapitre. Les mois viennent du graphe, rien n'est écrit ici.
+ */
+export function gateCards(ix: GraphIndex): PhaseCard[] {
+  return gateWindows(ix).map(f => {
+    const g = f.gate, dash = g.label.indexOf(' — ');
+    return {
+      id: g.id,
+      rank: dash >= 0 ? g.label.slice(0, dash) : '',
+      title: dash >= 0 ? g.label.slice(dash + 3) : g.label,
+      detail: f.fin > f.debut ? `M${f.debut}–M${f.fin}` : `M${f.fin}`,
+      palette: PH0_PALETTE.gate,
+      steps: [g.id, ...f.livrables.map(d => d.id), ...f.engagees.map(w => w.id)],
+      order: g.order,
+      // une composante longue déborde de la fenêtre : le cadrage s'en tient à la largeur du jalon
+      clipTo: g.id,
+    };
+  });
 }
 
 /**
@@ -106,6 +135,18 @@ export interface Bounds { x: number; y: number; width: number; height: number }
  */
 export const LEGEND_HEADROOM = 0.18;
 
+/**
+ * Élargit une emprise autour de son centre jusqu'à une taille minimale.
+ *
+ * Un chapitre très petit — le Gate 0 de la Phase 0 tient dans un seul mois — serait cadré au zoom
+ * maximal : deux boîtes en plein écran, sans repère autour. Une emprise plancher le garde à l'échelle
+ * de ses voisins.
+ */
+export function atLeast(b: Bounds, width: number, height: number): Bounds {
+  const w = Math.max(b.width, width), h = Math.max(b.height, height);
+  return { x: b.x - (w - b.width) / 2, y: b.y - (h - b.height) / 2, width: w, height: h };
+}
+
 export function chapterBounds(nodes: LNode[], card: PhaseCard, headroom = 0): Bounds | undefined {
   // Les étapes seules, sans l'étiquette de phase : celle-ci est posée tout à gauche de la mise en page,
   // très loin des étapes d'un chapitre étroit, et l'inclure étirait l'emprise sur une large bande vide.
@@ -113,9 +154,10 @@ export function chapterBounds(nodes: LNode[], card: PhaseCard, headroom = 0): Bo
   const dedans = new Set<string>(card.steps);
   const pris = nodes.filter(n => dedans.has(n.id));
   if (!pris.length) return undefined;
-  const x = Math.min(...pris.map(n => n.x));
+  const borne = card.clipTo ? nodes.find(n => n.id === card.clipTo) : undefined;
+  const x = Math.max(Math.min(...pris.map(n => n.x)), borne ? borne.x : -Infinity);
   const y = Math.min(...pris.map(n => n.y));
-  const x2 = Math.max(...pris.map(n => n.x + n.w));
+  const x2 = Math.min(Math.max(...pris.map(n => n.x + n.w)), borne ? borne.x + borne.w : Infinity);
   const y2 = Math.max(...pris.map(n => n.y + n.h));
   // la réserve s'ajoute vers le haut seulement : le chapitre descend sous la légende, il ne rétrécit pas
   const marge = (y2 - y) * headroom;

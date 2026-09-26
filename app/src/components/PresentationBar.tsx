@@ -24,7 +24,7 @@ export interface PresentationBarProps {
  * Une lettre par vue, un chiffre par capacité — les dix capacités sont numérotées CS01 à CS10, donc
  * 1 à 9 puis 0, sans qu'aucune correspondance ne soit inventée.
  */
-const VUES: Record<string, ViewState['view']> = { c: 'map', g: 'garanties', r: 'registre' };
+const VUES: Record<string, ViewState['view']> = { c: 'map', g: 'garanties', r: 'registre', p: 'phase0' };
 
 export function PresentationBar({ playback, prefs, onPrefs, title, nav, onExit }: PresentationBarProps) {
   useEffect(() => {
@@ -53,7 +53,7 @@ export function PresentationBar({ playback, prefs, onPrefs, title, nav, onExit }
     <div className="sd-present" role="group" aria-label="Mode présentation">
       <span className="sd-present-title">{title}</span>
       <span className="sd-present-keys" aria-hidden="true">
-        <b>←</b> <b>→</b> étape · <b>C</b> carte · <b>G</b> garanties · <b>R</b> registre · <b>1</b>–<b>0</b> capacité
+        <b>←</b> <b>→</b> étape · <b>C</b> carte · <b>G</b> garanties · <b>R</b> registre · <b>P</b> Phase 0 · <b>1</b>–<b>0</b> capacité
       </span>
       <PlaybackBar playback={playback} prefs={prefs} onPrefs={onPrefs} compact />
       <button type="button" onClick={onExit} title="Quitter le mode présentation (Échap)">Quitter</button>

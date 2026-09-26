@@ -35,6 +35,13 @@ const EDGE_LABEL: Record<EdgeType, [string, string]> = {
   RESPONSIBLE_FOR: ['Responsable de', 'Équipe responsable'],
   CONCERNS: ['Concerne', "Points d'architecture et fiches de décision"],
   INSTRUCTS: ['Instruit le point', 'Instruit par'],
+  HAS_WORKSTREAM: ['Composantes', 'Programme'],
+  HAS_GATE: ['Jalons', 'Programme'],
+  PRODUCES: ['Produit', 'Produit par'],
+  REQUIRES: ['Exige', 'Exigé par le jalon'],
+  ADDRESSES: ['Instruit en Phase 0', 'Traité en Phase 0 par'],
+  EXERCISES: ["Met à l'épreuve", 'Éprouvé en Phase 0 par'],
+  BASELINES: ['Établit la ligne de base de', 'Ligne de base établie en Phase 0 par'],
 };
 const TYPE_LABEL: Record<GraphNode['type'], string> = {
   Capability: 'Capacité', SubCapability: 'Sous-capacité', Workflow: 'Workflow', Phase: 'Phase', Step: 'Étape', Service: 'Service habilitant',
@@ -42,10 +49,12 @@ const TYPE_LABEL: Record<GraphNode['type'], string> = {
   Dashboard: 'Tableau de bord', E2EIndicator: 'Indicateur de bout en bout', AgentTeam: "Équipe d'agents (option de réalisation)",
   PlatformLayer: 'Couche de plateforme (option de réalisation)', ArchitecturePoint: "Point d'architecture",
   DecisionSheet: 'Fiche de décision — question ouverte',
+  Programme: 'Phase 0 — proposition', Workstream: 'Composante de la Phase 0', Deliverable: 'Famille de livrables de la Phase 0',
+  Gate: 'Jalon de la Phase 0',
 };
 // propriétés affichées en premier, par type ; le reste est listé de façon générique
 const HIDDEN = new Set(['id', 'type', 'label', 'ordreLecture', 'phases', 'slug', 'order', 'pal', 'zone', 'capability', 'workflow']);
-const LONG = new Set(['objectif', 'enonce', 'desc', 'subtitle', 'detail', 'def', 'pourquoi', 'perimetre', 'agents', 'ecart', 'corpus', 'contenu', 'produits', 'manques', 'manque', 'note', 'controles', 'acteurs', 'donnees', 'beneficiaires', 'hypothese', 'valeur', 'roles', 'question', 'couvert', 'nonCouvert', 'competent', 'eclairage', 'effets']);
+const LONG = new Set(['objectif', 'enonce', 'desc', 'subtitle', 'detail', 'def', 'pourquoi', 'perimetre', 'agents', 'ecart', 'corpus', 'contenu', 'produits', 'manques', 'manque', 'note', 'controles', 'acteurs', 'donnees', 'beneficiaires', 'hypothese', 'valeur', 'roles', 'question', 'couvert', 'nonCouvert', 'competent', 'eclairage', 'effets', 'activites', 'livrables', 'condition', 'raison', 'sortie']);
 
 /** Intitulés lisibles des propriétés du corpus ; une clé absente s'affiche telle quelle. */
 const PROP_LABEL: Record<string, string> = {
@@ -65,6 +74,9 @@ const PROP_LABEL: Record<string, string> = {
   agents: 'Agents', ecart: 'Écart', orig: 'Dénomination d\'origine', cs: 'Capacités', sub: 'Détail',
   statut: 'Statut', def: 'Définition', pourquoi: 'Pourquoi', de: 'De', a: 'À', palette: 'Palette',
   indicateurs: 'Indicateurs', parNature: 'Par nature', order: 'Ordre', external: 'Externe', key: 'Clé',
+  sousTitre: 'Intitulé', duree: 'Durée (mois)', raison: 'Ce que la Phase 0 achète', raisons: 'Pourquoi une phase de préfiguration',
+  resultats: 'Quatre résultats', sortie: 'À la sortie', activites: 'Activités clés', livrables: 'Livrables (dossier de projet)',
+  debut: 'Début (mois)', fin: 'Fin (mois)', mois: 'Mois du jalon', condition: 'Condition de franchissement',
 };
 const labelOf = (k: string) => PROP_LABEL[k] ?? k;
 
@@ -78,7 +90,7 @@ const Chip = ({ text, color }: { text: string; color: string }) => (
 function Value({ v }: { v: unknown }) {
   if (Array.isArray(v)) {
     if (!v.length) return <em style={{ color: C.muted2 }}>non renseigné dans le corpus</em>;
-    if (typeof v[0] === 'object') return <ol style={{ margin: '2px 0 0 16px', padding: 0, lineHeight: 1.5 }}>{(v as Record<string, unknown>[]).map((o, i) => <li key={i}><b style={{ color: C.ink }}>{String(o.nom ?? o.label ?? o.titre ?? '')}</b> — {String(o.desc ?? o.consequences ?? '')}</li>)}</ol>;
+    if (typeof v[0] === 'object') return <ol style={{ margin: '2px 0 0 16px', padding: 0, lineHeight: 1.5 }}>{(v as Record<string, unknown>[]).map((o, i) => <li key={i}><b style={{ color: C.ink }}>{String(o.nom ?? o.label ?? o.titre ?? '')}</b> — {String(o.desc ?? o.consequences ?? o.couvre ?? o.texte ?? '')}</li>)}</ol>;
     return <ul style={{ margin: '2px 0 0 16px', padding: 0, lineHeight: 1.5 }}>{v.map((x, i) => <li key={i}>{String(x)}</li>)}</ul>;
   }
   if (v && typeof v === 'object') {
@@ -125,6 +137,16 @@ const GESTES: Record<string, { titre: string; items: string[] }> = {
       'Cliquez une étape pour ses services habilitants, sa sous-capacité et ses points d\'architecture.',
       '« Isoler le chemin » ne garde que son amont et son aval — utile sur une branche de décision.',
       'Les chapitres sous le schéma suivent la sélection et la révélation progressive.',
+    ],
+  },
+  phase0: {
+    titre: 'Dans la Phase 0',
+    items: [
+      "La Phase 0 se lit jalon par jalon : ⏭ ou un jalon du rail fait apparaître le suivant, cadré en taille lisible. « Tout » puis « Ajuster » donnent la vue d'ensemble.",
+      "Dans chaque bloc : les mois de la fenêtre, les composantes qui s'y engagent, le jalon et ses livrables. Le calendrier est indicatif, les composantes se chevauchent.",
+      "Cliquez une composante pour les points d'architecture qu'elle instruit, les workflows qu'elle met à l'épreuve et les livrables qu'elle produit.",
+      "Chaque jalon est posé au mois qui le libère — fin de la dernière composante qui produit ce qu'il exige — et porte ses livrables.",
+      "Aucun montant ici : le budget relève de la proposition, pas de l'architecture.",
     ],
   },
   registre: {
@@ -178,6 +200,9 @@ export function DetailPanel({ id, nav, view = '', isolated = '', onIsolate }: De
           <div className="sd-card sd-guide">
             <h3>{g.titre}</h3>
             <ul>{g.items.map((t, i) => <li key={i}>{t}</li>)}</ul>
+            {view === 'phase0' && GRAPH.byId.has('ph0:programme') && (
+              <p><a href={nav.href({ select: 'ph0:programme' })}>Lire le programme : pourquoi une phase de préfiguration, quatre résultats</a></p>
+            )}
           </div>
         )}
       </div>
@@ -204,6 +229,9 @@ export function DetailPanel({ id, nav, view = '', isolated = '', onIsolate }: De
             <button onClick={() => onIsolate(isolated === n.id ? '' : n.id)}>
               {isolated === n.id ? 'Afficher tout le flux' : 'Isoler le chemin'}
             </button>
+          )}
+          {(n.type === 'Workstream' || n.type === 'Gate' || n.type === 'Deliverable') && view !== 'phase0' && (
+            <a href={nav.href({ view: 'phase0', select: n.id })}>Voir dans le calendrier</a>
           )}
           {n.type === 'Service' && <a href={nav.href({ view: 'workflow', wf: `wf:${n.workflow}`, select: `step:${n.workflow}:${n.steps[0]}` })}>Voir l'étape enrichie</a>}
           <CopierLeLien />

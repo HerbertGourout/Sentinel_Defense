@@ -6,11 +6,11 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { assertGraph, buildIndex } from '../src/graph/index';
-import { capabilityMapLayout, focusLayout, issuesLabel, workflowLayout, type Layout } from '../src/graph/layout';
+import { capabilityMapLayout, focusLayout, issuesLabel, phase0Layout, workflowLayout, type Layout } from '../src/graph/layout';
 import { isolatePath, pathLabel, stepNeighbourhood } from '../src/graph/paths';
 import { layoutToSvg } from '../src/graph/svg';
 import { PALETTES } from '../src/theme';
-import { activePhase, firstStepOf, phaseCards, splitPhaseLabel, chapterBounds, LEGEND_HEADROOM } from '../src/graph/phases';
+import { activePhase, atLeast, firstStepOf, gateCards, phaseCards, splitPhaseLabel, chapterBounds, LEGEND_HEADROOM } from '../src/graph/phases';
 import { stepsOf } from '../src/graph/queries';
 import { orient } from '../src/graph/viewOptions';
 import { buildRevealSteps, revealAll, revealedAt } from '../src/graph/reveal';
@@ -67,7 +67,7 @@ console.log("adresse (route.ts)");
 // Un échantillon qui couvre les six vues, la sous-capacité, les neuf familles d'identifiants du corpus
 // et la forme « rien de désigné ». L'aller-retour exact est ce qui rend une adresse collable.
 const ADRESSES = [
-  '#/', '#/carte', '#/garanties', '#/registre',
+  '#/', '#/carte', '#/garanties', '#/registre', '#/phase0', '#/phase0?n=ph0:c5', '#/phase0?n=point:13',
   '#/capacite/CS01', '#/capacite/CS06/CS06.2',
   '#/flux/orientation', '#/flux/structuration',
   '#/carte?n=CS04', '#/registre?n=point:22', '#/garanties?n=gar:souverainete',
@@ -139,6 +139,11 @@ check(applyPatch(ix, surLaCarte, { select: 'CS04' }).state.view === 'map',
   'sur la carte, désigner une capacité ne quitte pas la carte');
 check((selectIn(ix, focus, 'CS01.5').state as { sub?: string }).sub === 'CS01.5',
   'dans le focus, cliquer une sous-capacité déplie ses services');
+check(toHash(applyPatch(ix, HOME, { select: 'ph0:g1' })) === '#/phase0?n=ph0:g1',
+  'un jalon de la Phase 0 ouvre le calendrier');
+const ph0Route = resolveRoute(ix, fromHash('#/phase0?n=ph0:c5'));
+check(applyPatch(ix, ph0Route, { select: 'point:13' }).state === ph0Route.state,
+  "depuis la Phase 0, un point d'architecture se lit sur place, à côté de la composante qui l'instruit");
 check(applyPatch(ix, HOME, { select: 'gar:souverainete' }).state.view === 'map',
   'une garantie, qui n\'a pas de vue propre, emmène à la carte plutôt que de ne rien faire');
 
@@ -296,6 +301,39 @@ for (const c of cartes) {
 }
 check(chapterBounds(fluxStruct.nodes, cartes[0], 0)!.y === chapterBounds(fluxStruct.nodes, cartes[0])!.y,
   'sans réserve, l\'emprise est inchangée — le défaut ne change rien pour les autres appelants');
+
+// Phase 0 : un chapitre par jalon ; la révélation suit le calendrier, le chapitre courant suit la révélation
+const jalons = gateCards(ix);
+const cal = phase0Layout(ix);
+check(jalons.length === 5 && jalons.every(c => c.steps[0] === c.id), `${jalons.length} chapitres, chacun ouvert par son jalon`);
+check(splitPhaseLabel('x').title === 'x' && jalons[1].rank === 'Gate 1' && jalons[1].detail === 'M2–M5',
+  `chapitre « ${jalons[1].rank} · ${jalons[1].title} » couvre ${jalons[1].detail}`);
+const toutes = jalons.flatMap(c => c.steps.filter(s => s.startsWith('ph0:c')));
+check(toutes.length === new Set(toutes).size && toutes.length === cal.nodes.filter(n => n.kind === 'workstream').length,
+  "chaque composante appartient à un seul chapitre : celui de la fenêtre où elle s'engage");
+const pas = buildRevealSteps(cal);
+let suit = true, prec = -1;
+for (let i = 0; i < pas.length; i++) {
+  const actif = activePhase(jalons, '', revealedAt(pas, i).nodes);
+  const rang = jalons.findIndex(c => c.id === actif);
+  if (rang < prec) suit = false;
+  prec = rang;
+}
+check(suit && prec === jalons.length - 1, "en déroulant le calendrier, les chapitres avancent sans jamais reculer, jusqu'au dernier jalon");
+check(jalons.every(c => !!chapterBounds(cal.nodes, c, LEGEND_HEADROOM)), 'chaque chapitre a une emprise : la présentation le cadre');
+// Cadrer un jalon doit rester lisible : une composante longue (Prototypes, M5–M9, engagée dans la
+// fenêtre du Gate 1) ne doit pas élargir le cadre au-delà de la fenêtre du jalon.
+check(jalons.every(c => {
+  const b = chapterBounds(cal.nodes, c)!, g = cal.nodes.find(n => n.id === c.id)!;
+  return b.x === g.x && b.width === g.w;
+}), "le cadrage de chaque jalon s'en tient à la largeur de sa fenêtre");
+const g0 = atLeast(chapterBounds(cal.nodes, jalons[0])!, 760, 520);
+const g0nu = chapterBounds(cal.nodes, jalons[0])!;
+check(g0.width === 760 && Math.abs((g0.x + g0.width / 2) - (g0nu.x + g0nu.width / 2)) < 1e-6,
+  "Gate 0, d'un seul mois : emprise élargie autour de son centre, pas de zoom excessif");
+check(atLeast(g0nu, 1, 1).width === g0nu.width, "une emprise déjà assez grande n'est pas modifiée");
+const g1 = chapterBounds(cal.nodes, jalons[1])!;
+check(g1.width < 1000 && g1.height < 1000, `Gate 1 cadré sur ${Math.round(g1.width)} × ${Math.round(g1.height)} : il tient à l'écran sans être réduit`);
 
 console.log('chemin isolé');
 const p8 = isolatePath(ix, 'step:structuration:8');

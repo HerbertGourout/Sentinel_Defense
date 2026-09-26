@@ -6,7 +6,7 @@
  */
 import { useMemo } from 'react';
 import { GRAPH } from '../graph/load';
-import { capabilities, capabilityCounts, guaranteesOf, ofType } from '../graph/queries';
+import { capabilities, capabilityCounts, gates, guaranteesOf, ofType, programme, workstreams } from '../graph/queries';
 import type { ArchitecturePoint, Capability, Guarantee, NodeType, Workflow } from '../graph/types';
 import { C, csPalette } from '../theme';
 import type { Nav } from '../App';
@@ -68,6 +68,20 @@ export function HomeScreen({ nav }: { nav: Nav }) {
     return [...by.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => accorde(k, n)).join(', ');
   }, [caps]);
 
+  // Phase 0 : comptée dans le graphe comme le reste — composantes, jalons, livrables, et combien de
+  // points encore ouverts du registre une composante au moins instruit (arête ADDRESSES)
+  const ph0 = useMemo(() => {
+    const prog = programme(GRAPH);
+    if (!prog) return null;
+    const ouverts = ofType<ArchitecturePoint>(GRAPH, 'ArchitecturePoint').filter(p => p.kind !== 'Décision prise');
+    const traites = ouverts.filter(p => (GRAPH.inn.get(p.id) ?? []).some(e => e.type === 'ADDRESSES')).length;
+    return {
+      duree: prog.duree, composantes: workstreams(GRAPH).length, jalons: gates(GRAPH).length,
+      livrables: compte('Deliverable'), ouverts: ouverts.length, traites,
+    };
+  }, []);
+  const constat = meta.constat;
+
   return (
     <div className="sd-home">
       <div className="sd-home-inner">
@@ -78,6 +92,20 @@ export function HomeScreen({ nav }: { nav: Nav }) {
             Une question de décideur, pas une question de mise en œuvre.
           </p>
         </header>
+
+        {/* le constat du dossier de projet : il ouvre le propos, il ne se rattache à aucun nœud */}
+        {constat && (
+          <section className="sd-home-constat" aria-label="Constat">
+            <h2 className="sd-home-caps-t">{constat.titre}</h2>
+            <p className="sd-home-caps-note">{constat.intro}</p>
+            <ul className="sd-home-constat-l">
+              {constat.difficultes.map(d => (
+                <li key={d.titre}><b>{d.titre}</b><span>{d.texte}</span></li>
+              ))}
+            </ul>
+            <p className="sd-home-constat-c">{constat.conclusion}</p>
+          </section>
+        )}
 
         <section className="sd-home-levels" aria-label="Les quatre niveaux">
           {NIVEAUX.map(l => (
@@ -151,6 +179,18 @@ export function HomeScreen({ nav }: { nav: Nav }) {
             </span>
             <span className="sd-home-door-go">Entrer par « {wfs[0]?.label} » →</span>
           </a>
+          {ph0 && (
+            <a className="sd-home-door" href={nav.href({ view: 'phase0' })}>
+              <span className="sd-home-door-t">La Phase 0 — préfiguration et expérimentation</span>
+              <span className="sd-home-door-d">
+                {ph0.composantes} composantes sur {ph0.duree} mois, {ph0.jalons} jalons, {ph0.livrables} familles
+                de livrables. {ph0.traites === ph0.ouverts
+                  ? `Les ${ph0.ouverts} points encore ouverts du registre y sont tous instruits.`
+                  : `${ph0.traites} des ${ph0.ouverts} points encore ouverts du registre y sont instruits.`}
+              </span>
+              <span className="sd-home-door-go">Ouvrir le calendrier →</span>
+            </a>
+          )}
         </section>
 
         <footer className="sd-home-foot">

@@ -110,7 +110,8 @@ function FocusOn({ box, active }: { box?: Bounds; active: boolean }) {
   const { fitBounds } = useReactFlow();
   const { x, y, width, height } = box ?? { x: 0, y: 0, width: 0, height: 0 };
   useEffect(() => {
-    if (!active || !width || !height) return;
+    // l'emprise suffit à décider : App n'en fournit qu'en présentation, ou sur la Phase 0 lue jalon par jalon
+    if (!width || !height) return;
     const cible = { x, y, width, height };
     const poser = () => fitBounds(cible, { padding: 0.16, duration: 420 });
     poser();
@@ -203,7 +204,8 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
       <Background variant={BackgroundVariant.Dots} color={colors.line} gap={22} size={1.4} />
       {!bare && <Legend colors={colors} present={new Set(layout.edges.map(e => e.style))} />}
       {!bare && <Controls showInteractive={false} />}
-      {!bare && (
+      {/* pas de mini-carte quand la scène est cadrée chapitre par chapitre : elle couvrait le bas du chapitre */}
+      {!bare && !focus && (
         <MiniMap
           pannable zoomable
           nodeColor={(n) => {
@@ -211,7 +213,7 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
             const d = n.data as Record<string, unknown>;
             if (n.type === 'step') return d.decision ? colors.decision.stroke : d.governance ? colors.gov.stroke : d.human ? colors.human.stroke : colors.core.stroke;
             if (n.type === 'service') return colors.sentinel.stroke;
-            if (n.type === 'point') return paletteByName(String(d.palette ?? ''), colors).stroke;
+            if (n.type === 'point' || n.type === 'workstream' || n.type === 'gate' || n.type === 'deliverable') return paletteByName(String(d.palette ?? ''), colors).stroke;
             if (n.type === 'capability' || n.type === 'band') return csPalette(n.id, colors).stroke;
             if (n.type === 'sub') return csPalette(String(d.sub ?? ''), colors).stroke;
             if (n.type === 'phase') return colors.muted2;

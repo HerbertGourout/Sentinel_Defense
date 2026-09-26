@@ -3,8 +3,8 @@
  * l'application n'a jamais à « savoir » le corpus, elle le lit.
  */
 import type {
-  ArchitecturePoint, Capability, DecisionSheet, EdgeType, GraphEdge, GraphIndex, GraphNode, Guarantee, Indicator,
-  NodeType, Service, Step, SubCapability, Workflow,
+  ArchitecturePoint, Capability, DecisionSheet, Deliverable, EdgeType, Gate, GraphEdge, GraphIndex, GraphNode, Guarantee, Indicator,
+  NodeType, Programme, Service, Step, SubCapability, Workflow, Workstream,
 } from './types';
 
 const nodesOut = <T extends GraphNode>(ix: GraphIndex, id: string, type: EdgeType, want?: NodeType): T[] =>
@@ -210,6 +210,62 @@ export const workflowCounts = (ix: GraphIndex, wfId: string): { steps: number; s
 /** La fiche qui instruit un point, s'il en a une (les points de doctrine encore ouverts en ont une). */
 export const sheetOf = (ix: GraphIndex, pointId: string): DecisionSheet | undefined =>
   nodesIn<DecisionSheet>(ix, pointId, 'INSTRUCTS')[0];
+
+// ---- Phase 0 : composantes, livrables, jalons ----------------------------------------------
+/** Le programme de la Phase 0, s'il est dans le graphe. */
+export const programme = (ix: GraphIndex): Programme | undefined => ofType<Programme>(ix, 'Programme')[0];
+export const workstreams = (ix: GraphIndex): Workstream[] =>
+  ofType<Workstream>(ix, 'Workstream').slice().sort((a, b) => a.order - b.order);
+export const gates = (ix: GraphIndex): Gate[] => ofType<Gate>(ix, 'Gate').slice().sort((a, b) => a.order - b.order);
+/** Ce qu'un jalon exige : des livrables, ou pour le lancement une composante. */
+export const requiredBy = (ix: GraphIndex, gateId: string): (Deliverable | Workstream)[] =>
+  nodesOut<Deliverable | Workstream>(ix, gateId, 'REQUIRES');
+export const producersOf = (ix: GraphIndex, delivId: string): Workstream[] => nodesIn<Workstream>(ix, delivId, 'PRODUCES');
+/** Composantes dont le travail est exigé par un jalon — directement, ou par un livrable qu'elles produisent. */
+export function feedersOf(ix: GraphIndex, gateId: string): Workstream[] {
+  const out = new Map<string, Workstream>();
+  for (const x of requiredBy(ix, gateId)) {
+    if (x.type === 'Workstream') out.set(x.id, x);
+    else for (const w of producersOf(ix, x.id)) out.set(w.id, w);
+  }
+  return [...out.values()].sort((a, b) => a.order - b.order);
+}
+
+/**
+ * La Phase 0 découpée en fenêtres, une par jalon : du mois qui suit le jalon précédent au mois du
+ * jalon. Chaque fenêtre porte le jalon, les livrables qu'il exige et les composantes qui s'y
+ * **engagent** (dont le premier mois tombe dans la fenêtre). Source unique de la mise en page et des
+ * chapitres : les deux découpent la Phase 0 de la même façon.
+ */
+export interface GateWindow { gate: Gate; debut: number; fin: number; engagees: Workstream[]; livrables: Deliverable[] }
+export function gateWindows(ix: GraphIndex): GateWindow[] {
+  const ws = workstreams(ix);
+  let avant = 0;
+  return gates(ix).map(gate => {
+    const w: GateWindow = {
+      gate, debut: avant + 1, fin: gate.mois,
+      engagees: ws.filter(x => x.debut > avant && x.debut <= gate.mois),
+      livrables: requiredBy(ix, gate.id).filter((d): d is Deliverable => d.type === 'Deliverable'),
+    };
+    avant = gate.mois;
+    return w;
+  });
+}
+
+/**
+ * Portée d'une composante sur le cadre d'architecture : ce qu'elle instruit ou met à l'épreuve.
+ * Des dénombrements d'arêtes (`ADDRESSES`, `EXERCISES`, `BASELINES`), par type de cible — jamais une note.
+ */
+export function reachCounts(ix: GraphIndex, wsId: string): { type: NodeType; n: number }[] {
+  const by = new Map<NodeType, number>();
+  for (const e of ix.out.get(wsId) ?? []) {
+    if (e.type !== 'ADDRESSES' && e.type !== 'EXERCISES' && e.type !== 'BASELINES') continue;
+    const n = ix.byId.get(e.to);
+    if (n) by.set(n.type, (by.get(n.type) ?? 0) + 1);
+  }
+  const ordre: NodeType[] = ['ArchitecturePoint', 'Workflow', 'SubCapability', 'E2EIndicator'];
+  return ordre.filter(t => by.has(t)).map(type => ({ type, n: by.get(type)! }));
+}
 
 // ---- voisinage générique (panneau de détail) -----------------------------------------------
 export interface Neighbour { edge: GraphEdge; node: GraphNode; direction: 'out' | 'in' }

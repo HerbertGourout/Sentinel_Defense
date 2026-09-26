@@ -5,6 +5,38 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 26 septembre 2026 — La Phase 0 du dossier de projet rattachée au cadre
+
+Demande : intégrer à l'explorateur, pour la présentation, les éléments du dossier de projet
+(diaporama du cabinet HIDIYA, version du 26 septembre) — sans en faire une seconde source de vérité.
+
+### Ce qui entre, et d'où
+
+- **Source** : `corpus/archi/projet_content.js` (nouveau). Le **constat** (six difficultés), le
+  **programme** de la Phase 0 — préfiguration et expérimentation, douze mois, trois raisons, quatre
+  résultats —, ses **neuf composantes** (objectif, activités, livrables, calendrier indicatif), ses
+  **quatorze familles de livrables** et ses **cinq jalons**. Textes repris du dossier ; deux choses en
+  sont délibérément retirées : **le budget et les prix** (proposition commerciale, non architecture) et
+  **toute désignation de pays, de lieu ou d'unité** (le dépôt est générique).
+- **Apport propre** : le rattachement de chaque composante au cadre — points du registre qu'elle instruit
+  (`ADDRESSES`), workflows et sous-capacités qu'elle met à l'épreuve (`EXERCISES`), indicateurs de bout
+  en bout dont elle établit la ligne de base (`BASELINES`, au titre du point 22). Ce rattachement est
+  une **proposition à valider** ligne à ligne.
+- **Graphe** : types `Programme`, `Workstream`, `Deliverable`, `Gate` ; arêtes `HAS_WORKSTREAM`,
+  `HAS_GATE`, `PRODUCES`, `REQUIRES`, `ADDRESSES`, `EXERCISES`, `BASELINES` ; `meta.constat`
+  (schema.md mis à jour d'abord). `build_graph.js` vérifie les références, le calendrier, qu'un livrable
+  est produit par une composante et exigé par un seul jalon, et que **chaque point encore ouvert est
+  instruit par au moins une composante** (les dix-sept le sont). Le mois d'un jalon est **calculé**.
+- **Réserves** : `reserves.js` reçoit `Programme`, `Workstream`, `Gate` — proposition à valider par
+  l'institution, calendrier indicatif, franchissement d'un jalon prononcé par elle.
+
+### Ce qui ne change pas
+
+`RoadmapItem` reste vide : la Phase 0 prépare la trajectoire, elle ne la fixe pas ; la trajectoire se
+construit au ministère. Aucun point d'architecture n'est fermé par cette entrée : une composante
+**instruit** un point, elle ne le tranche pas. Aucun document Word n'est modifié (contrôle `check` :
+0 écart).
+
 ## 26 septembre 2026 — Les documents d'architecture rattrapés par les trois workflows du 21
 
 Point de départ : un jeu de documents déposé dans `docx/ref/capability/` — Étape 1, Fiches, Architecture

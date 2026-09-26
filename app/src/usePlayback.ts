@@ -36,6 +36,8 @@ export interface Playback {
   next: () => void;
   prev: () => void;
   replay: () => void;
+  /** aller directement à une étape (un chapitre de la Phase 0, depuis le rail) */
+  goTo: (i: number) => void;
 }
 
 export function usePlayback(layout: Layout, prefs: PlaybackPrefs, onPrefs?: (p: Partial<PlaybackPrefs>) => void): Playback {
@@ -61,8 +63,27 @@ export function usePlayback(layout: Layout, prefs: PlaybackPrefs, onPrefs?: (p: 
     onPrefs({ showAll: false });
   }, [prefs.showAll, onPrefs]);
 
+  // Une vue découpée en chapitres (la Phase 0) ne s'affiche jamais d'un seul coup : elle s'ouvre sur
+  // son premier chapitre, et chaque pas en ajoute un. Afficher tout le calendrier à l'ouverture
+  // obligeait à le réduire au point qu'on ne lisait plus rien. « Tout » reste à portée pour la vue
+  // d'ensemble ; il est décoché ici comme le ferait une commande de transport.
+  const chapitres = !!layout.chapters?.length;
+  // étapes de la dernière ouverture : distingue un changement de vue d'un simple clic sur « Tout »
+  const ouvertes = useRef<RevealStep[] | null>(null);
+
   // changement de vue (ou de sens de lecture) : entrée en scène, ou état voulu par les préférences
   useEffect(() => {
+    const nouvelleVue = ouvertes.current !== steps;
+    ouvertes.current = steps;
+    if (chapitres) {
+      // le drapeau ne doit pas survivre à cette vue : il empêcherait l'entrée en scène de la suivante
+      transport.current = false;
+      // cocher ou décocher « Tout » dans une vue en chapitres ne la remet pas au début
+      if (!nouvelleVue) return;
+      setIntro(false); setPlaying(false); setIndex(0);
+      if (prefs.showAll) onPrefs?.({ showAll: false });
+      return;
+    }
     if (transport.current) { transport.current = false; return; }
     if (prefs.showAll) {
       if (prefersReducedMotion() || steps.length > INTRO_MAX_STEPS) {
@@ -75,7 +96,7 @@ export function usePlayback(layout: Layout, prefs: PlaybackPrefs, onPrefs?: (p: 
     setIntro(false);
     setIndex(prefs.autoplay ? -1 : steps.length - 1);
     setPlaying(prefs.autoplay);
-  }, [steps, prefs.showAll, prefs.autoplay]);
+  }, [steps, prefs.showAll, prefs.autoplay, chapitres]);
 
   // avance automatique ; l'animation s'arrête d'elle-même à la dernière étape
   useEffect(() => {
@@ -94,11 +115,12 @@ export function usePlayback(layout: Layout, prefs: PlaybackPrefs, onPrefs?: (p: 
   const next = useCallback(() => { main(); setPlaying(false); setIndex(i => Math.min(i + 1, total - 1)); }, [main, total]);
   const prev = useCallback(() => { main(); setPlaying(false); setIndex(i => Math.max(i - 1, -1)); }, [main]);
   const replay = useCallback(() => { main(); setIndex(-1); setPlaying(true); }, [main]);
+  const goTo = useCallback((i: number) => { main(); setPlaying(false); setIndex(Math.max(-1, Math.min(i, total - 1))); }, [main, total]);
 
   const revealed = useMemo(
     () => (prefs.showAll && !intro ? revealAll(layout) : revealedAt(steps, index)),
     [prefs.showAll, intro, layout, steps, index],
   );
 
-  return { steps, index, total, playing, intro, revealed, play, pause, toggle, reset, next, prev, replay };
+  return { steps, index, total, playing, intro, revealed, play, pause, toggle, reset, next, prev, replay, goTo };
 }

@@ -26,6 +26,11 @@ const notes = {
   // type DecisionSheet — pourquoi quatre manques sont instruits et non écrits
   DecisionSheet: "Écrire un processus à la place de l'autorité compétente exposerait ce dossier à deux issues également mauvaises : être approuvé sans examen, ou être jugé hors périmètre. Ces quatre questions sont posées pour être tranchées ailleurs.",
 
+  // types Programme, Workstream, Gate — la Phase 0 est une proposition, pas la trajectoire
+  Programme: "Proposition du cabinet HIDIYA, à valider par l'institution. La Phase 0 prépare la trajectoire, elle ne la fixe pas : la trajectoire se construit au ministère (couche vide « RoadmapItem »). Le budget de la proposition n'est pas repris ici.",
+  Workstream: "Calendrier indicatif : les composantes se chevauchent. Le rattachement aux points d'architecture, aux workflows et aux indicateurs dit ce que la composante instruit ou met à l'épreuve — pas ce qu'elle livre.",
+  Gate: "Le mois d'un jalon n'est pas fixé : il se déduit de la fin de la dernière composante qui produit ce que le jalon exige. Le franchissement d'un jalon est prononcé par l'institution.",
+
   // meta.emptyTypes — d'où viennent les couches que le ministère construira
   emptyTypes: "Ces quatre couches se construisent sur le gabarit du modèle de données remis, à partir des textes officiels publiés — et non à partir de documents transmis à titre privé.",
 };

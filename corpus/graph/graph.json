@@ -21,7 +21,11 @@
    "AgentTeam": 11,
    "PlatformLayer": 11,
    "ArchitecturePoint": 22,
-   "DecisionSheet": 4
+   "DecisionSheet": 4,
+   "Programme": 1,
+   "Deliverable": 14,
+   "Workstream": 9,
+   "Gate": 5
   },
   "edgeTypes": {
    "GUARANTEES": 70,
@@ -46,10 +50,17 @@
    "SPANS": 12,
    "RESPONSIBLE_FOR": 10,
    "CONCERNS": 149,
-   "INSTRUCTS": 4
+   "INSTRUCTS": 4,
+   "HAS_WORKSTREAM": 9,
+   "ADDRESSES": 24,
+   "PRODUCES": 15,
+   "EXERCISES": 23,
+   "BASELINES": 6,
+   "HAS_GATE": 5,
+   "REQUIRES": 15
   },
-  "nodes": 1232,
-  "edges": 4185,
+  "nodes": 1261,
+  "edges": 4282,
   "emptyTypes": [
    "OrganizationUnit",
    "DataAsset",
@@ -89,7 +100,41 @@
    "Capability": "Lecture des types — Cœur de mission : produit directement un effet opérationnel. Habilitante : conditionne la durée et la profondeur de toutes les autres. Transverse : s'applique à chaque étape de chaque capacité. Les notions « partage et continuité opérationnelle » et « disponibilité et résilience » du cadrage initial sont portées en sous-capacités (CS01.3, CS09.2, CS09.6) et non en capacités de niveau 1.",
    "Indicator": "Les cibles sont à fixer par l'institution : elles relèvent de la doctrine, non de l'outil.",
    "DecisionSheet": "Écrire un processus à la place de l'autorité compétente exposerait ce dossier à deux issues également mauvaises : être approuvé sans examen, ou être jugé hors périmètre. Ces quatre questions sont posées pour être tranchées ailleurs.",
+   "Programme": "Proposition du cabinet HIDIYA, à valider par l'institution. La Phase 0 prépare la trajectoire, elle ne la fixe pas : la trajectoire se construit au ministère (couche vide « RoadmapItem »). Le budget de la proposition n'est pas repris ici.",
+   "Workstream": "Calendrier indicatif : les composantes se chevauchent. Le rattachement aux points d'architecture, aux workflows et aux indicateurs dit ce que la composante instruit ou met à l'épreuve — pas ce qu'elle livre.",
+   "Gate": "Le mois d'un jalon n'est pas fixé : il se déduit de la fin de la dernière composante qui produit ce que le jalon exige. Le franchissement d'un jalon est prononcé par l'institution.",
    "emptyTypes": "Ces quatre couches se construisent sur le gabarit du modèle de données remis, à partir des textes officiels publiés — et non à partir de documents transmis à titre privé."
+  },
+  "constat": {
+   "titre": "Constat : une richesse opérationnelle inexploitée",
+   "intro": "Les forces armées produisent chaque mois un volume important de bulletins de renseignement quotidiens, comptes rendus, rapports et fiches. Ces documents, majoritairement sur papier, contiennent des informations cruciales pour la défense et la protection du territoire — incidents de frontière, activités de groupes armés, tensions localisées, situation logistique — et demeurent pourtant peu exploités.",
+   "difficultes": [
+    {
+     "titre": "Support papier non valorisé",
+     "texte": "Les rapports sont principalement sur papier. C'est adapté au terrain, mais cela limite l'analyse globale et l'exploitation stratégique de toutes les informations produites."
+    },
+    {
+     "titre": "Recherche impossible",
+     "texte": "Les archives sont complexes à interroger rapidement : il n'existe pas d'outil simple pour chercher par zone, unité, type d'incident ou période dans l'ensemble des documents."
+    },
+    {
+     "titre": "Silos institutionnels",
+     "texte": "Chaque force et chaque état-major travaille avec ses propres documents et circuits. C'est logique opérationnellement, mais cela rend plus difficile une vision consolidée et une circulation fluide de l'information."
+    },
+    {
+     "titre": "Archives inexploitables",
+     "texte": "Les rapports s'accumulent dans des classeurs et des dépôts, sans indexation commune, ce qui complique la détection de tendances, de récurrences ou de schémas adverses."
+    },
+    {
+     "titre": "Erreurs et lenteurs",
+     "texte": "Les ressaisies manuelles, la diversité des formats et les délais de transmission entraînent des erreurs et des lenteurs. Ce n'est pas lié aux équipes, mais aux contraintes de charge et d'outillage."
+    },
+    {
+     "titre": "Vulnérabilité du papier",
+     "texte": "Le support papier reste exposé à des risques connus : perte, destruction, fuite, falsification, dégradation dans le temps. Cela tient aux limites physiques du support, pas à la discipline des militaires."
+    }
+   ],
+   "conclusion": "Pour répondre à ces défis, les documents doivent devenir un actif numérique, structuré, sécurisé et exploitable."
   }
  },
  "nodes": [
@@ -17971,6 +18016,307 @@
    "point": 19,
    "cs": "CS09.2",
    "order": 4
+  },
+  {
+   "id": "ph0:programme",
+   "type": "Programme",
+   "label": "Phase 0 — préfiguration et expérimentation",
+   "sousTitre": "Préfiguration et expérimentation de SENTINEL-DEFENSE",
+   "duree": 12,
+   "raison": "La Phase 0 n'est pas une étude : c'est une phase de préfiguration et d'expérimentation qui achète, avant tout engagement national, la connaissance du terrain, les preuves techniques, les compétences et la réduction de risque nécessaires pour décider de la Phase 1. Le cadre d'architecture déjà livré en est le point de départ.",
+   "raisons": [
+    {
+     "titre": "Éviter les échecs coûteux des solutions imposées",
+     "texte": "De nombreux projets ont échoué parce qu'ils ont déployé des solutions généralistes, importées, non adaptées au terrain : OCR qui ne lit pas le manuscrit des registres, interfaces inutilisables hors ligne, systèmes incompatibles avec les pratiques locales. La Phase 0 adapte la technologie au terrain au lieu de l'importer."
+    },
+    {
+     "titre": "Valider la faisabilité technique sur données réelles",
+     "texte": "La question n'est pas de savoir si l'IA fonctionne en laboratoire, mais si elle fonctionne sur des documents réels, dans des contextes opérationnels réels, avec écritures variables, connectivité limitée et hétérogénéité documentaire. Seule une validation peut répondre à ces questions."
+    },
+    {
+     "titre": "Garantir l'adoption institutionnelle",
+     "texte": "La Phase 0 inclut des ateliers de cadrage avec chaque institution pour valider les formats de documents, définir les flux d'information, clarifier les niveaux d'accès (qui voit quoi ?) et s'assurer de l'adhésion des futurs utilisateurs à tous les niveaux hiérarchiques."
+    }
+   ],
+   "resultats": [
+    {
+     "titre": "Comprendre",
+     "couvre": "Ministère, données, SI, terrain : organisation, processus, circuits de l'information, archives, réseaux, infrastructures, cybersécurité, énergie, sites, utilisateurs, contraintes opérationnelles.",
+     "livrables": [
+      "ph0:d1",
+      "ph0:d2",
+      "ph0:d3",
+      "ph0:d4"
+     ]
+    },
+    {
+     "titre": "Prouver",
+     "couvre": "Lab souverain, prototypes IA, RAG, agents, workflows, mode déconnecté, analytique — expérimentés sur les données et contraintes réelles, pas sur quelques PDF.",
+     "livrables": [
+      "ph0:d6",
+      "ph0:d8",
+      "ph0:d9",
+      "ph0:d10",
+      "ph0:d12"
+     ]
+    },
+    {
+     "titre": "Sécuriser et transférer",
+     "couvre": "Cybersécurité éprouvée par des tiers, chaîne de développement souveraine, compétences reprises par les équipes du ministère.",
+     "livrables": [
+      "ph0:d4",
+      "ph0:d7",
+      "ph0:d11",
+      "ph0:d13"
+     ]
+    },
+    {
+     "titre": "Préparer l'industrialisation",
+     "couvre": "Architecture définie, dimensionnement mesuré, trajectoire et organisation de la Phase 1 — pour décider rationnellement.",
+     "livrables": [
+      "ph0:d5",
+      "ph0:d14"
+     ]
+    }
+   ],
+   "sortie": "À la sortie, le ministère sait quoi construire, avec quelle architecture, quelles données, quelles infrastructures, quelles équipes, quels risques et selon quelle trajectoire."
+  },
+  {
+   "id": "ph0:d1",
+   "type": "Deliverable",
+   "label": "Diagnostic institutionnel et métier",
+   "contenu": "Organisation, workflows, circuits d'information, utilisateurs, contraintes.",
+   "order": 1
+  },
+  {
+   "id": "ph0:d2",
+   "type": "Deliverable",
+   "label": "Data Assessment",
+   "contenu": "Inventaire, qualité, volumétrie, classification, référentiels.",
+   "order": 2
+  },
+  {
+   "id": "ph0:d3",
+   "type": "Deliverable",
+   "label": "Infrastructure Assessment",
+   "contenu": "Calcul, stockage, réseau, énergie, sites.",
+   "order": 3
+  },
+  {
+   "id": "ph0:d4",
+   "type": "Deliverable",
+   "label": "Cybersecurity Assessment",
+   "contenu": "IAM, Zero Trust, classification, chaîne d'approvisionnement, risques.",
+   "order": 4
+  },
+  {
+   "id": "ph0:d5",
+   "type": "Deliverable",
+   "label": "Architecture SENTINEL-DEFENSE",
+   "contenu": "Métier, agentique, logique, données, sécurité, infrastructure.",
+   "order": 5
+  },
+  {
+   "id": "ph0:d6",
+   "type": "Deliverable",
+   "label": "Sentinel Sovereign Lab",
+   "contenu": "Environnement expérimental souverain opérationnel.",
+   "order": 6
+  },
+  {
+   "id": "ph0:d7",
+   "type": "Deliverable",
+   "label": "Sovereign Software & AI Factory",
+   "contenu": "Chaîne de développement et d'IA souveraine (L-SAF-01).",
+   "order": 7
+  },
+  {
+   "id": "ph0:d8",
+   "type": "Deliverable",
+   "label": "Prototypes IA / RAG / agents",
+   "contenu": "Expérimentations mesurées sur les données du ministère.",
+   "order": 8
+  },
+  {
+   "id": "ph0:d9",
+   "type": "Deliverable",
+   "label": "Prototype terrain et offline",
+   "contenu": "Fonctionnement en connectivité contrainte.",
+   "order": 9
+  },
+  {
+   "id": "ph0:d10",
+   "type": "Deliverable",
+   "label": "Prototypes analytiques",
+   "contenu": "Tableaux de bord et statistiques.",
+   "order": 10
+  },
+  {
+   "id": "ph0:d11",
+   "type": "Deliverable",
+   "label": "Pilote et UAT",
+   "contenu": "Validation avec les utilisateurs réels.",
+   "order": 11
+  },
+  {
+   "id": "ph0:d12",
+   "type": "Deliverable",
+   "label": "Rapport d'évaluation",
+   "contenu": "Qualité, sécurité, performances, coûts.",
+   "order": 12
+  },
+  {
+   "id": "ph0:d13",
+   "type": "Deliverable",
+   "label": "Formation et transfert",
+   "contenu": "Compétences nationales, documentation, runbooks.",
+   "order": 13
+  },
+  {
+   "id": "ph0:d14",
+   "type": "Deliverable",
+   "label": "Phase 1 Blueprint",
+   "contenu": "Architecture, trajectoire et organisation de la phase suivante.",
+   "order": 14
+  },
+  {
+   "id": "ph0:c1",
+   "type": "Workstream",
+   "label": "Lancement, gouvernance et cadrage",
+   "objectif": "Installer le pilotage, sécuriser l'engagement institutionnel, poser le périmètre.",
+   "activites": "Comités, points focaux, lettres d'engagement, plan de sélection des sites, charte de gouvernance.",
+   "livrables": "Note de cadrage, gouvernance, plan de travail.",
+   "debut": 1,
+   "fin": 1,
+   "order": 1
+  },
+  {
+   "id": "ph0:c2",
+   "type": "Workstream",
+   "label": "Diagnostic institutionnel, métier et terrain",
+   "objectif": "Comprendre l'organisation, les circuits d'information, les pratiques et les contraintes réelles.",
+   "activites": "Sites urbains, périurbains, ruraux, zones et état-major ; entretiens, observation directe ; collecte de 2 000 à 5 000 documents.",
+   "livrables": "Rapport « pratiques et contraintes » ; corpus numérisé et annoté.",
+   "debut": 2,
+   "fin": 4,
+   "order": 2
+  },
+  {
+   "id": "ph0:c3",
+   "type": "Workstream",
+   "label": "Évaluations données, infrastructure et cybersécurité",
+   "objectif": "Établir l'état réel des données, du SI, des réseaux, de l'énergie et de la sécurité.",
+   "activites": "Inventaire et profilage des sources, mesures réseau et énergie, modélisation des menaces, diagnostic cyber.",
+   "livrables": "Data, Infrastructure et Cybersecurity Assessments.",
+   "debut": 2,
+   "fin": 5,
+   "order": 3
+  },
+  {
+   "id": "ph0:c4",
+   "type": "Workstream",
+   "label": "Sentinel Sovereign Lab et Software & AI Factory",
+   "objectif": "Disposer d'un environnement souverain expérimental et d'une chaîne de développement maîtrisée.",
+   "activites": "Calcul IA, stockage, réseau de lab ; Git, CI/CD, registres, registre de modèles, SBOM, secrets.",
+   "livrables": "Lab opérationnel ; L-SAF-01 Factory expérimentale.",
+   "debut": 3,
+   "fin": 6,
+   "order": 4
+  },
+  {
+   "id": "ph0:c5",
+   "type": "Workstream",
+   "label": "Prototypes IA, RAG, agents, offline et analytique",
+   "objectif": "Mesurer ce qui fonctionne réellement sur les données et les contraintes du ministère.",
+   "activites": "OCR, extraction, RAG et LLM locaux, agents, mode déconnecté, tableaux de bord ; évaluations F1/WER.",
+   "livrables": "Prototypes évalués ; rapport d'évaluation (qualité, sécurité, performance, coûts).",
+   "debut": 5,
+   "fin": 9,
+   "order": 5
+  },
+  {
+   "id": "ph0:c6",
+   "type": "Workstream",
+   "label": "Pilote et UAT",
+   "objectif": "Valider avec les utilisateurs réels, du terrain au commandement.",
+   "activites": "Campagnes pilotes (≈ 30 agents, 3 semaines), tests de résilience, retours.",
+   "livrables": "Rapport UAT ; décision Go / No-Go.",
+   "debut": 9,
+   "fin": 10,
+   "order": 6
+  },
+  {
+   "id": "ph0:c7",
+   "type": "Workstream",
+   "label": "Sécurité indépendante",
+   "objectif": "Éprouver la plateforme avant tout engagement.",
+   "activites": "Tests d'intrusion, red teaming IA/RAG/agents, revue de la chaîne d'approvisionnement, IAM, vérification des remédiations.",
+   "livrables": "Rapport de validation sécurité.",
+   "debut": 8,
+   "fin": 11,
+   "order": 7
+  },
+  {
+   "id": "ph0:c8",
+   "type": "Workstream",
+   "label": "Formation et transfert",
+   "objectif": "Permettre aux équipes du ministère de reprendre la technologie.",
+   "activites": "Parcours utilisateur, analyste, administrateur, data, IA, sécurité ; champions régionaux ; runbooks.",
+   "livrables": "Compétences nationales ; documentation ; runbooks MCO.",
+   "debut": 6,
+   "fin": 12,
+   "order": 8
+  },
+  {
+   "id": "ph0:c9",
+   "type": "Workstream",
+   "label": "Architecture SENTINEL-DEFENSE et Blueprint Phase 1",
+   "objectif": "Décider rationnellement de la Phase 1.",
+   "activites": "Architecture métier, agentique, logique, données, sécurité, infrastructure ; dimensionnement ; chiffrage ; trajectoire.",
+   "livrables": "Phase 1 Blueprint : architecture, roadmap, staffing.",
+   "debut": 10,
+   "fin": 12,
+   "order": 9
+  },
+  {
+   "id": "ph0:g0",
+   "type": "Gate",
+   "label": "Gate 0 — lancement",
+   "condition": "Pilotage installé, engagement institutionnel sécurisé, périmètre posé.",
+   "mois": 1,
+   "order": 1
+  },
+  {
+   "id": "ph0:g1",
+   "type": "Gate",
+   "label": "Gate 1 — diagnostic terminé",
+   "condition": "Le ministère, ses données, son SI et son terrain sont décrits tels qu'ils sont.",
+   "mois": 5,
+   "order": 2
+  },
+  {
+   "id": "ph0:g2",
+   "type": "Gate",
+   "label": "Gate 2 — Lab opérationnel",
+   "condition": "L'environnement souverain expérimental et la chaîne de développement sont en service.",
+   "mois": 6,
+   "order": 3
+  },
+  {
+   "id": "ph0:g3",
+   "type": "Gate",
+   "label": "Gate 3 — prototypes évalués",
+   "condition": "Ce qui fonctionne réellement sur les données et contraintes du ministère est mesuré.",
+   "mois": 9,
+   "order": 4
+  },
+  {
+   "id": "ph0:g4",
+   "type": "Gate",
+   "label": "Gate 4 — Phase 0 validée et décision Phase 1",
+   "condition": "Pilote validé, sécurité éprouvée, compétences transférées, architecture et Blueprint remis : la Phase 1 peut être décidée.",
+   "mois": 12,
+   "order": 5
   }
  ],
  "edges": [
@@ -41337,6 +41683,505 @@
    "type": "CONCERNS",
    "from": "fd:4",
    "to": "svc:incident:C10"
+  },
+  {
+   "type": "HAS_WORKSTREAM",
+   "from": "ph0:programme",
+   "to": "ph0:c1",
+   "order": 1
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c1",
+   "to": "point:18"
+  },
+  {
+   "type": "HAS_WORKSTREAM",
+   "from": "ph0:programme",
+   "to": "ph0:c2",
+   "order": 2
+  },
+  {
+   "type": "PRODUCES",
+   "from": "ph0:c2",
+   "to": "ph0:d1"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c2",
+   "to": "point:10"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c2",
+   "to": "point:11"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c2",
+   "to": "point:15"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c2",
+   "to": "point:21"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c2",
+   "to": "point:22"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c2",
+   "to": "wf:orientation"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c2",
+   "to": "wf:collecte"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c2",
+   "to": "wf:brq"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c2",
+   "to": "wf:diffusion"
+  },
+  {
+   "type": "BASELINES",
+   "from": "ph0:c2",
+   "to": "e2e:1"
+  },
+  {
+   "type": "BASELINES",
+   "from": "ph0:c2",
+   "to": "e2e:2"
+  },
+  {
+   "type": "BASELINES",
+   "from": "ph0:c2",
+   "to": "e2e:5"
+  },
+  {
+   "type": "BASELINES",
+   "from": "ph0:c2",
+   "to": "e2e:6"
+  },
+  {
+   "type": "HAS_WORKSTREAM",
+   "from": "ph0:programme",
+   "to": "ph0:c3",
+   "order": 3
+  },
+  {
+   "type": "PRODUCES",
+   "from": "ph0:c3",
+   "to": "ph0:d2"
+  },
+  {
+   "type": "PRODUCES",
+   "from": "ph0:c3",
+   "to": "ph0:d3"
+  },
+  {
+   "type": "PRODUCES",
+   "from": "ph0:c3",
+   "to": "ph0:d4"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c3",
+   "to": "point:8"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c3",
+   "to": "point:15"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c3",
+   "to": "point:20"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c3",
+   "to": "wf:acces"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c3",
+   "to": "wf:continuite"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c3",
+   "to": "wf:audit"
+  },
+  {
+   "type": "HAS_WORKSTREAM",
+   "from": "ph0:programme",
+   "to": "ph0:c4",
+   "order": 4
+  },
+  {
+   "type": "PRODUCES",
+   "from": "ph0:c4",
+   "to": "ph0:d6"
+  },
+  {
+   "type": "PRODUCES",
+   "from": "ph0:c4",
+   "to": "ph0:d7"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c4",
+   "to": "point:16"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c4",
+   "to": "point:20"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c4",
+   "to": "wf:homologation"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c4",
+   "to": "wf:ia"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c4",
+   "to": "CS09.5"
+  },
+  {
+   "type": "HAS_WORKSTREAM",
+   "from": "ph0:programme",
+   "to": "ph0:c5",
+   "order": 5
+  },
+  {
+   "type": "PRODUCES",
+   "from": "ph0:c5",
+   "to": "ph0:d8"
+  },
+  {
+   "type": "PRODUCES",
+   "from": "ph0:c5",
+   "to": "ph0:d9"
+  },
+  {
+   "type": "PRODUCES",
+   "from": "ph0:c5",
+   "to": "ph0:d10"
+  },
+  {
+   "type": "PRODUCES",
+   "from": "ph0:c5",
+   "to": "ph0:d12"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c5",
+   "to": "point:9"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c5",
+   "to": "point:13"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c5",
+   "to": "point:14"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c5",
+   "to": "point:17"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c5",
+   "to": "wf:structuration"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c5",
+   "to": "wf:recherche"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c5",
+   "to": "wf:ia"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c5",
+   "to": "wf:offline"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c5",
+   "to": "wf:detection"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c5",
+   "to": "CS01.3"
+  },
+  {
+   "type": "HAS_WORKSTREAM",
+   "from": "ph0:programme",
+   "to": "ph0:c6",
+   "order": 6
+  },
+  {
+   "type": "PRODUCES",
+   "from": "ph0:c6",
+   "to": "ph0:d11"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c6",
+   "to": "wf:validation"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c6",
+   "to": "wf:production"
+  },
+  {
+   "type": "BASELINES",
+   "from": "ph0:c6",
+   "to": "e2e:2"
+  },
+  {
+   "type": "BASELINES",
+   "from": "ph0:c6",
+   "to": "e2e:6"
+  },
+  {
+   "type": "HAS_WORKSTREAM",
+   "from": "ph0:programme",
+   "to": "ph0:c7",
+   "order": 7
+  },
+  {
+   "type": "PRODUCES",
+   "from": "ph0:c7",
+   "to": "ph0:d12"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c7",
+   "to": "point:8"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c7",
+   "to": "point:14"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c7",
+   "to": "point:19"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c7",
+   "to": "wf:incident"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c7",
+   "to": "wf:acces"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c7",
+   "to": "wf:diffusion"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c7",
+   "to": "wf:audit"
+  },
+  {
+   "type": "HAS_WORKSTREAM",
+   "from": "ph0:programme",
+   "to": "ph0:c8",
+   "order": 8
+  },
+  {
+   "type": "PRODUCES",
+   "from": "ph0:c8",
+   "to": "ph0:d13"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c8",
+   "to": "CS10.6"
+  },
+  {
+   "type": "HAS_WORKSTREAM",
+   "from": "ph0:programme",
+   "to": "ph0:c9",
+   "order": 9
+  },
+  {
+   "type": "PRODUCES",
+   "from": "ph0:c9",
+   "to": "ph0:d5"
+  },
+  {
+   "type": "PRODUCES",
+   "from": "ph0:c9",
+   "to": "ph0:d14"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c9",
+   "to": "point:1"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c9",
+   "to": "point:2"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c9",
+   "to": "point:3"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c9",
+   "to": "point:4"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c9",
+   "to": "point:5"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c9",
+   "to": "point:10"
+  },
+  {
+   "type": "HAS_GATE",
+   "from": "ph0:programme",
+   "to": "ph0:g0",
+   "order": 1
+  },
+  {
+   "type": "REQUIRES",
+   "from": "ph0:g0",
+   "to": "ph0:c1"
+  },
+  {
+   "type": "HAS_GATE",
+   "from": "ph0:programme",
+   "to": "ph0:g1",
+   "order": 2
+  },
+  {
+   "type": "REQUIRES",
+   "from": "ph0:g1",
+   "to": "ph0:d1"
+  },
+  {
+   "type": "REQUIRES",
+   "from": "ph0:g1",
+   "to": "ph0:d2"
+  },
+  {
+   "type": "REQUIRES",
+   "from": "ph0:g1",
+   "to": "ph0:d3"
+  },
+  {
+   "type": "REQUIRES",
+   "from": "ph0:g1",
+   "to": "ph0:d4"
+  },
+  {
+   "type": "HAS_GATE",
+   "from": "ph0:programme",
+   "to": "ph0:g2",
+   "order": 3
+  },
+  {
+   "type": "REQUIRES",
+   "from": "ph0:g2",
+   "to": "ph0:d6"
+  },
+  {
+   "type": "REQUIRES",
+   "from": "ph0:g2",
+   "to": "ph0:d7"
+  },
+  {
+   "type": "HAS_GATE",
+   "from": "ph0:programme",
+   "to": "ph0:g3",
+   "order": 4
+  },
+  {
+   "type": "REQUIRES",
+   "from": "ph0:g3",
+   "to": "ph0:d8"
+  },
+  {
+   "type": "REQUIRES",
+   "from": "ph0:g3",
+   "to": "ph0:d9"
+  },
+  {
+   "type": "REQUIRES",
+   "from": "ph0:g3",
+   "to": "ph0:d10"
+  },
+  {
+   "type": "HAS_GATE",
+   "from": "ph0:programme",
+   "to": "ph0:g4",
+   "order": 5
+  },
+  {
+   "type": "REQUIRES",
+   "from": "ph0:g4",
+   "to": "ph0:d5"
+  },
+  {
+   "type": "REQUIRES",
+   "from": "ph0:g4",
+   "to": "ph0:d11"
+  },
+  {
+   "type": "REQUIRES",
+   "from": "ph0:g4",
+   "to": "ph0:d12"
+  },
+  {
+   "type": "REQUIRES",
+   "from": "ph0:g4",
+   "to": "ph0:d13"
+  },
+  {
+   "type": "REQUIRES",
+   "from": "ph0:g4",
+   "to": "ph0:d14"
   }
  ]
 }

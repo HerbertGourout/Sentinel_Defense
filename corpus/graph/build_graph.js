@@ -14,6 +14,8 @@
  *   ../archi/agentique/agentique_content.js   équipes d'agents, couches de plateforme
  *   ../archi/analytique/analytique_content.js maillons, familles de tableaux de bord, tableaux de bord, indicateurs de bout en bout
  *   ../archi/analytique/analytique_data.json  rattachement indicateur → famille / maillon (compute_analytique.js)
+ *   ../archi/decisions_content.js        fiches de décision
+ *   ../archi/projet_content.js           constat et Phase 0 du dossier de projet (sans budget)
  *
  * Le schéma (types de nœuds et d'arêtes, conventions d'identifiants) est décrit dans schema.md.
  * Toute référence « <workflow> Cnn » citée dans les textes est résolue contre les dumps ; une référence
@@ -31,6 +33,7 @@ const FD = require(path.join(ROOT, 'archi/flows/flows_design.js'));
 const AG = require(path.join(ROOT, 'archi/agentique/agentique_content.js'));
 const AN = require(path.join(ROOT, 'archi/analytique/analytique_content.js'));
 const DEC = require(path.join(ROOT, 'archi/decisions_content.js'));
+const PJ = require(path.join(ROOT, 'archi/projet_content.js'));
 const RES = require(path.join(ROOT, 'reserves.js'));
 const ANDATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'archi/analytique/analytique_data.json'), 'utf8'));
 
@@ -76,6 +79,7 @@ const ID = {
   point: (n) => `point:${n}`,                      // point:1
   gar: (key) => `gar:${key}`,                      // gar:souverainete
   fd: (n) => `fd:${n}`,                            // fd:1
+  ph0: (id) => `ph0:${id}`,                        // ph0:c1, ph0:d1, ph0:g0, ph0:programme
 };
 
 // ---------------------------------------------------------------------------
@@ -274,6 +278,52 @@ for (const d of DEC.DECISIONS) {
 }
 
 // ---------------------------------------------------------------------------
+// Phase 0 (dossier de projet) : composantes, livrables, jalons — rattachés au cadre d'architecture.
+// Une proposition, pas la trajectoire : RoadmapItem reste vide. Le budget n'est pas repris.
+// ---------------------------------------------------------------------------
+const PH = PJ.PROGRAMME;
+node(ID.ph0('programme'), 'Programme', {
+  label: PH.titre, sousTitre: PH.sousTitre, duree: PH.duree, raison: PH.raison, raisons: PH.raisons,
+  resultats: PH.resultats.map(r => ({ ...r, livrables: r.livrables.map(ID.ph0) })), sortie: PH.sortie,
+});
+PJ.LIVRABLES.forEach((d, i) => node(ID.ph0(d.id), 'Deliverable', { label: d.titre, contenu: d.contenu, order: i + 1 }));
+for (const r of PH.resultats) for (const d of r.livrables) if (!nodes.has(ID.ph0(d))) problems.push(`Phase 0, résultat « ${r.titre} » : livrable inconnu ${d}`);
+const monthOk = (m) => Number.isInteger(m) && m >= 1 && m <= PH.duree;
+const finOf = {};
+PJ.COMPOSANTES.forEach((c, i) => {
+  const id = ID.ph0(c.id);
+  if (!monthOk(c.debut) || !monthOk(c.fin) || c.debut > c.fin) problems.push(`Phase 0, ${c.id} : calendrier invalide M${c.debut}–M${c.fin}`);
+  node(id, 'Workstream', { label: c.titre, objectif: c.objectif, activites: c.activites, livrables: c.livrables, debut: c.debut, fin: c.fin, order: i + 1 });
+  edge('HAS_WORKSTREAM', ID.ph0('programme'), id, { order: i + 1 });
+  // les références passent par la vérification d'intégrité générale : une cible inconnue fait échouer l'export
+  for (const d of c.produit) { edge('PRODUCES', id, ID.ph0(d)); finOf[d] = Math.max(finOf[d] || 0, c.fin); }
+  for (const p of c.points) edge('ADDRESSES', id, ID.point(p));
+  for (const k of c.workflows) edge('EXERCISES', id, ID.wf(k));
+  for (const s of c.sous) edge('EXERCISES', id, ID.sub(s));
+  for (const n of c.e2e) edge('BASELINES', id, ID.e2e(n));
+  finOf[c.id] = c.fin;
+});
+const required = {};
+PJ.JALONS.forEach((g, i) => {
+  const id = ID.ph0(g.id);
+  // le mois d'un jalon n'est pas écrit : c'est la fin de la dernière composante qui produit ce qu'il exige
+  const mois = Math.max(...g.exige.map(x => finOf[x] || 0));
+  if (!mois) problems.push(`Phase 0, ${g.id} : rien de ce qu'il exige n'est produit par une composante`);
+  node(id, 'Gate', { label: g.titre, condition: g.condition, mois, order: i + 1 });
+  edge('HAS_GATE', ID.ph0('programme'), id, { order: i + 1 });
+  for (const x of g.exige) { edge('REQUIRES', id, ID.ph0(x)); required[x] = (required[x] || 0) + 1; }
+});
+for (const d of PJ.LIVRABLES) {
+  if (!finOf[d.id]) problems.push(`Phase 0 : le livrable ${d.id} n'est produit par aucune composante`);
+  if (required[d.id] !== 1) problems.push(`Phase 0 : le livrable ${d.id} est exigé par ${required[d.id] || 0} jalon(s) — un seul attendu`);
+}
+// aucun point ouvert du registre n'est laissé de côté par la Phase 0
+const addressed = new Set(edges.filter(e => e.type === 'ADDRESSES').map(e => e.to));
+CT.POINTS.forEach((pt, i) => {
+  if (pt.kind !== 'Décision prise' && !addressed.has(ID.point(i + 1))) problems.push(`Phase 0 : le point ${i + 1} (« ${pt.kind} ») n'est traité par aucune composante`);
+});
+
+// ---------------------------------------------------------------------------
 // Intégrité : toute arête pointe vers deux nœuds existants ; aucune référence non résolue
 // ---------------------------------------------------------------------------
 for (const e of edges) {
@@ -292,6 +342,8 @@ const graph = {
     emptyLayers: RES.couchesMinistere,
     // réserves qu'une valeur emporte avec elle : à lire en même temps qu'elle (voir schema.md)
     notes: RES.notes,
+    // le constat du dossier de projet : il ouvre le propos, il ne se rattache à rien
+    constat: PJ.CONSTAT,
   },
   nodes: [...nodes.values()],
   edges,

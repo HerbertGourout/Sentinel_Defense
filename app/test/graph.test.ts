@@ -6,7 +6,9 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { assertGraph, buildIndex } from '../src/graph/index';
 import { architecturePoints, capabilities, capabilityCounts, capabilityFraming, concernCounts, concernedBy, flowsOf, guaranteeStatus, guaranteesOf, indicatorsOf, pointsConcerning, search, servicesOfStep, servicesOfSub, sheetOf, sheetsConcerning, stepsOf, subCapabilities, workflowCounts, workflowsOf, workflowsOfSub } from '../src/graph/queries';
-import { capabilityMapLayout, focusLayout, guaranteesLayout, overlaps, registryLayout, workflowLayout, type Layout } from '../src/graph/layout';
+import { capabilityMapLayout, focusLayout, guaranteesLayout, overlaps, phase0Layout, reachLabel, registryLayout, workflowLayout, type Layout } from '../src/graph/layout';
+import { feedersOf, gates, programme, reachCounts, requiredBy, workstreams } from '../src/graph/queries';
+import { buildRevealSteps } from '../src/graph/reveal';
 import { DEFAULT_OPTIONS, orient, type Direction } from '../src/graph/viewOptions';
 import { layoutToSvg, svgSize } from '../src/graph/svg';
 import { PALETTES, cssVariables } from '../src/theme';
@@ -301,6 +303,77 @@ check(avecFiche.length > 0 && avecFiche.every(p => p.kind !== 'Décision prise')
   `${avecFiche.length} points instruits par une fiche, aucun déjà tranché`);
 check(cartes.filter(c => (c.data as { instruit: boolean }).instruit).length === avecFiche.length,
   'le registre signale la fiche de décision sur ces cartes-là, et sur aucune autre');
+
+console.log('Phase 0');
+// La Phase 0 est une proposition rattachée au cadre d'architecture — pas la trajectoire, pas un budget.
+const prog = programme(ix);
+check(!!prog && prog.duree > 0, `programme de la Phase 0 présent (${prog?.duree} mois)`);
+check(ix.graph.meta.emptyTypes.includes('RoadmapItem') && !ix.byType.has('RoadmapItem' as never),
+  "RoadmapItem reste vide : la Phase 0 ne remplit pas la trajectoire");
+const tout = JSON.stringify(ix.graph.nodes.filter(n => ['Programme', 'Workstream', 'Deliverable', 'Gate'].includes(n.type)));
+check(!/FCFA|Md|€|M FCFA|budget de base|réserve contrôlée/i.test(tout), 'aucun montant ni poste budgétaire dans les nœuds de la Phase 0');
+const wss = workstreams(ix), gts = gates(ix);
+check(wss.every(w => w.debut >= 1 && w.fin <= (prog?.duree ?? 0) && w.debut <= w.fin), `${wss.length} composantes, calendrier dans les ${prog?.duree} mois`);
+// chaque point encore ouvert du registre est instruit par au moins une composante — build_graph.js le garantit, on le relit
+const ouverts = pts.filter(p => p.kind !== 'Décision prise');
+const traites = ouverts.filter(p => (ix.inn.get(p.id) ?? []).some(e => e.type === 'ADDRESSES'));
+check(traites.length === ouverts.length, `les ${ouverts.length} points ouverts sont tous instruits par une composante`);
+// chaque livrable est exigé par exactement un jalon, et produit par au moins une composante
+const livr = ix.byType.get('Deliverable') ?? [];
+check(livr.length > 0 && livr.every(d => gts.filter(g => requiredBy(ix, g.id).some(x => x.id === d.id)).length === 1),
+  `${livr.length} livrables, chacun exigé par un seul jalon`);
+check(livr.every(d => (ix.inn.get(d.id) ?? []).some(e => e.type === 'PRODUCES')), 'chaque livrable est produit par une composante');
+// le mois d'un jalon est la fin de la dernière composante qui le nourrit : relu depuis les arêtes
+check(gts.every(g => g.mois === Math.max(...feedersOf(ix, g.id).map(w => w.fin))),
+  "le mois de chaque jalon = fin de la dernière composante qui produit ce qu'il exige");
+check(gts.every((g, i) => i === 0 || g.mois >= gts[i - 1].mois), 'les jalons se suivent dans le temps');
+
+const ph0 = phase0Layout(ix);
+check(overlaps(ph0.nodes).length === 0, 'Phase 0 : aucun chevauchement');
+check(ph0.edges.length === 0, "Phase 0 : aucun lien dessiné — le rattachement se lit dans l'inspecteur");
+check(ph0.nodes.filter(n => n.kind === 'phase').length === prog?.duree, 'chaque mois a son en-tête, dans le bloc de son jalon');
+const barre = (id: string) => ph0.nodes.find(n => n.id === id)!;
+// une colonne par mois, la même d'un bloc à l'autre : les blocs mis bout à bout redonnent le calendrier
+const xMois = new Map<number, number>();
+const colonnesStables = ph0.nodes.filter(n => n.kind === 'phase').every(n => {
+  const m = Number(String((n.data as { label: string }).label).slice(1));
+  if (!xMois.has(m)) xMois.set(m, n.x);
+  return xMois.get(m) === n.x;
+});
+check(colonnesStables && xMois.size === prog?.duree, 'une colonne par mois, alignée dans tous les blocs');
+const colonne = (m: number) => ({ x: xMois.get(m)!, w: barre(`mois:ph0:g0:1`).w });
+check(wss.every(w => barre(w.id).x === colonne(w.debut).x && barre(w.id).x + barre(w.id).w === colonne(w.fin).x + colonne(w.fin).w),
+  'chaque barre couvre exactement ses mois');
+// un bloc par jalon : ses mois, ses composantes, le jalon en bandeau sur sa fenêtre, ses livrables dessous
+check(ph0.chapters?.length === gts.length, `un bloc de lecture par jalon (${ph0.chapters?.length})`);
+const blocs = ph0.chapters ?? [];
+check(blocs.every((c, i) => {
+  const ns = c.nodes.map(barre);
+  const suivant = blocs[i + 1]?.nodes.map(barre) ?? [];
+  const bas = Math.max(...ns.map(n => n.y + n.h));
+  return suivant.every(n => n.y > bas);
+}), 'les blocs descendent en escalier, sans se recouvrir verticalement');
+check(gts.every(g => {
+  const bande = barre(g.id);
+  return bande.x + bande.w === colonne(g.mois).x + colonne(g.mois).w;
+}), 'chaque jalon se termine dans la colonne de son mois');
+check(livr.every(d => {
+  const bloc = blocs.find(c => c.nodes.includes(d.id));
+  const g = bloc && barre(bloc.nodes.find(id => id.startsWith('ph0:g'))!);
+  const n = barre(d.id);
+  return !!g && n.y > g.y && n.x >= g.x && n.x + n.w <= g.x + g.w;
+}), 'chaque livrable est rangé sous son jalon, dans la largeur de sa fenêtre');
+// la révélation va jalon par jalon : un pas par bloc, rien ne s'affiche d'un seul coup
+const etapesPh0 = buildRevealSteps(ph0);
+const vus = new Set(etapesPh0.flatMap(e => e.nodes));
+check(etapesPh0.length === gts.length && ph0.nodes.every(n => vus.has(n.id)),
+  `Phase 0 : ${etapesPh0.length} pas de lecture, un par jalon, qui couvrent tout le calendrier`);
+check(etapesPh0.every((e, i) => e.nodes.includes(gts[i].id)), "chaque pas porte son jalon, dans l'ordre");
+// portée : un dénombrement d'arêtes, rendu une seule fois pour l'écran et l'export
+const c2 = reachCounts(ix, 'ph0:c2');
+check(reachLabel(c2) === '5 points · 4 workflows · 4 indicateurs', `portée de la composante 2 : « ${reachLabel(c2)} »`);
+const ph0Svg = layoutToSvg(ph0, { title: 'Phase 0', colors: PALETTES.charte });
+check(ph0Svg.includes('Livrable 1') && ph0Svg.includes('◆ M5') && ph0Svg.includes(reachLabel(c2)), "l'export SVG porte les mêmes badges et la même portée qu'à l'écran");
 
 console.log('export SVG');
 for (const mode of ['charte', 'sombre'] as const) {

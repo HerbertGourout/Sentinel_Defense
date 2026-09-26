@@ -6,19 +6,24 @@
 import type { ArchitecturePoint, Capability, GraphEdge, GraphIndex, Guarantee, Service, Step, SubCapability, Workflow } from './types';
 import type { Direction } from './viewOptions';
 import {
-  architecturePoints, capabilities, capabilityFraming, concernCounts, dependencies, flowsOf, guaranteesOf, ofType, servicesOfStep, servicesOfSub, sheetOf, stepsOf,
-  subCapabilities, workflowsOf, workflowsOfSub,
+  architecturePoints, capabilities, capabilityFraming, concernCounts, dependencies, flowsOf, gateWindows, guaranteesOf, ofType, programme, reachCounts,
+  servicesOfStep, servicesOfSub, sheetOf, stepsOf, subCapabilities, workflowsOf, workflowsOfSub,
 } from './queries';
 
-export type LayoutKind = 'capability' | 'sub' | 'workflow' | 'service' | 'step' | 'phase' | 'band' | 'point' | 'cell' | 'effect';
+export type LayoutKind = 'capability' | 'sub' | 'workflow' | 'service' | 'step' | 'phase' | 'band' | 'point' | 'cell' | 'effect'
+  | 'workstream' | 'gate' | 'deliverable';
 export interface LNode { id: string; kind: LayoutKind; x: number; y: number; w: number; h: number; data: Record<string, unknown> }
 export interface LEdge {
   id: string; from: string; to: string; label?: string;
   style: 'produit' | 'socle' | 'retour' | 'orientation' | 'transverse' | 'flow' | 'branch' | 'loop' | 'link';
   orientation: 'h' | 'v';
 }
-/** `direction` : le sens dans lequel la vue est dessinée ; `orient()` (viewOptions.ts) permet d'en changer. */
-export interface Layout { nodes: LNode[]; edges: LEdge[]; direction: Direction }
+/**
+ * `direction` : le sens dans lequel la vue est dessinée ; `orient()` (viewOptions.ts) permet d'en changer.
+ * `chapters` : découpe explicite de la révélation progressive, quand les rangs ne conviennent pas
+ * (Phase 0 : un pas par jalon). Absente, la révélation suit les rangs de la mise en page.
+ */
+export interface Layout { nodes: LNode[]; edges: LEdge[]; direction: Direction; chapters?: { label: string; nodes: string[] }[] }
 
 const CAP_W = 260, CAP_H = 124, GAP_X = 96, GAP_Y = 56;
 
@@ -321,6 +326,82 @@ export function registryLayout(ix: GraphIndex): Layout {
   }
   return { nodes, edges: [], direction: 'TB' };
 }
+
+// ---------------------------------------------------------------------------------------------
+// Vue 6 — Phase 0 : les composantes sur douze mois, les jalons et les livrables qu'ils exigent
+// ---------------------------------------------------------------------------------------------
+const MOIS_W = 190, MOIS_GAP = 8, MOIS_H = 30, WS_H = 92, WS_GAP = 12, GATE_H = 70, DLV_H = 58, DLV_GAP = 8, BLOC_GAP = 56;
+
+/** Teintes des trois objets de la Phase 0 — des noms de palette, résolus au rendu (theme.ts). */
+export const PH0_PALETTE = { workstream: 'core', gate: 'decision', deliverable: 'habil' } as const;
+
+/**
+ * La Phase 0 lue comme un calendrier, **jalon par jalon**.
+ *
+ * Le temps court de gauche à droite (une colonne par mois), mais le calendrier n'est pas une seule
+ * grille : il est découpé en blocs, un par jalon, qui descendent en escalier. Chaque bloc porte les
+ * mois de sa fenêtre, les composantes qui s'y engagent, puis le jalon — un bandeau qui couvre la
+ * fenêtre — et les livrables qu'il exige, rangés sous lui. Une grille unique posait tous les jalons
+ * en bas, loin des composantes qui les nourrissent : cadrer un jalon obligeait à tout réduire et on ne
+ * lisait plus rien. Un bloc tient à l'écran en taille lisible ; les blocs mis bout à bout redonnent le
+ * calendrier entier.
+ *
+ * `chapters` dit la découpe à la révélation progressive (reveal.ts) : un pas par jalon, pas un pas par
+ * mois. Le mois d'un jalon est **calculé** par build_graph.js, jamais écrit. Chaque barre annonce sa
+ * **portée** sur le cadre : des dénombrements d'arêtes, jamais une note. Aucun montant : le budget
+ * n'est pas dans le graphe. Pas de liens dessinés : le rattachement se lit dans l'inspecteur.
+ */
+export function phase0Layout(ix: GraphIndex): Layout {
+  if (!programme(ix)) return { nodes: [], edges: [], direction: 'LR' };
+  const colX = (m: number) => (m - 1) * (MOIS_W + MOIS_GAP);
+  const nodes: LNode[] = [];
+  const chapters: { label: string; nodes: string[] }[] = [];
+  let y = 0;
+  for (const f of gateWindows(ix)) {
+    const ids: string[] = [];
+    const push = (n: LNode) => { nodes.push(n); ids.push(n.id); };
+    const g = f.gate;
+    for (let m = f.debut; m <= f.fin; m++) {
+      push({ id: `mois:${g.id}:${m}`, kind: 'phase', x: colX(m), y, w: MOIS_W, h: MOIS_H, data: { label: `M${m}`, palette: 'core' } });
+    }
+    y += MOIS_H + WS_GAP;
+    for (const w of f.engagees) {
+      push({
+        id: w.id, kind: 'workstream', x: colX(w.debut), y, w: colX(w.fin) + MOIS_W - colX(w.debut), h: WS_H,
+        data: { label: w.label, num: String(w.order), debut: w.debut, fin: w.fin, objectif: w.objectif, portee: reachCounts(ix, w.id), palette: PH0_PALETTE.workstream },
+      });
+      y += WS_H + WS_GAP;
+    }
+    const x0 = colX(f.debut), largeur = colX(f.fin) + MOIS_W - x0;
+    push({
+      id: g.id, kind: 'gate', x: x0, y, w: largeur, h: GATE_H,
+      data: { label: g.label, mois: g.mois, condition: g.condition, palette: PH0_PALETTE.gate },
+    });
+    y += GATE_H + DLV_GAP;
+    // les livrables se rangent sous le jalon, un par colonne de sa fenêtre, à la ligne s'il le faut
+    const cols = f.fin - f.debut + 1;
+    f.livrables.forEach((d, i) => push({
+      id: d.id, kind: 'deliverable', x: colX(f.debut + (i % cols)), y: y + Math.floor(i / cols) * (DLV_H + DLV_GAP), w: MOIS_W, h: DLV_H,
+      data: { label: d.label, num: String(d.order), contenu: d.contenu, palette: PH0_PALETTE.deliverable },
+    }));
+    y += Math.ceil(f.livrables.length / cols) * (DLV_H + DLV_GAP) + BLOC_GAP;
+    chapters.push({ label: g.label, nodes: ids });
+  }
+  return { nodes, edges: [], direction: 'LR', chapters };
+}
+
+/**
+ * Portée d'une composante en une ligne — « 4 points · 3 workflows · 1 sous-capacité ».
+ * Même règle que `concernLabel` : calculée une fois, servie à l'écran et à l'export SVG.
+ */
+const REACH_FR: Record<string, [string, string]> = {
+  ArchitecturePoint: ['point', 'points'],
+  Workflow: ['workflow', 'workflows'],
+  SubCapability: ['sous-capacité', 'sous-capacités'],
+  E2EIndicator: ['indicateur', 'indicateurs'],
+};
+export const reachLabel = (counts: { type: string; n: number }[]): string =>
+  counts.map(c => `${c.n} ${(REACH_FR[c.type] ?? [c.type, c.type])[c.n > 1 ? 1 : 0]}`).join(' · ');
 
 // ---------------------------------------------------------------------------------------------
 // Contrôles utilisés par les tests : aucun chevauchement entre nœuds d'une même mise en page

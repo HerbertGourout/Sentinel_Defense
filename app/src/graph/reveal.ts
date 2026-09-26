@@ -41,6 +41,10 @@ const listLabel = (nodes: LNode[]): string => {
 
 /** Découpe une mise en page en étapes de révélation, dans l'ordre de lecture du schéma. */
 export function buildRevealSteps(layout: Layout): RevealStep[] {
+  // découpe explicite (Phase 0 : un pas par jalon, avec ses mois, ses composantes et ses livrables)
+  if (layout.chapters?.length) {
+    return layout.chapters.map(c => ({ kind: 'nodes' as const, label: c.label, nodes: c.nodes, edges: [] }));
+  }
   const { ranks, keys, bands, phases, flowOf } = ranksOf(layout);
   const steps: RevealStep[] = [];
   const seenNodes = new Set<string>();

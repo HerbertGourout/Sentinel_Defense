@@ -20,6 +20,7 @@
  *   #/carte                   carte des capacités
  *   #/garanties               garanties transverses
  *   #/registre                registre des points d'architecture
+ *   #/phase0                  Phase 0 : composantes, livrables, jalons
  *   #/capacite/CS01           focus d'une capacité
  *   #/capacite/CS01/CS01.3    focus, sous-capacité dépliée
  *   #/flux/orientation        flux d'un workflow
@@ -32,6 +33,7 @@ export type ViewState =
   | { view: 'map' }
   | { view: 'registre' }
   | { view: 'garanties' }
+  | { view: 'phase0' }
   | { view: 'focus'; cs: string; sub?: string }
   | { view: 'workflow'; wf: string };
 
@@ -43,7 +45,7 @@ export interface Route { state: ViewState; sel: string }
 export const HOME: Route = { state: { view: 'home' }, sel: '' };
 
 /**
- * Jeu de caractères des identifiants du corpus. Les 1 232 nœuds n'emploient que `:`, `.` et `_` en plus
+ * Jeu de caractères des identifiants du corpus. Les nœuds du corpus n'emploient que `:`, `.` et `_` en plus
  * de l'alphanumérique — tous licites dans un fragment, donc aucun encodage n'est nécessaire et l'adresse
  * reste lisible dans un document. Un test le vérifie sur le graphe réel.
  */
@@ -63,6 +65,7 @@ export function viewHash(state: ViewState): string {
     case 'map': return '#/carte';
     case 'garanties': return '#/garanties';
     case 'registre': return '#/registre';
+    case 'phase0': return '#/phase0';
     case 'focus': return state.sub ? `#/capacite/${state.cs}/${state.sub}` : `#/capacite/${state.cs}`;
     case 'workflow': return `#/flux/${state.wf.startsWith('wf:') ? state.wf.slice(3) : state.wf}`;
   }
@@ -86,6 +89,7 @@ function stateFromParts(p: string[]): ViewState | null {
     if (verbe === 'carte') return { view: 'map' };
     if (verbe === 'garanties') return { view: 'garanties' };
     if (verbe === 'registre') return { view: 'registre' };
+    if (verbe === 'phase0') return { view: 'phase0' };
     return null;
   }
   if (verbe === 'capacite' && p.length === 2 && ID_SAFE.test(a)) return { view: 'focus', cs: a };
@@ -179,7 +183,9 @@ export function viewFor(ix: GraphIndex, id: string, current: ViewState): ViewSta
     case 'Service': return current.view === 'focus' ? current : { view: 'workflow', wf: `wf:${n.workflow}` };
     // ces types vivent dans un flux : on y emmène le lecteur plutôt que de le laisser sans contexte
     case 'Indicator': case 'Phase': return { view: 'workflow', wf: `wf:${n.workflow}` };
-    case 'ArchitecturePoint': return { view: 'registre' };
+    // un point s'ouvre dans le registre, sauf depuis la Phase 0 où il se lit à côté de ce qui l'instruit
+    case 'ArchitecturePoint': return current.view === 'phase0' ? current : { view: 'registre' };
+    case 'Programme': case 'Workstream': case 'Deliverable': case 'Gate': return { view: 'phase0' };
     default: return current.view === 'home' ? { view: 'map' } : current;
   }
 }
@@ -196,6 +202,7 @@ export function applyPatch(ix: GraphIndex, route: Route, patch: NavPatch): Route
   else if (patch.view === 'map') state = { view: 'map' };
   else if (patch.view === 'registre') state = { view: 'registre' };
   else if (patch.view === 'garanties') state = { view: 'garanties' };
+  else if (patch.view === 'phase0') state = { view: 'phase0' };
   else if (patch.view === 'focus' && patch.cs) state = { view: 'focus', cs: patch.cs, sub: patch.sub };
   else if (patch.view === 'workflow' && patch.wf) state = { view: 'workflow', wf: patch.wf };
   else if (patch.select !== undefined && !patch.view) state = viewFor(ix, patch.select, route.state);
@@ -204,7 +211,7 @@ export function applyPatch(ix: GraphIndex, route: Route, patch: NavPatch): Route
   if (patch.select !== undefined) sel = patch.select;
   else if (patch.view === 'focus' && patch.cs) sel = patch.sub ?? patch.cs;
   else if (patch.view === 'workflow' && patch.wf) sel = patch.wf;
-  else if (patch.view === 'map' || patch.view === 'home' || patch.view === 'registre' || patch.view === 'garanties') sel = '';
+  else if (patch.view === 'map' || patch.view === 'home' || patch.view === 'registre' || patch.view === 'garanties' || patch.view === 'phase0') sel = '';
 
   return settle(route, resolveRoute(ix, { state, sel }));
 }

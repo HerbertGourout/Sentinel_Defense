@@ -5,7 +5,8 @@ Le graphe est l'objet unique que l'application explore. Il est **dérivé mécan
 ```
 sources  →  mermaid2docx --dump  →  dump/*.json  ┐
 content.js · fiches_content.js · flows_design.js │ →  build_graph.js  →  graph.json  →  app/
-agentique_content.js · analytique_content.js     ┘
+agentique_content.js · analytique_content.js     │
+decisions_content.js · projet_content.js         ┘
 ```
 
 `graph.json` = `{ meta, nodes[], edges[] }`. Chaque nœud a `id`, `type`, `label` et des propriétés propres à son type ; chaque arête a `type`, `from`, `to` et des propriétés optionnelles. Les identifiants sont stables, lisibles et reprennent la numérotation du corpus (CS01–CS10, 25 workflows, `Cnn` pour les services).
@@ -18,6 +19,7 @@ agentique_content.js · analytique_content.js     ┘
 | `Capability` | type | clé de lecture des trois natures, et ce que le cadrage initial n'a pas retenu en niveau 1 |
 | `Indicator` | type | le corpus donne un **sens** (à réduire, à augmenter), jamais une cible chiffrée : les cibles relèvent de la doctrine |
 | `DecisionSheet` | type | pourquoi quatre manques sont **instruits et non écrits** à la place de l'autorité compétente |
+| `Programme` · `Workstream` · `Gate` | type | la Phase 0 est une **proposition** à valider par l'institution ; calendrier indicatif ; ce n'est pas la trajectoire (`RoadmapItem`) |
 | `emptyTypes` | clé de `meta` | d'où se construisent les couches vides : textes officiels publiés, pas documents transmis à titre privé |
 
 `meta.emptyLayers` accompagne `emptyTypes` : les quatre couches que le ministère seul peut construire (section 6 de la note d'accompagnement), chacune avec les types du graphe qu'elle remplira.
@@ -44,6 +46,14 @@ Une réserve s'ajoute dans `reserves.js` lorsqu'elle existe déjà dans le corpu
 | `PlatformLayer` | `layer:1` … `layer:11` | agentique_content.js | `label`, `contenu`, `corpus`, `manque`, `niveau` | 11 |
 | `ArchitecturePoint` | `point:1` … `point:22` | content.js `POINTS` | `label`, `kind`, `detail`, `origine` (capacites / agentique / analytique) | 22 |
 | `DecisionSheet` | `fd:1` … | decisions_content.js | `label`, `question`, `couvert`, `nonCouvert`, `competent`, `options[]` (`titre`, `consequences`), `eclairage`, `effets`, `point`, `order` | 4 |
+| `Programme` | `ph0:programme` | projet_content.js `PROGRAMME` | `label`, `sousTitre`, `duree` (mois), `raison`, `raisons[]` (`titre`, `texte`), `resultats[]` (`titre`, `couvre`, `livrables[]` : identifiants de livrables), `sortie` | 1 |
+| `Workstream` | `ph0:c1` … `ph0:c9` | projet_content.js `COMPOSANTES` | `label`, `objectif`, `activites`, `livrables` (texte du dossier), `debut`, `fin` (mois 1–12), `order` | 9 |
+| `Deliverable` | `ph0:d1` … `ph0:d14` | projet_content.js `LIVRABLES` | `label`, `contenu`, `order` | 14 |
+| `Gate` | `ph0:g0` … `ph0:g4` | projet_content.js `JALONS` | `label`, `condition`, `mois` (**calculé** : fin de la dernière composante qui produit ce que le jalon exige), `order` | 5 |
+
+`meta.constat` porte le **constat** du dossier de projet (`projet_content.js` `CONSTAT`) : un titre, une introduction, six difficultés (`titre`, `texte`) et une conclusion. Il n'a pas de nœud : il ne se rattache à rien, il ouvre le propos.
+
+**La Phase 0 n'est pas la trajectoire.** `RoadmapItem` reste vide : la trajectoire (quelles sous-capacités sont livrées, dans quel ordre, à quelle échéance) se construit au ministère. La Phase 0 est une proposition de préfiguration et d'expérimentation : ses composantes disent **quels points d'architecture elles instruisent** et **quels workflows elles éprouvent**, pas quelles capacités elles livrent. Le budget et les prix du dossier de projet **ne sont pas dans le graphe** : ils relèvent de la proposition commerciale, non de l'architecture.
 
 Types **déclarés mais vides** dans ce dépôt (`meta.emptyTypes`) : `OrganizationUnit`, `DataAsset`, `LogicalService`, `Technology`, `RoadmapItem`. Ils sont réservés aux couches qui seront construites et conservées au ministère (organisation réelle, patrimoine de données, architecture logique et technique, trajectoire). La règle : **aucune unité réelle, aucun nom de personne, aucun système en service n'est renseigné dans ce dépôt**.
 
@@ -75,6 +85,13 @@ Types **déclarés mais vides** dans ce dépôt (`meta.emptyTypes`) : `Organizat
 | `RESPONSIBLE_FOR` | AgentTeam → Capability | équipe responsable de la capacité | |
 | `CONCERNS` | ArchitecturePoint / DecisionSheet → Capability / Workflow / Service | rattachement d'un point ou d'une fiche (même règle que les fiches de capacité) | |
 | `INSTRUCTS` | DecisionSheet → ArchitecturePoint | fiche qui instruit un point resté ouvert, sans le trancher | |
+| `HAS_WORKSTREAM` | Programme → Workstream | composantes de la Phase 0 | `order` |
+| `HAS_GATE` | Programme → Gate | jalons de libération | `order` |
+| `PRODUCES` | Workstream → Deliverable | composante qui produit (ou contribue à) une famille de livrables | |
+| `REQUIRES` | Gate → Deliverable / Workstream | ce que le jalon exige pour être franchi (`g0` : la composante de lancement) | |
+| `ADDRESSES` | Workstream → ArchitecturePoint | point d'architecture que la composante instruit ou met à l'épreuve | |
+| `EXERCISES` | Workstream → Workflow / SubCapability | workflow ou sous-capacité éprouvé sur données et contraintes réelles | |
+| `BASELINES` | Workstream → E2EIndicator | indicateur de bout en bout dont la composante établit la ligne de base (`point:22`) | |
 
 ## Invariants vérifiés par `build_graph.js`
 
@@ -83,6 +100,7 @@ Types **déclarés mais vides** dans ce dépôt (`meta.emptyTypes`) : `Organizat
 - chaque service est rattaché à au moins une étape et à au moins une sous-capacité ;
 - chaque indicateur d'un dump est présent dans `analytique_data.json` — sinon l'export échoue plutôt que de produire un rattachement vide (`bash build.sh analytique` régénère cet export) ;
 - toute fiche de décision instruit un point d'architecture qui existe et qui est **encore ouvert** (`kind` ≠ « Décision prise ») : une fiche qui instruirait un point tranché fait échouer l'export ;
+- Phase 0 : toute référence d'une composante (point, workflow, sous-capacité, indicateur de bout en bout, livrable) existe ; les mois sont entiers, compris entre 1 et la durée, début ≤ fin ; chaque livrable est produit par au moins une composante et exigé par exactement un jalon ; **chaque point d'architecture encore ouvert est traité par au moins une composante** — un point ouvert que la Phase 0 laisserait de côté fait échouer l'export ;
 - les écarts connus du corpus restent visibles tels quels : `point:11` transverse sans capacité, les étapes d'entrée `collecte 1` et `structuration 1` hors plage de sous-capacité. `CS09.6`, longtemps seule sous-capacité sans workflow, est désormais réalisée par `continuite` : **aucune sous-capacité n'est plus sans workflow**.
 
 ## Conventions

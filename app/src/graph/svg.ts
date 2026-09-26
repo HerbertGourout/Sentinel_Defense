@@ -5,7 +5,7 @@
  * aperçus hors navigateur de test/preview.ts. Le SVG produit est autonome : il ne dépend d'aucune
  * variable CSS, les couleurs y sont écrites en clair, ce qui le rend lisible dans n'importe quel outil.
  */
-import { concernLabel, issuesLabel, type LNode, type Layout } from './layout';
+import { concernLabel, issuesLabel, reachLabel, type LNode, type Layout } from './layout';
 import type { Colors, Palette } from '../theme';
 import { csPalette, paletteByName } from '../theme';
 
@@ -30,7 +30,9 @@ const palOf = (n: LNode, c: Colors): Palette => {
   if (n.kind === 'workflow') return d.external ? c.link : c.core;
   if (n.kind === 'step') return d.decision ? c.decision : d.governance ? c.gov : d.human ? c.human : c.core;
   // phases d'un flux et natures du registre : la palette voyage par son nom dans les données du nœud
-  if (n.kind === 'phase' || n.kind === 'point' || n.kind === 'cell') return paletteByName(String(d.palette ?? ''), c);
+  if (n.kind === 'phase' || n.kind === 'point' || n.kind === 'cell' || n.kind === 'workstream' || n.kind === 'gate' || n.kind === 'deliverable') {
+    return paletteByName(String(d.palette ?? ''), c);
+  }
   return c.core;
 };
 const strokeOf = (style: string, c: Colors): string => ({
@@ -81,10 +83,14 @@ export function layoutToSvg(l: Layout, { title, colors: c }: SvgOptions): string
       : n.kind === 'step' ? (d.decision ? `◆ Décision ${d.num}` : `Étape ${d.num}`)
       : n.kind === 'point' ? `Point ${d.num}`
       : n.kind === 'cell' ? String(d.mot ?? '')
+      : n.kind === 'workstream' ? `${d.num} · ${d.debut === d.fin ? `M${d.debut}` : `M${d.debut}–M${d.fin}`}`
+      : n.kind === 'gate' ? `◆ M${d.mois}`
+      : n.kind === 'deliverable' ? `Livrable ${d.num}`
       : n.kind === 'workflow' ? 'workflow' : '';
     const fill = n.kind === 'band' || n.kind === 'phase' ? p.band
       : n.kind === 'workflow' || (n.kind === 'step' && !d.decision) ? c.surface : p.fill;
-    parts.push(`<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="6" fill="${fill}" stroke="${p.stroke}" stroke-width="${d.selected ? 2.5 : 1.5}" ${n.kind === 'step' && d.decision ? 'stroke-dasharray="5 3"' : ''}/>`);
+    const tirets = (n.kind === 'step' && d.decision) || n.kind === 'gate';
+    parts.push(`<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="6" fill="${fill}" stroke="${p.stroke}" stroke-width="${d.selected ? 2.5 : 1.5}" ${tirets ? 'stroke-dasharray="5 3"' : ''}/>`);
     let y = n.y + 16;
     if (badge) {
       parts.push(`<rect x="${n.x + 8}" y="${n.y + 7}" width="${badge.length * 6.4 + 10}" height="14" rx="3" fill="${p.badge}"/><text x="${n.x + 13}" y="${n.y + 17.5}" font-size="10" font-weight="700" fill="${c.white}">${esc(badge)}</text>`);
@@ -107,6 +113,11 @@ export function layoutToSvg(l: Layout, { title, colors: c }: SvgOptions): string
     if (n.kind === 'point') {
       const txt = concernLabel((d.concerne ?? []) as { type: string; n: number }[]);
       parts.push(`<text x="${n.x + 10}" y="${n.y + n.h - 10}" font-size="9.5" fill="${c.muted}">concerne ${esc(txt)}</text>`);
+    }
+    // Phase 0 : la portée de la composante sur le cadre d'architecture — même texte qu'à l'écran
+    if (n.kind === 'workstream') {
+      const txt = reachLabel((d.portee ?? []) as { type: string; n: number }[]);
+      if (txt) parts.push(`<text x="${n.x + 10}" y="${n.y + n.h - 10}" font-size="9.5" fill="${c.muted}">${esc(txt)}</text>`);
     }
   }
   parts.push('</g></svg>');
