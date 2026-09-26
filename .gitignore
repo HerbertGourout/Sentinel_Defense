@@ -6,7 +6,6 @@ dist/
 .claude/settings.local.json
 # sorties régénérables (bash corpus/build.sh dumps|docs)
 corpus/docx/out/
-corpus/docx/ref/
 corpus/archi/flows/CS*.mmd
 corpus/archi/flows/CS*.config.json
 corpus/archi/flows/CS*.json
