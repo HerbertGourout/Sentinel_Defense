@@ -14,3 +14,5 @@ corpus/archi/**/*.png
 corpus/archi/**/*.svg
 corpus/archi/**/*.zip
 app/test/preview/
+# fichiers de verrou d'Office, créés tant qu'un document est ouvert
+~$*
