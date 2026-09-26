@@ -70,12 +70,14 @@ export interface Programme extends Base<'Programme'> {
   resultats: { titre: string; couvre: string; livrables: string[] }[];
   sortie: string;
 }
+/** Détail du dossier de projet (projet_content.js `DOSSIER`) : des sections, telles que le dossier les donne. */
+export interface DossierSection { titre: string; intro?: string; items: { titre: string; texte?: string; liste?: string[] }[] }
 export interface Workstream extends Base<'Workstream'> {
-  objectif: string; activites: string; livrables: string; debut: number; fin: number; order: number;
+  objectif: string; activites: string; livrables: string; debut: number; fin: number; order: number; dossier: DossierSection[];
 }
 export interface Deliverable extends Base<'Deliverable'> { contenu: string; order: number }
 /** `mois` est calculé par build_graph.js : fin de la dernière composante qui produit ce que le jalon exige. */
-export interface Gate extends Base<'Gate'> { condition: string; mois: number; order: number }
+export interface Gate extends Base<'Gate'> { condition: string; mois: number; order: number; dossier: DossierSection[] }
 
 export type GraphNode =
   | Capability | SubCapability | Workflow | Phase | Step | Service | Indicator | Guarantee

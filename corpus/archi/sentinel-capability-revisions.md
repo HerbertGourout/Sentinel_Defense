@@ -5,6 +5,25 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 26 septembre 2026 — Le détail du dossier de projet sur chaque composante de la Phase 0
+
+Demande : qu'une carte de la Phase 0 ouverte donne autant de détail qu'une carte de capacité.
+
+- **Source** : `projet_content.js` reçoit `DOSSIER` — pour chaque composante et pour le jalon final, les
+  sections des diapositives de cadrage : objectifs, périmètre et démarche du diagnostic (quatre niveaux,
+  typologie des sites, documents, méthodes, ce qu'il faut documenter), contraintes réseau et énergie
+  (hypothèses de dimensionnement), architecture à trois niveaux, plan de reprise, architecture souveraine
+  du Lab, stratégie de validation, corpus et seuils d'extraction à démontrer, chaîne OCR/IA, RAG, mode
+  déconnecté, pilote, sécurité (chiffrement, identités, audit), support et formation, rapports, scénarios
+  et décisions de fin de phase ; conditions Go / No-Go et livrables obligatoires sur le Gate 4.
+- **Retiré** : les montants et le chiffrage, les noms de lieux, les institutions nommées, la composition
+  des instances et les titulaires de rôles (profils du contrôle d'accès compris) — la composition et la
+  désignation relèvent de l'institution.
+- **Garde-fous** (`build_graph.js`) : sections bien formées et rattachées à une composante ou un jalon
+  existant ; aucun montant ni nom de lieu dans les nœuds de la Phase 0 et le constat.
+- **Réserve** `dossier` : les seuils, volumes et ordres de grandeur sont ceux que la Phase 0 doit
+  vérifier, pas des engagements.
+
 ## 26 septembre 2026 — La Phase 0 du dossier de projet rattachée au cadre
 
 Demande : intégrer à l'explorateur, pour la présentation, les éléments du dossier de projet

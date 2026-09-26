@@ -7,7 +7,8 @@
 import { useState } from 'react';
 import { GRAPH } from '../graph/load';
 import { neighboursGrouped, pointsConcerning } from '../graph/queries';
-import type { EdgeType, GraphNode } from '../graph/types';
+import { ficheOf, summaryOf, type FicheSection } from '../graph/fiche';
+import type { DossierSection, EdgeType, GraphNode } from '../graph/types';
 import { C, csOf, csPalette } from '../theme';
 import type { Nav } from '../App';
 
@@ -53,7 +54,7 @@ const TYPE_LABEL: Record<GraphNode['type'], string> = {
   Gate: 'Jalon de la Phase 0',
 };
 // propriétés affichées en premier, par type ; le reste est listé de façon générique
-const HIDDEN = new Set(['id', 'type', 'label', 'ordreLecture', 'phases', 'slug', 'order', 'pal', 'zone', 'capability', 'workflow']);
+const HIDDEN = new Set(['id', 'type', 'label', 'ordreLecture', 'phases', 'slug', 'order', 'pal', 'zone', 'capability', 'workflow', 'dossier']);
 const LONG = new Set(['objectif', 'enonce', 'desc', 'subtitle', 'detail', 'def', 'pourquoi', 'perimetre', 'agents', 'ecart', 'corpus', 'contenu', 'produits', 'manques', 'manque', 'note', 'controles', 'acteurs', 'donnees', 'beneficiaires', 'hypothese', 'valeur', 'roles', 'question', 'couvert', 'nonCouvert', 'competent', 'eclairage', 'effets', 'activites', 'livrables', 'condition', 'raison', 'sortie']);
 
 /** Intitulés lisibles des propriétés du corpus ; une clé absente s'affiche telle quelle. */
@@ -103,6 +104,7 @@ function Value({ v }: { v: unknown }) {
     return <dl className="sd-kv">{Object.entries(o).map(([k, x]) => <div key={k}><dt>{labelOf(k)}</dt><dd>{String(x)}</dd></div>)}</dl>;
   }
   if (v === '' || v === null || v === undefined) return <em style={{ color: C.muted2 }}>non renseigné dans le corpus</em>;
+  if (typeof v === 'boolean') return <span>{v ? 'Oui' : 'Non'}</span>;
   return <span>{String(v)}</span>;
 }
 
@@ -160,6 +162,60 @@ const GESTES: Record<string, { titre: string; items: string[] }> = {
 };
 
 /**
+ * Le détail du dossier de projet (composantes et jalon final de la Phase 0), section par section, tel
+ * que le corpus le porte. La réserve `dossier` suit : ces seuils et volumes sont à vérifier, pas promis.
+ */
+function Dossier({ sections }: { sections: DossierSection[] }) {
+  if (!sections.length) return null;
+  return (
+    <>
+      {sections.map(s => (
+        // repliable : le dossier d'une composante tient parfois une dizaine de sections
+        <details className="sd-card sd-dossier" key={s.titre} open>
+          <summary><h3>{s.titre}</h3><span className="sd-dossier-n">{s.items.length}</span></summary>
+          {s.intro && <p className="sd-dossier-intro">{s.intro}</p>}
+          {s.items.map(it => (
+            <div className="sd-fiche-item" key={it.titre}>
+              <b>{it.titre}</b>
+              {it.texte && <p>{it.texte}</p>}
+              {it.liste && <ul>{it.liste.map(x => <li key={x}>{x}</li>)}</ul>}
+            </div>
+          ))}
+        </details>
+      ))}
+      {GRAPH.graph.meta.notes?.dossier && <div className="sd-card"><p className="sd-reserve">{GRAPH.graph.meta.notes.dossier}</p></div>}
+    </>
+  );
+}
+
+/**
+ * La fiche : ce que le graphe relie à l'objet, lu section par section (graph/fiche.ts). Chaque élément
+ * qui désigne un nœud est un lien.
+ */
+function Fiche({ sections, nav }: { sections: FicheSection[]; nav: Nav }) {
+  return (
+    <>
+      {sections.map(s => (
+        <div className="sd-card" key={s.titre}>
+          <h3>{s.titre}</h3>
+          {s.items.map((it, i) => (
+            <div className="sd-fiche-item" key={(it.id ?? it.titre) + i}>
+              <div className="sd-fiche-head">
+                {it.badge && <span className="sd-fiche-badge">{it.badge}</span>}
+                {it.id ? <a href={nav.href({ select: it.id })}>{it.titre}</a> : <b>{it.titre}</b>}
+              </div>
+              {it.texte && <p>{it.texte}</p>}
+              {it.liste && it.liste.length > 0 && <ul>{it.liste.map(x => <li key={x}>{x}</li>)}</ul>}
+              {it.note && <p className="sd-fiche-note">{it.note}</p>}
+            </div>
+          ))}
+        </div>
+      ))}
+    </>
+  );
+}
+
+/**
  * Copier l'adresse de ce qui est affiché — pour la coller dans un document du dossier.
  *
  * L'adresse est celle de la barre du navigateur : elle désigne la vue **et** le nœud sélectionné.
@@ -214,6 +270,8 @@ export function DetailPanel({ id, nav, view = '', isolated = '', onIsolate }: De
   const long = props.filter(([k, v]) => LONG.has(k) || Array.isArray(v) || typeof v === 'object');
   const groups = neighboursGrouped(GRAPH, n.id);
   const points = n.type !== 'ArchitecturePoint' ? pointsConcerning(GRAPH, n.id) : [];
+  const fiche = ficheOf(GRAPH, n.id);
+  const dossier = 'dossier' in n ? n.dossier : [];
 
   return (
     <div className="sd-panel">
@@ -255,6 +313,9 @@ export function DetailPanel({ id, nav, view = '', isolated = '', onIsolate }: De
         </div>
       ))}
 
+      <Dossier sections={dossier} />
+      <Fiche sections={fiche} nav={nav} />
+
       {/* réserve portée par le type lui-même : un sens d'indicateur sans elle se lit comme un engagement,
           une fiche de décision comme une question restée sans réponse */}
       {GRAPH.graph.meta.notes?.[n.type] && (
@@ -281,6 +342,7 @@ export function DetailPanel({ id, nav, view = '', isolated = '', onIsolate }: De
                   {edge.quoi && <span className="sd-edge"> · {edge.quoi}</span>}
                   {edge.text && <div className="sd-edge">{edge.text}</div>}
                   {edge.label && <span className="sd-edge"> · {edge.label}</span>}
+                  {summaryOf(node) && <div className="sd-resume">{summaryOf(node)}</div>}
                 </li>
               ))}
             </ul>

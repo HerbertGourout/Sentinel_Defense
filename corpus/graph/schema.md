@@ -19,6 +19,7 @@ decisions_content.js · projet_content.js         ┘
 | `Capability` | type | clé de lecture des trois natures, et ce que le cadrage initial n'a pas retenu en niveau 1 |
 | `Indicator` | type | le corpus donne un **sens** (à réduire, à augmenter), jamais une cible chiffrée : les cibles relèvent de la doctrine |
 | `DecisionSheet` | type | pourquoi quatre manques sont **instruits et non écrits** à la place de l'autorité compétente |
+| `dossier` | propriété `Workstream.dossier`, `Gate.dossier` | le détail du dossier de projet : seuils, volumes et ordres de grandeur **à vérifier**, pas des engagements ; composition des instances et titulaires laissés à l'institution |
 | `Programme` · `Workstream` · `Gate` | type | la Phase 0 est une **proposition** à valider par l'institution ; calendrier indicatif ; ce n'est pas la trajectoire (`RoadmapItem`) |
 | `emptyTypes` | clé de `meta` | d'où se construisent les couches vides : textes officiels publiés, pas documents transmis à titre privé |
 
@@ -47,9 +48,9 @@ Une réserve s'ajoute dans `reserves.js` lorsqu'elle existe déjà dans le corpu
 | `ArchitecturePoint` | `point:1` … `point:22` | content.js `POINTS` | `label`, `kind`, `detail`, `origine` (capacites / agentique / analytique) | 22 |
 | `DecisionSheet` | `fd:1` … | decisions_content.js | `label`, `question`, `couvert`, `nonCouvert`, `competent`, `options[]` (`titre`, `consequences`), `eclairage`, `effets`, `point`, `order` | 4 |
 | `Programme` | `ph0:programme` | projet_content.js `PROGRAMME` | `label`, `sousTitre`, `duree` (mois), `raison`, `raisons[]` (`titre`, `texte`), `resultats[]` (`titre`, `couvre`, `livrables[]` : identifiants de livrables), `sortie` | 1 |
-| `Workstream` | `ph0:c1` … `ph0:c9` | projet_content.js `COMPOSANTES` | `label`, `objectif`, `activites`, `livrables` (texte du dossier), `debut`, `fin` (mois 1–12), `order` | 9 |
+| `Workstream` | `ph0:c1` … `ph0:c9` | projet_content.js `COMPOSANTES` | `label`, `objectif`, `activites`, `livrables` (texte du dossier), `debut`, `fin` (mois 1–12), `order`, `dossier[]` (`titre`, `intro`, `items[]` : `titre`, `texte`, `liste[]`) | 9 |
 | `Deliverable` | `ph0:d1` … `ph0:d14` | projet_content.js `LIVRABLES` | `label`, `contenu`, `order` | 14 |
-| `Gate` | `ph0:g0` … `ph0:g4` | projet_content.js `JALONS` | `label`, `condition`, `mois` (**calculé** : fin de la dernière composante qui produit ce que le jalon exige), `order` | 5 |
+| `Gate` | `ph0:g0` … `ph0:g4` | projet_content.js `JALONS` | `label`, `condition`, `mois` (**calculé** : fin de la dernière composante qui produit ce que le jalon exige), `order`, `dossier[]` (jalon final : conditions Go / No-Go) | 5 |
 
 `meta.constat` porte le **constat** du dossier de projet (`projet_content.js` `CONSTAT`) : un titre, une introduction, six difficultés (`titre`, `texte`) et une conclusion. Il n'a pas de nœud : il ne se rattache à rien, il ouvre le propos.
 
@@ -100,7 +101,7 @@ Types **déclarés mais vides** dans ce dépôt (`meta.emptyTypes`) : `Organizat
 - chaque service est rattaché à au moins une étape et à au moins une sous-capacité ;
 - chaque indicateur d'un dump est présent dans `analytique_data.json` — sinon l'export échoue plutôt que de produire un rattachement vide (`bash build.sh analytique` régénère cet export) ;
 - toute fiche de décision instruit un point d'architecture qui existe et qui est **encore ouvert** (`kind` ≠ « Décision prise ») : une fiche qui instruirait un point tranché fait échouer l'export ;
-- Phase 0 : toute référence d'une composante (point, workflow, sous-capacité, indicateur de bout en bout, livrable) existe ; les mois sont entiers, compris entre 1 et la durée, début ≤ fin ; chaque livrable est produit par au moins une composante et exigé par exactement un jalon ; **chaque point d'architecture encore ouvert est traité par au moins une composante** — un point ouvert que la Phase 0 laisserait de côté fait échouer l'export ;
+- Phase 0 : toute référence d'une composante (point, workflow, sous-capacité, indicateur de bout en bout, livrable) existe ; les mois sont entiers, compris entre 1 et la durée, début ≤ fin ; chaque livrable est produit par au moins une composante et exigé par exactement un jalon ; le détail du dossier est bien formé et rattaché à une composante ou un jalon qui existe ; **aucun montant ni nom de lieu** n'apparaît dans les nœuds de la Phase 0 ni dans le constat ; **chaque point d'architecture encore ouvert est traité par au moins une composante** — un point ouvert que la Phase 0 laisserait de côté fait échouer l'export ;
 - les écarts connus du corpus restent visibles tels quels : `point:11` transverse sans capacité, les étapes d'entrée `collecte 1` et `structuration 1` hors plage de sous-capacité. `CS09.6`, longtemps seule sous-capacité sans workflow, est désormais réalisée par `continuite` : **aucune sous-capacité n'est plus sans workflow**.
 
 ## Conventions

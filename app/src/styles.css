@@ -305,6 +305,33 @@ input[type="checkbox"] { accent-color: var(--sd-accent); }
 .sd-guide ul { margin: 0; padding-left: 17px; }
 .sd-guide li { font-size: 11.5px; line-height: 1.55; color: var(--sd-muted); margin-bottom: 7px; }
 .sd-guide li::marker { color: var(--sd-accent); }
+/* fiche et dossier : des éléments lisibles d'un coup d'œil, titre puis texte du corpus */
+.sd-fiche-item { padding: 8px 0; border-bottom: 1px solid var(--sd-hairline); font-size: 12px; line-height: 1.5; color: var(--sd-ink2); }
+.sd-fiche-item:last-child { border-bottom: 0; padding-bottom: 2px; }
+.sd-fiche-item:first-of-type { padding-top: 0; }
+.sd-fiche-item > b, .sd-fiche-head b { color: var(--sd-ink); font-weight: 650; }
+.sd-fiche-item p { margin: 3px 0 0; }
+.sd-fiche-item ul { margin: 4px 0 0; padding-left: 17px; }
+.sd-fiche-item li { margin-bottom: 2px; }
+.sd-fiche-item li::marker { color: var(--sd-accent); }
+.sd-fiche-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.sd-fiche-head a { font-weight: 600; }
+.sd-fiche-badge {
+  font-size: 9.5px; font-weight: 700; letter-spacing: .04em; color: var(--sd-muted);
+  background: var(--sd-sunken); border: 1px solid var(--sd-hairline); border-radius: 999px; padding: 1px 7px; white-space: nowrap;
+}
+.sd-fiche-note { color: var(--sd-muted); font-style: italic; }
+.sd-panel .sd-dossier > summary { padding: 0 0 8px; }
+.sd-panel .sd-dossier > summary h3 { margin: 0; flex: 1; }
+.sd-panel .sd-dossier:not([open]) > summary { padding-bottom: 0; }
+.sd-dossier-n { font-size: 10px; color: var(--sd-muted2); font-variant-numeric: tabular-nums; }
+.sd-dossier-intro { margin: 0 0 8px; font-size: 12px; line-height: 1.55; color: var(--sd-ink2); }
+/* sous chaque lien de relation, le texte qui résume l'objet : la relation se lit sans l'ouvrir */
+.sd-resume {
+  font-size: 11px; line-height: 1.45; color: var(--sd-muted); margin-top: 1px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
 /* réserve portée par une propriété du corpus : à lire avec la valeur, jamais rédigée par l'écran */
 .sd-reserve {
   margin: 10px 0 0; padding: 8px 11px; border-left: 2px solid var(--sd-learn-stroke);

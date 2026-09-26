@@ -9,6 +9,7 @@ import { architecturePoints, capabilities, capabilityCounts, capabilityFraming, 
 import { capabilityMapLayout, focusLayout, guaranteesLayout, overlaps, phase0Layout, reachLabel, registryLayout, workflowLayout, type Layout } from '../src/graph/layout';
 import { feedersOf, gates, programme, reachCounts, requiredBy, workstreams } from '../src/graph/queries';
 import { buildRevealSteps } from '../src/graph/reveal';
+import { ficheOf, indicatorsAtStep, summaryOf } from '../src/graph/fiche';
 import { DEFAULT_OPTIONS, orient, type Direction } from '../src/graph/viewOptions';
 import { layoutToSvg, svgSize } from '../src/graph/svg';
 import { PALETTES, cssVariables } from '../src/theme';
@@ -311,7 +312,7 @@ check(!!prog && prog.duree > 0, `programme de la Phase 0 présent (${prog?.duree
 check(ix.graph.meta.emptyTypes.includes('RoadmapItem') && !ix.byType.has('RoadmapItem' as never),
   "RoadmapItem reste vide : la Phase 0 ne remplit pas la trajectoire");
 const tout = JSON.stringify(ix.graph.nodes.filter(n => ['Programme', 'Workstream', 'Deliverable', 'Gate'].includes(n.type)));
-check(!/FCFA|Md|€|M FCFA|budget de base|réserve contrôlée/i.test(tout), 'aucun montant ni poste budgétaire dans les nœuds de la Phase 0');
+check(!/FCFA|\bMd\b|€|\bM FCFA\b|budget de base|réserve contrôlée/i.test(tout), 'aucun montant ni poste budgétaire dans les nœuds de la Phase 0');
 const wss = workstreams(ix), gts = gates(ix);
 check(wss.every(w => w.debut >= 1 && w.fin <= (prog?.duree ?? 0) && w.debut <= w.fin), `${wss.length} composantes, calendrier dans les ${prog?.duree} mois`);
 // chaque point encore ouvert du registre est instruit par au moins une composante — build_graph.js le garantit, on le relit
@@ -374,6 +375,39 @@ const c2 = reachCounts(ix, 'ph0:c2');
 check(reachLabel(c2) === '5 points · 4 workflows · 4 indicateurs', `portée de la composante 2 : « ${reachLabel(c2)} »`);
 const ph0Svg = layoutToSvg(ph0, { title: 'Phase 0', colors: PALETTES.charte });
 check(ph0Svg.includes('Livrable 1') && ph0Svg.includes('◆ M5') && ph0Svg.includes(reachLabel(c2)), "l'export SVG porte les mêmes badges et la même portée qu'à l'écran");
+
+console.log('fiches');
+// Chaque carte doit être aussi fournie que celle d'une capacité : la fiche rassemble ce que le graphe
+// relie à l'objet, avec les textes du corpus. Rien n'y est rédigé.
+const titres = (id: string) => ficheOf(ix, id).map(x => x.titre);
+const f8b = ficheOf(ix, 'step:orientation:5');
+const apport = f8b.find(x => x.titre.startsWith('Ce que la plateforme apporte'));
+check(!!apport && apport.items.some(i => i.badge === 'orientation C05' && (i.liste ?? []).length === 5 && !!i.note),
+  "étape : les services habilitants avec leur contenu complet et leur valeur ajoutée");
+check(titres('step:orientation:8B').includes('Sous-capacité réalisée') && titres('step:orientation:8B').includes('Place dans le workflow'),
+  "étape : sa place dans le workflow et la sous-capacité qu'elle réalise");
+const decisions = ix.graph.nodes.filter((n): n is import('../src/graph/types').Step => n.type === 'Step' && n.decision);
+check(decisions.every(d => titres(d.id).some(t => t.startsWith('Issues de la décision — '))),
+  `les ${decisions.length} décisions annoncent leurs issues, comme la cellule des documents Word`);
+check(indicatorsAtStep(ix, ix.byId.get('step:orientation:8B') as import('../src/graph/types').Step).some(i => i.label === 'Part des besoins couverts par le fonds existant'),
+  "un indicateur est rattaché à l'étape que son point de mesure cite");
+// « étape 1 » ne doit capturer ni « étape 17 » ni « étape 16A »
+const auPas1 = indicatorsAtStep(ix, ix.byId.get('step:orientation:1') as import('../src/graph/types').Step);
+check(auPas1.length > 0 && auPas1.every(i => /(?:étape|décision)\s+1(?![0-9A-Za-z])/i.test(i.at)),
+  `« étape 1 » ne capture ni « étape 17 » ni « étape 16A » (${auPas1.length} indicateur)`);
+const sansFiche = ix.graph.nodes.filter(n => ['Step', 'Service', 'Workflow', 'SubCapability', 'Workstream', 'Gate', 'Deliverable'].includes(n.type) && !ficheOf(ix, n.id).length);
+check(sansFiche.length === 0, `toute étape, service, workflow, sous-capacité et objet de la Phase 0 a une fiche${sansFiche.length ? ' — ' + sansFiche.slice(0, 3).map(n => n.id).join(', ') : ''}`);
+const vides = ix.graph.nodes.filter(n => ['Capability', 'SubCapability', 'Workflow', 'Step', 'Service', 'ArchitecturePoint', 'Workstream', 'Deliverable', 'Gate'].includes(n.type) && !summaryOf(n));
+check(vides.length <= ix.graph.nodes.filter(n => n.type === 'Step' && !n.desc).length,
+  "chaque relation se lit avec son résumé tiré du corpus (seules les étapes sans description n'en ont pas)");
+check(titres('ph0:c2').includes("Points d'architecture instruits") && ficheOf(ix, 'ph0:c2').find(x => x.titre === "Points d'architecture instruits")!.items.every(i => !!i.texte),
+  'composante : les points instruits avec leur texte intégral');
+check(titres('wf:orientation').includes("Mis à l'épreuve en Phase 0 par"), "workflow : la composante de la Phase 0 qui le met à l'épreuve");
+// le détail du dossier de projet : sur chaque composante, et sur le jalon final (conditions Go / No-Go)
+const avecDossier = [...wss, ...gts].filter(x => x.dossier.length > 0).map(x => x.id);
+check(wss.every(w => w.dossier.length > 0) && avecDossier.includes('ph0:g4'),
+  `dossier : les ${wss.length} composantes et le jalon final portent le détail du dossier de projet`);
+check(!!ix.graph.meta.notes?.dossier, 'la réserve « dossier » accompagne ce détail');
 
 console.log('export SVG');
 for (const mode of ['charte', 'sombre'] as const) {

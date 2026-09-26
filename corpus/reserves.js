@@ -31,6 +31,9 @@ const notes = {
   Workstream: "Calendrier indicatif : les composantes se chevauchent. Le rattachement aux points d'architecture, aux workflows et aux indicateurs dit ce que la composante instruit ou met à l'épreuve — pas ce qu'elle livre.",
   Gate: "Le mois d'un jalon n'est pas fixé : il se déduit de la fin de la dernière composante qui produit ce que le jalon exige. Le franchissement d'un jalon est prononcé par l'institution.",
 
+  // propriété dossier (Workstream, Gate) — le détail du dossier de projet : ce qu'il faut vérifier, non des engagements
+  dossier: "Détail repris du dossier de projet. Les seuils, volumes et ordres de grandeur sont ceux que la Phase 0 doit vérifier ou mesurer, pas des engagements : ils s'arrêtent avec l'institution. La composition des instances et la désignation des personnes relèvent d'elle.",
+
   // meta.emptyTypes — d'où viennent les couches que le ministère construira
   emptyTypes: "Ces quatre couches se construisent sur le gabarit du modèle de données remis, à partir des textes officiels publiés — et non à partir de documents transmis à titre privé.",
 };

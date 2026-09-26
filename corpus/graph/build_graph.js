@@ -289,11 +289,23 @@ node(ID.ph0('programme'), 'Programme', {
 PJ.LIVRABLES.forEach((d, i) => node(ID.ph0(d.id), 'Deliverable', { label: d.titre, contenu: d.contenu, order: i + 1 }));
 for (const r of PH.resultats) for (const d of r.livrables) if (!nodes.has(ID.ph0(d))) problems.push(`Phase 0, résultat « ${r.titre} » : livrable inconnu ${d}`);
 const monthOk = (m) => Number.isInteger(m) && m >= 1 && m <= PH.duree;
+// le détail du dossier : des sections bien formées, rattachées à une composante ou un jalon qui existe
+const DOSSIER = PJ.DOSSIER || {};
+const dossierOf = (id) => {
+  const d = DOSSIER[id] || [];
+  d.forEach((s, i) => {
+    if (!s.titre || !Array.isArray(s.items) || !s.items.length) problems.push(`Phase 0, ${id} : section ${i + 1} du dossier mal formée`);
+    for (const it of s.items || []) if (!it.titre || (!it.texte && !(it.liste || []).length)) problems.push(`Phase 0, ${id}, « ${s.titre} » : élément vide`);
+  });
+  return d;
+};
+const connus = new Set([...PJ.COMPOSANTES.map(c => c.id), ...PJ.JALONS.map(g => g.id)]);
+for (const k of Object.keys(DOSSIER)) if (!connus.has(k)) problems.push(`Phase 0 : dossier rattaché à ${k}, qui n'est ni une composante ni un jalon`);
 const finOf = {};
 PJ.COMPOSANTES.forEach((c, i) => {
   const id = ID.ph0(c.id);
   if (!monthOk(c.debut) || !monthOk(c.fin) || c.debut > c.fin) problems.push(`Phase 0, ${c.id} : calendrier invalide M${c.debut}–M${c.fin}`);
-  node(id, 'Workstream', { label: c.titre, objectif: c.objectif, activites: c.activites, livrables: c.livrables, debut: c.debut, fin: c.fin, order: i + 1 });
+  node(id, 'Workstream', { label: c.titre, objectif: c.objectif, activites: c.activites, livrables: c.livrables, debut: c.debut, fin: c.fin, order: i + 1, dossier: dossierOf(c.id) });
   edge('HAS_WORKSTREAM', ID.ph0('programme'), id, { order: i + 1 });
   // les références passent par la vérification d'intégrité générale : une cible inconnue fait échouer l'export
   for (const d of c.produit) { edge('PRODUCES', id, ID.ph0(d)); finOf[d] = Math.max(finOf[d] || 0, c.fin); }
@@ -309,7 +321,7 @@ PJ.JALONS.forEach((g, i) => {
   // le mois d'un jalon n'est pas écrit : c'est la fin de la dernière composante qui produit ce qu'il exige
   const mois = Math.max(...g.exige.map(x => finOf[x] || 0));
   if (!mois) problems.push(`Phase 0, ${g.id} : rien de ce qu'il exige n'est produit par une composante`);
-  node(id, 'Gate', { label: g.titre, condition: g.condition, mois, order: i + 1 });
+  node(id, 'Gate', { label: g.titre, condition: g.condition, mois, order: i + 1, dossier: dossierOf(g.id) });
   edge('HAS_GATE', ID.ph0('programme'), id, { order: i + 1 });
   for (const x of g.exige) { edge('REQUIRES', id, ID.ph0(x)); required[x] = (required[x] || 0) + 1; }
 });
@@ -317,6 +329,15 @@ for (const d of PJ.LIVRABLES) {
   if (!finOf[d.id]) problems.push(`Phase 0 : le livrable ${d.id} n'est produit par aucune composante`);
   if (required[d.id] !== 1) problems.push(`Phase 0 : le livrable ${d.id} est exigé par ${required[d.id] || 0} jalon(s) — un seul attendu`);
 }
+// ce dépôt est générique et le budget n'est pas dans le graphe : aucun montant, aucun lieu dans la Phase 0
+const PH0_INTERDITS = /FCFA|\b\d+(?:[,.]\d+)?\s*(?:Md|M)\b|€|Brazzaville|Pointe-Noire|Dolisie|Owando|Kinkala|Loudima|congolais|Congo/;
+for (const n of nodes.values()) {
+  if (!['Programme', 'Workstream', 'Deliverable', 'Gate'].includes(n.type)) continue;
+  const m = JSON.stringify(n).match(PH0_INTERDITS);
+  if (m) problems.push(`Phase 0, ${n.id} : « ${m[0]} » — ni montant ni lieu dans le graphe`);
+}
+if (JSON.stringify(PJ.CONSTAT).match(PH0_INTERDITS)) problems.push('constat : montant ou lieu');
+
 // aucun point ouvert du registre n'est laissé de côté par la Phase 0
 const addressed = new Set(edges.filter(e => e.type === 'ADDRESSES').map(e => e.to));
 CT.POINTS.forEach((pt, i) => {
