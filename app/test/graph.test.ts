@@ -372,7 +372,7 @@ check(etapesPh0.length === gts.length && ph0.nodes.every(n => vus.has(n.id)),
 check(etapesPh0.every((e, i) => e.nodes.includes(gts[i].id)), "chaque pas porte son jalon, dans l'ordre");
 // portée : un dénombrement d'arêtes, rendu une seule fois pour l'écran et l'export
 const c2 = reachCounts(ix, 'ph0:c2');
-check(reachLabel(c2) === '5 points · 4 workflows · 4 indicateurs', `portée de la composante 2 : « ${reachLabel(c2)} »`);
+check(reachLabel(c2) === '5 points · 4 logigrammes · 4 indicateurs', `portée de la composante 2 : « ${reachLabel(c2)} »`);
 const ph0Svg = layoutToSvg(ph0, { title: 'Phase 0', colors: PALETTES.charte });
 check(ph0Svg.includes('Livrable 1') && ph0Svg.includes('◆ M5') && ph0Svg.includes(reachLabel(c2)), "l'export SVG porte les mêmes badges et la même portée qu'à l'écran");
 
@@ -384,7 +384,7 @@ const f8b = ficheOf(ix, 'step:orientation:5');
 const apport = f8b.find(x => x.titre.startsWith('Ce que la plateforme apporte'));
 check(!!apport && apport.items.some(i => i.badge === 'orientation C05' && (i.liste ?? []).length === 5 && !!i.note),
   "étape : les services habilitants avec leur contenu complet et leur valeur ajoutée");
-check(titres('step:orientation:8B').includes('Sous-capacité réalisée') && titres('step:orientation:8B').includes('Place dans le workflow'),
+check(titres('step:orientation:8B').includes('Sous-capacité réalisée') && titres('step:orientation:8B').includes('Place dans le logigramme'),
   "étape : sa place dans le workflow et la sous-capacité qu'elle réalise");
 const decisions = ix.graph.nodes.filter((n): n is import('../src/graph/types').Step => n.type === 'Step' && n.decision);
 check(decisions.every(d => titres(d.id).some(t => t.startsWith('Issues de la décision — '))),

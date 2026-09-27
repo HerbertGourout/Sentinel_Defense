@@ -72,15 +72,15 @@ export function CommandRail(p: CommandRailProps) {
             const n = capabilityCounts(GRAPH, c.id);
             return (
               <option key={c.id} value={c.id}>
-                {c.id} — {c.label} · {n.subs} sous-cap. · {n.workflows} wf · {n.services} serv.
+                {c.id} — {c.label} · {n.subs} sous-cap. · {n.workflows} logigr. · {n.services} serv.
                 {n.open > 0 ? ` · ${n.open} point${n.open > 1 ? 's' : ''} ouvert${n.open > 1 ? 's' : ''}` : ''}
               </option>
             );
           })}
         </select>
-        <select value={p.state.view === 'workflow' ? p.state.wf : ''} aria-label="Flux d'un workflow"
+        <select value={p.state.view === 'workflow' ? p.state.wf : ''} aria-label="Flux d'un logigramme"
           onChange={(e: ChangeEvent<HTMLSelectElement>) => e.target.value && p.nav({ view: 'workflow', wf: e.target.value })}>
-          <option value="">Workflow…</option>
+          <option value="">Logigramme…</option>
           {/* groupés par la capacité qui les porte : la liste disait les workflows sans dire de quoi
               ils relèvent, alors que le graphe le sait (une arête REALIZED_BY par workflow) */}
           {parCapacite.map(({ cs, list }) => (

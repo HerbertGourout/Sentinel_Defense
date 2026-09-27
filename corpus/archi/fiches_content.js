@@ -3,7 +3,7 @@
  * SENTINEL DEFENSE — Fiches détaillées de capacité CS01 à CS10 · partie narrative.
  * Tout le reste de chaque fiche (sous-capacités, services habilitants, contrôles, indicateurs,
  * acteurs, produits, dépendances, points ouverts) est assemblé mécaniquement depuis content.js,
- * map_services.js et les exports --dump des 25 workflows.
+ * map_services.js et les exports --dump des 25 logigrammes.
  *
  * Les sept garanties sont celles exigées par le cadrage : souveraineté, confidentialité, résilience,
  * interopérabilité, auditabilité, sécurité, contrôle humain. Chaque cellule cite l'étape ou le service
@@ -14,7 +14,7 @@ const ACONF = 'À confirmer avec les parties prenantes';
 
 const FICHES = {
   CS01: {
-    enonce: "CS01 fait entrer l'information dans le circuit national — qu'elle soit recherchée sur ordre du commandement ou qu'elle apparaisse spontanément sur le terrain. Elle commence par l'expression d'un besoin de renseignement et sa transformation en plan de recherche, se poursuit par la capture multiformat, la collecte mobile et hors ligne, l'identification dès la source et la qualification à l'entrée, et s'achève lorsque l'information, contrôlée localement, transmise et accusée, est disponible pour traitement. C'est la seule capacité qui commande aux capteurs : elle ferme la phase d'orientation du cycle du renseignement, absente du corpus jusqu'à l'ajout du workflow d'orientation.",
+    enonce: "CS01 fait entrer l'information dans le circuit national — qu'elle soit recherchée sur ordre du commandement ou qu'elle apparaisse spontanément sur le terrain. Elle commence par l'expression d'un besoin de renseignement et sa transformation en plan de recherche, se poursuit par la capture multiformat, la collecte mobile et hors ligne, l'identification dès la source et la qualification à l'entrée, et s'achève lorsque l'information, contrôlée localement, transmise et accusée, est disponible pour traitement. C'est la seule capacité qui commande aux capteurs : elle ferme la phase d'orientation du cycle du renseignement, absente du corpus jusqu'à l'ajout du logigramme d'orientation.",
     apport: [
       "Un besoin exprimé par le commandement descend en questions élémentaires, en ordres de recherche attribués aux capteurs compétents, et remonte en réponse dont la couverture est mesurée — sans passer par des messages informels.",
       "Aucune information n'est perdue en zone isolée : production, stockage chiffré et contrôle local sans réseau, synchronisation différée sans intervention humaine, résolution des conflits de version.",
@@ -43,7 +43,7 @@ const FICHES = {
     apport: [
       "La ressaisie disparaît : le papier, le manuscrit et l'audio deviennent des données exploitables, homogènes d'une unité à l'autre.",
       "Le niveau de confiance est calculé et affiché ; la correction humaine assistée n'intervient que là où il est insuffisant, ce qui concentre l'effort des opérateurs sur les cas incertains.",
-      "L'autorité humaine est préservée par construction : trois décisions en cascade — expertise requise, validation hiérarchique requise, statut final — et six étapes humaines dans le workflow de validation.",
+      "L'autorité humaine est préservée par construction : trois décisions en cascade — expertise requise, validation hiérarchique requise, statut final — et six étapes humaines dans le logigramme de validation.",
       "Chaque version, chaque correction et chaque décision de validation sont historisées : la preuve de responsabilité accompagne l'information officielle.",
     ],
     garanties: {
@@ -53,7 +53,7 @@ const FICHES = {
       interoperabilite: "Reconnaissance du format et orientation vers le parcours adapté (structuration, étapes 2 et 3) ; " + ACONF + " pour les formats d'échange sortants.",
       auditabilite: "Liaison de la fiche structurée au document original (structuration, étape 13) ; archivage des corrections avec auteur et motif (validation, étape 15) ; boucle de correction tracée (validation, 14B → 2).",
       securite: "— (assurée par CS09).",
-      controle_humain: "Correction humaine assistée en cas de confiance insuffisante (structuration, étape 11B) ; validation par l'opérateur habilité, revue de l'expert, décision de l'autorité (validation, étapes 8A, 9, 12) — le workflow le plus dense du corpus en contrôle humain.",
+      controle_humain: "Correction humaine assistée en cas de confiance insuffisante (structuration, étape 11B) ; validation par l'opérateur habilité, revue de l'expert, décision de l'autorité (validation, étapes 8A, 9, 12) — le logigramme le plus dense du corpus en contrôle humain.",
     },
     conditions: [
       "La charge de correction humaine (indicateur CS02 · structuration) dépend directement de la qualité de capture en amont (CS01) : une saisie dégradée se paie en heures d'opérateur.",
@@ -77,7 +77,7 @@ const FICHES = {
       interoperabilite: "Modélisation en objets métier et entités reliées (memoire, étapes 3 et 6) — base d'échange interne ; échanges externes : " + ACONF + ".",
       auditabilite: "Historique complet, versions et preuves conservées (memoire, étapes 5 et 8) ; l'audit (CS09.3) s'appuie sur ce socle pour restituer la vie d'une information.",
       securite: "Règles de conservation, déclassification et destruction autorisée (memoire, étape 9).",
-      controle_humain: "— : aucune étape humaine dans le workflow ; les décisions de déclassification et de destruction relèvent d'une autorité dont la désignation est " + ACONF + ".",
+      controle_humain: "— : aucune étape humaine dans le logigramme ; les décisions de déclassification et de destruction relèvent d'une autorité dont la désignation est " + ACONF + ".",
     },
     conditions: [
       "La qualité de la mémoire est bornée par celle de CS02 : elle n'archive que ce qui a été officialisé.",
@@ -106,7 +106,7 @@ const FICHES = {
     conditions: [
       "La pertinence dépend de la richesse et de l'indexation de CS03 ; une mémoire incomplète produit des situations incomplètes sans que l'utilisateur le voie — d'où l'importance de la qualification des lacunes (étape 10).",
       "La normalisation des toponymes suppose un référentiel national des lieux tenu à jour ; son propriétaire est " + ACONF + ".",
-      "Le rôle d'analyste dans le workflow de recherche n'est pas explicitement nommé : " + ACONF + ".",
+      "Le rôle d'analyste dans le logigramme de recherche n'est pas explicitement nommé : " + ACONF + ".",
     ],
   },
 
@@ -122,7 +122,7 @@ const FICHES = {
       souverainete: "Surveillance sur les données nationales, situation de référence construite par l'institution (detection, étapes 2 et 3) ; typologie institutionnelle des alertes (alertes, service C03).",
       confidentialite: "Ciblage des destinataires par habilitation, besoin d'en connaître, zone de compétence et niveau hiérarchique (alertes, étape 9) ; version de notification conforme à l'habilitation (étape 10).",
       resilience: "Diffusion différée des alertes en mode hors ligne (alertes, service C12) ; réception des alertes à la mise à jour locale au retour du réseau (offline, service C09).",
-      interoperabilite: ACONF + " — les signaux entrants proviennent des workflows amont ; les formats de capteurs techniques ne sont pas décrits.",
+      interoperabilite: ACONF + " — les signaux entrants proviennent des logigrammes amont ; les formats de capteurs techniques ne sont pas décrits.",
       auditabilite: "Numéro d'alerte unique, horodatage et autorité confirmante (alertes, étape 8A) ; accusés de réception tracés (étape 11) ; clôture officielle et historisée (étape 16) ; hypothèses explicables (detection, service C09).",
       securite: "Diffusion sécurisée et graduée, chiffrement de bout en bout (alertes, service C12).",
       controle_humain: "Validation humaine et orientation (detection, étape 11) ; validation humaine de l'alerte et clôture (alertes, étapes 6 et 16) ; décision de suite à donner à trois issues (alertes, décision 7).",
@@ -132,7 +132,7 @@ const FICHES = {
       "Les seuils de détection et les délais cibles par niveau de gravité sont des paramètres de doctrine non fixés dans le corpus.",
       "La frontière entre détection et coordination (alertes, étapes 9 à 16) reste un arbitrage ouvert (point 2).",
     ],
-    hypothese: "Le workflow de gestion des alertes est rattaché en totalité à CS05 ; ses étapes de notification, d'affectation et d'escalade contribuent à CS08 sans y être transférées.",
+    hypothese: "Le logigramme de gestion des alertes est rattaché en totalité à CS05 ; ses étapes de notification, d'affectation et d'escalade contribuent à CS08 sans y être transférées.",
   },
 
   CS06: {
@@ -155,9 +155,9 @@ const FICHES = {
     conditions: [
       "La fiabilité du produit est celle de ses sources : CS06 dépend de CS03 pour le fonds et de CS04 et CS05 pour l'analyse.",
       "La relecture humaine du BRQ (étape 10) n'est pas marquée « contrôle humain » dans la source ; sa nature est à confirmer.",
-      "Production et BRQ partagent les mêmes sous-capacités : l'arbitrage « deux workflows ou un gabarit » (point 1) conditionne la fiche.",
+      "Production et BRQ partagent les mêmes sous-capacités : l'arbitrage « deux logigrammes ou un gabarit » (point 1) conditionne la fiche.",
     ],
-    hypothese: "Production et BRQ sont maintenus comme deux workflows distincts réalisant CS06 ; le BRQ est traité comme la variante quotidienne à circuit de validation propre.",
+    hypothese: "Production et BRQ sont maintenus comme deux logigrammes distincts réalisant CS06 ; le BRQ est traité comme la variante quotidienne à circuit de validation propre.",
   },
 
   CS07: {
@@ -210,7 +210,7 @@ const FICHES = {
   },
 
   CS09: {
-    enonce: "CS09 est la capacité transverse de gouvernance : elle s'applique à chaque étape de chaque capacité de mission. Elle gère identités, missions, habilitations et besoin d'en connaître ; applique classification, compartimentation et diffusion contrôlée ; journalise, audite et restitue la chaîne de responsabilité ; détecte, confine et traite les incidents de sécurité ; contrôle les usages de l'IA sous autorité humaine ; assure la disponibilité, la sauvegarde, la reprise et la souveraineté de l'hébergement ; et sécurise les données, les échanges et les secrets. Huit workflows la réalisent, dont trois écrits pour combler des manques identifiés à l'étape 1 — continuité et reprise de la plateforme, homologation des agents et des outils, cycle de vie des habilitations. Ses sept sous-capacités sont toutes couvertes ; CS09.7 reste diffuse et le dit.",
+    enonce: "CS09 est la capacité transverse de gouvernance : elle s'applique à chaque étape de chaque capacité de mission. Elle gère identités, missions, habilitations et besoin d'en connaître ; applique classification, compartimentation et diffusion contrôlée ; journalise, audite et restitue la chaîne de responsabilité ; détecte, confine et traite les incidents de sécurité ; contrôle les usages de l'IA sous autorité humaine ; assure la disponibilité, la sauvegarde, la reprise et la souveraineté de l'hébergement ; et sécurise les données, les échanges et les secrets. Huit logigrammes la réalisent, dont trois écrits pour combler des manques identifiés à l'étape 1 — continuité et reprise de la plateforme, homologation des agents et des outils, cycle de vie des habilitations. Ses sept sous-capacités sont toutes couvertes ; CS09.7 reste diffuse et le dit.",
     apport: [
       "Chaque information n'est accessible qu'à ceux qui en ont le droit et le besoin, et à eux seuls : triple contrôle de classification, d'habilitation et de besoin d'en connaître avant toute diffusion.",
       "Aucune action n'est anonyme : acteur, objet, contexte, action et versions sont journalisés, immuables et restituables en chronologie complète.",
@@ -227,15 +227,15 @@ const FICHES = {
       controle_humain: "Décision de diffusion et demande d'approbation (diffusion, étapes 8A, 8B) ; validation du plan de remédiation et clôture de l'incident (incident, étapes 14 et 17) ; analyse humaine de tout résultat IA (ia, étape 7).",
     },
     conditions: [
-      "CS09.6 est désormais portée par le workflow continuite ; deux réserves demeurent, hors corpus : les durées d'interruption et pertes de données admissibles (continuite, étape 2) relèvent de la doctrine de l'institution, et l'exploitant de la plateforme n'est pas désigné (point 11). CS09.7 (sécurisation des secrets) reste diffuse : elle apparaît comme service habilitant sans constituer un processus.",
-      "Le cycle de vie administratif des habilitations — arrivée, mutation, montée d'habilitation, départ — est couvert par le workflow habilitations (point 7 fermé) ; les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution, et l'articulation avec les systèmes de gestion du personnel reste à établir (point 10).",
-      "CS09 concentre huit workflows, et dix-huit étapes de gouvernance ou de sécurité sont réparties dans les workflows des autres capacités : ses sous-capacités doivent rester fermement délimitées pour ne pas devenir un fourre-tout.",
+      "CS09.6 est désormais portée par le logigramme continuite ; deux réserves demeurent, hors corpus : les durées d'interruption et pertes de données admissibles (continuite, étape 2) relèvent de la doctrine de l'institution, et l'exploitant de la plateforme n'est pas désigné (point 11). CS09.7 (sécurisation des secrets) reste diffuse : elle apparaît comme service habilitant sans constituer un processus.",
+      "Le cycle de vie administratif des habilitations — arrivée, mutation, montée d'habilitation, départ — est couvert par le logigramme habilitations (point 7 fermé) ; les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution, et l'articulation avec les systèmes de gestion du personnel reste à établir (point 10).",
+      "CS09 concentre huit logigrammes, et dix-huit étapes de gouvernance ou de sécurité sont réparties dans les logigrammes des autres capacités : ses sous-capacités doivent rester fermement délimitées pour ne pas devenir un fourre-tout.",
     ],
-    hypothese: "Le workflow d'assistance IA est rattaché à CS09.5 pour son volet de contrôle ; son volet d'assistance contribue à CS02, CS04 et CS06. Ce rattachement traduit l'intention de gouvernance et devra être expliqué pour ne pas laisser croire que l'IA n'est qu'une contrainte.",
+    hypothese: "Le logigramme d'assistance IA est rattaché à CS09.5 pour son volet de contrôle ; son volet d'assistance contribue à CS02, CS04 et CS06. Ce rattachement traduit l'intention de gouvernance et devra être expliqué pour ne pas laisser croire que l'IA n'est qu'une contrainte.",
   },
 
   CS10: {
-    enonce: "CS10 fait progresser le dispositif à partir de ses résultats réels. Elle collecte les résultats de mission, les compare aux objectifs, analyse les causes, identifie les améliorations, les soumet à validation institutionnelle, puis fait évoluer référentiels, règles d'analyse, règles de détection, assistants IA et procédures, diffuse les enseignements et enrichit la mémoire nationale. Transverse, elle est alimentée par le retour d'expérience de chaque capacité — indicateurs de pilotage des vingt-cinq workflows, faux positifs des alertes, récurrences logistiques, incidents de sécurité, corrections humaines, satisfaction des besoins de renseignement — et restitue ses évolutions à CS02, CS05 et CS09.",
+    enonce: "CS10 fait progresser le dispositif à partir de ses résultats réels. Elle collecte les résultats de mission, les compare aux objectifs, analyse les causes, identifie les améliorations, les soumet à validation institutionnelle, puis fait évoluer référentiels, règles d'analyse, règles de détection, assistants IA et procédures, diffuse les enseignements et enrichit la mémoire nationale. Transverse, elle est alimentée par le retour d'expérience de chaque capacité — indicateurs de pilotage des vingt-cinq logigrammes, faux positifs des alertes, récurrences logistiques, incidents de sécurité, corrections humaines, satisfaction des besoins de renseignement — et restitue ses évolutions à CS02, CS05 et CS09.",
     apport: [
       "Aucun enseignement n'est perdu : chaque mission, chaque alerte, chaque incident laisse une trace exploitée.",
       "L'amélioration est continue mais jamais incontrôlée : toute évolution des référentiels, des règles ou des modèles passe par une validation institutionnelle.",
@@ -254,7 +254,7 @@ const FICHES = {
     conditions: [
       "CS10 ne mesure que ce qui est instrumenté : les 129 indicateurs de pilotage n'ont pas de cible ; leur fixation est un préalable.",
       "La boucle d'amélioration continue (retex, 11 → 7) suppose une gouvernance des référentiels — propriétaires, fréquence de révision — qui n'est pas décrite.",
-      "Les retours d'expérience intégrés aux autres workflows (alertes 17, incident 18, logistique 16, orientation 18) doivent effectivement alimenter le workflow RETEX ; le mécanisme de consolidation est " + ACONF + ".",
+      "Les retours d'expérience intégrés aux autres logigrammes (alertes 17, incident 18, logistique 16, orientation 18) doivent effectivement alimenter le logigramme RETEX ; le mécanisme de consolidation est " + ACONF + ".",
     ],
   },
 };
@@ -268,7 +268,7 @@ const GARANTIES = [
 // ---------------------------------------------------------------------------
 // Niveaux de maturité — proposition à calibrer avec l'institution (ajout v1.1).
 // Échelle commune aux dix capacités ; les descriptions sont propres à chacune et renvoient à ses
-// sous-capacités. Le corpus de workflows et de services habilitants décrit une cible de niveau 4 ;
+// sous-capacités. Le corpus de logigrammes et de services habilitants décrit une cible de niveau 4 ;
 // le niveau 5 suppose la levée des points ouverts (rubrique .9). Le niveau de départ de
 // l'institution n'est pas établi par le corpus.
 const NIVEAUX = ['Fragmenté', 'Numérisé', 'Standardisé', 'Intégré', 'Automatisé et mesuré', 'Résilient et souverain'];
@@ -355,7 +355,7 @@ const MATURITE = {
     "Rapports de fin de mission archivés, rarement exploités.",
     "Format du retour d'expérience, circuit de validation institutionnelle et indicateurs de pilotage définis.",
     "Collecte des résultats, analyse, validation, évolution des référentiels et diffusion portés par la plateforme (CS10.1 à CS10.6).",
-    "Indicateurs des vingt-cinq workflows exploités systématiquement ; récurrences et faux positifs analysés ; améliorations déployées mesurées.",
+    "Indicateurs des vingt-cinq logigrammes exploités systématiquement ; récurrences et faux positifs analysés ; améliorations déployées mesurées.",
     "Amélioration continue institutionnalisée : référentiels, règles et modèles nationaux entretenus par l'institution elle-même, sans automatisation incontrôlée.",
   ],
 };

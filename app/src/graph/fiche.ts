@@ -91,7 +91,7 @@ function stepFiche(ix: GraphIndex, s: Step): FicheSection[] {
   const total = wf ? stepsOf(ix, wf.id).length : 0;
   const marques = [s.decision && 'point de décision', s.human && 'contrôle humain', s.governance && 'verrou de gouvernance'].filter(Boolean) as string[];
   const place: FicheItem[] = [];
-  if (wf) place.push({ id: wf.id, badge: 'Workflow', titre: wf.label, texte: wf.subtitle });
+  if (wf) place.push({ id: wf.id, badge: 'Logigramme', titre: wf.label, texte: wf.subtitle });
   if (phase) place.push({ id: phase.id, badge: 'Phase', titre: phase.label });
   place.push({ titre: `Étape ${s.order} sur ${total}`, texte: [s.nature, ...marques].join(' · ') });
 
@@ -101,7 +101,7 @@ function stepFiche(ix: GraphIndex, s: Step): FicheSection[] {
   const subs = out(ix, s.id, 'REALIZES').map(e => node<SubCapability>(ix, e.to)).filter((n): n is SubCapability => !!n);
 
   return [
-    ...section('Place dans le workflow', place),
+    ...section('Place dans le logigramme', place),
     ...section('Ce que la plateforme apporte à cette étape', servicesOfStep(ix, s.id).map(serviceItem)),
     ...section(s.decision ? `Issues de la décision — ${issuesLabel(issuesOf(ix, s.id))}` : 'Étape suivante',
       suivantes.map(({ e, n }) => stepItem(n!, e.label ? `${e.label} → ${n!.num}` : `Étape ${n!.num}`))),
@@ -116,7 +116,7 @@ function serviceFiche(ix: GraphIndex, s: Service): FicheSection[] {
   const wf = node<Workflow>(ix, `wf:${s.workflow}`);
   const subs = out(ix, s.id, 'ENABLES').map(e => node<SubCapability>(ix, e.to)).filter((n): n is SubCapability => !!n);
   return [
-    ...section('Workflow', wf ? [{ id: wf.id, badge: wf.key, titre: wf.label, texte: wf.subtitle }] : []),
+    ...section('Logigramme', wf ? [{ id: wf.id, badge: wf.key, titre: wf.label, texte: wf.subtitle }] : []),
     ...section('Étapes enrichies', stepsOfService(ix, s.id).sort((a, b) => a.order - b.order).map(x => stepItem(x))),
     ...section('Sous-capacités portées', subs.map(x => subItem(x))),
   ];
@@ -181,7 +181,7 @@ function workstreamFiche(ix: GraphIndex, w: Workstream): FicheSection[] {
     ...section('Jalons qu\'elle nourrit', jalons.filter(g => feedersOf(ix, g.id).some(x => x.id === w.id)).sort((a, b) => a.order - b.order).map(gateItem)),
     ...section('Livrables produits', cibles('PRODUCES').map(d => ({ id: d.id, badge: `Livrable ${(d as Deliverable).order}`, titre: d.label, texte: summaryOf(d) }))),
     ...section('Points d\'architecture instruits', cibles('ADDRESSES').filter((n): n is ArchitecturePoint => n.type === 'ArchitecturePoint').map(pointItem)),
-    ...section('Workflows et sous-capacités mis à l\'épreuve', cibles('EXERCISES').map(n => (
+    ...section('Logigrammes et sous-capacités mis à l\'épreuve', cibles('EXERCISES').map(n => (
       n.type === 'SubCapability' ? subItem(n) : { id: n.id, badge: n.type === 'Workflow' ? n.key : n.id, titre: n.label, texte: summaryOf(n) }))),
     ...section('Lignes de base établies', cibles('BASELINES').map(n => ({ id: n.id, badge: (n as E2EIndicator).sens, titre: n.label, texte: summaryOf(n) }))),
   ];

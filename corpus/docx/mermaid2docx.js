@@ -36,7 +36,7 @@ const { notes: RESERVES } = require(path.join(__dirname, '..', 'reserves.js'));
 // CONFIG PAR DÉFAUT (surchargée par config.json puis par --flags)
 // =====================================================================
 const DEFAULT_CFG = {
-  title: 'Workflow SENTINEL DEFENSE',
+  title: 'Logigramme SENTINEL DEFENSE',
   subtitle: '',
   org: 'SENTINEL DEFENSE  ·  DIRECTION DE LA TRANSFORMATION DATA',
   orgShort: 'SENTINEL DEFENSE',
@@ -58,7 +58,7 @@ const DEFAULT_CFG = {
   // demander { titleLine: 240, titleLineRule: 'auto' } — même rendu dans les deux logiciels.
   titleLine: 300,
   titleLineRule: null,
-  // Vocabulaire du document. Les valeurs par défaut sont celles des workflows ; une autre famille
+  // Vocabulaire du document. Les valeurs par défaut sont celles des logigrammes ; une autre famille
   // de documents (flux de capacité, par exemple) les surcharge sans toucher au générateur.
   stepWord: 'Étape',               // « Étape 5 · … » dans les renvois
   decisionWord: 'Décision',        // « Décision 7 · … » dans les renvois

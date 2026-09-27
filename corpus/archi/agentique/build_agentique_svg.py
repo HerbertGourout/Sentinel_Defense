@@ -92,7 +92,7 @@ step_band(y, 104, 2, "L'intention devient une mission gouvernée — un contrat 
           C["gov_band"], C["gov_stroke"], C["gov_badge"], note="aucune équipe d'agents n'est mobilisée avant ce contrôle")
 chips(y + 42, [("Qui demande", "CS09.1 · acces C01–C02"), ("Pour quelle finalité, quel périmètre", "CS04.1, CS06.1 · diffusion C03"),
                ("Avec quelles informations", "CS09.1 · acces C03–C04, C07"), ("Sous quelle classification", "CS09.2 · acces C05, diffusion C02"),
-               ("Dans quels délais", "indicateurs de pilotage des workflows"), ("Sous quelles validations", "points de contrôle humain — étape 6")],
+               ("Dans quels délais", "indicateurs de pilotage des logigrammes"), ("Sous quelles validations", "points de contrôle humain — étape 6")],
       C["gov_fill"], C["gov_stroke"])
 arrow_down(W / 2, y + 104, y + 124)
 
@@ -110,9 +110,9 @@ arrow_down(W / 2, y + 62, y + 82)
 # ---- 4. équipes -----------------------------------------------------------------
 y = 392
 bh = 262
-step_band(y, bh, 4, "Les équipes d'agents mobilisées — une équipe responsable par capacité souveraine, rebasée sur CS01–CS10 et les 22 workflows",
+step_band(y, bh, 4, "Les équipes d'agents mobilisées — une équipe responsable par capacité souveraine, rebasée sur CS01–CS10 et les 22 logigrammes",
           C["core_band"] if "core_band" in C else C["bg"], C["core_stroke"], C["core_stroke"],
-          note="* équipe corrigée par rapport au modèle initial (17 workflows) — voir tableau 3")
+          note="* équipe corrigée par rapport au modèle initial (17 logigrammes) — voir tableau 3")
 TEAMS = [
     ("T1", "CS01", "Acquisition, orientation*", "et documents", ["Capturer, contrôler, transmettre ;", "conduire la recherche jusqu'au", "besoin satisfait"], "collecte · offline · qualification · orientation", "team"),
     ("T2", "CS02", "Ingénierie de la", "connaissance", ["Lire, extraire, normaliser,", "qualifier la confiance ; assister", "la validation humaine"], "structuration · validation", "team"),
@@ -205,13 +205,13 @@ for i, (t, ref) in enumerate(CH):
 y = 1052
 rect(M, y, W - 2 * M, 132, C["white"], C["core_stroke"], sw=1.5, r=10, dash="7 5")
 text(M + 20, y + 26, "PLATEFORME COMMUNE SOUVERAINE", size=13, weight="bold", fill=C["core_stroke"], spacing=1.4)
-text(M + 300, y + 26, "— les équipes n'ont ni bases, ni modèles, ni connecteurs propres : elles utilisent des services partagés, remplaçables sans toucher aux capacités ni aux workflows", size=12, fill=C["muted"], italic=True)
+text(M + 300, y + 26, "— les équipes n'ont ni bases, ni modèles, ni connecteurs propres : elles utilisent des services partagés, remplaçables sans toucher aux capacités ni aux logigrammes", size=12, fill=C["muted"], italic=True)
 PLT = [("Connaissance et recherche", "recherche C03–C05 · memoire C11 · structuration C01–C03"),
        ("Mémoire", "CS03 · memoire C01–C12 · situations actives : alertes C15, execution C21"),
        ("Modèles souverains", "ia C01–C07 · structuration C03 (lecture, vision, audio)"),
        ("Outils et connecteurs", "collecte C01–C02 · logistique C02 · homologation : point 16"),
        ("Communication entre agents", "sans équivalent dans le corpus · architecture logique"),
-       ("Workflows durables et tâches humaines", "execution C11–C15 · alertes C16–C19 · validation C01–C15"),
+       ("Logigrammes durables et tâches humaines", "execution C11–C15 · alertes C16–C19 · validation C01–C15"),
        ("Politiques et identités", "acces C01–C10 · diffusion C01–C19 · secrets : CS09.7"),
        ("Observabilité et évaluation", "audit C01–C09 · retex C02, C07–C08 · 129 indicateurs")]
 n = len(PLT); gap = 12; cw = (x1 - x0 - gap * (n - 1)) / n
@@ -239,7 +239,7 @@ for lab, fill, stroke, dash in [("Entrée d'une capacité", C["eff_fill"], C["ef
     rect(lx, ly - 12, 30, 17, fill, stroke, sw=1.2, r=3, dash=dash)
     text(lx + 38, ly + 1, lab, size=12, fill=C["ink2"])
     lx += 38 + len(lab) * 6.6 + 30
-text(W - M, ly + 1, "Rebasé sur la Capability Map v1.2 et les 25 workflows  ·  Proposé par HIDIYA  ·  DIFFUSION RESTREINTE", size=11.5, fill=C["muted"], anchor="end")
+text(W - M, ly + 1, "Rebasé sur la Capability Map v1.2 et les 25 logigrammes  ·  Proposé par HIDIYA  ·  DIFFUSION RESTREINTE", size=11.5, fill=C["muted"], anchor="end")
 
 add("</svg>")
 Path(__file__).with_name("agentique_synthese.svg").write_text("\n".join(out), encoding="utf-8")

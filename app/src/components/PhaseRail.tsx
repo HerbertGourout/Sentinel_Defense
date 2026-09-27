@@ -20,7 +20,7 @@ const PALETTE_CLASS: Record<string, string> = {
 export function PhaseRail({ cards, activeId, onSelect }: PhaseRailProps) {
   if (!cards.length) return null;
   return (
-    <nav className="sd-phases" aria-label="Phases du workflow">
+    <nav className="sd-phases" aria-label="Phases du logigramme">
       {cards.map((c, i) => {
         const active = c.id === activeId;
         return (

@@ -1,9 +1,9 @@
 {
-  "title": "Workflow de cycle de vie des habilitations et des accès",
+  "title": "Logigramme de cycle de vie des habilitations et des accès",
   "subtitle": "De l'événement de gestion du personnel au retrait vérifié : besoin d'en connaître instruit, décision d'habilitation bornée et datée, ouverture des droits, revue périodique, retrait effectif et contrôle d'absence d'accès résiduel.",
   "version": "v1.0",
   "classification": "DIFFUSION RESTREINTE",
-  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. Les étapes 2, 4, 6, 9A, 9C, 10, 12, 15B, 16, 17 et 18 relèvent de la gouvernance ; les étapes 7 et 13 sont des décisions humaines d'autorité. Ce workflow attribue, modifie et retire les droits ; le workflow acces les vérifie au moment de chaque demande d'accès. Les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution : le corpus ne porte aucune valeur.",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. Les étapes 2, 4, 6, 9A, 9C, 10, 12, 15B, 16, 17 et 18 relèvent de la gouvernance ; les étapes 7 et 13 sont des décisions humaines d'autorité. Ce logigramme attribue, modifie et retire les droits ; le logigramme acces les vérifie au moment de chaque demande d'accès. Les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution : le corpus ne porte aucune valeur.",
   "zones": [
     {
       "at": "A",

@@ -1,5 +1,5 @@
 {
- "title": "Workflow de qualification de l'information",
+ "title": "Logigramme de qualification de l'information",
  "subtitle": "Chaîne de traitement, contrôles et capacités d'automatisation — de la réception brute au statut exploitable.",
  "nSteps": 15,
  "nSen": 14,
@@ -128,7 +128,7 @@
    "ref": "C09",
    "title": "Entrée automatique dans le circuit adapté",
    "bullets": [
-    "Affectation au bon workflow",
+    "Affectation au bon logigramme",
     "Transmission au bon service",
     "Conservation de la priorité",
     "Déclenchement du traitement suivant"

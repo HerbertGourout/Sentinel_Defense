@@ -1,5 +1,5 @@
 {
- "title": "Workflow de gestion des alertes",
+ "title": "Logigramme de gestion des alertes",
  "subtitle": "Du signal déclencheur à la clôture tracée : qualification, gravité, confiance, confirmation humaine, notification ciblée, suivi des délais, escalade et mesure des faux positifs.",
  "nSteps": 21,
  "nSen": 21,

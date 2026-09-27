@@ -14,7 +14,7 @@ import type { Nav } from '../App';
 const NIVEAUX = [
   { n: 'Niveau 1', type: 'Capability' as const, nom: 'Capacités souveraines', quoi: "ce que l'État acquiert, formulé en effets et stable dans le temps" },
   { n: 'Niveau 2', type: 'SubCapability' as const, nom: 'Sous-capacités', quoi: 'la décomposition en résultats, jamais en technologies' },
-  { n: 'Niveau 3', type: 'Workflow' as const, nom: 'Workflows', quoi: 'les processus, considérés comme des réalisations qui supportent les capacités' },
+  { n: 'Niveau 3', type: 'Workflow' as const, nom: 'Logigrammes', quoi: 'les processus, considérés comme des réalisations qui supportent les capacités' },
   { n: 'Niveau 4', type: 'Service' as const, nom: 'Services habilitants', quoi: "ce que la plateforme apporte à chaque étape — et le seul endroit où la technologie apparaît" },
 ];
 
@@ -122,7 +122,7 @@ export function HomeScreen({ nav }: { nav: Nav }) {
           <h2 className="sd-home-caps-t">Les {caps.length} capacités, et ce que chacune porte</h2>
           <p className="sd-home-caps-note">
             Des dénombrements du graphe, pas des notes : le corpus ne mesure ni criticité ni maturité
-            atteinte, et l'écran n'en invente pas. Les {compte('Workflow')} workflows et
+            atteinte, et l'écran n'en invente pas. Les {compte('Workflow')} logigrammes et
             les {compte('Service').toLocaleString('fr-FR')} services se répartissent sans recouvrement.
           </p>
           {caps.map(c => {
@@ -136,7 +136,7 @@ export function HomeScreen({ nav }: { nav: Nav }) {
                 </span>
                 <span className="sd-home-cap-label">{c.label}</span>
                 <span className="sd-home-cap-counts">
-                  <b>{n.subs}</b> sous-cap. <b>{n.workflows}</b> workflow{n.workflows > 1 ? 's' : ''}
+                  <b>{n.subs}</b> sous-cap. <b>{n.workflows}</b> logigramme{n.workflows > 1 ? 's' : ''}
                   {n.external > 0 && <i> (+{n.external} d'autres)</i>} <b>{n.services}</b> services
                   {n.open > 0 && <em><b>{n.open}</b> point{n.open > 1 ? 's' : ''} ouvert{n.open > 1 ? 's' : ''}</em>}
                 </span>
@@ -157,7 +157,7 @@ export function HomeScreen({ nav }: { nav: Nav }) {
           <a className="sd-home-door" href={nav.href({ view: 'focus', cs: caps[0]?.id ?? 'CS01' })}>
             <span className="sd-home-door-t">Le détail d'une capacité</span>
             <span className="sd-home-door-d">
-              Une capacité, ses sous-capacités dans l'ordre de lecture, les workflows qui la réalisent
+              Une capacité, ses sous-capacités dans l'ordre de lecture, les logigrammes qui la réalisent
               et les services habilitants de chacune.
             </span>
             <span className="sd-home-door-go">Entrer par {caps[0]?.id} →</span>
@@ -174,7 +174,7 @@ export function HomeScreen({ nav }: { nav: Nav }) {
           <a className="sd-home-door" href={nav.href({ view: 'workflow', wf: wfs[0]?.id ?? '' })}>
             <span className="sd-home-door-t">Un processus, étape par étape</span>
             <span className="sd-home-door-d">
-              {compte('Workflow')} workflows, {compte('Step').toLocaleString('fr-FR')} étapes avec leurs décisions,
+              {compte('Workflow')} logigrammes, {compte('Step').toLocaleString('fr-FR')} étapes avec leurs décisions,
               leurs contrôles humains et leurs verrous de gouvernance.
             </span>
             <span className="sd-home-door-go">Entrer par « {wfs[0]?.label} » →</span>

@@ -1,5 +1,5 @@
 {
- "title": "Workflow de traitement d'un incident de sécurité",
+ "title": "Logigramme de traitement d'un incident de sécurité",
  "subtitle": "De la détection à la posture renforcée : qualification, confinement immédiat, révocation d'urgence, détermination du périmètre exposé à partir du journal d'audit, notification, investigation, remédiation et retour d'expérience.",
  "nSteps": 22,
  "nSen": 22,

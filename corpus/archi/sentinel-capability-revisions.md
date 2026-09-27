@@ -5,6 +5,24 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 27 septembre 2026 — « Logigramme » plutôt que « workflow »
+
+Demande : au Congo, le terme d'usage pour un processus décrit pas à pas est « logigramme » ; « workflow »
+n'y est pas courant. Tous les documents remis doivent l'employer.
+
+- **Sources** : `archi/vocabulaire_logigramme.js` remplace le mot dans le texte des sources — titres et
+  notes des 25 configurations, boîtes SENTINEL DEFENSE des `.mmd`, contenus (`content.js`,
+  `fiches_content.js`, `decisions_content.js`, `note_content.js`, `projet_content.js`, analytique,
+  agentique, `reserves.js`) et gabarits des générateurs Word et SVG : 274 remplacements. Le code n'est
+  pas touché (30 occurrences écartées : propriétés `workflows`, accès `.workflow`). Les cartes des
+  documents de capacité passent de « Workflow W01 » à « Logigramme L01 ».
+- **Documents** : les 25 documents de logigramme et les 26 documents d'architecture de `docx/ref/` sont
+  régénérés ; les premiers sont renommés `SENTINEL_DEFENSE_Logigramme_*.docx`. Aucun « workflow » ne
+  subsiste dans les 51 documents ; le contrôle `check` repasse à 0 écart sur les références renouvelées.
+- **Explorateur** : les libellés de l'interface suivent (« Logigramme… », « Place dans le logigramme »).
+- **Inchangé** : l'identifiant technique `workflow` (type `Workflow`, clés, `wf:`), le contenu des
+  processus, leurs étapes et leurs services.
+
 ## 26 septembre 2026 — Le détail du dossier de projet sur chaque composante de la Phase 0
 
 Demande : qu'une carte de la Phase 0 ouverte donne autant de détail qu'une carte de capacité.

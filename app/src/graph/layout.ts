@@ -396,7 +396,7 @@ export function phase0Layout(ix: GraphIndex): Layout {
  */
 const REACH_FR: Record<string, [string, string]> = {
   ArchitecturePoint: ['point', 'points'],
-  Workflow: ['workflow', 'workflows'],
+  Workflow: ['logigramme', 'logigrammes'],
   SubCapability: ['sous-capacité', 'sous-capacités'],
   E2EIndicator: ['indicateur', 'indicateurs'],
 };
@@ -419,7 +419,7 @@ export const reachLabel = (counts: { type: string; n: number }[]): string =>
 const TYPE_FR: Record<string, [string, string]> = {
   Capability: ['capacité', 'capacités'],
   SubCapability: ['sous-capacité', 'sous-capacités'],
-  Workflow: ['workflow', 'workflows'],
+  Workflow: ['logigramme', 'logigrammes'],
   Service: ['service', 'services'],
 };
 export const concernLabel = (counts: { type: string; n: number }[]): string =>

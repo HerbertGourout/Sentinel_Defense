@@ -1,5 +1,5 @@
 {
- "title": "Workflow de continuité opérationnelle en mode déconnecté",
+ "title": "Logigramme de continuité opérationnelle en mode déconnecté",
  "subtitle": "Offline first : consultation et production locales, stockage chiffré, contrôle sur place, puis synchronisation immédiate ou différée au retour du réseau.",
  "nSteps": 13,
  "nSen": 10,

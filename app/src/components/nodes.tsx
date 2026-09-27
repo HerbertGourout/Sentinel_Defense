@@ -148,7 +148,7 @@ export function WorkflowNodeView({ data, selected }: NodeProps<WorkflowNode>) {
         </div>
       ))}
       {!!data.reste && (
-        <div style={{ fontSize: 10, color: C.muted, fontStyle: 'italic' }}>+ {data.reste} autres services — voir le workflow</div>
+        <div style={{ fontSize: 10, color: C.muted, fontStyle: 'italic' }}>+ {data.reste} autres services — voir le logigramme</div>
       )}
       {!liste.length && (
         <span style={{ fontSize: 9.5, color: C.muted, fontVariantNumeric: 'tabular-nums' }}>{data.nSteps} ét. · {data.nServices} serv.</span>

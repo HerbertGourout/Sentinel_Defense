@@ -6,15 +6,15 @@
  * Pour chaque capacité CS01…CS10 :
  *   1. assemble un flowchart Mermaid (CSxx.mmd) et sa configuration (CSxx.config.json) à partir de
  *      content.js (niveaux 1 et 2), map_services.js (rattachement niveau 2 → niveau 4), des exports
- *      --dump des 25 workflows (étapes, contrôles, décisions, boucles, indicateurs) et de flows_design.js
+ *      --dump des 25 logigrammes (étapes, contrôles, décisions, boucles, indicateurs) et de flows_design.js
  *      (ordre de lecture, phases, décisions de parcours, nœuds d'entrée et d'effet) ;
- *   2. appelle mermaid2docx.js — le générateur des 25 workflows — avec un vocabulaire adapté
- *      (« Sous-capacité », « Workflow W01 », « Réalise → », « Contrôles ») pour produire le Word.
+ *   2. appelle mermaid2docx.js — le générateur des 25 logigrammes — avec un vocabulaire adapté
+ *      (« Sous-capacité », « Logigramme W01 », « Réalise → », « Contrôles ») pour produire le Word.
  *
  * Colonne de gauche : la chaîne de la capacité — entrée, sous-capacités (niveau 2), décisions de
  * parcours, effet souverain produit. Colonne de droite : pour chaque sous-capacité, le ou les segments
- * de workflow (niveau 3) qui la réalisent, avec jusqu'à six services habilitants (niveau 4) cités par
- * leur référence Cnn telle qu'imprimée dans le document de workflow, et les contrôles de ces étapes.
+ * de logigramme (niveau 3) qui la réalisent, avec jusqu'à six services habilitants (niveau 4) cités par
+ * leur référence Cnn telle qu'imprimée dans le document de logigramme, et les contrôles de ces étapes.
  *
  * Usage : node build_capa_flows.js [CS01 CS02 …]   (sans argument : les dix)
  */
@@ -36,25 +36,25 @@ const CFG_BASE = {
   proposedBy: 'HIDIYA', proposedByDesc: 'Cabinet de conseil stratégique en innovation logicielle et intelligence artificielle',
   sentinelLabel: 'SENTINEL DEFENSE',
   leftColumnTitle: 'SOUS-CAPACITÉS (NIVEAU 2)',
-  rightColumnTitle: 'MISE EN ŒUVRE SENTINEL DEFENSE — WORKFLOWS (NIVEAU 3) ET SERVICES (NIVEAU 4)',
+  rightColumnTitle: 'MISE EN ŒUVRE SENTINEL DEFENSE — LOGIGRAMMES (NIVEAU 3) ET SERVICES (NIVEAU 4)',
   titleLine: 240, titleLineRule: 'auto', keepBands: true, linkLine: false,
   stepWord: 'Sous-capacité', decisionWord: 'Décision', linkVerb: 'Réalise',
-  cardLabel: 'Workflow', cardRefPrefix: 'W', valueLabel: 'Contrôles',
+  cardLabel: 'Logigramme', cardRefPrefix: 'L', valueLabel: 'Contrôles',
   stepNumPattern: '^(CS\\d\\d\\.\\d|D\\d[a-z]?)\\.?\\s+(.*)$',
   guide: {
     read: 'se lit de haut en bas, sous-capacité après sous-capacité',
-    link: 'le workflow et les services SENTINEL qui la réalisent',
+    link: 'le logigramme et les services SENTINEL qui la réalisent',
     decision: 'décision de parcours',
     num: 'identifiant de sous-capacité',
   },
   mergeBandText: 'Le flux se poursuit à ',
-  legendNote: "CS01.1, CS01.2… : identifiants de niveau 2 de la Capability Architecture · D1, D1a… : décisions de parcours de ce document · W01, W02… : segments de workflow, dans l'ordre de lecture · C01, C02… : références du document de workflow cité.",
-  indicatorsNote: "Indicateurs structurants hérités des workflows réalisateurs — l'ensemble figure dans la fiche de capacité. Les cibles relèvent de la doctrine de l'institution.",
+  legendNote: "CS01.1, CS01.2… : identifiants de niveau 2 de la Capability Architecture · D1, D1a… : décisions de parcours de ce document · W01, W02… : segments de logigramme, dans l'ordre de lecture · C01, C02… : références du document de logigramme cité.",
+  indicatorsNote: "Indicateurs structurants hérités des logigrammes réalisateurs — l'ensemble figure dans la fiche de capacité. Les cibles relèvent de la doctrine de l'institution.",
 };
 const TYPE_LABEL = { 'Cœur de mission': 'Capacité de cœur de mission', 'Habilitante': 'Capacité habilitante', 'Transverse': 'Capacité transverse' };
 const LEGEND = {
   business: ['legendBusiness', 'Sous-capacité (niveau 2)'],
-  sentinel: ['legendSentinel', 'Workflow et services SENTINEL DEFENSE qui la réalisent'],
+  sentinel: ['legendSentinel', 'Logigramme et services SENTINEL DEFENSE qui la réalisent'],
   human: ['legendHuman', 'Sous-capacité sous contrôle ou autorité humaine'],
   decision: ['legendDecision', 'Décision de parcours'],
   governance: ['legendGovernance', 'Sous-capacité de gouvernance ou de sécurité'],
@@ -72,7 +72,7 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const capList = (s) => s.replace(/\btoutes\b/g, 'toutes les capacités');
 const fmtSteps = (arr) => arr.length > 1 ? 'ét. ' + arr.join(', ') : 'ét. ' + arr[0];
 
-/** Contrôles portés par les étapes d'un segment de workflow, tels que le dump les déclare. */
+/** Contrôles portés par les étapes d'un segment de logigramme, tels que le dump les déclare. */
 function controls(k, steps) {
   const d = dumps[k], parts = [];
   const hum = d.human.filter(s => steps.has(s)), gov = d.governance.filter(s => steps.has(s));
@@ -91,7 +91,7 @@ function card(k, seg) {
   let bullets = svcs.map(sv => `${sv.ref} · ${sv.title}`);
   if (bullets.length > MAX_SERVICES) {
     const rest = bullets.length - (MAX_SERVICES - 1);
-    bullets = bullets.slice(0, MAX_SERVICES - 1).concat([`+ ${rest} autres services — voir le workflow`]);
+    bullets = bullets.slice(0, MAX_SERVICES - 1).concat([`+ ${rest} autres services — voir le logigramme`]);
   }
   if (!bullets.length) bullets = ['Aucun service habilitant rattaché à ces étapes'];
   const title = `${DOCS[k]} · ${seg.spec}`;
@@ -159,7 +159,7 @@ function buildOne(cs) {
   const mmd = ['flowchart TB', '', ...decl, '', ...flow, '', ...enrich, '',
     ...Object.keys(cls).filter(k => cls[k].length).map(k => `class ${cls[k].join(',')} ${k};`), '', ...legend, ''].join('\n');
 
-  // indicateurs structurants : 4 à 6, choisis parmi ceux des workflows réalisateurs
+  // indicateurs structurants : 4 à 6, choisis parmi ceux des logigrammes réalisateurs
   const indicators = D.indicateurs.map(([k, label]) => {
     const i = dumps[k].indicators.find(x => x.label === label);
     if (!i) throw new Error(`${cs.id} : indicateur introuvable dans ${k} — « ${label} »`);
@@ -172,7 +172,7 @@ function buildOne(cs) {
     title: `Capacité ${cs.id} — ${cs.nom}`,
     subtitle: `${TYPE_LABEL[cs.type]} · ${cs.objectif} · Bénéficiaires : ${cs.beneficiaires}`,
     guide: { ...CFG_BASE.guide, numSample: D.ordre[0] },
-    statsLine: `${nSubs} sous-capacités · ${wfUsed.size} workflow${wfUsed.size > 1 ? 's' : ''} réalisateur${wfUsed.size > 1 ? 's' : ''} · ${nSeg} segment${nSeg > 1 ? 's' : ''} · ${nSvc} services habilitants · ${nDec} décision${nDec > 1 ? 's' : ''} de parcours`,
+    statsLine: `${nSubs} sous-capacités · ${wfUsed.size} logigramme${wfUsed.size > 1 ? 's' : ''} réalisateur${wfUsed.size > 1 ? 's' : ''} · ${nSeg} segment${nSeg > 1 ? 's' : ''} · ${nSvc} services habilitants · ${nDec} décision${nDec > 1 ? 's' : ''} de parcours`,
     zones, indicators, endBandText: D.endBand,
   };
 
@@ -190,4 +190,4 @@ const wanted = process.argv.slice(2);
 const list = CT.L1.filter(cs => !wanted.length || wanted.includes(cs.id));
 const results = list.map(buildOne);
 const tot = results.reduce((a, r) => ({ nSubs: a.nSubs + r.nSubs, nSeg: a.nSeg + r.nSeg, nSvc: a.nSvc + r.nSvc, nDec: a.nDec + r.nDec }), { nSubs: 0, nSeg: 0, nSvc: 0, nDec: 0 });
-console.log(`— ${results.length} document(s) : ${tot.nSubs} sous-capacités, ${tot.nSeg} segments de workflow, ${tot.nSvc} rattachements de services, ${tot.nDec} décisions de parcours`);
+console.log(`— ${results.length} document(s) : ${tot.nSubs} sous-capacités, ${tot.nSeg} segments de logigramme, ${tot.nSvc} rattachements de services, ${tot.nDec} décisions de parcours`);

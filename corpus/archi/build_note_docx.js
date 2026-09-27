@@ -5,7 +5,7 @@
  *   node build_note_docx.js
  *
  * Word A4 paysage dans la charte du corpus. Les parties rédigées sont dans note_content.js ; tout ce
- * qui est dénombrable est calculé ici, à partir du corpus lui-même — documents, capacités, workflows,
+ * qui est dénombrable est calculé ici, à partir du corpus lui-même — documents, capacités, logigrammes,
  * services, indicateurs, points du registre, questions ouvertes. Une note dont les chiffres seraient
  * recopiés deviendrait fausse au premier ajout.
  */
@@ -81,7 +81,7 @@ const inv = [headRow(['Niveau', 'Nombre', 'Ce que c\'est'], iw)];
 const INV = [
   ['Capacités souveraines', COUNT.cs, "Niveau 1 — ce que l'État acquiert, formulé en effets opérationnels et stable dans le temps."],
   ['Sous-capacités', COUNT.sub, "Niveau 2 — la décomposition de chaque capacité en résultats, non en technologies."],
-  ['Workflows', COUNT.wf, "Niveau 3 — les processus opérationnels, considérés comme des réalisations qui supportent les capacités."],
+  ['Logigrammes', COUNT.wf, "Niveau 3 — les processus opérationnels, considérés comme des réalisations qui supportent les capacités."],
   ['Étapes de processus', COUNT.steps, "Le détail des processus, avec leurs décisions, leurs contrôles humains et leurs verrous de gouvernance."],
   ['Services habilitants', COUNT.svc, "Niveau 4 — ce que la plateforme apporte à chaque étape. C'est là, et là seulement, que les technologies apparaissent."],
   ['Indicateurs de pilotage', COUNT.ind, "Rattachés à une étape précise. Aucun ne porte de cible : une cible relève de la doctrine de l'institution."],

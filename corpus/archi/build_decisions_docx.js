@@ -37,7 +37,7 @@ A.push(body([
   t(`${CT.POINTS.filter(x => x.kind === 'Manque').length} manques, ${CT.POINTS.filter(x => x.kind === 'À confirmer').length} points à confirmer, ${CT.POINTS.filter(x => x.kind === 'Arbitrage').length} arbitrages`, { size: 9.5, bold: true, color: C.ink }),
   t(' et ', { size: 9.5 }),
   t(`${CT.POINTS.filter(x => x.kind === 'Décision prise').length} décisions déjà prises`, { size: 9.5, bold: true, color: C.ink }),
-  t('. Les manques qui relevaient de la modélisation — un processus absent que la logique du corpus appelait — ont été comblés par l\'écriture des workflows correspondants. Les quatre points instruits ici ne relèvent pas de la modélisation : ils relèvent de la doctrine de sécurité de l\'institution. Le corpus porte lui-même, pour trois d\'entre eux, la mention « à instruire avec l\'autorité de sécurité ».', { size: 9.5 }),
+  t('. Les manques qui relevaient de la modélisation — un processus absent que la logique du corpus appelait — ont été comblés par l\'écriture des logigrammes correspondants. Les quatre points instruits ici ne relèvent pas de la modélisation : ils relèvent de la doctrine de sécurité de l\'institution. Le corpus porte lui-même, pour trois d\'entre eux, la mention « à instruire avec l\'autorité de sécurité ».', { size: 9.5 }),
 ], { after: 140 }));
 A.push(body([
   t('Aucune de ces quatre fiches n\'apporte de réponse. ', { size: 9.5, bold: true, color: C.ink }),
@@ -60,7 +60,7 @@ for (const d of DECISIONS) {
   if (pt.kind === 'Décision prise') throw new Error(`fiche ${d.n} : le point ${d.point} est tranché`);
 }
 A.push(new Table({ columnWidths: sw, width: { size: W, type: WidthType.DXA }, rows: sumRows }));
-A.push(p(t('Les références « workflow Cnn » citées dans les fiches sont vérifiées contre les exports des documents de workflow : une référence inconnue fait échouer la génération du graphe.', { size: 8.5, italic: true, color: C.muted }), { before: 100, after: 0, line: 240 }));
+A.push(p(t('Les références « logigramme Cnn » citées dans les fiches sont vérifiées contre les exports des documents de logigramme : une référence inconnue fait échouer la génération du graphe.', { size: 8.5, italic: true, color: C.muted }), { before: 100, after: 0, line: 240 }));
 
 // ----------------------------------------------------------------- une fiche
 function fiche(d) {

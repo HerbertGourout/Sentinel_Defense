@@ -4,9 +4,9 @@
  * SENTINEL DEFENSE — Fiches détaillées de capacité CS01 à CS10 (deuxième étape).
  *   node build_fiches_docx.js
  * Assemble, pour chaque capacité : énoncé, apports, garanties, sous-capacités et services habilitants
- * (niveau 2 → niveau 4), workflows réalisateurs, contrôles, indicateurs, dépendances, conditions et
+ * (niveau 2 → niveau 4), logigrammes réalisateurs, contrôles, indicateurs, dépendances, conditions et
  * points ouverts, état de couverture. Tout ce qui n'est pas narratif est lu dans content.js,
- * map_services.js et les exports --dump des 25 workflows.
+ * map_services.js et les exports --dump des 25 logigrammes.
  */
 const fs = require('fs');
 const path = require('path');
@@ -34,7 +34,7 @@ const NAT_ROLE = { principal: 'Réalisateur principal', contrib: 'Contributeur' 
 const matrixByWf = Object.fromEntries(CT.MATRIX.map(m => [m.wf, m]));
 const wfTitle = (k) => dumps[k].title;
 function contributors(csId) {
-  // workflows dont la colonne « contrib » cite csId, hors réalisateurs principaux
+  // logigrammes dont la colonne « contrib » cite csId, hors réalisateurs principaux
   return CT.MATRIX.filter(m => m.cs !== csId && m.contrib.split('·').map(s => s.trim()).includes(csId)).map(m => m.wf);
 }
 function pointsFor(cs) {
@@ -54,7 +54,7 @@ function fiche(cs, index) {
   const contribs = contributors(cs.id);
   const inds = cs.workflows.flatMap(k => dumps[k].indicators.map(i => ({ ...i, k })));
   const controls = cs.workflows.flatMap(k => dumps[k].steps.filter(s => s.nature !== 'Étape métier').map(s => ({ ...s, k })));
-  const covered = subs.filter(s => !/Aucun workflow/.test(s.wf)).length;
+  const covered = subs.filter(s => !/Aucun logigramme/.test(s.wf)).length;
 
   if (index > 0) out.push(new Paragraph({ children: [new PageBreak()] }));
 
@@ -76,7 +76,7 @@ function fiche(cs, index) {
         ['Type', cs.type], ['Bénéficiaires', cs.beneficiaires],
         ['Réalisateurs (niveau 3)', cs.workflows.map(wfTitle).join(' · ')],
         ['Contributeurs', contribs.length ? contribs.map(wfTitle).join(' · ') : '—'],
-        ['Sous-capacités', `${subs.length} — dont ${covered} couvertes par un workflow`],
+        ['Sous-capacités', `${subs.length} — dont ${covered} couvertes par un logigramme`],
         ['Services habilitants (niveau 4)', `${nSvc}`],
         ['Contrôles humains et de gouvernance', `${controls.length}`],
         ['Indicateurs de pilotage', `${inds.length}`],
@@ -103,11 +103,11 @@ function fiche(cs, index) {
 
   // ---- 4. sous-capacités et services habilitants
   out.push(h2(`${cs.id}.4   Sous-capacités (niveau 2) et services habilitants qui les réalisent (niveau 4)`));
-  out.push(body(t('Chaque service est cité avec sa référence « Capacité Cnn » telle qu\'elle figure dans le document de workflow correspondant, et l\'étape à laquelle il est rattaché. Un service peut servir deux sous-capacités lorsqu\'il porte une garantie transverse (chiffrement, retour d\'expérience).', { size: 9, color: C.muted })));
+  out.push(body(t('Chaque service est cité avec sa référence « Capacité Cnn » telle qu\'elle figure dans le document de logigramme correspondant, et l\'étape à laquelle il est rattaché. Un service peut servir deux sous-capacités lorsqu\'il porte une garantie transverse (chiffrement, retour d\'expérience).', { size: 9, color: C.muted })));
   const sW = widths(W, [15, 30, 55]);
   for (const sub of subs) {
     const list = svc[sub.id] || [];
-    const missing = /Aucun workflow/.test(sub.wf);
+    const missing = /Aucun logigramme/.test(sub.wf);
     out.push(spacer(40));
     out.push(band([
       p([badge(sub.id, missing ? C.gov : pal, 8.5), t('   ' + sub.nom, { size: 10, bold: true, color: C.ink })], { after: 30, line: 250 }),
@@ -123,14 +123,14 @@ function fiche(cs, index) {
       ]));
       out.push(new Table({ columnWidths: sW, width: { size: W, type: WidthType.DXA }, rows: rws }));
     } else {
-      out.push(p(t(missing ? 'Aucun service habilitant : la sous-capacité n\'est portée par aucun workflow. À traiter avant de considérer la capacité comme couverte.' : 'Aucun service habilitant rattaché.', { size: 9, italic: true, color: C.gov.badge }), { before: 60, after: 60 }));
+      out.push(p(t(missing ? 'Aucun service habilitant : la sous-capacité n\'est portée par aucun logigramme. À traiter avant de considérer la capacité comme couverte.' : 'Aucun service habilitant rattaché.', { size: 9, italic: true, color: C.gov.badge }), { before: 60, after: 60 }));
     }
   }
 
-  // ---- 5. workflows réalisateurs et contributeurs
-  out.push(h2(`${cs.id}.5   Workflows réalisateurs et contributeurs (niveau 3)`));
+  // ---- 5. logigrammes réalisateurs et contributeurs
+  out.push(h2(`${cs.id}.5   Logigrammes réalisateurs et contributeurs (niveau 3)`));
   const wW = widths(W, [16, 10, 22, 24, 28]);
-  const wRows = [headRow(['Workflow', 'Rôle', 'Acteurs concernés', 'Produits / résultats', 'Données sensibles manipulées'], wW)];
+  const wRows = [headRow(['Logigramme', 'Rôle', 'Acteurs concernés', 'Produits / résultats', 'Données sensibles manipulées'], wW)];
   for (const k of cs.workflows) { const m = matrixByWf[k]; wRows.push(row([
     cell([txt(m.titre, { bold: true, size: 9, color: C.ink }), p(t(k + '  ·  ' + m.sous, { size: 7.5, color: C.muted }), { after: 0 })], wW[0], { fill: pal.fill }),
     cell(txt(NAT_ROLE.principal, { size: 8.5, bold: true, color: pal.badge }), wW[1]),
@@ -146,7 +146,7 @@ function fiche(cs, index) {
   // ---- 6. contrôles
   out.push(h2(`${cs.id}.6   Contrôles humains, décisions et verrous de gouvernance`));
   const cW = widths(W, [22, 8, 16, 54]);
-  const cRows = [headRow(['Workflow', 'Étape', 'Nature', 'Intitulé'], cW)];
+  const cRows = [headRow(['Logigramme', 'Étape', 'Nature', 'Intitulé'], cW)];
   const NPAL = { 'Contrôle humain': C.habil, 'Gouvernance / sécurité': C.gov, 'Décision': { fill: 'FFF2CC', badge: 'A16207', stroke: 'BF9000', band: 'FBF0C4' } };
   for (const s of controls) cRows.push(row([
     cell(txt(wfTitle(s.k), { size: 8.5 }), cW[0]), cell(txt(s.num, { bold: true, size: 9, color: C.ink, align: AlignmentType.CENTER }), cW[1]),
@@ -158,9 +158,9 @@ function fiche(cs, index) {
 
   // ---- 7. indicateurs
   out.push(h2(`${cs.id}.7   Indicateurs de pilotage`));
-  out.push(body(t('Hérités des workflows réalisateurs ; le sens indique l\'évolution recherchée. Les cibles relèvent de la doctrine de l\'institution et ne sont pas fournies : la colonne est à renseigner.', { size: 9, color: C.muted })));
+  out.push(body(t('Hérités des logigrammes réalisateurs ; le sens indique l\'évolution recherchée. Les cibles relèvent de la doctrine de l\'institution et ne sont pas fournies : la colonne est à renseigner.', { size: 9, color: C.muted })));
   const iW = widths(W, [22, 34, 22, 8, 8, 6]);
-  const iRows = [headRow(['Workflow', 'Indicateur', 'Mesuré à', 'Famille', 'Sens', 'Cible'], iW)];
+  const iRows = [headRow(['Logigramme', 'Indicateur', 'Mesuré à', 'Famille', 'Sens', 'Cible'], iW)];
   for (const i of inds) iRows.push(row([
     cell(txt(wfTitle(i.k), { size: 8.5 }), iW[0]), cell(txt(i.label, { size: 9, bold: true, color: C.ink }), iW[1]), cell(txt(i.at, { size: 8.5, color: C.muted }), iW[2]),
     cell(txt(i.famille, { size: 8.5 }), iW[3]), cell(txt(i.sens === 'À augmenter' ? '▲  à augmenter' : '▼  à réduire', { size: 8.5, color: i.sens === 'À augmenter' ? C.habil.badge : C.sentinel.badge, bold: true }), iW[4]),
@@ -192,9 +192,9 @@ function fiche(cs, index) {
 
   // ---- 10. état de couverture
   const cov = [
-    ['Sous-capacités', `${covered} / ${subs.length} couvertes par au moins un workflow`],
+    ['Sous-capacités', `${covered} / ${subs.length} couvertes par au moins un logigramme`],
     ['Services habilitants', `${nSvc} rattachés`],
-    ['Workflows', `${cs.workflows.length} réalisateur${cs.workflows.length > 1 ? 's' : ''}, ${contribs.length} contributeur${contribs.length > 1 ? 's' : ''}`],
+    ['Logigrammes', `${cs.workflows.length} réalisateur${cs.workflows.length > 1 ? 's' : ''}, ${contribs.length} contributeur${contribs.length > 1 ? 's' : ''}`],
     ['Contrôles', `${controls.filter(c => c.nature === 'Contrôle humain').length} humains · ${controls.filter(c => c.nature === 'Gouvernance / sécurité').length} gouvernance · ${controls.filter(c => c.nature === 'Décision').length} décisions · ${loops.length} boucles`],
     ['Indicateurs', `${inds.length}, sans cible fixée`],
     ['Garanties portées en propre', `${GARANTIES.filter(([k]) => !/^—|À confirmer/.test(F.garanties[k] || '—')).length} / 7`],
@@ -226,18 +226,18 @@ A.push(p(t('Fiches de capacité CS01 à CS10', { size: 30, bold: true, color: C.
 A.push(p(t('Dix capacités souveraines, décrites jusqu\'aux services habilitants qui les réalisent', { size: 14, italic: true, color: C.muted }), { after: 200 }));
 A.push(p([t('Version ', { size: 9, color: C.muted }), t(CFG.version, { size: 9, bold: true, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }),
   t(CFG.date, { size: 9, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }), t(CFG.classification, { size: 9, bold: true, color: C.ink }),
-  t('    ·    Fait suite au document d\'étape 1 — Capability Map validée    ·    v1.4 : énoncés, garanties et conditions de CS09 et CS10 alignés sur les trois workflows ajoutés (continuite, homologation, habilitations) ; v1.3 : points 21 et 22 (architecture analytique) en rubrique .9 ; v1.2 : points 16 à 20 ; v1.1 : rubrique .11, points 13 à 15', { size: 9, color: C.muted })], { after: 240 }));
+  t('    ·    Fait suite au document d\'étape 1 — Capability Map validée    ·    v1.4 : énoncés, garanties et conditions de CS09 et CS10 alignés sur les trois logigrammes ajoutés (continuite, homologation, habilitations) ; v1.3 : points 21 et 22 (architecture analytique) en rubrique .9 ; v1.2 : points 16 à 20 ; v1.1 : rubrique .11, points 13 à 15', { size: 9, color: C.muted })], { after: 240 }));
 
 A.push(h1('0', 'Guide de lecture des fiches'));
 A.push(body(t('Chaque fiche suit la même structure en onze rubriques, de sorte qu\'un lecteur puisse comparer les capacités entre elles et retrouver, pour chacune, la même information au même endroit.', { size: 10.5 })));
 const GUIDE = [
   ['.1  Énoncé', 'Ce que la capacité permet à l\'État de faire, en une lecture ; carte d\'identité chiffrée en regard.'],
-  ['.2  Ce que l\'État acquiert', 'Les effets opérationnels et de souveraineté, extraits des valeurs ajoutées des workflows.'],
+  ['.2  Ce que l\'État acquiert', 'Les effets opérationnels et de souveraineté, extraits des valeurs ajoutées des logigrammes.'],
   ['.3  Garanties', 'Souveraineté, confidentialité, résilience, interopérabilité, auditabilité, sécurité, contrôle humain — avec l\'étape ou le service qui porte chacune. « — » : garantie assurée par CS09 ; « À confirmer » : non établie par le corpus.'],
-  ['.4  Sous-capacités et services', 'Le niveau 2 et, sous chaque sous-capacité, les services habilitants de niveau 4 qui la réalisent, cités avec leur référence « Capacité Cnn » du document de workflow.'],
-  ['.5  Workflows', 'Réalisateurs principaux et contributeurs, avec acteurs, produits et données sensibles issus de la matrice de traçabilité.'],
-  ['.6  Contrôles', 'Toutes les étapes humaines, de gouvernance et de décision des workflows réalisateurs, avec leurs boucles.'],
-  ['.7  Indicateurs', 'Hérités des workflows réalisateurs ; colonne « Cible » à renseigner par l\'institution.'],
+  ['.4  Sous-capacités et services', 'Le niveau 2 et, sous chaque sous-capacité, les services habilitants de niveau 4 qui la réalisent, cités avec leur référence « Capacité Cnn » du document de logigramme.'],
+  ['.5  Logigrammes', 'Réalisateurs principaux et contributeurs, avec acteurs, produits et données sensibles issus de la matrice de traçabilité.'],
+  ['.6  Contrôles', 'Toutes les étapes humaines, de gouvernance et de décision des logigrammes réalisateurs, avec leurs boucles.'],
+  ['.7  Indicateurs', 'Hérités des logigrammes réalisateurs ; colonne « Cible » à renseigner par l\'institution.'],
   ['.8  Dépendances', 'Ce que la capacité reçoit des autres et ce qu\'elle leur fournit.'],
   ['.9  Conditions et points ouverts', 'Conditions de succès, hypothèse de travail retenue pour les arbitrages, renvoi aux points d\'architecture de l\'étape 1.'],
   ['.10  État de couverture', 'Sous-capacités couvertes, services, contrôles, indicateurs, garanties portées en propre.'],
@@ -246,7 +246,7 @@ const GUIDE = [
 const guW = widths(W, [22, 78]);
 A.push(new Table({ columnWidths: guW, width: { size: W, type: WidthType.DXA }, rows: GUIDE.map(([a, b]) => row([
   cell(txt(a, { bold: true, size: 9.5, color: C.ink }), guW[0], { fill: C.bg }), cell(txt(b, { size: 9.5 }), guW[1])])) }));
-A.push(body(t('Les quatre arbitrages laissés ouverts à l\'issue de l\'étape 1 — production et BRQ, périmètre de la gestion des alertes, rattachement de la logistique, dualité de l\'assistance IA — sont traités avec le rattachement principal retenu dans la Capability Map ; chaque fiche concernée porte l\'hypothèse de travail en rubrique .9. Aucun contenu métier n\'est inventé : les rubriques .4 à .8 sont assemblées mécaniquement depuis les ' + Object.keys(dumps).length + ' workflows.', { size: 10 }), { before: 160 }));
+A.push(body(t('Les quatre arbitrages laissés ouverts à l\'issue de l\'étape 1 — production et BRQ, périmètre de la gestion des alertes, rattachement de la logistique, dualité de l\'assistance IA — sont traités avec le rattachement principal retenu dans la Capability Map ; chaque fiche concernée porte l\'hypothèse de travail en rubrique .9. Aucun contenu métier n\'est inventé : les rubriques .4 à .8 sont assemblées mécaniquement depuis les ' + Object.keys(dumps).length + ' logigrammes.', { size: 10 }), { before: 160 }));
 
 // synthèse de couverture
 A.push(h1('0 bis', 'Vue d\'ensemble — couverture des dix capacités'));
@@ -254,7 +254,7 @@ const ovW = widths(W, [6, 30, 10, 12, 12, 14, 8, 8]);
 const ovRows = [headRow(['Id', 'Capacité', 'Type', 'Sous-capacités couvertes', 'Services habilitants', 'Contrôles (hum. · gouv. · déc.)', 'Indicateurs', 'Garanties'], ovW)];
 let TOT = { sub: 0, cov: 0, svc: 0, ind: 0 };
 for (const cs of CT.L1) {
-  const pal = K.CS_PAL(cs.id), subs = CT.L2[cs.id], covered = subs.filter(s => !/Aucun workflow/.test(s.wf)).length;
+  const pal = K.CS_PAL(cs.id), subs = CT.L2[cs.id], covered = subs.filter(s => !/Aucun logigramme/.test(s.wf)).length;
   const nSvc = Object.values(byCS[cs.id]).reduce((a, l) => a + l.length, 0);
   const ctrl = cs.workflows.flatMap(k => dumps[k].steps.filter(s => s.nature !== 'Étape métier'));
   const inds = cs.workflows.reduce((a, k) => a + dumps[k].indicators.length, 0);
@@ -283,7 +283,7 @@ A.push(new Table({ columnWidths: ovW, width: { size: W, type: WidthType.DXA }, r
   const distincts = Object.keys(seen).length;
   const multi = Object.values(seen).filter(n => n > 1).length;
   const orphelines = TOT.sub - TOT.cov;
-  A.push(p(t(`Les ${distincts} services habilitants du corpus donnent ${TOT.svc} rattachements : ${multi} servent plusieurs sous-capacités parce qu'ils portent une garantie transverse — chiffrement (CS09.7) ou retour d'expérience (CS10.5). ${orphelines === 0 ? 'Aucune sous-capacité n\'est sans workflow.' : `${orphelines} sous-capacité(s) restent sans workflow.`}`,
+  A.push(p(t(`Les ${distincts} services habilitants du corpus donnent ${TOT.svc} rattachements : ${multi} servent plusieurs sous-capacités parce qu'ils portent une garantie transverse — chiffrement (CS09.7) ou retour d'expérience (CS10.5). ${orphelines === 0 ? 'Aucune sous-capacité n\'est sans logigramme.' : `${orphelines} sous-capacité(s) restent sans logigramme.`}`,
     { size: 8.5, italic: true, color: C.muted }), { before: 100, after: 0, line: 240 }));
 }
 

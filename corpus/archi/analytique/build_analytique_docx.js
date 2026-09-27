@@ -14,7 +14,7 @@ const AN = require('./analytique_content.js');
 const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'analytique_data.json'), 'utf8'));
 const { DOCS, build } = require('../map_services.js');
 // dénombrements lus dans les données, jamais recopiés : ce document a imprimé « 111 indicateurs » et
-// « 22 workflows » après le passage à 129 et à 25
+// « 22 logigrammes » après le passage à 129 et à 25
 const N_IND = DATA.indicators.length;
 const N_WF = Object.keys(DOCS).length;
 const N_SVC = Object.values(build().dumps).reduce((a, d) => a + d.services.length, 0);
@@ -48,12 +48,12 @@ A.push(p([t('Version ', { size: 9, color: C.muted }), t(CFG.version, { size: 9, 
 A.push(h1('1', "Synthèse — ce que mesure la plateforme, et ce qu'elle montre"));
 for (const para of AN.SYNTHESE) A.push(body(para.map((s, i) => t(s, { size: 10.5, color: C.ink2, bold: i % 2 === 1 }))));
 A.push(h2("Source analysée et méthode"));
-A.push(body(t(`Une proposition indépendante de ${AN.DASHBOARDS.length} tableaux de bord organisés en sept familles, sur la chaîne « source → qualité → structuration → situation → détection → intelligence → décision → exécution → RETEX ». Chaque tableau a été confronté aux ${N_WF} workflows : les produits de situation qu'ils décrivent (services habilitants), les ${N_IND} indicateurs de pilotage qu'ils portent — répartis mécaniquement par famille et par maillon à partir des exports du générateur —, et ce qu'ils ne mesurent pas. Le rebasage a été rédigé sur vingt-deux workflows ; les trois ajoutés ensuite (continuite, homologation, habilitations) sont rattachés au maillon transverse et portent six indicateurs chacun.`, { size: 10, color: C.ink2 })));
+A.push(body(t(`Une proposition indépendante de ${AN.DASHBOARDS.length} tableaux de bord organisés en sept familles, sur la chaîne « source → qualité → structuration → situation → détection → intelligence → décision → exécution → RETEX ». Chaque tableau a été confronté aux ${N_WF} logigrammes : les produits de situation qu'ils décrivent (services habilitants), les ${N_IND} indicateurs de pilotage qu'ils portent — répartis mécaniquement par famille et par maillon à partir des exports du générateur —, et ce qu'ils ne mesurent pas. Le rebasage a été rédigé sur vingt-deux logigrammes ; les trois ajoutés ensuite (continuite, homologation, habilitations) sont rattachés au maillon transverse et portent six indicateurs chacun.`, { size: 10, color: C.ink2 })));
 A.push(h2("Position dans l'architecture"));
 const posW = widths(W, [22, 78]);
 A.push(new Table({ columnWidths: posW, width: { size: W, type: WidthType.DXA }, rows: [
   ["Ce qu'elle spécifie", "CS10.5 — mesurer la performance, les faux positifs et les récurrences ; et la mise en forme des produits de situation de CS04, CS05, CS06 (cartes, chronologies, alertes, exécution).", C.core],
-  ["Ce qu'elle réutilise", `${N_IND} indicateurs de pilotage (4 à 6 par workflow, chacun mesuré à une étape) ; les services de situation, de cartographie, de supervision et d'audit des ${N_WF} workflows ; les effets de niveau 1 et les échelles de maturité des fiches.`, C.habil],
+  ["Ce qu'elle réutilise", `${N_IND} indicateurs de pilotage (4 à 6 par logigramme, chacun mesuré à une étape) ; les services de situation, de cartographie, de supervision et d'audit des ${N_WF} logigrammes ; les effets de niveau 1 et les échelles de maturité des fiches.`, C.habil],
   ["Ce qu'elle ajoute", "Six indicateurs de bout en bout (décision d'architecture) ; sept familles de tableaux par rôle ; un ensemble de démarrage ; quatre garde-fous, dont la règle « ligne de base avant tout chiffre de valeur » (point 22).", C.sentinel],
   ["Ce qu'elle ne fait pas", "Elle ne choisit ni outil de visualisation ni méthode statistique : niveau technique. Les tableaux propres aux agents et aux modèles (famille 6) relèvent de la couche d'observabilité de la plateforme (modèle agentique, couche 10).", C.core],
 ].map(([a, b, pal]) => row([cell(txt(a, { bold: true, size: 9, color: C.ink }), posW[0], { fill: pal.fill }), cell(txt(b, { size: 9 }), posW[1])])) }));
@@ -71,9 +71,9 @@ B.push(body(t("Lecture de haut en bas. Les maillons sont les capacités lues com
 const Cc = [];
 // ---- 3. maillons
 Cc.push(h1('3', `La chaîne de mesure — dix maillons, ${N_IND} indicateurs répartis`));
-Cc.push(body(t("Chaque maillon est une capacité (ou une paire de sous-capacités) lue comme une mesure ; les indicateurs de pilotage des workflows s'y répartissent mécaniquement. Le maillon transverse — gouvernance et sécurité — porte à lui seul un quart des indicateurs : c'est la traduction chiffrée de « CS09 couvre tout ».", { size: 10, color: C.ink2 })));
+Cc.push(body(t("Chaque maillon est une capacité (ou une paire de sous-capacités) lue comme une mesure ; les indicateurs de pilotage des logigrammes s'y répartissent mécaniquement. Le maillon transverse — gouvernance et sécurité — porte à lui seul un quart des indicateurs : c'est la traduction chiffrée de « CS09 couvre tout ».", { size: 10, color: C.ink2 })));
 const mW = widths(W, [5, 18, 16, 12, 6, 43]);
-const mRows = [headRow(['N°', 'Question de la chaîne', 'Maillon', 'Capacités', 'Indic.', 'Indicateurs de pilotage du corpus (exemples) — workflows'], mW)];
+const mRows = [headRow(['N°', 'Question de la chaîne', 'Maillon', 'Capacités', 'Indic.', 'Indicateurs de pilotage du corpus (exemples) — logigrammes'], mW)];
 for (const m of AN.MAILLONS) {
   const inds = DATA.indicators.filter(i => i.maillon === m.id);
   const byWf = {}; for (const i of inds) (byWf[i.k] ||= []).push(i.label);
@@ -112,7 +112,7 @@ Cc.push(new Table({ columnWidths: fW, width: { size: W, type: WidthType.DXA }, r
 
 // ---- 5. les 23 tableaux rebasés
 Cc.push(h1('5', "Les vingt-trois tableaux proposés, rebasés sur le corpus"));
-Cc.push(body(t("Pour chaque tableau : la famille et le maillon, ce que le corpus fournit déjà — produit d'un workflow ou indicateurs —, et le statut. « Produit existant » : le workflow le décrit comme sortie ; « indicateurs existants » : les mesures sont définies et rattachées à une étape ; « partiel » : une part relève de données ou de règles non décrites ; « à créer » : il n'existe qu'avec les indicateurs de bout en bout ; « plateforme » : hors chaîne métier, couche d'observabilité.", { size: 10, color: C.ink2 })));
+Cc.push(body(t("Pour chaque tableau : la famille et le maillon, ce que le corpus fournit déjà — produit d'un logigramme ou indicateurs —, et le statut. « Produit existant » : le logigramme le décrit comme sortie ; « indicateurs existants » : les mesures sont définies et rattachées à une étape ; « partiel » : une part relève de données ou de règles non décrites ; « à créer » : il n'existe qu'avec les indicateurs de bout en bout ; « plateforme » : hors chaîne métier, couche d'observabilité.", { size: 10, color: C.ink2 })));
 const dW = widths(W, [4, 16, 7, 8, 38, 9, 18]);
 const dRows = [headRow(['N°', 'Tableau', 'Famille', 'Maillon', 'Ce que le corpus fournit', 'Statut', 'Note de rebasage'], dW)];
 for (const d of AN.DASHBOARDS) {
@@ -131,16 +131,16 @@ Cc.push(new Table({ columnWidths: dW, width: { size: W, type: WidthType.DXA }, r
 const cnt = AN.DASHBOARDS.reduce((a, d) => { a[d.statut] = (a[d.statut] || 0) + 1; return a; }, {});
 // Le bilan n'énumère que les statuts présents : un statut absent vaut zéro et ne s'écrit pas — le
 // document a imprimé « undefined relève de la plateforme » quand le tableau 16 est passé à « partiel ».
-const BILAN_LIB = { produit: 'sont des produits déjà décrits par un workflow', indicateurs: 'disposent de leurs indicateurs', partiel: 'sont partiels', 'à créer': "n'existent qu'avec les indicateurs de bout en bout", plateforme: 'relèvent de la plateforme' };
+const BILAN_LIB = { produit: 'sont des produits déjà décrits par un logigramme', indicateurs: 'disposent de leurs indicateurs', partiel: 'sont partiels', 'à créer': "n'existent qu'avec les indicateurs de bout en bout", plateforme: 'relèvent de la plateforme' };
 const bilanParts = Object.keys(BILAN_LIB).filter(k => cnt[k]).map(k => `${cnt[k]} ${cnt[k] === 1 ? BILAN_LIB[k].replace(/^sont /, 'est ').replace(/^disposent /, 'dispose ').replace(/^relèvent /, 'relève ').replace(/^n'existent /, "n'existe ") : BILAN_LIB[k]}`);
 Cc.push(p([t('Bilan  ', { size: 9, bold: true, color: C.ink }),
   t(`Sur ${AN.DASHBOARDS.length} tableaux : ${bilanParts.join(', ')}. Le corpus fournit donc l'essentiel de la matière ; ce qui manque est concentré sur la mesure de bout en bout et sur ce qui est propre aux agents.`, { size: 9, color: C.ink2 })], { before: 100, after: 0, line: 240 }));
 
 // ---- 6. indicateurs de bout en bout
 Cc.push(h1('6', "Six indicateurs de bout en bout — décision d'architecture"));
-Cc.push(body(t(`Les ${N_IND} indicateurs de pilotage mesurent chacun un maillon à une étape précise. Aucun ne traverse la chaîne. Les six indicateurs ci-dessous sont définis hors des workflows et portés par CS10.5 ; ils sont assemblés à partir des horodatages, des journaux et des dossiers que les services habilitants produisent déjà — aucune donnée nouvelle à saisir. Leur cible n'est fixée qu'après une ligne de base mesurée (règle 1).`, { size: 10, color: C.ink2 })));
+Cc.push(body(t(`Les ${N_IND} indicateurs de pilotage mesurent chacun un maillon à une étape précise. Aucun ne traverse la chaîne. Les six indicateurs ci-dessous sont définis hors des logigrammes et portés par CS10.5 ; ils sont assemblés à partir des horodatages, des journaux et des dossiers que les services habilitants produisent déjà — aucune donnée nouvelle à saisir. Leur cible n'est fixée qu'après une ligne de base mesurée (règle 1).`, { size: 10, color: C.ink2 })));
 const eW = widths(W, [3, 15, 24, 8, 24, 8, 18]);
-const eRows = [headRow(['N°', 'Indicateur', 'Définition', 'De → à', 'Données — services qui les produisent', 'Famille · sens', 'Pourquoi hors workflow'], eW)];
+const eRows = [headRow(['N°', 'Indicateur', 'Définition', 'De → à', 'Données — services qui les produisent', 'Famille · sens', 'Pourquoi hors logigramme'], eW)];
 for (const e of AN.BOUT_EN_BOUT) {
   const sens = e.sens === 'down' ? '▼  à réduire' : e.sens === 'up' ? '▲  à augmenter' : '◆  à interpréter';
   eRows.push(row([
@@ -155,7 +155,7 @@ for (const e of AN.BOUT_EN_BOUT) {
 }
 Cc.push(new Table({ columnWidths: eW, width: { size: W, type: WidthType.DXA }, rows: eRows }));
 Cc.push(p([t('Décision  ', { size: 9, bold: true, color: C.ink }),
-  t("Ces six indicateurs sont retenus comme indicateurs d'effet de l'architecture, distincts des indicateurs de pilotage des workflows ; ils ne sont pas ajoutés aux documents de workflow. Leur propriétaire est CS10.5 ; leur calcul suppose le contrat de mission et l'état de mission du point 17, qui donnent l'identifiant commun reliant les maillons.", { size: 9, color: C.ink2 })], { before: 100, after: 0, line: 240 }));
+  t("Ces six indicateurs sont retenus comme indicateurs d'effet de l'architecture, distincts des indicateurs de pilotage des logigrammes ; ils ne sont pas ajoutés aux documents de logigramme. Leur propriétaire est CS10.5 ; leur calcul suppose le contrat de mission et l'état de mission du point 17, qui donnent l'identifiant commun reliant les maillons.", { size: 9, color: C.ink2 })], { before: 100, after: 0, line: 240 }));
 
 // ---- 7. démarrage
 Cc.push(new Paragraph({ children: [new PageBreak()] }));

@@ -3,7 +3,7 @@
  * SENTINEL DEFENSE — Note d'accompagnement du dossier.
  *
  * Seules les parties rédigées figurent ici. Tout ce qui est dénombrable — documents, capacités,
- * workflows, services, indicateurs, points du registre, questions ouvertes — est **calculé** par
+ * logigrammes, services, indicateurs, points du registre, questions ouvertes — est **calculé** par
  * build_note_docx.js à partir du corpus. Une note dont les chiffres se recopient à la main devient
  * fausse au premier ajout ; celle-ci suit le dossier qu'elle accompagne.
  */
@@ -25,13 +25,13 @@ const LECTURE = [
     ordre: "Étape 1 (Capability Architecture) → Fiches de décision → synthèse des fiches de capacité." },
   { qui: "Autorité de sécurité",
     quoi: "Les quatre questions qui lui reviennent, puis les processus de gouvernance et de sécurité qui les entourent.",
-    ordre: "Fiches de décision → workflows contrôle d'accès, habilitations, diffusion, audit, incident, assistance IA, homologation." },
+    ordre: "Fiches de décision → logigrammes contrôle d'accès, habilitations, diffusion, audit, incident, assistance IA, homologation." },
   { qui: "Architecte d'entreprise",
-    quoi: "Le modèle de données du blueprint, l'export du graphe, et la traçabilité capacité → sous-capacité → workflow → service.",
+    quoi: "Le modèle de données du blueprint, l'export du graphe, et la traçabilité capacité → sous-capacité → logigramme → service.",
     ordre: "schema.md → graph.json → fiches de capacité (rubriques de traçabilité)." },
   { qui: "Maîtrise d'ouvrage et exploitant",
     quoi: "Les processus eux-mêmes, étape par étape, avec leurs contrôles humains, leurs verrous de gouvernance et leurs indicateurs.",
-    ordre: "Les documents de workflow, puis les flux par capacité." },
+    ordre: "Les documents de logigramme, puis les flux par capacité." },
 ];
 
 const DEMANDE = [

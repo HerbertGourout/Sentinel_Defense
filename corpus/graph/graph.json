@@ -96,12 +96,12 @@
    }
   ],
   "notes": {
-   "maturite": "Échelle commune aux dix capacités. Le corpus de workflows et de services habilitants décrit la cible de niveau 4 (surlignée) ; le niveau 5 suppose la levée des points ouverts de la rubrique .9. Le niveau de départ de l'institution n'est pas établi par le corpus : cette échelle est une proposition, à calibrer avec elle.",
+   "maturite": "Échelle commune aux dix capacités. Le corpus de logigrammes et de services habilitants décrit la cible de niveau 4 (surlignée) ; le niveau 5 suppose la levée des points ouverts de la rubrique .9. Le niveau de départ de l'institution n'est pas établi par le corpus : cette échelle est une proposition, à calibrer avec elle.",
    "Capability": "Lecture des types — Cœur de mission : produit directement un effet opérationnel. Habilitante : conditionne la durée et la profondeur de toutes les autres. Transverse : s'applique à chaque étape de chaque capacité. Les notions « partage et continuité opérationnelle » et « disponibilité et résilience » du cadrage initial sont portées en sous-capacités (CS01.3, CS09.2, CS09.6) et non en capacités de niveau 1.",
    "Indicator": "Les cibles sont à fixer par l'institution : elles relèvent de la doctrine, non de l'outil.",
    "DecisionSheet": "Écrire un processus à la place de l'autorité compétente exposerait ce dossier à deux issues également mauvaises : être approuvé sans examen, ou être jugé hors périmètre. Ces quatre questions sont posées pour être tranchées ailleurs.",
    "Programme": "Proposition du cabinet HIDIYA, à valider par l'institution. La Phase 0 prépare la trajectoire, elle ne la fixe pas : la trajectoire se construit au ministère (couche vide « RoadmapItem »). Le budget de la proposition n'est pas repris ici.",
-   "Workstream": "Calendrier indicatif : les composantes se chevauchent. Le rattachement aux points d'architecture, aux workflows et aux indicateurs dit ce que la composante instruit ou met à l'épreuve — pas ce qu'elle livre.",
+   "Workstream": "Calendrier indicatif : les composantes se chevauchent. Le rattachement aux points d'architecture, aux logigrammes et aux indicateurs dit ce que la composante instruit ou met à l'épreuve — pas ce qu'elle livre.",
    "Gate": "Le mois d'un jalon n'est pas fixé : il se déduit de la fin de la dernière composante qui produit ce que le jalon exige. Le franchissement d'un jalon est prononcé par l'institution.",
    "dossier": "Détail repris du dossier de projet. Les seuils, volumes et ordres de grandeur sont ceux que la Phase 0 doit vérifier ou mesurer, pas des engagements : ils s'arrêtent avec l'institution. La composition des instances et la désignation des personnes relèvent d'elle.",
    "emptyTypes": "Ces quatre couches se construisent sur le gabarit du modèle de données remis, à partir des textes officiels publiés — et non à partir de documents transmis à titre privé."
@@ -187,7 +187,7 @@
     "Traçabilité et identifiant unique dès la source",
     "Qualité contrôlée à l'entrée : doublons, complétude, urgence, classification initiale"
    ],
-   "enonce": "CS01 fait entrer l'information dans le circuit national — qu'elle soit recherchée sur ordre du commandement ou qu'elle apparaisse spontanément sur le terrain. Elle commence par l'expression d'un besoin de renseignement et sa transformation en plan de recherche, se poursuit par la capture multiformat, la collecte mobile et hors ligne, l'identification dès la source et la qualification à l'entrée, et s'achève lorsque l'information, contrôlée localement, transmise et accusée, est disponible pour traitement. C'est la seule capacité qui commande aux capteurs : elle ferme la phase d'orientation du cycle du renseignement, absente du corpus jusqu'à l'ajout du workflow d'orientation.",
+   "enonce": "CS01 fait entrer l'information dans le circuit national — qu'elle soit recherchée sur ordre du commandement ou qu'elle apparaisse spontanément sur le terrain. Elle commence par l'expression d'un besoin de renseignement et sa transformation en plan de recherche, se poursuit par la capture multiformat, la collecte mobile et hors ligne, l'identification dès la source et la qualification à l'entrée, et s'achève lorsque l'information, contrôlée localement, transmise et accusée, est disponible pour traitement. C'est la seule capacité qui commande aux capteurs : elle ferme la phase d'orientation du cycle du renseignement, absente du corpus jusqu'à l'ajout du logigramme d'orientation.",
    "apport": [
     "Un besoin exprimé par le commandement descend en questions élémentaires, en ordres de recherche attribués aux capteurs compétents, et remonte en réponse dont la couverture est mesurée — sans passer par des messages informels.",
     "Aucune information n'est perdue en zone isolée : production, stockage chiffré et contrôle local sans réseau, synchronisation différée sans intervention humaine, résolution des conflits de version.",
@@ -337,7 +337,7 @@
    "apport": [
     "La ressaisie disparaît : le papier, le manuscrit et l'audio deviennent des données exploitables, homogènes d'une unité à l'autre.",
     "Le niveau de confiance est calculé et affiché ; la correction humaine assistée n'intervient que là où il est insuffisant, ce qui concentre l'effort des opérateurs sur les cas incertains.",
-    "L'autorité humaine est préservée par construction : trois décisions en cascade — expertise requise, validation hiérarchique requise, statut final — et six étapes humaines dans le workflow de validation.",
+    "L'autorité humaine est préservée par construction : trois décisions en cascade — expertise requise, validation hiérarchique requise, statut final — et six étapes humaines dans le logigramme de validation.",
     "Chaque version, chaque correction et chaque décision de validation sont historisées : la preuve de responsabilité accompagne l'information officielle."
    ],
    "conditions": [
@@ -608,7 +608,7 @@
    "conditions": [
     "La pertinence dépend de la richesse et de l'indexation de CS03 ; une mémoire incomplète produit des situations incomplètes sans que l'utilisateur le voie — d'où l'importance de la qualification des lacunes (étape 10).",
     "La normalisation des toponymes suppose un référentiel national des lieux tenu à jour ; son propriétaire est À confirmer avec les parties prenantes.",
-    "Le rôle d'analyste dans le workflow de recherche n'est pas explicitement nommé : À confirmer avec les parties prenantes."
+    "Le rôle d'analyste dans le logigramme de recherche n'est pas explicitement nommé : À confirmer avec les parties prenantes."
    ],
    "hypothese": "",
    "maturite": [
@@ -747,7 +747,7 @@
     "Les seuils de détection et les délais cibles par niveau de gravité sont des paramètres de doctrine non fixés dans le corpus.",
     "La frontière entre détection et coordination (alertes, étapes 9 à 16) reste un arbitrage ouvert (point 2)."
    ],
-   "hypothese": "Le workflow de gestion des alertes est rattaché en totalité à CS05 ; ses étapes de notification, d'affectation et d'escalade contribuent à CS08 sans y être transférées.",
+   "hypothese": "Le logigramme de gestion des alertes est rattaché en totalité à CS05 ; ses étapes de notification, d'affectation et d'escalade contribuent à CS08 sans y être transférées.",
    "maturite": [
     {
      "niveau": 1,
@@ -882,9 +882,9 @@
    "conditions": [
     "La fiabilité du produit est celle de ses sources : CS06 dépend de CS03 pour le fonds et de CS04 et CS05 pour l'analyse.",
     "La relecture humaine du BRQ (étape 10) n'est pas marquée « contrôle humain » dans la source ; sa nature est à confirmer.",
-    "Production et BRQ partagent les mêmes sous-capacités : l'arbitrage « deux workflows ou un gabarit » (point 1) conditionne la fiche."
+    "Production et BRQ partagent les mêmes sous-capacités : l'arbitrage « deux logigrammes ou un gabarit » (point 1) conditionne la fiche."
    ],
-   "hypothese": "Production et BRQ sont maintenus comme deux workflows distincts réalisant CS06 ; le BRQ est traité comme la variante quotidienne à circuit de validation propre.",
+   "hypothese": "Production et BRQ sont maintenus comme deux logigrammes distincts réalisant CS06 ; le BRQ est traité comme la variante quotidienne à circuit de validation propre.",
    "maturite": [
     {
      "niveau": 1,
@@ -1283,7 +1283,7 @@
     "Incidents de sécurité confinés avant d'être compris, périmètre exposé reconstitué en minutes",
     "IA gouvernée : l'IA ne voit jamais plus que l'utilisateur, ses résultats sont contrôlés avant usage"
    ],
-   "enonce": "CS09 est la capacité transverse de gouvernance : elle s'applique à chaque étape de chaque capacité de mission. Elle gère identités, missions, habilitations et besoin d'en connaître ; applique classification, compartimentation et diffusion contrôlée ; journalise, audite et restitue la chaîne de responsabilité ; détecte, confine et traite les incidents de sécurité ; contrôle les usages de l'IA sous autorité humaine ; assure la disponibilité, la sauvegarde, la reprise et la souveraineté de l'hébergement ; et sécurise les données, les échanges et les secrets. Huit workflows la réalisent, dont trois écrits pour combler des manques identifiés à l'étape 1 — continuité et reprise de la plateforme, homologation des agents et des outils, cycle de vie des habilitations. Ses sept sous-capacités sont toutes couvertes ; CS09.7 reste diffuse et le dit.",
+   "enonce": "CS09 est la capacité transverse de gouvernance : elle s'applique à chaque étape de chaque capacité de mission. Elle gère identités, missions, habilitations et besoin d'en connaître ; applique classification, compartimentation et diffusion contrôlée ; journalise, audite et restitue la chaîne de responsabilité ; détecte, confine et traite les incidents de sécurité ; contrôle les usages de l'IA sous autorité humaine ; assure la disponibilité, la sauvegarde, la reprise et la souveraineté de l'hébergement ; et sécurise les données, les échanges et les secrets. Huit logigrammes la réalisent, dont trois écrits pour combler des manques identifiés à l'étape 1 — continuité et reprise de la plateforme, homologation des agents et des outils, cycle de vie des habilitations. Ses sept sous-capacités sont toutes couvertes ; CS09.7 reste diffuse et le dit.",
    "apport": [
     "Chaque information n'est accessible qu'à ceux qui en ont le droit et le besoin, et à eux seuls : triple contrôle de classification, d'habilitation et de besoin d'en connaître avant toute diffusion.",
     "Aucune action n'est anonyme : acteur, objet, contexte, action et versions sont journalisés, immuables et restituables en chronologie complète.",
@@ -1291,11 +1291,11 @@
     "L'IA ne voit jamais plus que l'utilisateur, ses résultats sont contrôlés avant affichage et validés par un humain avant tout usage opérationnel."
    ],
    "conditions": [
-    "CS09.6 est désormais portée par le workflow continuite ; deux réserves demeurent, hors corpus : les durées d'interruption et pertes de données admissibles (continuite, étape 2) relèvent de la doctrine de l'institution, et l'exploitant de la plateforme n'est pas désigné (point 11). CS09.7 (sécurisation des secrets) reste diffuse : elle apparaît comme service habilitant sans constituer un processus.",
-    "Le cycle de vie administratif des habilitations — arrivée, mutation, montée d'habilitation, départ — est couvert par le workflow habilitations (point 7 fermé) ; les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution, et l'articulation avec les systèmes de gestion du personnel reste à établir (point 10).",
-    "CS09 concentre huit workflows, et dix-huit étapes de gouvernance ou de sécurité sont réparties dans les workflows des autres capacités : ses sous-capacités doivent rester fermement délimitées pour ne pas devenir un fourre-tout."
+    "CS09.6 est désormais portée par le logigramme continuite ; deux réserves demeurent, hors corpus : les durées d'interruption et pertes de données admissibles (continuite, étape 2) relèvent de la doctrine de l'institution, et l'exploitant de la plateforme n'est pas désigné (point 11). CS09.7 (sécurisation des secrets) reste diffuse : elle apparaît comme service habilitant sans constituer un processus.",
+    "Le cycle de vie administratif des habilitations — arrivée, mutation, montée d'habilitation, départ — est couvert par le logigramme habilitations (point 7 fermé) ; les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution, et l'articulation avec les systèmes de gestion du personnel reste à établir (point 10).",
+    "CS09 concentre huit logigrammes, et dix-huit étapes de gouvernance ou de sécurité sont réparties dans les logigrammes des autres capacités : ses sous-capacités doivent rester fermement délimitées pour ne pas devenir un fourre-tout."
    ],
-   "hypothese": "Le workflow d'assistance IA est rattaché à CS09.5 pour son volet de contrôle ; son volet d'assistance contribue à CS02, CS04 et CS06. Ce rattachement traduit l'intention de gouvernance et devra être expliqué pour ne pas laisser croire que l'IA n'est qu'une contrainte.",
+   "hypothese": "Le logigramme d'assistance IA est rattaché à CS09.5 pour son volet de contrôle ; son volet d'assistance contribue à CS02, CS04 et CS06. Ce rattachement traduit l'intention de gouvernance et devra être expliqué pour ne pas laisser croire que l'IA n'est qu'une contrainte.",
    "maturite": [
     {
      "niveau": 1,
@@ -1412,7 +1412,7 @@
    "id": "CS09.7",
    "type": "SubCapability",
    "label": "Sécuriser données, échanges, clés et secrets",
-   "desc": "Chiffrer localement et en transit, protéger les clés. Cette sous-capacité est diffuse : elle apparaît comme service habilitant dans plusieurs workflows sans en constituer un.",
+   "desc": "Chiffrer localement et en transit, protéger les clés. Cette sous-capacité est diffuse : elle apparaît comme service habilitant dans plusieurs logigrammes sans en constituer un.",
    "wf": "collecte — étape 4 ; offline — étape 4 ; diffusion — étape 10 (services habilitants) — À confirmer avec les parties prenantes",
    "capability": "CS09"
   },
@@ -1429,7 +1429,7 @@
     "Performance mesurée : délais, qualité, faux positifs, disponibilité",
     "Montée en maturité nationale et souveraineté sur les modèles"
    ],
-   "enonce": "CS10 fait progresser le dispositif à partir de ses résultats réels. Elle collecte les résultats de mission, les compare aux objectifs, analyse les causes, identifie les améliorations, les soumet à validation institutionnelle, puis fait évoluer référentiels, règles d'analyse, règles de détection, assistants IA et procédures, diffuse les enseignements et enrichit la mémoire nationale. Transverse, elle est alimentée par le retour d'expérience de chaque capacité — indicateurs de pilotage des vingt-cinq workflows, faux positifs des alertes, récurrences logistiques, incidents de sécurité, corrections humaines, satisfaction des besoins de renseignement — et restitue ses évolutions à CS02, CS05 et CS09.",
+   "enonce": "CS10 fait progresser le dispositif à partir de ses résultats réels. Elle collecte les résultats de mission, les compare aux objectifs, analyse les causes, identifie les améliorations, les soumet à validation institutionnelle, puis fait évoluer référentiels, règles d'analyse, règles de détection, assistants IA et procédures, diffuse les enseignements et enrichit la mémoire nationale. Transverse, elle est alimentée par le retour d'expérience de chaque capacité — indicateurs de pilotage des vingt-cinq logigrammes, faux positifs des alertes, récurrences logistiques, incidents de sécurité, corrections humaines, satisfaction des besoins de renseignement — et restitue ses évolutions à CS02, CS05 et CS09.",
    "apport": [
     "Aucun enseignement n'est perdu : chaque mission, chaque alerte, chaque incident laisse une trace exploitée.",
     "L'amélioration est continue mais jamais incontrôlée : toute évolution des référentiels, des règles ou des modèles passe par une validation institutionnelle.",
@@ -1439,7 +1439,7 @@
    "conditions": [
     "CS10 ne mesure que ce qui est instrumenté : les 129 indicateurs de pilotage n'ont pas de cible ; leur fixation est un préalable.",
     "La boucle d'amélioration continue (retex, 11 → 7) suppose une gouvernance des référentiels — propriétaires, fréquence de révision — qui n'est pas décrite.",
-    "Les retours d'expérience intégrés aux autres workflows (alertes 17, incident 18, logistique 16, orientation 18) doivent effectivement alimenter le workflow RETEX ; le mécanisme de consolidation est À confirmer avec les parties prenantes."
+    "Les retours d'expérience intégrés aux autres logigrammes (alertes 17, incident 18, logistique 16, orientation 18) doivent effectivement alimenter le logigramme RETEX ; le mécanisme de consolidation est À confirmer avec les parties prenantes."
    ],
    "hypothese": "",
    "maturite": [
@@ -1466,7 +1466,7 @@
     {
      "niveau": 5,
      "nom": "Automatisé et mesuré",
-     "desc": "Indicateurs des vingt-cinq workflows exploités systématiquement ; récurrences et faux positifs analysés ; améliorations déployées mesurées."
+     "desc": "Indicateurs des vingt-cinq logigrammes exploités systématiquement ; récurrences et faux positifs analysés ; améliorations déployées mesurées."
     },
     {
      "niveau": 6,
@@ -1477,7 +1477,7 @@
    "slug": "Apprendre_Ameliorer",
    "entree": {
     "titre": "Entrée — les résultats réels des missions, les indicateurs, les corrections humaines et les incidents remontent",
-    "desc": "Rapports de fin de mission, comptes rendus, preuves, indicateurs de pilotage des 25 workflows."
+    "desc": "Rapports de fin de mission, comptes rendus, preuves, indicateurs de pilotage des 25 logigrammes."
    },
    "effet": {
     "titre": "Effet souverain — chaque mission améliore les suivantes ; référentiels, règles et modèles progressent sans que le système se modifie seul"
@@ -1541,8 +1541,8 @@
    "id": "CS10.5",
    "type": "SubCapability",
    "label": "Mesurer la performance, les faux positifs et les récurrences",
-   "desc": "Exploiter les indicateurs de pilotage et les retours d'expérience intégrés aux workflows — délais, qualité, faux positifs, incidents récurrents, pannes répétées.",
-   "wf": "indicateurs des 25 workflows ; alertes — étape 17 ; incident — étape 18 ; logistique — étape 16 ; orientation — étape 18 ; continuite — étape 19",
+   "desc": "Exploiter les indicateurs de pilotage et les retours d'expérience intégrés aux logigrammes — délais, qualité, faux positifs, incidents récurrents, pannes répétées.",
+   "wf": "indicateurs des 25 logigrammes ; alertes — étape 17 ; incident — étape 18 ; logistique — étape 16 ; orientation — étape 18 ; continuite — étape 19",
    "capability": "CS10"
   },
   {
@@ -1558,7 +1558,7 @@
    "type": "Workflow",
    "key": "orientation",
    "label": "Orientation et plan de recherche",
-   "title": "Workflow d'orientation et de plan de recherche",
+   "title": "Logigramme d'orientation et de plan de recherche",
    "subtitle": "Du besoin de renseignement exprimé à la réponse restituée : décomposition en questions, confrontation au fonds existant, plan de recherche, attribution aux capteurs, suivi de la collecte et mesure de la satisfaction du besoin.",
    "capability": "CS01",
    "acteurs": "Commandement (demandeur) ; cellule renseignement ; capteurs et unités de recherche ; services spécialisés.",
@@ -2074,7 +2074,7 @@
     "Éléments déjà validés",
     "Sources et date de validité",
     "Limites et incertitudes connues",
-    "Restitution via le workflow de recherche"
+    "Restitution via le logigramme de recherche"
    ],
    "valeur": "Le délai passe de plusieurs jours de collecte à une restitution immédiate",
    "workflow": "orientation",
@@ -2370,7 +2370,7 @@
    "type": "Workflow",
    "key": "collecte",
    "label": "Collecte et transmission",
-   "title": "Workflow de collecte et transmission de l'information",
+   "title": "Logigramme de collecte et transmission de l'information",
    "subtitle": "Continuité opérationnelle, traçabilité et fonctionnement hors ligne — de l'apparition du fait à l'information disponible.",
    "capability": "CS01",
    "acteurs": "Producteur (unité de terrain) ; échelon destinataire.",
@@ -2869,7 +2869,7 @@
    "type": "Workflow",
    "key": "qualification",
    "label": "Qualification",
-   "title": "Workflow de qualification de l'information",
+   "title": "Logigramme de qualification de l'information",
    "subtitle": "Chaîne de traitement, contrôles et capacités d'automatisation — de la réception brute au statut exploitable.",
    "capability": "CS01",
    "acteurs": "Cellule de qualification ; producteur (retour de correction) ; autorité compétente (quarantaine).",
@@ -3272,7 +3272,7 @@
    "ref": "C09",
    "label": "Entrée automatique dans le circuit adapté",
    "bullets": [
-    "Affectation au bon workflow",
+    "Affectation au bon logigramme",
     "Transmission au bon service",
     "Conservation de la priorité",
     "Déclenchement du traitement suivant"
@@ -3418,7 +3418,7 @@
    "type": "Workflow",
    "key": "structuration",
    "label": "Structuration",
-   "title": "Workflow de structuration de l'information",
+   "title": "Logigramme de structuration de l'information",
    "subtitle": "Lecture, extraction, normalisation et enrichissement — du contenu qualifié à l'information prête pour exploitation.",
    "capability": "CS02",
    "acteurs": "Opérateur ; expert (correction humaine assistée).",
@@ -4094,7 +4094,7 @@
    "type": "Workflow",
    "key": "validation",
    "label": "Validation et officialisation",
-   "title": "Workflow de validation et d'officialisation de l'information",
+   "title": "Logigramme de validation et d'officialisation de l'information",
    "subtitle": "Du contrôle du contenu à l'information officielle : vérification, expertise, validation hiérarchique, statut final et archivage.",
    "capability": "CS02",
    "acteurs": "Contrôleur ; opérateur habilité ; expert métier ; autorité hiérarchique.",
@@ -4565,7 +4565,7 @@
    "id": "svc:validation:C09",
    "type": "Service",
    "ref": "C09",
-   "label": "Workflow d'expertise spécialisé",
+   "label": "Logigramme d'expertise spécialisé",
    "bullets": [
     "Affectation automatique de la tâche",
     "Accès aux documents connexes",
@@ -4838,7 +4838,7 @@
    "type": "Workflow",
    "key": "memoire",
    "label": "Mémoire nationale",
-   "title": "Workflow de capitalisation et de mémoire nationale",
+   "title": "Logigramme de capitalisation et de mémoire nationale",
    "subtitle": "De l'information validée à la connaissance institutionnelle : conservation, modélisation, mise en relation, gouvernance et accès contrôlé.",
    "capability": "CS03",
    "acteurs": "Institution — gestionnaire de la mémoire nationale : À confirmer avec les parties prenantes.",
@@ -5309,7 +5309,7 @@
    "type": "Workflow",
    "key": "recherche",
    "label": "Recherche et compréhension de situation",
-   "title": "Workflow de recherche et de compréhension de situation",
+   "title": "Logigramme de recherche et de compréhension de situation",
    "subtitle": "Du besoin opérationnel à la situation comprise : cadrage, recherche gouvernée, contextualisation, qualification des incertitudes et restitution adaptée.",
    "capability": "CS04",
    "acteurs": "Utilisateur opérationnel ; analyste (À confirmer avec les parties prenantes).",
@@ -5793,7 +5793,7 @@
    "type": "Workflow",
    "key": "detection",
    "label": "Détection précoce",
-   "title": "Workflow de détection précoce des menaces et vulnérabilités",
+   "title": "Logigramme de détection précoce des menaces et vulnérabilités",
    "subtitle": "Du périmètre de surveillance à la menace qualifiée : situation de référence, collecte continue, analyses temporelle et géographique, corrélation, hypothèses et validation humaine.",
    "capability": "CS05",
    "acteurs": "Cellule de veille ; analyste (À confirmer avec les parties prenantes).",
@@ -6277,7 +6277,7 @@
    "type": "Workflow",
    "key": "alertes",
    "label": "Gestion des alertes",
-   "title": "Workflow de gestion des alertes",
+   "title": "Logigramme de gestion des alertes",
    "subtitle": "Du signal déclencheur à la clôture tracée : qualification, gravité, confiance, confirmation humaine, notification ciblée, suivi des délais, escalade et mesure des faux positifs.",
    "capability": "CS05",
    "acteurs": "Analyste ; officier de permanence ; autorité de veille ; responsable de traitement ; destinataires habilités.",
@@ -7077,7 +7077,7 @@
    "type": "Workflow",
    "key": "geospatial",
    "label": "Analyse géospatiale",
-   "title": "Workflow d'analyse géospatiale et de situation territoriale",
+   "title": "Logigramme d'analyse géospatiale et de situation territoriale",
    "subtitle": "Du besoin d'analyse à la situation partagée : normalisation des lieux, rattachement territorial, concentration, corridors, évolution temporelle, zones sensibles et cartes adaptées à chaque échelon.",
    "capability": "CS04",
    "acteurs": "Analyste ; commandement ; unités engagées.",
@@ -7794,7 +7794,7 @@
    "type": "Workflow",
    "key": "production",
    "label": "Production des produits d'intelligence",
-   "title": "Workflow de production des produits d'intelligence",
+   "title": "Logigramme de production des produits d'intelligence",
    "subtitle": "Du déclenchement du besoin au produit publié : sélection du produit, consolidation, analyse, contrôle, validation hiérarchique et diffusion adaptée.",
    "capability": "CS06",
    "acteurs": "Cellule de production ; analyste ; expert ; autorité hiérarchique.",
@@ -8271,7 +8271,7 @@
    "type": "Workflow",
    "key": "brq",
    "label": "BRQ",
-   "title": "Workflow de production, de validation et de diffusion du BRQ",
+   "title": "Logigramme de production, de validation et de diffusion du BRQ",
    "subtitle": "Bulletin de renseignement quotidien, bulletins de situation, notes et synthèses : du déclenchement périodique au produit officiellement disponible.",
    "capability": "CS06",
    "acteurs": "Cellule de production ; relecteur humain (étape 10) ; autorité hiérarchique.",
@@ -8777,7 +8777,7 @@
    "type": "Workflow",
    "key": "decision",
    "label": "Aide à la décision",
-   "title": "Workflow d'aide à la décision et de commandement",
+   "title": "Logigramme d'aide à la décision et de commandement",
    "subtitle": "De la situation opérationnelle à la décision exécutable : consolidation, évaluation, scénarios, arbitrage du commandement et diffusion contrôlée.",
    "capability": "CS07",
    "acteurs": "Commandement ; responsables compétents ; cellule d'aide à la décision.",
@@ -9143,7 +9143,7 @@
    "type": "Workflow",
    "key": "execution",
    "label": "Exécution et suivi des décisions",
-   "title": "Workflow d'exécution et de suivi des décisions",
+   "title": "Logigramme d'exécution et de suivi des décisions",
    "subtitle": "De la décision validée à l'exécution capitalisée : décomposition en actions, affectation, transmission, contrôle, validation du résultat et compte rendu.",
    "capability": "CS08",
    "acteurs": "Responsable d'action ; contributeurs ; autorité de contrôle ; valideur ; unités exécutantes.",
@@ -9974,7 +9974,7 @@
    "type": "Workflow",
    "key": "logistique",
    "label": "Gestion logistique",
-   "title": "Workflow de gestion logistique et de disponibilité des moyens",
+   "title": "Logigramme de gestion logistique et de disponibilité des moyens",
    "subtitle": "De l'événement logistique à la disponibilité maîtrisée : état consolidé du parc, impact opérationnel, priorisation, arbitrage, affectation, maintenance, approvisionnement, suivi des délais et analyse des récurrences.",
    "capability": "CS08",
    "acteurs": "Cellule logistique ; autorité logistique ou commandement ; fournisseurs et ateliers ; unités.",
@@ -10771,7 +10771,7 @@
    "type": "Workflow",
    "key": "retex",
    "label": "Retour d'expérience",
-   "title": "Workflow de retour d'expérience et d'amélioration continue",
+   "title": "Logigramme de retour d'expérience et d'amélioration continue",
    "subtitle": "De la mission terminée à la mémoire nationale enrichie : collecte des résultats, analyse des écarts et des causes, validation institutionnelle et mise à jour des référentiels.",
    "capability": "CS10",
    "acteurs": "Analystes ; experts ; états-majors ; autorités.",
@@ -11194,7 +11194,7 @@
    "type": "Workflow",
    "key": "diffusion",
    "label": "Diffusion contrôlée",
-   "title": "Workflow de diffusion contrôlée de l'information",
+   "title": "Logigramme de diffusion contrôlée de l'information",
    "subtitle": "De l'information validée à la diffusion maîtrisée : classification, périmètre, habilitations, besoin d'en connaître, transmission sécurisée, suivi et révocation.",
    "capability": "CS09",
    "acteurs": "Cellule de diffusion ; autorité hiérarchique ; destinataires ; états-majors.",
@@ -11910,14 +11910,14 @@
    "type": "Workflow",
    "key": "acces",
    "label": "Contrôle d'accès",
-   "title": "Workflow de contrôle d'accès et de gouvernance des droits",
+   "title": "Logigramme de contrôle d'accès et de gouvernance des droits",
    "subtitle": "De la demande d'accès à la protection permanente : identité, mission active, habilitations, besoin d'en connaître, classification, décision et surveillance continue.",
    "capability": "CS09",
    "acteurs": "Utilisateur ; autorité d'approbation (étape 9B).",
    "produits": "Décision d'accès explicable ; journal ; révocation automatique.",
    "donnees": "Identités ; missions ; habilitations ; classification.",
    "controles": "Décision 8. Journalisation systématique (étape 10). Surveillance continue et révocation (étape 11).",
-   "note": "Hors cadrage initial. Le cycle de vie administratif des habilitations (arrivée, mutation, départ) est porté par le workflow habilitations (point 7 fermé) ; acces en vérifie l'application à chaque demande d'accès.",
+   "note": "Hors cadrage initial. Le cycle de vie administratif des habilitations (arrivée, mutation, départ) est porté par le logigramme habilitations (point 7 fermé) ; acces en vérifie l'application à chaque demande d'accès.",
    "nSteps": 13,
    "nServices": 10,
    "nDecisions": 1,
@@ -12375,7 +12375,7 @@
    "type": "Workflow",
    "key": "audit",
    "label": "Audit et traçabilité",
-   "title": "Workflow d'audit et de traçabilité des actions",
+   "title": "Logigramme d'audit et de traçabilité des actions",
    "subtitle": "De l'action réalisée à la restitution des preuves : acteur, objet, contexte, versions, conformité et chronologie complète.",
    "capability": "CS09",
    "acteurs": "Utilisateur (acteur tracé) ; auditeur ou investigateur (À confirmer avec les parties prenantes).",
@@ -12762,7 +12762,7 @@
    "type": "Workflow",
    "key": "incident",
    "label": "Incident de sécurité",
-   "title": "Workflow de traitement d'un incident de sécurité",
+   "title": "Logigramme de traitement d'un incident de sécurité",
    "subtitle": "De la détection à la posture renforcée : qualification, confinement immédiat, révocation d'urgence, détermination du périmètre exposé à partir du journal d'audit, notification, investigation, remédiation et retour d'expérience.",
    "capability": "CS09",
    "acteurs": "Cellule de sécurité ; autorité de sécurité ; commandement ; autorités et partenaires extérieurs (étape 11A).",
@@ -13586,7 +13586,7 @@
    "type": "Workflow",
    "key": "offline",
    "label": "Mode déconnecté",
-   "title": "Workflow de continuité opérationnelle en mode déconnecté",
+   "title": "Logigramme de continuité opérationnelle en mode déconnecté",
    "subtitle": "Offline first : consultation et production locales, stockage chiffré, contrôle sur place, puis synchronisation immédiate ou différée au retour du réseau.",
    "capability": "CS01",
    "acteurs": "Personnel en opération ; unité isolée.",
@@ -14044,7 +14044,7 @@
    "type": "Workflow",
    "key": "ia",
    "label": "Assistance IA",
-   "title": "Workflow d'assistance IA souveraine et de contrôle humain",
+   "title": "Logigramme d'assistance IA souveraine et de contrôle humain",
    "subtitle": "De la demande d'assistance à l'usage opérationnel : vérification des droits, contexte autorisé, génération assistée, contrôle qualité, explicabilité et validation humaine.",
    "capability": "CS09",
    "acteurs": "Utilisateur ; analyste (analyse humaine, étape 7).",
@@ -14432,14 +14432,14 @@
    "type": "Workflow",
    "key": "continuite",
    "label": "Continuité et reprise de la plateforme",
-   "title": "Workflow de continuité d'activité et de reprise de la plateforme",
+   "title": "Logigramme de continuité d'activité et de reprise de la plateforme",
    "subtitle": "De l'exigence de continuité à la disponibilité prouvée : sauvegarde du patrimoine, réplication sur un site souverain, exercices de reprise, posture de continuité décidée, restauration ordonnée et preuve opposable.",
    "capability": "CS09",
    "acteurs": "Autorité de sécurité ; exploitant de la plateforme ; commandement (arbitrage de la posture) ; unités utilisatrices (À confirmer avec les parties prenantes).",
    "produits": "Plan de continuité validé ; sauvegardes contrôlées et répliquées ; posture de continuité décidée et tracée ; service rétabli ; preuve de continuité opposable.",
    "donnees": "Patrimoine informationnel et ses preuves ; journaux d'audit ; habilitations ; référentiels nationaux ; paramétrage de la plateforme.",
    "controles": "Gouvernance : étapes 2 (exigences), 6 (réplication souveraine), 12B, 12C (bascule, suspension) et 13 (information). Humain : étapes 4 (validation du plan), 8 (exercice de reprise) et 17A (retour au service nominal). Décisions 11 (trois postures) et 16. Boucle 17B → 14.",
-   "note": "Ajouté après analyse des manques : CS09.6 était la seule sous-capacité de la carte sans workflow (point 6). Les durées d'interruption et pertes de données admissibles restent à fixer par l'institution — aucune valeur cible n'est portée par le corpus.",
+   "note": "Ajouté après analyse des manques : CS09.6 était la seule sous-capacité de la carte sans logigramme (point 6). Les durées d'interruption et pertes de données admissibles restent à fixer par l'institution — aucune valeur cible n'est portée par le corpus.",
    "nSteps": 23,
    "nServices": 23,
    "nDecisions": 2,
@@ -15276,14 +15276,14 @@
    "type": "Workflow",
    "key": "homologation",
    "label": "Homologation et cycle de vie des agents",
-   "title": "Workflow d'homologation et de cycle de vie des agents et des outils",
+   "title": "Logigramme d'homologation et de cycle de vie des agents et des outils",
    "subtitle": "De la demande de mise en service au retrait : cadrage de l'autonomie, analyse de risque proportionnée, évaluation et cloisonnement, décision d'homologation, déploiement progressif réversible, observation en service réel, réévaluation et sortie de service.",
    "capability": "CS09",
    "acteurs": "Demandeur (cellule ou direction métier) ; autorité d'homologation ; responsable IA (suspension, retrait) ; utilisateurs du périmètre d'emploi — désignations à confirmer (point 18).",
    "produits": "Dossier d'homologation instruit ; décision d'homologation bornée et datée ; inscription au registre des agents et des outils ; parc maîtrisé et opposable.",
    "donnees": "Jeux d'évaluation institutionnels ; résultats d'évaluation ; registre des agents (version, propriétaire, classification, statut) ; traces d'emploi.",
    "controles": "Gouvernance : étapes 2 (niveau d'autonomie), 7 (cloisonnement), 10A et 10C (homologation, refus), 11 (registre), 15B (suspension) et 18 (retrait). Humain : étapes 8 (revue d'homologation) et 17 (arbitrage de cycle de vie). Décisions 9 (trois issues) et 14. Boucles 10B → 5 et 17 → 4.",
-   "note": "Ajouté après analyse des manques : aucun workflow ne décrivait la mise en service d'un agent ou d'un outil (point 16). La formalité est proportionnée au risque d'emploi (étape 3), conformément au point 17. Rattachement dual assumé : le contrôle relève de CS09.5, la réévaluation et la sortie de service de CS10.4.",
+   "note": "Ajouté après analyse des manques : aucun logigramme ne décrivait la mise en service d'un agent ou d'un outil (point 16). La formalité est proportionnée au risque d'emploi (étape 3), conformément au point 17. Rattachement dual assumé : le contrôle relève de CS09.5, la réévaluation et la sortie de service de CS10.4.",
    "nSteps": 22,
    "nServices": 22,
    "nDecisions": 2,
@@ -16087,14 +16087,14 @@
    "type": "Workflow",
    "key": "habilitations",
    "label": "Cycle de vie des habilitations",
-   "title": "Workflow de cycle de vie des habilitations et des accès",
+   "title": "Logigramme de cycle de vie des habilitations et des accès",
    "subtitle": "De l'événement de gestion du personnel au retrait vérifié : besoin d'en connaître instruit, décision d'habilitation bornée et datée, ouverture des droits, revue périodique, retrait effectif et contrôle d'absence d'accès résiduel.",
    "capability": "CS09",
    "acteurs": "Autorité d'habilitation ; autorité de sécurité ; unité d'affectation et autorité hiérarchique ; titulaire des droits ; gestion du personnel — désignations à confirmer (point 11).",
    "produits": "Habilitation accordée, bornée et datée ; droits effectifs ouverts dans la plateforme ; registre des habilitations à jour ; preuve du cycle de vie ; retrait vérifié.",
    "donnees": "Identités et affectations ; besoin d'en connaître ; niveaux et compartiments ; décisions d'habilitation ; dates de revue et de fin.",
    "controles": "Gouvernance : étapes 2 (effets sur les droits), 4 (besoin d'en connaître), 6 (prérequis), 9A et 9C (décision, refus), 10 (ouverture), 12 (registre), 15B (ajustement), 16 à 18 (fin de droits, retrait, absence d'accès résiduel). Humain : étapes 7 (instruction) et 13 (revue périodique). Décisions 8 (trois issues) et 14. Boucles 9B → 5 et 15A → 13.",
-   "note": "Ajouté après analyse des manques : acces vérifiait les droits, aucun workflow ne les attribuait ni ne les retirait (point 7). L'étape 18 répond directement à la vulnérabilité que le registre nommait — un compte actif après le départ d'un agent. Les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution : aucune valeur n'est portée par le corpus.",
+   "note": "Ajouté après analyse des manques : acces vérifiait les droits, aucun logigramme ne les attribuait ni ne les retirait (point 7). L'étape 18 répond directement à la vulnérabilité que le registre nommait — un compte actif après le départ d'un agent. Les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution : aucune valeur n'est portée par le corpus.",
    "nSteps": 23,
    "nServices": 23,
    "nDecisions": 2,
@@ -17231,7 +17231,7 @@
    "maillon": "M8",
    "corpus": "execution C01–C05 (décision → plan → responsabilités → délais), C09–C12 · indicateurs execution (délai décision → clôture, accusés de prise en compte, conformité et délais)",
    "statut": "indicateurs",
-   "note": "La chaîne décision → actions → responsables → délais → résultats → effets est le workflow d'exécution lui-même.",
+   "note": "La chaîne décision → actions → responsables → délais → résultats → effets est le logigramme d'exécution lui-même.",
    "order": 8
   },
   {
@@ -17319,7 +17319,7 @@
    "maillon": "plateforme",
    "corpus": "homologation C13 (registre : version, propriétaire, statut), C15 (tâches réussies, corrections humaines, refus, comportements anormaux), C16–C18 (conformité d'emploi, extension, suspension), C19 (réévaluation) · indicateurs homologation (délai d'homologation, corrections humaines, suspensions, réévaluations)",
    "statut": "partiel",
-   "note": "Réussite des tâches, correction humaine, erreurs et comportements anormaux : couverts depuis l'ajout du workflow homologation (point 16 fermé). Coût, temps de calcul, appels d'outils et délégations entre agents : point 20, couche d'observabilité de la plateforme.",
+   "note": "Réussite des tâches, correction humaine, erreurs et comportements anormaux : couverts depuis l'ajout du logigramme homologation (point 16 fermé). Coût, temps de calcul, appels d'outils et délégations entre agents : point 20, couche d'observabilité de la plateforme.",
    "order": 16
   },
   {
@@ -17339,7 +17339,7 @@
    "label": "Attente humaine (validations en cours)",
    "famille": "transverse",
    "maillon": "tous",
-   "corpus": "Étapes humaines des 25 workflows — validation ét. 8A, 8B, 9, 11A, 11B, 12 · alertes ét. 6, 16 · decision ét. 6, 7, 8 · execution ét. 14 · diffusion ét. 8A, 8B · incident ét. 14, 17 · retex ét. 6 · geospatial ét. 13 · collecte ét. 5 · logistique ét. 9 · ia ét. 7 · structuration ét. 11B · continuite ét. 4, 8, 17A · indicateurs validation (délai d'attente en revue d'expert, recours à l'expertise), structuration (charge de correction humaine), brq (charge de relecture), ia (temps d'analyse humaine)",
+   "corpus": "Étapes humaines des 25 logigrammes — validation ét. 8A, 8B, 9, 11A, 11B, 12 · alertes ét. 6, 16 · decision ét. 6, 7, 8 · execution ét. 14 · diffusion ét. 8A, 8B · incident ét. 14, 17 · retex ét. 6 · geospatial ét. 13 · collecte ét. 5 · logistique ét. 9 · ia ét. 7 · structuration ét. 11B · continuite ét. 4, 8, 17A · indicateurs validation (délai d'attente en revue d'expert, recours à l'expertise), structuration (charge de correction humaine), brq (charge de relecture), ia (temps d'analyse humaine)",
    "statut": "partiel",
    "note": "Indicateur 2 — temps plateforme contre temps d'attente humaine. Le tableau le plus stratégique pour l'organisation : il montre où l'institution, pas la machine, ralentit — et où l'attente est une garantie voulue.",
    "order": 18
@@ -17352,7 +17352,7 @@
    "maillon": "MT",
    "corpus": "acces C08–C09 (audit permanent, surveillance des accès) · diffusion C14–C17 (supervision, contrôle continu, révocation) · incident C01–C22 · habilitations C14 (registre des habilitations), C18 (retrait effectif), C19 (absence d'accès résiduel) · indicateurs acces, diffusion, incident, habilitations (refus, droits expirés non révoqués, anomalies d'accès, révocations, comptes sans titulaire, délais de confinement)",
    "statut": "indicateurs",
-   "note": "Prévention des fuites → point 19. Agents suspendus et outils retirés : homologation C13, C18, C21 (point 16 fermé). Cycle de vie des habilitations : workflow habilitations (point 7 fermé) ; l'accès d'urgence (« break-glass ») reste à décrire — à instruire avec l'autorité de sécurité.",
+   "note": "Prévention des fuites → point 19. Agents suspendus et outils retirés : homologation C13, C18, C21 (point 16 fermé). Cycle de vie des habilitations : logigramme habilitations (point 7 fermé) ; l'accès d'urgence (« break-glass ») reste à décrire — à instruire avec l'autorité de sécurité.",
    "order": 19
   },
   {
@@ -17409,7 +17409,7 @@
    "donnees": "collecte C03 (horodatage et origine) · qualification C13 (journal) · validation C19 (preuve d'officialisation) · decision C06 (traçabilité de la décision) · execution C01 (enregistrement de la décision)",
    "famille": "Délai",
    "sens": "À réduire",
-   "pourquoi": "Chaque workflow mesure son propre délai ; aucun ne dit combien de temps l'institution met, en tout, pour décider sur un fait. C'est le premier tronçon (événement → observation → rapport → réception → validation) qui révèle où le temps se perd.",
+   "pourquoi": "Chaque logigramme mesure son propre délai ; aucun ne dit combien de temps l'institution met, en tout, pour décider sur un fait. C'est le premier tronçon (événement → observation → rapport → réception → validation) qui révèle où le temps se perd.",
    "order": 1
   },
   {
@@ -17486,7 +17486,7 @@
    "pal": "cmd",
    "perimetre": "Aucune capacité : mécanisme transverse. Interprète l'intention, sélectionne les capacités, mobilise les équipes responsables et contributrices, applique politiques et validations, supervise de bout en bout.",
    "agents": "Mission Commander → orientation C01–C03 (guichet, enregistrement, clarification) · Mission Planner → orientation C04, C06, C08 (décomposition, plan) · Orchestrator → orientation C11, execution C02–C04 (attribution, plan d'action, unités, responsabilités) · Mission State Manager → execution C09–C11, orientation C14 (dossier, avancement, couverture) · Human Approval Coordinator → validation C11, C13 (niveau de validation, escalade)",
-   "ecart": "Sans porteur dans le corpus : les services cités existent mais sont dispersés dans quatre workflows et ne constituent pas un mécanisme de mission. Le contrat de mission, la composition dynamique des équipes et l'état de mission sont à décrire — point 17. La formalité doit croître avec le niveau de risque : une recherche simple (CS04) ne doit pas exiger le même contrat qu'une décision de commandement."
+   "ecart": "Sans porteur dans le corpus : les services cités existent mais sont dispersés dans quatre logigrammes et ne constituent pas un mécanisme de mission. Le contrat de mission, la composition dynamique des équipes et l'état de mission sont à décrire — point 17. La formalité doit croître avec le niveau de risque : une recherche simple (CS04) ne doit pas exiger le même contrat qu'une décision de commandement."
   },
   {
    "id": "team:T1",
@@ -17530,7 +17530,7 @@
    "pal": "team",
    "perimetre": "CS04.1 à CS04.6 — recherche, geospatial.",
    "agents": "Mission Context → recherche C01–C02 · Search et Retrieval → recherche C03–C05 · Timeline → recherche C06, C08 · Geospatial → geospatial C03–C14 · Evidence → recherche C10 · Situation Builder → recherche C12, geospatial C16",
-   "ecart": "L'analyse géospatiale (19 services, workflow absent des 17 initiaux) est portée par un seul agent dans le modèle : à dimensionner comme une sous-équipe. La validation par l'analyste (CS04.6 — geospatial, étape 13 ; recherche, étape 10) reste humaine."
+   "ecart": "L'analyse géospatiale (19 services, logigramme absent des 17 initiaux) est portée par un seul agent dans le modèle : à dimensionner comme une sous-équipe. La validation par l'analyste (CS04.6 — geospatial, étape 13 ; recherche, étape 10) reste humaine."
   },
   {
    "id": "team:T5",
@@ -17574,7 +17574,7 @@
    "pal": "team",
    "perimetre": "CS08.1 à CS08.6 — execution, logistique.",
    "agents": "Action Planning → execution C02, C05 · Task Assignment → execution C03–C04 · Dependency → execution C06 · Mission Tracking → execution C09–C11 · Delay Detection → execution C12, logistique C15 · Escalation → execution C15, logistique C17 · Execution Reporting → execution C20–C21 · à ajouter : disponibilité des moyens → logistique C01–C11, C19–C21",
-   "ecart": "Deux corrections. Leur C8 contient « diffusion classifiée » : chez nous la diffusion est CS09.2 (T9). La logistique (CS08.2 — 21 services, workflow absent des 17 initiaux) n'a aucun agent : un agent de disponibilité des moyens est à ajouter à T8. Validation du résultat (CS08.5 — execution, étape 14) et autorisation de l'action (commandement) restent humaines."
+   "ecart": "Deux corrections. Leur C8 contient « diffusion classifiée » : chez nous la diffusion est CS09.2 (T9). La logistique (CS08.2 — 21 services, logigramme absent des 17 initiaux) n'a aucun agent : un agent de disponibilité des moyens est à ajouter à T8. Validation du résultat (CS08.5 — execution, étape 14) et autorisation de l'action (commandement) restent humaines."
   },
   {
    "id": "team:T9",
@@ -17585,7 +17585,7 @@
    "pal": "gov",
    "perimetre": "CS09.1, CS09.2, CS09.3, CS09.5 — acces, habilitations, diffusion, audit, ia, homologation ; CS09.4 (incident) à ajouter ; CS09.6 (continuite) et CS09.7 portés par la plateforme.",
    "agents": "Identity Context → acces C01–C02 · Policy → acces C06 · Access Control → acces C03–C04, C07 · Classification → acces C05, diffusion C02 · Redaction → diffusion C08 · Audit → audit C01–C09, acces C08 · AI Safety → ia C01, C04–C05 · à ajouter : diffusion contrôlée → diffusion C01–C19 ; réponse à incident → incident C01–C22",
-   "ecart": "Le traitement d'incident (CS09.4 — 22 services, workflow absent des 17 initiaux) n'a pas d'agent : à ajouter à T9 ou à porter par la couche d'observabilité de la plateforme (gestion des incidents et anomalies). Disponibilité et reprise (CS09.6 — désormais décrite par le workflow continuite) et secrets (CS09.7) relèvent de la plateforme (couches 11 et 9), pas d'une équipe. Le cycle de vie des habilitations (habilitations, point 7 fermé) et l'homologation des agents (homologation, point 16 fermé) sont instruits et décidés par des autorités humaines — habilitations, étapes 7, 8, 13 et 14 ; homologation, étapes 8, 9, 14 et 17 — : aucun agent n'y décide. Validation des exceptions (diffusion, étape 8B) et clôture d'incident (incident, étapes 14 et 17) restent humaines."
+   "ecart": "Le traitement d'incident (CS09.4 — 22 services, logigramme absent des 17 initiaux) n'a pas d'agent : à ajouter à T9 ou à porter par la couche d'observabilité de la plateforme (gestion des incidents et anomalies). Disponibilité et reprise (CS09.6 — désormais décrite par le logigramme continuite) et secrets (CS09.7) relèvent de la plateforme (couches 11 et 9), pas d'une équipe. Le cycle de vie des habilitations (habilitations, point 7 fermé) et l'homologation des agents (homologation, point 16 fermé) sont instruits et décidés par des autorités humaines — habilitations, étapes 7, 8, 13 et 14 ; homologation, étapes 8, 9, 14 et 17 — : aucun agent n'y décide. Validation des exceptions (diffusion, étape 8B) et clôture d'incident (incident, étapes 14 et 17) restent humaines."
   },
   {
    "id": "team:T10",
@@ -17594,9 +17594,9 @@
    "orig": "Continuous Learning",
    "cs": "CS10",
    "pal": "lrn",
-   "perimetre": "CS10.1 à CS10.6 — retex, retours intégrés aux workflows.",
+   "perimetre": "CS10.1 à CS10.6 — retex, retours intégrés aux logigrammes.",
    "agents": "RETEX Collector → retex C01 · Lessons Learned → retex C04 · Root Cause → retex C03 · Evaluation → retex C02, ia C04 · Improvement Proposal → retex C04, C06 · Knowledge Evolution → retex C06–C08 · Training Support → retex C09",
-   "ecart": "Correspondance complète. La validation institutionnelle (CS10.3 — retex, étape 6) reste humaine. Le cycle « test → homologation → déploiement progressif → mesure → retour arrière » est désormais décrit par le workflow homologation (point 16 fermé) : T10 en est l'utilisateur pour la réévaluation et la sortie de service (homologation C19–C21)."
+   "ecart": "Correspondance complète. La validation institutionnelle (CS10.3 — retex, étape 6) reste humaine. Le cycle « test → homologation → déploiement progressif → mesure → retour arrière » est désormais décrit par le logigramme homologation (point 16 fermé) : T10 en est l'utilisateur pour la réévaluation et la sortie de service (homologation C19–C21)."
   },
   {
    "id": "layer:1",
@@ -17671,8 +17671,8 @@
   {
    "id": "layer:8",
    "type": "PlatformLayer",
-   "label": "Workflows durables et orchestration",
-   "contenu": "Moteur de workflow (étapes durables, approbations, temporisations, reprises, compensations), état de mission, ordonnancement et priorité, reprise sur échec, service de tâches humaines, terminaison de mission.",
+   "label": "Logigrammes durables et orchestration",
+   "contenu": "Moteur de logigramme (étapes durables, approbations, temporisations, reprises, compensations), état de mission, ordonnancement et priorité, reprise sur échec, service de tâches humaines, terminaison de mission.",
    "corpus": "Moteur → execution C11–C15, alertes C16–C18, logistique C15–C17 (suivi, délais, relances, escalades) · tâches humaines → validation C01–C15, ia C06, decision C05 · terminaison → alertes C19, execution C18, incident C20 (clôtures officielles) · reprise → offline C07–C08, execution C19.",
    "manque": "État de mission global et ordonnancement des missions — point 17.",
    "niveau": "logique",
@@ -17711,9 +17711,9 @@
   {
    "id": "point:1",
    "type": "ArchitecturePoint",
-   "label": "Production et BRQ : deux workflows ou un workflow et un gabarit ?",
+   "label": "Production et BRQ : deux logigrammes ou un logigramme et un gabarit ?",
    "kind": "Arbitrage",
-   "detail": "Le BRQ est une variante détaillée de la production, avec les mêmes verrous de gouvernance (3, 9, 11, 12 contre 3, 9, 10, 11). Les deux se rattachent à CS06 sur les mêmes sous-capacités. Maintenir deux workflows est défendable si le BRQ a un circuit de validation propre ; sinon, un gabarit de produit dans le catalogue institutionnel suffit.",
+   "detail": "Le BRQ est une variante détaillée de la production, avec les mêmes verrous de gouvernance (3, 9, 11, 12 contre 3, 9, 10, 11). Les deux se rattachent à CS06 sur les mêmes sous-capacités. Maintenir deux logigrammes est défendable si le BRQ a un circuit de validation propre ; sinon, un gabarit de produit dans le catalogue institutionnel suffit.",
    "origine": "capacites",
    "order": 1
   },
@@ -17740,7 +17740,7 @@
    "type": "ArchitecturePoint",
    "label": "Assistance IA : rattachement dual.",
    "kind": "Arbitrage",
-   "detail": "Le workflow ia contrôle l'IA (droits, vérification, validation humaine) et l'utilise (recherche, résumé, rédaction). Le contrôle relève de CS09.5 ; l'assistance sert CS02, CS04 et CS06. Le rattachement principal à CS09 traduit l'intention de gouvernance ; il devra être expliqué pour ne pas laisser croire que l'IA n'est qu'une contrainte.",
+   "detail": "Le logigramme ia contrôle l'IA (droits, vérification, validation humaine) et l'utilise (recherche, résumé, rédaction). Le contrôle relève de CS09.5 ; l'assistance sert CS02, CS04 et CS06. Le rattachement principal à CS09 traduit l'intention de gouvernance ; il devra être expliqué pour ne pas laisser croire que l'IA n'est qu'une contrainte.",
    "origine": "capacites",
    "order": 4
   },
@@ -17756,18 +17756,18 @@
   {
    "id": "point:6",
    "type": "ArchitecturePoint",
-   "label": "CS09.6 — continuité et reprise de la plateforme : le workflow manquant a été écrit.",
+   "label": "CS09.6 — continuité et reprise de la plateforme : le logigramme manquant a été écrit.",
    "kind": "Décision prise",
-   "detail": "Le manque était réel : le mode déconnecté traite le terminal isolé, pas la perte du centre, et CS09.6 était la seule sous-capacité de la carte qu'aucun workflow ne réalisait. Le workflow continuite comble l'écart — préparation et exigences, sauvegarde et réplication sur un site souverain, exercices de reprise, posture de continuité décidée en cas d'atteinte, restauration par ordre de priorité, preuve de continuité opposable. Deux réserves subsistent, qui ne relèvent pas du corpus : les durées d'interruption et les pertes de données admissibles (étape 2) sont une doctrine à fixer par l'institution, et la désignation de l'exploitant de la plateforme reste À confirmer avec les parties prenantes (point 11).",
+   "detail": "Le manque était réel : le mode déconnecté traite le terminal isolé, pas la perte du centre, et CS09.6 était la seule sous-capacité de la carte qu'aucun logigramme ne réalisait. Le logigramme continuite comble l'écart — préparation et exigences, sauvegarde et réplication sur un site souverain, exercices de reprise, posture de continuité décidée en cas d'atteinte, restauration par ordre de priorité, preuve de continuité opposable. Deux réserves subsistent, qui ne relèvent pas du corpus : les durées d'interruption et les pertes de données admissibles (étape 2) sont une doctrine à fixer par l'institution, et la désignation de l'exploitant de la plateforme reste À confirmer avec les parties prenantes (point 11).",
    "origine": "capacites",
    "order": 6
   },
   {
    "id": "point:7",
    "type": "ArchitecturePoint",
-   "label": "CS09.1 — cycle de vie des habilitations : le workflow manquant a été écrit.",
+   "label": "CS09.1 — cycle de vie des habilitations : le logigramme manquant a été écrit.",
    "kind": "Décision prise",
-   "detail": "Le manque était réel : acces vérifiait les droits, mais aucun workflow ne les attribuait, ne les modifiait ni ne les retirait. Le workflow habilitations couvre le cycle complet — événement de gestion du personnel, besoin d'en connaître instruit, décision d'habilitation bornée et datée, ouverture des droits, revue périodique, fin de droits et retrait. Son étape 18 répond directement à la vulnérabilité nommée ici : le contrôle d'absence d'accès résiduel cherche les comptes actifs sans titulaire en fonction, les droits orphelins et les accès conservés par un partage ou un automatisme. Deux réserves demeurent, hors corpus : les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution, et l'articulation avec les systèmes de gestion du personnel reste à établir (point 10).",
+   "detail": "Le manque était réel : acces vérifiait les droits, mais aucun logigramme ne les attribuait, ne les modifiait ni ne les retirait. Le logigramme habilitations couvre le cycle complet — événement de gestion du personnel, besoin d'en connaître instruit, décision d'habilitation bornée et datée, ouverture des droits, revue périodique, fin de droits et retrait. Son étape 18 répond directement à la vulnérabilité nommée ici : le contrôle d'absence d'accès résiduel cherche les comptes actifs sans titulaire en fonction, les droits orphelins et les accès conservés par un partage ou un automatisme. Deux réserves demeurent, hors corpus : les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution, et l'articulation avec les systèmes de gestion du personnel reste à établir (point 10).",
    "origine": "capacites",
    "order": 7
   },
@@ -17794,7 +17794,7 @@
    "type": "ArchitecturePoint",
    "label": "Bénéficiaires extérieurs et échanges en coalition.",
    "kind": "À confirmer",
-   "detail": "Aucun workflow ne traite l'échange avec des partenaires extérieurs. CS09 mentionne les partenaires parmi ses bénéficiaires sous réserve. Un choix de périmètre est à expliciter.",
+   "detail": "Aucun logigramme ne traite l'échange avec des partenaires extérieurs. CS09 mentionne les partenaires parmi ses bénéficiaires sous réserve. Un choix de périmètre est à expliciter.",
    "origine": "capacites",
    "order": 10
   },
@@ -17810,7 +17810,7 @@
   {
    "id": "point:12",
    "type": "ArchitecturePoint",
-   "label": "Numérotation CS01–CS10 distincte des références « Capacité Cnn » des documents de workflow.",
+   "label": "Numérotation CS01–CS10 distincte des références « Capacité Cnn » des documents de logigramme.",
    "kind": "Décision prise",
    "detail": "Les 388 services habilitants conservent leur référence Cnn propre à chaque document. Les capacités souveraines portent le préfixe CS pour éviter toute collision. Cette convention est à propager dans la documentation du générateur.",
    "origine": "capacites",
@@ -17821,7 +17821,7 @@
    "type": "ArchitecturePoint",
    "label": "Import depuis un support physique contrôlé en environnement isolé.",
    "kind": "Manque",
-   "detail": "La collecte accueille papier, saisie mobile ou web, audio, photo, import de document et systèmes existants (collecte, étape 3) ; le mode déconnecté (offline) traite le terminal privé de réseau. Aucun workflow ne décrit l'entrée d'informations depuis un support physique contrôlé — clé, disque, média — vers un environnement isolé ou depuis celui-ci, avec contrôle du support, du contenu et de la chaîne de garde. À instruire avec l'autorité de sécurité ; relève de CS01.2 et de CS09.7.",
+   "detail": "La collecte accueille papier, saisie mobile ou web, audio, photo, import de document et systèmes existants (collecte, étape 3) ; le mode déconnecté (offline) traite le terminal privé de réseau. Aucun logigramme ne décrit l'entrée d'informations depuis un support physique contrôlé — clé, disque, média — vers un environnement isolé ou depuis celui-ci, avec contrôle du support, du contenu et de la chaîne de garde. À instruire avec l'autorité de sécurité ; relève de CS01.2 et de CS09.7.",
    "origine": "capacites",
    "order": 13
   },
@@ -17830,7 +17830,7 @@
    "type": "ArchitecturePoint",
    "label": "Effacement sécurisé ou mise hors service à distance d'un terminal compromis ou perdu.",
    "kind": "Manque",
-   "detail": "Le traitement d'incident confine, isole et révoque les accès (incident, étapes 6 à 8) et le mode déconnecté (offline) conserve un cache opérationnel chiffré sur le terminal. Aucun workflow ne prévoit l'effacement sécurisé, la révocation des clés locales ou la mise hors service à distance d'un terminal compromis, perdu ou capturé. À instruire avec l'autorité de sécurité ; relève de CS09.4 et de CS01.3.",
+   "detail": "Le traitement d'incident confine, isole et révoque les accès (incident, étapes 6 à 8) et le mode déconnecté (offline) conserve un cache opérationnel chiffré sur le terminal. Aucun logigramme ne prévoit l'effacement sécurisé, la révocation des clés locales ou la mise hors service à distance d'un terminal compromis, perdu ou capturé. À instruire avec l'autorité de sécurité ; relève de CS09.4 et de CS01.3.",
    "origine": "capacites",
    "order": 14
   },
@@ -17839,16 +17839,16 @@
    "type": "ArchitecturePoint",
    "label": "Exigences sur les équipements et réseaux hétérogènes du terrain.",
    "kind": "À confirmer",
-   "detail": "Le mode déconnecté (offline) définit un mode dégradé maîtrisé, mais aucun workflow ne fixe d'exigence sur les équipements et réseaux sur lesquels la collecte doit fonctionner — terminaux durcis ou ordinaires, faible débit, réseaux radio ou satellitaires, terminaux partagés. Ces contraintes conditionnent la garantie d'interopérabilité de CS01 (« À confirmer » dans la fiche). À établir avec les unités de terrain.",
+   "detail": "Le mode déconnecté (offline) définit un mode dégradé maîtrisé, mais aucun logigramme ne fixe d'exigence sur les équipements et réseaux sur lesquels la collecte doit fonctionner — terminaux durcis ou ordinaires, faible débit, réseaux radio ou satellitaires, terminaux partagés. Ces contraintes conditionnent la garantie d'interopérabilité de CS01 (« À confirmer » dans la fiche). À établir avec les unités de terrain.",
    "origine": "capacites",
    "order": 15
   },
   {
    "id": "point:16",
    "type": "ArchitecturePoint",
-   "label": "Homologation et cycle de vie des agents et des outils : le workflow manquant a été écrit.",
+   "label": "Homologation et cycle de vie des agents et des outils : le logigramme manquant a été écrit.",
    "kind": "Décision prise",
-   "detail": "Le manque était réel : CS09.5 contrôlait l'usage de l'IA (ia, étapes 1 à 10) et CS10.4 faisait évoluer règles et assistants (retex, étapes 6 à 9), mais aucun workflow ne décrivait la mise en service d'un agent ou d'un outil. Le workflow homologation comble l'écart sur tout le cycle : cadrage de l'autonomie, analyse de risque proportionnée, évaluation et cloisonnement, décision d'homologation bornée et datée, registre, déploiement progressif réversible, observation en service, suspension et retour arrière, réévaluation, retrait. Rattachement dual assumé : le contrôle relève de CS09.5, la réévaluation et la sortie de service de CS10.4. Reste à établir, hors corpus : la désignation de l'autorité d'homologation et du responsable IA (point 18).",
+   "detail": "Le manque était réel : CS09.5 contrôlait l'usage de l'IA (ia, étapes 1 à 10) et CS10.4 faisait évoluer règles et assistants (retex, étapes 6 à 9), mais aucun logigramme ne décrivait la mise en service d'un agent ou d'un outil. Le logigramme homologation comble l'écart sur tout le cycle : cadrage de l'autonomie, analyse de risque proportionnée, évaluation et cloisonnement, décision d'homologation bornée et datée, registre, déploiement progressif réversible, observation en service, suspension et retour arrière, réévaluation, retrait. Rattachement dual assumé : le contrôle relève de CS09.5, la réévaluation et la sortie de service de CS10.4. Reste à établir, hors corpus : la désignation de l'autorité d'homologation et du responsable IA (point 18).",
    "origine": "agentique",
    "order": 16
   },
@@ -17866,7 +17866,7 @@
    "type": "ArchitecturePoint",
    "label": "Rôle de responsable IA et autorité d'homologation.",
    "kind": "À confirmer",
-   "detail": "Le modèle agentique confie à un responsable IA la suspension ou le retrait d'un agent, et à une autorité l'homologation des agents et des outils. Ni l'un ni l'autre n'apparaissent parmi les acteurs des 25 workflows (acteurs à confirmer : point 11). Leur désignation institutionnelle, leur rattachement (autorité de sécurité ? direction de la transformation ?) et leur articulation avec le contrôle institutionnel de CS10.3 (retex, étape 6) sont à établir.",
+   "detail": "Le modèle agentique confie à un responsable IA la suspension ou le retrait d'un agent, et à une autorité l'homologation des agents et des outils. Ni l'un ni l'autre n'apparaissent parmi les acteurs des 25 logigrammes (acteurs à confirmer : point 11). Leur désignation institutionnelle, leur rattachement (autorité de sécurité ? direction de la transformation ?) et leur articulation avec le contrôle institutionnel de CS10.3 (retex, étape 6) sont à établir.",
    "origine": "agentique",
    "order": 18
   },
@@ -17875,7 +17875,7 @@
    "type": "ArchitecturePoint",
    "label": "Prévention des fuites d'information — export, impression, téléchargement.",
    "kind": "Manque",
-   "detail": "La diffusion contrôlée (CS09.2 — diffusion C08, C10, C11, C13, C17) maîtrise ce qui est transmis, à qui, par quel canal, et peut révoquer. Aucun workflow ne traite ce que le destinataire fait ensuite : export, impression, téléchargement, copie hors de la plateforme, détection de données sensibles dans les sorties. Relève de CS09.2 et de CS09.7 ; à instruire avec l'autorité de sécurité.",
+   "detail": "La diffusion contrôlée (CS09.2 — diffusion C08, C10, C11, C13, C17) maîtrise ce qui est transmis, à qui, par quel canal, et peut révoquer. Aucun logigramme ne traite ce que le destinataire fait ensuite : export, impression, téléchargement, copie hors de la plateforme, détection de données sensibles dans les sorties. Relève de CS09.2 et de CS09.7 ; à instruire avec l'autorité de sécurité.",
    "origine": "agentique",
    "order": 19
   },
@@ -17909,10 +17909,10 @@
   {
    "id": "fd:1",
    "type": "DecisionSheet",
-   "label": "Sécurisation des données, des échanges et des secrets : sous-capacité diffuse, workflow, ou niveau 4 ?",
-   "question": "CS09.7 doit-elle rester une sous-capacité diffuse réalisée par des services habilitants dispersés, devenir un workflow à part entière décrivant le cycle de vie des clés et des secrets, ou être explicitement reportée au niveau 4 (architecture logique) ?",
+   "label": "Sécurisation des données, des échanges et des secrets : sous-capacité diffuse, logigramme, ou niveau 4 ?",
+   "question": "CS09.7 doit-elle rester une sous-capacité diffuse réalisée par des services habilitants dispersés, devenir un logigramme à part entière décrivant le cycle de vie des clés et des secrets, ou être explicitement reportée au niveau 4 (architecture logique) ?",
    "couvert": "Le chiffrement est présent à chaque point sensible du corpus : chiffrement local du terminal (offline C04) ; sécurisation de la transmission (collecte C05, C07) ; transmission protégée et suivie vers les destinataires (diffusion C11) ; réplication chiffrée et cloisonnée des sauvegardes (continuite C06) ; compartimentation appliquée à la conservation (memoire C10) ; classification portée à la décision d'accès (acces C05).",
-   "nonCouvert": "Le cycle de vie des clés et des secrets eux-mêmes : génération, distribution, rotation, séquestre, révocation. Aucun workflow ne décrit ce qui se passe lorsqu'une clé est compromise, alors qu'un workflow décrit ce qui se passe lorsqu'un terminal l'est (incident C08, C09).",
+   "nonCouvert": "Le cycle de vie des clés et des secrets eux-mêmes : génération, distribution, rotation, séquestre, révocation. Aucun logigramme ne décrit ce qui se passe lorsqu'une clé est compromise, alors qu'un logigramme décrit ce qui se passe lorsqu'un terminal l'est (incident C08, C09).",
    "competent": "Autorité de sécurité, pour la doctrine cryptographique et le séquestre ; direction technique, pour la mise en œuvre.",
    "options": [
     {
@@ -17920,16 +17920,16 @@
      "consequences": "Aucune modification de la carte. La souveraineté cryptographique reste visible au niveau 2 mais n'est portée par aucun processus : la question de la compromission d'une clé reste sans réponse dans le corpus."
     },
     {
-     "titre": "B — Écrire un workflow « gestion des clés et des secrets »",
-     "consequences": "Un workflow supplémentaire rattaché à CS09.7, couvrant génération, distribution, rotation, révocation et compromission. Rend le corpus complet sur la sécurité de l'information, mais engage le dépôt sur une doctrine cryptographique qui appartient à l'autorité de sécurité."
+     "titre": "B — Écrire un logigramme « gestion des clés et des secrets »",
+     "consequences": "Un logigramme supplémentaire rattaché à CS09.7, couvrant génération, distribution, rotation, révocation et compromission. Rend le corpus complet sur la sécurité de l'information, mais engage le dépôt sur une doctrine cryptographique qui appartient à l'autorité de sécurité."
     },
     {
      "titre": "C — Rattacher la continuité des secrets à CS09.6 et reporter le reste au niveau 4",
-     "consequences": "La conservation et la reprise des secrets rejoignent le workflow continuite ; leur cycle de vie courant reste au niveau technique. Solution économique, au prix d'une sous-capacité CS09.7 réduite à une exigence."
+     "consequences": "La conservation et la reprise des secrets rejoignent le logigramme continuite ; leur cycle de vie courant reste au niveau technique. Solution économique, au prix d'une sous-capacité CS09.7 réduite à une exigence."
     }
    ],
    "eclairage": "Le corpus établit un déséquilibre : la compromission d'un terminal déclenche un processus complet (incident, dix-neuf étapes), la compromission d'une clé n'en déclenche aucun. Ce déséquilibre est un fait du corpus, pas une opinion.",
-   "effets": "Options B et C : modification du libellé de CS09.7 et, pour B, ajout d'un workflow — donc révision de la matrice de traçabilité et des fiches CS09.",
+   "effets": "Options B et C : modification du libellé de CS09.7 et, pour B, ajout d'un logigramme — donc révision de la matrice de traçabilité et des fiches CS09.",
    "point": 8,
    "cs": "CS09.7",
    "order": 1
@@ -17948,16 +17948,16 @@
      "consequences": "Le corpus reste inchangé ; l'information entrée par support est traitée comme une information collectée ordinaire. L'origine physique n'est pas tracée : la reconstitution d'un périmètre exposé (incident C10) ignorera ce canal."
     },
     {
-     "titre": "B — Workflow dédié « import et export par support contrôlé »",
-     "consequences": "Contrôle du support, du contenu, chaîne de garde et journalisation décrits de bout en bout, dans les deux sens. Rattachement à CS01.2 et CS09.7. Coût : un workflow de plus et une procédure à faire homologuer."
+     "titre": "B — Logigramme dédié « import et export par support contrôlé »",
+     "consequences": "Contrôle du support, du contenu, chaîne de garde et journalisation décrits de bout en bout, dans les deux sens. Rattachement à CS01.2 et CS09.7. Coût : un logigramme de plus et une procédure à faire homologuer."
     },
     {
-     "titre": "C — Étendre le workflow collecte d'une branche d'entrée par support",
+     "titre": "C — Étendre le logigramme collecte d'une branche d'entrée par support",
      "consequences": "Solution la plus légère : une branche de l'étape 3 avec ses contrôles propres. Traite l'entrée, laisse le sens sortant non couvert — or c'est le sens sortant qui porte le risque de fuite."
     }
    ],
    "eclairage": "Le corpus traite le bord de réseau (offline) mais jamais la rupture physique. Tant que l'origine d'une information entrée par support n'est pas journalisée, l'étape 8 du traitement d'incident — « quelles informations ont été exposées, à qui et pendant combien de temps » — ne peut pas répondre pour ce canal.",
-   "effets": "Options B et C : révision de CS01.2 et de la matrice ; option B : un workflow supplémentaire et un rattachement dual CS01.2 / CS09.7.",
+   "effets": "Options B et C : révision de CS01.2 et de la matrice ; option B : un logigramme supplémentaire et un rattachement dual CS01.2 / CS09.7.",
    "point": 13,
    "cs": "CS01.2",
    "order": 2
@@ -18013,7 +18013,7 @@
     }
    ],
    "eclairage": "Le corpus sait déjà **constater** une fuite après coup — incident C10 énumère explicitement exports, impressions et téléchargements dans le périmètre exposé — mais aucun service ne l'empêche. L'option B entre en contradiction avec deux capacités existantes ; l'option C n'en contredit aucune.",
-   "effets": "Options B et C : extension de CS09.2 et révision du workflow diffusion ; option B : réexamen de la compatibilité avec CS01.3 (mode déconnecté).",
+   "effets": "Options B et C : extension de CS09.2 et révision du logigramme diffusion ; option B : réexamen de la compatibilité avec CS01.3 (mode déconnecté).",
    "point": 19,
    "cs": "CS09.2",
    "order": 4
@@ -18052,7 +18052,7 @@
     },
     {
      "titre": "Prouver",
-     "couvre": "Lab souverain, prototypes IA, RAG, agents, workflows, mode déconnecté, analytique — expérimentés sur les données et contraintes réelles, pas sur quelques PDF.",
+     "couvre": "Lab souverain, prototypes IA, RAG, agents, logigrammes, mode déconnecté, analytique — expérimentés sur les données et contraintes réelles, pas sur quelques PDF.",
      "livrables": [
       "ph0:d6",
       "ph0:d8",
@@ -18086,7 +18086,7 @@
    "id": "ph0:d1",
    "type": "Deliverable",
    "label": "Diagnostic institutionnel et métier",
-   "contenu": "Organisation, workflows, circuits d'information, utilisateurs, contraintes.",
+   "contenu": "Organisation, logigrammes, circuits d'information, utilisateurs, contraintes.",
    "order": 1
   },
   {
@@ -18599,7 +18599,7 @@
     },
     {
      "titre": "Plan de reprise d'activité",
-     "intro": "Un plan de reprise jamais testé n'est pas un plan, c'est un rituel : des tests réels, réguliers et documentés, conformes au workflow de continuité et de reprise du cadre d'architecture.",
+     "intro": "Un plan de reprise jamais testé n'est pas un plan, c'est un rituel : des tests réels, réguliers et documentés, conformes au logigramme de continuité et de reprise du cadre d'architecture.",
      "items": [
       {
        "titre": "Règle 3-2-1",
@@ -18929,7 +18929,7 @@
       },
       {
        "titre": "Détection d'anomalies",
-       "texte": "Accès inhabituels, volumes suspects, horaires atypiques, contournements de workflows : détection précoce des usages abusifs ou des compromissions internes."
+       "texte": "Accès inhabituels, volumes suspects, horaires atypiques, contournements de logigrammes : détection précoce des usages abusifs ou des compromissions internes."
       }
      ]
     }
@@ -19311,7 +19311,7 @@
    "type": "GUARANTEES",
    "from": "CS02",
    "to": "gar:controle_humain",
-   "text": "Correction humaine assistée en cas de confiance insuffisante (structuration, étape 11B) ; validation par l'opérateur habilité, revue de l'expert, décision de l'autorité (validation, étapes 8A, 9, 12) — le workflow le plus dense du corpus en contrôle humain."
+   "text": "Correction humaine assistée en cas de confiance insuffisante (structuration, étape 11B) ; validation par l'opérateur habilité, revue de l'expert, décision de l'autorité (validation, étapes 8A, 9, 12) — le logigramme le plus dense du corpus en contrôle humain."
   },
   {
    "type": "HAS_SUBCAPABILITY",
@@ -19389,7 +19389,7 @@
    "type": "GUARANTEES",
    "from": "CS03",
    "to": "gar:controle_humain",
-   "text": "— : aucune étape humaine dans le workflow ; les décisions de déclassification et de destruction relèvent d'une autorité dont la désignation est À confirmer avec les parties prenantes."
+   "text": "— : aucune étape humaine dans le logigramme ; les décisions de déclassification et de destruction relèvent d'une autorité dont la désignation est À confirmer avec les parties prenantes."
   },
   {
    "type": "HAS_SUBCAPABILITY",
@@ -19521,7 +19521,7 @@
    "type": "GUARANTEES",
    "from": "CS05",
    "to": "gar:interoperabilite",
-   "text": "À confirmer avec les parties prenantes — les signaux entrants proviennent des workflows amont ; les formats de capteurs techniques ne sont pas décrits."
+   "text": "À confirmer avec les parties prenantes — les signaux entrants proviennent des logigrammes amont ; les formats de capteurs techniques ne sont pas décrits."
   },
   {
    "type": "GUARANTEES",

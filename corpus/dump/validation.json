@@ -1,5 +1,5 @@
 {
- "title": "Workflow de validation et d'officialisation de l'information",
+ "title": "Logigramme de validation et d'officialisation de l'information",
  "subtitle": "Du contrôle du contenu à l'information officielle : vérification, expertise, validation hiérarchique, statut final et archivage.",
  "nSteps": 20,
  "nSen": 20,
@@ -126,7 +126,7 @@
   },
   {
    "ref": "C09",
-   "title": "Workflow d'expertise spécialisé",
+   "title": "Logigramme d'expertise spécialisé",
    "bullets": [
     "Affectation automatique de la tâche",
     "Accès aux documents connexes",

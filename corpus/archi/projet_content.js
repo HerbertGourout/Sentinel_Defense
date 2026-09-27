@@ -10,7 +10,7 @@
  * La Phase 0 n'est pas la trajectoire (`RoadmapItem`, qui reste vide et se construit au ministère) :
  * c'est une proposition, que l'institution valide. Ce que ce module ajoute au dossier de projet, c'est le
  * **rattachement** de chaque composante au cadre d'architecture : les points du registre qu'elle
- * instruit (`points`), les workflows et sous-capacités qu'elle éprouve (`workflows`, `sous`), les
+ * instruit (`points`), les logigrammes et sous-capacités qu'elle éprouve (`logigrammes`, `sous`), les
  * indicateurs de bout en bout dont elle établit la ligne de base (`e2e`). `build_graph.js` vérifie que
  * chaque référence existe et que **chaque point encore ouvert** est traité par au moins une composante.
  *
@@ -45,7 +45,7 @@ const PROGRAMME = {
   ],
   resultats: [
     { titre: "Comprendre", couvre: "Ministère, données, SI, terrain : organisation, processus, circuits de l'information, archives, réseaux, infrastructures, cybersécurité, énergie, sites, utilisateurs, contraintes opérationnelles.", livrables: ['d1', 'd2', 'd3', 'd4'] },
-    { titre: "Prouver", couvre: "Lab souverain, prototypes IA, RAG, agents, workflows, mode déconnecté, analytique — expérimentés sur les données et contraintes réelles, pas sur quelques PDF.", livrables: ['d6', 'd8', 'd9', 'd10', 'd12'] },
+    { titre: "Prouver", couvre: "Lab souverain, prototypes IA, RAG, agents, logigrammes, mode déconnecté, analytique — expérimentés sur les données et contraintes réelles, pas sur quelques PDF.", livrables: ['d6', 'd8', 'd9', 'd10', 'd12'] },
     { titre: "Sécuriser et transférer", couvre: "Cybersécurité éprouvée par des tiers, chaîne de développement souveraine, compétences reprises par les équipes du ministère.", livrables: ['d4', 'd7', 'd11', 'd13'] },
     { titre: "Préparer l'industrialisation", couvre: "Architecture définie, dimensionnement mesuré, trajectoire et organisation de la Phase 1 — pour décider rationnellement.", livrables: ['d5', 'd14'] },
   ],
@@ -54,7 +54,7 @@ const PROGRAMME = {
 
 /**
  * Composantes. `debut` et `fin` sont les mois du calendrier indicatif du dossier (M1 = premier mois).
- * `points`, `workflows`, `sous`, `e2e` : rattachement au cadre d'architecture — le seul apport de ce module.
+ * `points`, `logigrammes`, `sous`, `e2e` : rattachement au cadre d'architecture — le seul apport de ce module.
  */
 const COMPOSANTES = [
   { id: 'c1', titre: "Lancement, gouvernance et cadrage", debut: 1, fin: 1,
@@ -106,7 +106,7 @@ const COMPOSANTES = [
 
 /** Les quatorze familles de livrables, chacune vérifiable. */
 const LIVRABLES = [
-  { id: 'd1', titre: "Diagnostic institutionnel et métier", contenu: "Organisation, workflows, circuits d'information, utilisateurs, contraintes." },
+  { id: 'd1', titre: "Diagnostic institutionnel et métier", contenu: "Organisation, logigrammes, circuits d'information, utilisateurs, contraintes." },
   { id: 'd2', titre: "Data Assessment", contenu: "Inventaire, qualité, volumétrie, classification, référentiels." },
   { id: 'd3', titre: "Infrastructure Assessment", contenu: "Calcul, stockage, réseau, énergie, sites." },
   { id: 'd4', titre: "Cybersecurity Assessment", contenu: "IAM, Zero Trust, classification, chaîne d'approvisionnement, risques." },
@@ -260,7 +260,7 @@ const DOSSIER = {
         { titre: "Charges à tenir, dérivées des volumes mesurés", liste: ["Requêtes simultanées des utilisateurs terrain : saisie, consultation, synchronisation", "Requêtes analytiques : recherche sémantique, génération de synthèses", "Consolidation des tableaux de bord et des alertes", "Traitements OCR/IA en arrière-plan"] },
       ] },
     { titre: "Plan de reprise d'activité",
-      intro: "Un plan de reprise jamais testé n'est pas un plan, c'est un rituel : des tests réels, réguliers et documentés, conformes au workflow de continuité et de reprise du cadre d'architecture.",
+      intro: "Un plan de reprise jamais testé n'est pas un plan, c'est un rituel : des tests réels, réguliers et documentés, conformes au logigramme de continuité et de reprise du cadre d'architecture.",
       items: [
         { titre: "Règle 3-2-1", texte: "Trois copies des données critiques, sur deux supports différents, dont une hors site, géographiquement distante du siège." },
         { titre: "Instantanés de la base", texte: "Instantanés réguliers et réplication continue vers un site secondaire. La fréquence et la perte de données admissible (RPO) relèvent de la doctrine de continuité : la Phase 0 en teste la faisabilité." },
@@ -371,7 +371,7 @@ const DOSSIER = {
       items: [
         { titre: "Journal immuable", texte: "Toutes les actions enregistrées de façon permanente et non modifiable, y compris celles d'un administrateur." },
         { titre: "Non-répudiation", texte: "Chaque opération attribuée avec certitude à un utilisateur identifié." },
-        { titre: "Détection d'anomalies", texte: "Accès inhabituels, volumes suspects, horaires atypiques, contournements de workflows : détection précoce des usages abusifs ou des compromissions internes." },
+        { titre: "Détection d'anomalies", texte: "Accès inhabituels, volumes suspects, horaires atypiques, contournements de logigrammes : détection précoce des usages abusifs ou des compromissions internes." },
       ] },
   ],
 

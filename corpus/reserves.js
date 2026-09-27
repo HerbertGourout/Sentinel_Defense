@@ -15,7 +15,7 @@
 
 const notes = {
   // Capability.maturite — l'échelle est une proposition, le niveau atteint n'est pas établi
-  maturite: "Échelle commune aux dix capacités. Le corpus de workflows et de services habilitants décrit la cible de niveau 4 (surlignée) ; le niveau 5 suppose la levée des points ouverts de la rubrique .9. Le niveau de départ de l'institution n'est pas établi par le corpus : cette échelle est une proposition, à calibrer avec elle.",
+  maturite: "Échelle commune aux dix capacités. Le corpus de logigrammes et de services habilitants décrit la cible de niveau 4 (surlignée) ; le niveau 5 suppose la levée des points ouverts de la rubrique .9. Le niveau de départ de l'institution n'est pas établi par le corpus : cette échelle est une proposition, à calibrer avec elle.",
 
   // type Capability — clé de lecture des trois natures, et ce que le cadrage initial n'a pas retenu
   Capability: "Lecture des types — Cœur de mission : produit directement un effet opérationnel. Habilitante : conditionne la durée et la profondeur de toutes les autres. Transverse : s'applique à chaque étape de chaque capacité. Les notions « partage et continuité opérationnelle » et « disponibilité et résilience » du cadrage initial sont portées en sous-capacités (CS01.3, CS09.2, CS09.6) et non en capacités de niveau 1.",
@@ -28,7 +28,7 @@ const notes = {
 
   // types Programme, Workstream, Gate — la Phase 0 est une proposition, pas la trajectoire
   Programme: "Proposition du cabinet HIDIYA, à valider par l'institution. La Phase 0 prépare la trajectoire, elle ne la fixe pas : la trajectoire se construit au ministère (couche vide « RoadmapItem »). Le budget de la proposition n'est pas repris ici.",
-  Workstream: "Calendrier indicatif : les composantes se chevauchent. Le rattachement aux points d'architecture, aux workflows et aux indicateurs dit ce que la composante instruit ou met à l'épreuve — pas ce qu'elle livre.",
+  Workstream: "Calendrier indicatif : les composantes se chevauchent. Le rattachement aux points d'architecture, aux logigrammes et aux indicateurs dit ce que la composante instruit ou met à l'épreuve — pas ce qu'elle livre.",
   Gate: "Le mois d'un jalon n'est pas fixé : il se déduit de la fin de la dernière composante qui produit ce que le jalon exige. Le franchissement d'un jalon est prononcé par l'institution.",
 
   // propriété dossier (Workstream, Gate) — le détail du dossier de projet : ce qu'il faut vérifier, non des engagements

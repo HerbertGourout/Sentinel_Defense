@@ -132,7 +132,7 @@ for lab, fill, stroke in [("Cœur de mission", C["core_fill"], C["core_stroke"])
 add(f'<path d="M {lx} {ly - 2} l 9 -9 l 9 9" fill="none" stroke="{C["muted2"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(90 {lx + 9} {ly - 2})"/>')
 text(lx + 30, ly + 3, "sens de lecture du cycle (les dépendances font l'objet d'une vue dédiée)", size=13.5, fill=C["ink2"])
 
-text(M, ly + 40, "Niveau 1 — capacités souveraines  ·  Niveau 2 — sous-capacités  ·  Niveau 3 — workflows opérationnels (25 documents)  ·  Niveau 4 — services habilitants SENTINEL DEFENSE",
+text(M, ly + 40, "Niveau 1 — capacités souveraines  ·  Niveau 2 — sous-capacités  ·  Niveau 3 — logigrammes opérationnels (25 documents)  ·  Niveau 4 — services habilitants SENTINEL DEFENSE",
      size=12.5, fill=C["muted"])
 text(W - M, ly + 40, "Proposé par HIDIYA  ·  DIFFUSION RESTREINTE", size=12.5, fill=C["muted"], anchor="end")
 

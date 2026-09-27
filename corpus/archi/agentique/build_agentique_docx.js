@@ -11,7 +11,7 @@ const { Document, Packer, Paragraph, PageBreak, Table, WidthType, AlignmentType,
 const K = require('../charte.js');
 const CT = require('../content.js');
 const AG = require('./agentique_content.js');
-// dénombrements lus dans les exports, jamais recopiés : ce document a imprimé « 22 workflows » et
+// dénombrements lus dans les exports, jamais recopiés : ce document a imprimé « 22 logigrammes » et
 // « 320 services » après le passage à 25 et à 388
 const { DOCS, build } = require('../map_services.js');
 const N_WF = Object.keys(DOCS).length;
@@ -46,11 +46,11 @@ for (const para of AG.SYNTHESE) {
   A.push(body(para.map((s, i) => t(s, { size: 10.5, color: C.ink2, bold: i % 2 === 1 }))));
 }
 A.push(h2("Source analysée et méthode"));
-A.push(body(t(`Quatre diagrammes d'un modèle d'exploitation agentique produit indépendamment — organisation des équipes d'agents (diagramme 2), correspondance capacités-équipes (3), plateforme cognitive partagée (5) et vue de synthèse ministérielle (9) — construits sur les dix-sept workflows initiaux, donc sans orientation, alertes, analyse géospatiale, logistique ni incident, et avec une numérotation propre (C1–C10, W01–W17). Chaque équipe, chaque agent et chaque service de plateforme a été confronté aux services habilitants des vingt-deux workflows d'alors (exports du générateur) : 203 références citées dans ce document, toutes vérifiées. Le corpus en compte aujourd'hui ${N_WF}, pour ${N_SVC} services : les trois workflows ajoutés — continuite, homologation, habilitations — sont pris en compte dans les tableaux 3, 4 et 5. Ce qui existe est cité ; ce qui n'existe pas est inscrit au registre des points d'architecture.`, { size: 10, color: C.ink2 })));
+A.push(body(t(`Quatre diagrammes d'un modèle d'exploitation agentique produit indépendamment — organisation des équipes d'agents (diagramme 2), correspondance capacités-équipes (3), plateforme cognitive partagée (5) et vue de synthèse ministérielle (9) — construits sur les dix-sept logigrammes initiaux, donc sans orientation, alertes, analyse géospatiale, logistique ni incident, et avec une numérotation propre (C1–C10, W01–W17). Chaque équipe, chaque agent et chaque service de plateforme a été confronté aux services habilitants des vingt-deux logigrammes d'alors (exports du générateur) : 203 références citées dans ce document, toutes vérifiées. Le corpus en compte aujourd'hui ${N_WF}, pour ${N_SVC} services : les trois logigrammes ajoutés — continuite, homologation, habilitations — sont pris en compte dans les tableaux 3, 4 et 5. Ce qui existe est cité ; ce qui n'existe pas est inscrit au registre des points d'architecture.`, { size: 10, color: C.ink2 })));
 const posW = widths(W, [18, 82]);
 A.push(new Table({ columnWidths: posW, width: { size: W, type: WidthType.DXA }, rows: [
   ['Niveau 1 · 2', "Capacités et sous-capacités souveraines — ce que l'État acquiert. Invariant.", C.core],
-  ['Niveau 3', `${N_WF} workflows — comment les processus se déroulent. Stable.`, C.habil],
+  ['Niveau 3', `${N_WF} logigrammes — comment les processus se déroulent. Stable.`, C.habil],
   ['Niveau 4', `${N_SVC} services habilitants — ce que la plateforme apporte à chaque étape. Stable ; c'est ici que les technologies apparaissent.`, C.habil],
   ["Modèle d'exploitation agentique", "Comment la plateforme s'organise pour réaliser les niveaux 1 à 4 : équipes, missions, plateforme commune, cycle de vie. Option de réalisation — ce document.", C.sentinel],
   ['Architecture logique', `Domaines, services logiques, interfaces, responsabilités techniques — sans choix de produits. Étape suivante ; les ${N_SVC} services en sont la matière.`, C.core],
@@ -60,7 +60,7 @@ A.push(new Table({ columnWidths: posW, width: { size: W, type: WidthType.DXA }, 
 // ============================================================ SECTION B — A3 : vue de synthèse
 const B = [];
 B.push(h1('2', "Vue de synthèse ministérielle — sept étapes, dix équipes, une plateforme, l'autorité humaine"));
-B.push(body(t("Lecture de haut en bas. Chaque élément porte l'identifiant de capacité (CSxx.n) ou la référence de service habilitant (workflow Cnn) qui le fonde dans le corpus ; les cadres en pointillé signalent ce que le corpus ne porte pas encore et renvoient au point d'architecture correspondant. Le astérisque marque les équipes dont la frontière a été corrigée par le rebasage (tableau 3).", { size: 9.5, color: C.ink2 })));
+B.push(body(t("Lecture de haut en bas. Chaque élément porte l'identifiant de capacité (CSxx.n) ou la référence de service habilitant (logigramme Cnn) qui le fonde dans le corpus ; les cadres en pointillé signalent ce que le corpus ne porte pas encore et renvoient au point d'architecture correspondant. Le astérisque marque les équipes dont la frontière a été corrigée par le rebasage (tableau 3).", { size: 9.5, color: C.ink2 })));
 {
   // largeur bornée pour que titre, guide et schéma tiennent sur la page A3 (hauteur utile ≈ 930 px à 96 dpi)
   const px = Math.min(Math.round((W3 / 1440) * 96), 1290);
@@ -70,9 +70,9 @@ B.push(body(t("Lecture de haut en bas. Chaque élément porte l'identifiant de c
 // ============================================================ SECTION C — A4 : équipes, plateforme, points, trame
 const Cc = [];
 Cc.push(h1('3', "Les dix équipes d'agents rebasées sur CS01–CS10"));
-Cc.push(body(t("Le principe « une équipe responsable par capacité » est retenu : il donne à chaque capacité un responsable identifiable, et le partage entre équipes se fait dans la plateforme commune, pas par des agents en double. Mais les frontières des équipes doivent suivre celles des capacités validées — quatre corrections — et trois capacités ou sous-capacités n'avaient aucun agent parce que leur workflow n'existait pas dans les dix-sept initiaux. Les agents sont cités avec les services habilitants qui les fondent ; « à ajouter » signale un agent que le rebasage impose.", { size: 10, color: C.ink2 })));
+Cc.push(body(t("Le principe « une équipe responsable par capacité » est retenu : il donne à chaque capacité un responsable identifiable, et le partage entre équipes se fait dans la plateforme commune, pas par des agents en double. Mais les frontières des équipes doivent suivre celles des capacités validées — quatre corrections — et trois capacités ou sous-capacités n'avaient aucun agent parce que leur logigramme n'existait pas dans les dix-sept initiaux. Les agents sont cités avec les services habilitants qui les fondent ; « à ajouter » signale un agent que le rebasage impose.", { size: 10, color: C.ink2 })));
 const tW = widths(W, [13, 11, 24, 26, 26]);
-const tRows = [headRow(['Équipe', 'Réalise', 'Périmètre rebasé (sous-capacités et workflows)', 'Agents → services habilitants qui les fondent', 'Écarts avec le modèle initial et corrections'], tW)];
+const tRows = [headRow(['Équipe', 'Réalise', 'Périmètre rebasé (sous-capacités et logigrammes)', 'Agents → services habilitants qui les fondent', 'Écarts avec le modèle initial et corrections'], tW)];
 for (const tm of AG.TEAMS) {
   const pal = PAL[tm.pal];
   tRows.push(row([
@@ -106,7 +106,7 @@ for (const L of AG.PLATFORM) {
 }
 Cc.push(new Table({ columnWidths: pW, width: { size: W, type: WidthType.DXA }, rows: pRows }));
 Cc.push(p([t('Lecture  ', { size: 9, bold: true, color: C.ink }),
-  t("Huit couches sur onze sont déjà largement portées par les services habilitants ; les manques se concentrent sur ce qui est propre aux agents (identité, autonomie, cycle de vie, communication entre agents, ressources) et sur deux sujets de sécurité que les workflows n'abordent pas (prévention des fuites, ressources bornées). Les couches 5, 9, 10 et 11 mêlent niveau logique et niveau technique : la frontière sera tracée dans l'architecture logique, qui ne choisit pas de produits.", { size: 9, color: C.ink2 })], { before: 100, after: 0, line: 240 }));
+  t("Huit couches sur onze sont déjà largement portées par les services habilitants ; les manques se concentrent sur ce qui est propre aux agents (identité, autonomie, cycle de vie, communication entre agents, ressources) et sur deux sujets de sécurité que les logigrammes n'abordent pas (prévention des fuites, ressources bornées). Les couches 5, 9, 10 et 11 mêlent niveau logique et niveau technique : la frontière sera tracée dans l'architecture logique, qui ne choisit pas de produits.", { size: 9, color: C.ink2 })], { before: 100, after: 0, line: 240 }));
 
 Cc.push(h1('5', "Points d'architecture 16 à 20 — inscrits au registre de l'étape 1 (v1.3)"));
 Cc.push(body(t("Chaque point a été vérifié dans le corpus avant d'être écrit : les services et les étapes qui s'en approchent sont cités, l'absence est établie par leur lecture. Ils sont repris automatiquement en rubrique .9 des fiches concernées (étape 2, v1.2).", { size: 10, color: C.ink2 })));
@@ -141,7 +141,7 @@ Cc.push(p([t('Message de conclusion, en vocabulaire institutionnel  ', { size: 9
   t("SENTINEL DEFENSE est une organisation numérique souveraine, pas un assistant conversationnel. Chaque demande devient une mission gouvernée ; des équipes numériques spécialisées, une par capacité souveraine, sont mobilisées selon la mission et son risque, s'appuient sur une plateforme commune, conservent leurs preuves et restent soumises aux politiques de sécurité. Les autorités humaines valident, arbitrent et décident : le ministère conserve la maîtrise des données, des modèles, des agents, des infrastructures et de toutes les décisions sensibles.", { size: 9.5, color: C.ink2, italic: true })],
   { before: 40, after: 0, line: 245, border: { left: { style: 'single', size: 18, color: C.sentinel.stroke, space: 8 } }, indent: { left: 120 } }));
 Cc.push(p([t('Suite  ', { size: 9, bold: true, color: C.ink }),
-  t(`L'architecture logique — domaines, services logiques, interfaces, responsabilités techniques, sans choix de produits — peut être dérivée des ${N_SVC} services habilitants regroupés par famille, avec la même garantie de cohérence que le reste du corpus, le tableau 4 servant de principe d'organisation. Préalable : décrire l'orchestration (point 17) ; le cycle de vie des agents, autre préalable d'alors, est désormais décrit par le workflow homologation (point 16 fermé).`, { size: 9, color: C.ink2 })], { before: 80, after: 0, line: 240 }));
+  t(`L'architecture logique — domaines, services logiques, interfaces, responsabilités techniques, sans choix de produits — peut être dérivée des ${N_SVC} services habilitants regroupés par famille, avec la même garantie de cohérence que le reste du corpus, le tableau 4 servant de principe d'organisation. Préalable : décrire l'orchestration (point 17) ; le cycle de vie des agents, autre préalable d'alors, est désormais décrit par le logigramme homologation (point 16 fermé).`, { size: 9, color: C.ink2 })], { before: 80, after: 0, line: 240 }));
 
 // ============================================================ ASSEMBLAGE
 const doc = new Document({

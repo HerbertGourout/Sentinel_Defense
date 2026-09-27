@@ -1,5 +1,5 @@
 {
- "title": "Workflow d'orientation et de plan de recherche",
+ "title": "Logigramme d'orientation et de plan de recherche",
  "subtitle": "Du besoin de renseignement exprimé à la réponse restituée : décomposition en questions, confrontation au fonds existant, plan de recherche, attribution aux capteurs, suivi de la collecte et mesure de la satisfaction du besoin.",
  "nSteps": 22,
  "nSen": 22,
@@ -135,7 +135,7 @@
     "Éléments déjà validés",
     "Sources et date de validité",
     "Limites et incertitudes connues",
-    "Restitution via le workflow de recherche"
+    "Restitution via le logigramme de recherche"
    ],
    "valeur": "Le délai passe de plusieurs jours de collecte à une restitution immédiate",
    "steps": [

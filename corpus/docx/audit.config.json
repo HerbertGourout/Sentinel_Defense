@@ -1,9 +1,9 @@
 {
-  "title": "Workflow d'audit et de traçabilité des actions",
+  "title": "Logigramme d'audit et de traçabilité des actions",
   "subtitle": "De l'action réalisée à la restitution des preuves : acteur, objet, contexte, versions, conformité et chronologie complète.",
   "version": "v1.0",
   "classification": "DIFFUSION RESTREINTE",
-  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. Ce workflow s'applique à toute action réalisée dans la plateforme, quelle que soit la chaîne métier concernée.",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. Ce logigramme s'applique à toute action réalisée dans la plateforme, quelle que soit la chaîne métier concernée.",
   "zones": [
     {
       "at": "A",

@@ -18,11 +18,11 @@ const EDGE_LABEL: Record<EdgeType, [string, string]> = {
   GUARANTEES: ['Garanties assurées', 'Assurée par'],
   REALIZED_BY: ['Réalisée par', 'Réalise'],
   CONTRIBUTES_TO: ['Contribue à', 'Contributions de'],
-  HAS_PHASE: ['Phases', 'Workflow'],
-  HAS_STEP: ['Étapes', 'Workflow'],
+  HAS_PHASE: ['Phases', 'Logigramme'],
+  HAS_STEP: ['Étapes', 'Logigramme'],
   FLOWS_TO: ['Étape suivante', 'Étape précédente'],
   LOOPS_TO: ['Boucle vers', 'Boucle depuis'],
-  HAS_SERVICE: ['Services habilitants', 'Workflow'],
+  HAS_SERVICE: ['Services habilitants', 'Logigramme'],
   SUPPORTS: ['Enrichit les étapes', 'Enrichie par'],
   REALIZES: ['Réalise la sous-capacité', 'Étapes'],
   ENABLES: ['Rattaché à', 'Services habilitants'],
@@ -45,7 +45,7 @@ const EDGE_LABEL: Record<EdgeType, [string, string]> = {
   BASELINES: ['Établit la ligne de base de', 'Ligne de base établie en Phase 0 par'],
 };
 const TYPE_LABEL: Record<GraphNode['type'], string> = {
-  Capability: 'Capacité', SubCapability: 'Sous-capacité', Workflow: 'Workflow', Phase: 'Phase', Step: 'Étape', Service: 'Service habilitant',
+  Capability: 'Capacité', SubCapability: 'Sous-capacité', Workflow: 'Logigramme', Phase: 'Phase', Step: 'Étape', Service: 'Service habilitant',
   Indicator: 'Indicateur', Guarantee: 'Garantie transverse', Maillon: 'Maillon de la chaîne analytique', DashboardFamily: 'Famille de tableaux de bord',
   Dashboard: 'Tableau de bord', E2EIndicator: 'Indicateur de bout en bout', AgentTeam: "Équipe d'agents (option de réalisation)",
   PlatformLayer: 'Couche de plateforme (option de réalisation)', ArchitecturePoint: "Point d'architecture",
@@ -128,8 +128,8 @@ const GESTES: Record<string, { titre: string; items: string[] }> = {
     titre: 'Dans le focus',
     items: [
       'Cliquez une sous-capacité pour déplier les services habilitants qui la portent.',
-      "Un workflow marqué « autre capacité » appartient à une autre capacité et n'est pas compté dans la sienne.",
-      'Cliquez un workflow pour ouvrir son flux étape par étape.',
+      "Un logigramme marqué « autre capacité » appartient à une autre capacité et n'est pas compté dans la sienne.",
+      'Cliquez un logigramme pour ouvrir son flux étape par étape.',
     ],
   },
   workflow: {
@@ -146,7 +146,7 @@ const GESTES: Record<string, { titre: string; items: string[] }> = {
     items: [
       "La Phase 0 se lit jalon par jalon : ⏭ ou un jalon du rail fait apparaître le suivant, cadré en taille lisible. « Tout » puis « Ajuster » donnent la vue d'ensemble.",
       "Dans chaque bloc : les mois de la fenêtre, les composantes qui s'y engagent, le jalon et ses livrables. Le calendrier est indicatif, les composantes se chevauchent.",
-      "Cliquez une composante pour les points d'architecture qu'elle instruit, les workflows qu'elle met à l'épreuve et les livrables qu'elle produit.",
+      "Cliquez une composante pour les points d'architecture qu'elle instruit, les logigrammes qu'elle met à l'épreuve et les livrables qu'elle produit.",
       "Chaque jalon est posé au mois qui le libère — fin de la dernière composante qui produit ce qu'il exige — et porte ses livrables.",
       "Aucun montant ici : le budget relève de la proposition, pas de l'architecture.",
     ],

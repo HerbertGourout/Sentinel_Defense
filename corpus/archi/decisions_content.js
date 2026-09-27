@@ -4,11 +4,11 @@
  *
  * Quatre points du registre restent ouverts et **ne peuvent pas être fermés par ce dépôt** : le corpus
  * porte lui-même, pour trois d'entre eux, la mention « à instruire avec l'autorité de sécurité ». Écrire
- * un workflow à la place de l'autorité compétente exposerait le dossier à être approuvé sans examen, ou
+ * un logigramme à la place de l'autorité compétente exposerait le dossier à être approuvé sans examen, ou
  * jugé hors périmètre.
  *
  * Une fiche n'apporte donc pas de réponse : elle instruit la question. Elle établit ce que le corpus
- * couvre — références `<workflow> Cnn` vérifiées contre les dumps —, ce qu'il ne couvre pas, qui est
+ * couvre — références `<logigramme> Cnn` vérifiées contre les dumps —, ce qu'il ne couvre pas, qui est
  * compétent, les options ouvertes et leurs conséquences sur la carte des capacités.
  *
  * `eclairage` est le seul endroit où ce dépôt se prononce, et uniquement sur ce que le corpus établit :
@@ -18,21 +18,21 @@
 const DECISIONS = [
   {
     n: 1, point: 8, cs: 'CS09.7',
-    titre: "Sécurisation des données, des échanges et des secrets : sous-capacité diffuse, workflow, ou niveau 4 ?",
-    question: "CS09.7 doit-elle rester une sous-capacité diffuse réalisée par des services habilitants dispersés, devenir un workflow à part entière décrivant le cycle de vie des clés et des secrets, ou être explicitement reportée au niveau 4 (architecture logique) ?",
+    titre: "Sécurisation des données, des échanges et des secrets : sous-capacité diffuse, logigramme, ou niveau 4 ?",
+    question: "CS09.7 doit-elle rester une sous-capacité diffuse réalisée par des services habilitants dispersés, devenir un logigramme à part entière décrivant le cycle de vie des clés et des secrets, ou être explicitement reportée au niveau 4 (architecture logique) ?",
     couvert: "Le chiffrement est présent à chaque point sensible du corpus : chiffrement local du terminal (offline C04) ; sécurisation de la transmission (collecte C05, C07) ; transmission protégée et suivie vers les destinataires (diffusion C11) ; réplication chiffrée et cloisonnée des sauvegardes (continuite C06) ; compartimentation appliquée à la conservation (memoire C10) ; classification portée à la décision d'accès (acces C05).",
-    nonCouvert: "Le cycle de vie des clés et des secrets eux-mêmes : génération, distribution, rotation, séquestre, révocation. Aucun workflow ne décrit ce qui se passe lorsqu'une clé est compromise, alors qu'un workflow décrit ce qui se passe lorsqu'un terminal l'est (incident C08, C09).",
+    nonCouvert: "Le cycle de vie des clés et des secrets eux-mêmes : génération, distribution, rotation, séquestre, révocation. Aucun logigramme ne décrit ce qui se passe lorsqu'une clé est compromise, alors qu'un logigramme décrit ce qui se passe lorsqu'un terminal l'est (incident C08, C09).",
     competent: "Autorité de sécurité, pour la doctrine cryptographique et le séquestre ; direction technique, pour la mise en œuvre.",
     options: [
       { titre: "A — Maintenir CS09.7 comme sous-capacité diffuse et traiter au niveau 4",
         consequences: "Aucune modification de la carte. La souveraineté cryptographique reste visible au niveau 2 mais n'est portée par aucun processus : la question de la compromission d'une clé reste sans réponse dans le corpus." },
-      { titre: "B — Écrire un workflow « gestion des clés et des secrets »",
-        consequences: "Un workflow supplémentaire rattaché à CS09.7, couvrant génération, distribution, rotation, révocation et compromission. Rend le corpus complet sur la sécurité de l'information, mais engage le dépôt sur une doctrine cryptographique qui appartient à l'autorité de sécurité." },
+      { titre: "B — Écrire un logigramme « gestion des clés et des secrets »",
+        consequences: "Un logigramme supplémentaire rattaché à CS09.7, couvrant génération, distribution, rotation, révocation et compromission. Rend le corpus complet sur la sécurité de l'information, mais engage le dépôt sur une doctrine cryptographique qui appartient à l'autorité de sécurité." },
       { titre: "C — Rattacher la continuité des secrets à CS09.6 et reporter le reste au niveau 4",
-        consequences: "La conservation et la reprise des secrets rejoignent le workflow continuite ; leur cycle de vie courant reste au niveau technique. Solution économique, au prix d'une sous-capacité CS09.7 réduite à une exigence." },
+        consequences: "La conservation et la reprise des secrets rejoignent le logigramme continuite ; leur cycle de vie courant reste au niveau technique. Solution économique, au prix d'une sous-capacité CS09.7 réduite à une exigence." },
     ],
     eclairage: "Le corpus établit un déséquilibre : la compromission d'un terminal déclenche un processus complet (incident, dix-neuf étapes), la compromission d'une clé n'en déclenche aucun. Ce déséquilibre est un fait du corpus, pas une opinion.",
-    effets: "Options B et C : modification du libellé de CS09.7 et, pour B, ajout d'un workflow — donc révision de la matrice de traçabilité et des fiches CS09.",
+    effets: "Options B et C : modification du libellé de CS09.7 et, pour B, ajout d'un logigramme — donc révision de la matrice de traçabilité et des fiches CS09.",
   },
   {
     n: 2, point: 13, cs: 'CS01.2',
@@ -44,13 +44,13 @@ const DECISIONS = [
     options: [
       { titre: "A — Procédure hors plateforme ; la plateforme n'enregistre que le résultat",
         consequences: "Le corpus reste inchangé ; l'information entrée par support est traitée comme une information collectée ordinaire. L'origine physique n'est pas tracée : la reconstitution d'un périmètre exposé (incident C10) ignorera ce canal." },
-      { titre: "B — Workflow dédié « import et export par support contrôlé »",
-        consequences: "Contrôle du support, du contenu, chaîne de garde et journalisation décrits de bout en bout, dans les deux sens. Rattachement à CS01.2 et CS09.7. Coût : un workflow de plus et une procédure à faire homologuer." },
-      { titre: "C — Étendre le workflow collecte d'une branche d'entrée par support",
+      { titre: "B — Logigramme dédié « import et export par support contrôlé »",
+        consequences: "Contrôle du support, du contenu, chaîne de garde et journalisation décrits de bout en bout, dans les deux sens. Rattachement à CS01.2 et CS09.7. Coût : un logigramme de plus et une procédure à faire homologuer." },
+      { titre: "C — Étendre le logigramme collecte d'une branche d'entrée par support",
         consequences: "Solution la plus légère : une branche de l'étape 3 avec ses contrôles propres. Traite l'entrée, laisse le sens sortant non couvert — or c'est le sens sortant qui porte le risque de fuite." },
     ],
     eclairage: "Le corpus traite le bord de réseau (offline) mais jamais la rupture physique. Tant que l'origine d'une information entrée par support n'est pas journalisée, l'étape 8 du traitement d'incident — « quelles informations ont été exposées, à qui et pendant combien de temps » — ne peut pas répondre pour ce canal.",
-    effets: "Options B et C : révision de CS01.2 et de la matrice ; option B : un workflow supplémentaire et un rattachement dual CS01.2 / CS09.7.",
+    effets: "Options B et C : révision de CS01.2 et de la matrice ; option B : un logigramme supplémentaire et un rattachement dual CS01.2 / CS09.7.",
   },
   {
     n: 3, point: 14, cs: 'CS09.4',
@@ -86,7 +86,7 @@ const DECISIONS = [
         consequences: "Chaque sortie porte une marque permettant de rattacher un document retrouvé à son destinataire et à sa date. N'empêche pas la fuite, la rend attribuable. Compatible avec le mode déconnecté et avec la diffusion différenciée." },
     ],
     eclairage: "Le corpus sait déjà **constater** une fuite après coup — incident C10 énumère explicitement exports, impressions et téléchargements dans le périmètre exposé — mais aucun service ne l'empêche. L'option B entre en contradiction avec deux capacités existantes ; l'option C n'en contredit aucune.",
-    effets: "Options B et C : extension de CS09.2 et révision du workflow diffusion ; option B : réexamen de la compatibilité avec CS01.3 (mode déconnecté).",
+    effets: "Options B et C : extension de CS09.2 et révision du logigramme diffusion ; option B : réexamen de la compatibilité avec CS01.3 (mode déconnecté).",
   },
 ];
 
