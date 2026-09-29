@@ -59,8 +59,8 @@ export function ExportMenu({ layout, title, theme }: ExportMenuProps) {
     <details className="sd-menu">
       <summary title="Exporter le schéma">{busy ? 'Export…' : 'Export'}</summary>
       <div className="sd-menu-body">
-        <button type="button" onClick={exportSvg}>SVG — schéma vectoriel</button>
-        <button type="button" onClick={exportPng} disabled={busy}>PNG — image ×{PNG_SCALE}</button>
+        <button type="button" onClick={exportSvg}>SVG : schéma vectoriel</button>
+        <button type="button" onClick={exportPng} disabled={busy}>PNG : image ×{PNG_SCALE}</button>
       </div>
     </details>
   );

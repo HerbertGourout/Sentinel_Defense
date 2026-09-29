@@ -97,5 +97,5 @@ export function stepNeighbourhood(ix: GraphIndex, stepId: string): PathSelection
 /** Intitulé lisible du chemin isolé, pour le panneau et la barre. */
 export const pathLabel = (ix: GraphIndex, p: PathSelection): string => {
   const s = ix.byId.get(p.from) as Step | undefined;
-  return s ? `étape ${s.num} — ${p.upstream} en amont, ${p.downstream} en aval` : '';
+  return s ? `étape ${s.num} : ${p.upstream} en amont, ${p.downstream} en aval` : '';
 };

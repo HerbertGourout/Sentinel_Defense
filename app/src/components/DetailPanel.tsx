@@ -49,8 +49,8 @@ const TYPE_LABEL: Record<GraphNode['type'], string> = {
   Indicator: 'Indicateur', Guarantee: 'Garantie transverse', Maillon: 'Maillon de la chaîne analytique', DashboardFamily: 'Famille de tableaux de bord',
   Dashboard: 'Tableau de bord', E2EIndicator: 'Indicateur de bout en bout', AgentTeam: "Équipe d'agents (option de réalisation)",
   PlatformLayer: 'Couche de plateforme (option de réalisation)', ArchitecturePoint: "Point d'architecture",
-  DecisionSheet: 'Fiche de décision — question ouverte',
-  Programme: 'Phase 0 — proposition', Workstream: 'Composante de la Phase 0', Deliverable: 'Famille de livrables de la Phase 0',
+  DecisionSheet: 'Fiche de décision : question ouverte',
+  Programme: 'Phase 0 (proposition)', Workstream: 'Composante de la Phase 0', Deliverable: 'Famille de livrables de la Phase 0',
   Gate: 'Jalon de la Phase 0',
 };
 // propriétés affichées en premier, par type ; le reste est listé de façon générique
@@ -91,7 +91,7 @@ const Chip = ({ text, color }: { text: string; color: string }) => (
 function Value({ v }: { v: unknown }) {
   if (Array.isArray(v)) {
     if (!v.length) return <em style={{ color: C.muted2 }}>non renseigné dans le corpus</em>;
-    if (typeof v[0] === 'object') return <ol style={{ margin: '2px 0 0 16px', padding: 0, lineHeight: 1.5 }}>{(v as Record<string, unknown>[]).map((o, i) => <li key={i}><b style={{ color: C.ink }}>{String(o.nom ?? o.label ?? o.titre ?? '')}</b> — {String(o.desc ?? o.consequences ?? o.couvre ?? o.texte ?? '')}</li>)}</ol>;
+    if (typeof v[0] === 'object') return <ol style={{ margin: '2px 0 0 16px', padding: 0, lineHeight: 1.5 }}>{(v as Record<string, unknown>[]).map((o, i) => <li key={i}><b style={{ color: C.ink }}>{String(o.nom ?? o.label ?? o.titre ?? '')}</b> : {String(o.desc ?? o.consequences ?? o.couvre ?? o.texte ?? '')}</li>)}</ol>;
     return <ul style={{ margin: '2px 0 0 16px', padding: 0, lineHeight: 1.5 }}>{v.map((x, i) => <li key={i}>{String(x)}</li>)}</ul>;
   }
   if (v && typeof v === 'object') {
@@ -137,7 +137,7 @@ const GESTES: Record<string, { titre: string; items: string[] }> = {
     items: [
       "Survolez une étape : ce qui y entre et ce qui en sort reste net, le reste s'atténue.",
       'Cliquez une étape pour ses services habilitants, sa sous-capacité et ses points d\'architecture.',
-      '« Isoler le chemin » ne garde que son amont et son aval — utile sur une branche de décision.',
+      '« Isoler le chemin » ne garde que son amont et son aval, ce qui aide à lire une branche de décision.',
       'Les chapitres sous le schéma suivent la sélection et la révélation progressive.',
     ],
   },
@@ -147,7 +147,7 @@ const GESTES: Record<string, { titre: string; items: string[] }> = {
       "La Phase 0 se lit jalon par jalon : ⏭ ou un jalon du rail fait apparaître le suivant, cadré en taille lisible. « Tout » puis « Ajuster » donnent la vue d'ensemble.",
       "Dans chaque bloc : les mois de la fenêtre, les composantes qui s'y engagent, le jalon et ses livrables. Le calendrier est indicatif, les composantes se chevauchent.",
       "Cliquez une composante pour les points d'architecture qu'elle instruit, les logigrammes qu'elle met à l'épreuve et les livrables qu'elle produit.",
-      "Chaque jalon est posé au mois qui le libère — fin de la dernière composante qui produit ce qu'il exige — et porte ses livrables.",
+      "Chaque jalon est posé au mois qui le libère (fin de la dernière composante qui produit ce qu'il exige) et porte ses livrables.",
       "Aucun montant ici : le budget relève de la proposition, pas de l'architecture.",
     ],
   },
@@ -156,7 +156,7 @@ const GESTES: Record<string, { titre: string; items: string[] }> = {
     items: [
       "Cliquez un point pour son texte intégral et les objets qu'il concerne, tous navigables.",
       'Les nombres sont des dénombrements du graphe : ils disent l\'étendue d\'un point, pas sa gravité.',
-      'Un point marqué « fiche de décision » est instruit — question, options et conséquences — sans être tranché.',
+      'Un point marqué « fiche de décision » est instruit (question, options et conséquences) sans être tranché.',
     ],
   },
 };
@@ -337,7 +337,7 @@ export function DetailPanel({ id, nav, view = '', isolated = '', onIsolate }: De
             <ul className="sd-links">
               {g.items.map(({ node, edge }) => (
                 <li key={node.id + edge.type}>
-                  <a href={nav.href({ select: node.id })}>{node.type === 'Service' ? `${node.workflow} ${node.ref} — ` : node.type === 'Step' ? `${node.workflow} ét. ${node.num} — ` : ''}{node.label}</a>
+                  <a href={nav.href({ select: node.id })}>{node.type === 'Service' ? `${node.workflow} ${node.ref} - ` : node.type === 'Step' ? `${node.workflow} ét. ${node.num} — ` : ''}{node.label}</a>
                   {edge.spec && <span className="sd-edge"> · {edge.spec}</span>}
                   {edge.quoi && <span className="sd-edge"> · {edge.quoi}</span>}
                   {edge.text && <div className="sd-edge">{edge.text}</div>}

@@ -62,7 +62,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           <span className="sd-panne-t">Cette vue n'a pas pu s'afficher</span>
           <p className="sd-panne-d">
             Le reste de l'explorateur fonctionne : les autres vues restent accessibles, et le corpus
-            n'est pas en cause — rien n'y est écrit depuis l'application.
+            n'est pas en cause : rien n'y est écrit depuis l'application.
           </p>
           <div className="sd-panne-go">
             <button type="button" className="sd-panne-b1" onClick={this.accueil}>Revenir à l'accueil</button>

@@ -49,7 +49,7 @@ export function summaryOf(n: GraphNode): string {
     case 'Step': return n.desc;
     case 'Service': return n.valeur || n.bullets.join(' · ');
     case 'Indicator': return [n.sens, n.famille, n.at].filter(Boolean).join(' · ');
-    case 'ArchitecturePoint': return `${n.kind} — ${n.detail}`;
+    case 'ArchitecturePoint': return `${n.kind} : ${n.detail}`;
     case 'DecisionSheet': return n.question;
     case 'E2EIndicator': return n.def;
     case 'Maillon': return n.question;
@@ -58,9 +58,9 @@ export function summaryOf(n: GraphNode): string {
     case 'AgentTeam': return n.perimetre;
     case 'PlatformLayer': return n.contenu;
     case 'Programme': return n.sousTitre;
-    case 'Workstream': return `${mois(n.debut, n.fin)} — ${n.objectif}`;
+    case 'Workstream': return `${mois(n.debut, n.fin)} : ${n.objectif}`;
     case 'Deliverable': return n.contenu;
-    case 'Gate': return `M${n.mois} — ${n.condition}`;
+    case 'Gate': return `M${n.mois} : ${n.condition}`;
     default: return '';
   }
 }
@@ -103,7 +103,7 @@ function stepFiche(ix: GraphIndex, s: Step): FicheSection[] {
   return [
     ...section('Place dans le logigramme', place),
     ...section('Ce que la plateforme apporte à cette étape', servicesOfStep(ix, s.id).map(serviceItem)),
-    ...section(s.decision ? `Issues de la décision — ${issuesLabel(issuesOf(ix, s.id))}` : 'Étape suivante',
+    ...section(s.decision ? `Issues de la décision : ${issuesLabel(issuesOf(ix, s.id))}` : 'Étape suivante',
       suivantes.map(({ e, n }) => stepItem(n!, e.label ? `${e.label} → ${n!.num}` : `Étape ${n!.num}`))),
     ...section('Boucle de retour', boucles.map(({ e, n }) => stepItem(n!, e.label ? `${e.label} → ${n!.num}` : `↺ ${n!.num}`))),
     ...section('Étape précédente', precedentes.map(p => stepItem(p))),

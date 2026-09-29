@@ -117,10 +117,10 @@ export default function App() {
       : state.view === 'map' ? 'Carte des capacités'
       : state.view === 'garanties' ? 'Garanties transverses'
       : state.view === 'registre' ? "Registre des points d'architecture"
-      : state.view === 'phase0' ? 'Phase 0 — préfiguration et expérimentation'
+      : state.view === 'phase0' ? 'Phase 0 : préfiguration et expérimentation'
       : state.view === 'focus' ? `${state.sub ?? state.cs} ${nomme(state.sub ?? state.cs)}`.trim()
       : nomme(state.wf);
-    document.title = court ? `${court} — SENTINEL DEFENSE` : 'SENTINEL DEFENSE';
+    document.title = court ? `${court} - SENTINEL DEFENSE` : 'SENTINEL DEFENSE';
   }, [state]);
 
   // la mise en page est calculée dans son sens naturel, puis réorientée si l'utilisateur l'a demandé
@@ -193,12 +193,12 @@ export default function App() {
     return p.upstream + p.downstream > 0 ? p : undefined;
   }, [isolated, hovered]);
 
-  const title = state.view === 'focus' ? `${state.cs} — entrée, sous-capacités, logigrammes et services habilitants ; effet souverain produit`
-    : state.view === 'workflow' ? `${GRAPH.byId.get(state.wf)?.label ?? ''} — flux étape par étape (décisions, branches, boucles)`
-    : state.view === 'registre' ? "Registre des points d'architecture — ce que le corpus ne tranche pas, par nature"
-    : state.view === 'garanties' ? 'Garanties transverses — les sept garanties du cadrage, capacité par capacité'
-    : state.view === 'phase0' ? 'Phase 0 — préfiguration et expérimentation : composantes, jalons et livrables, mois par mois'
-    : 'Carte des capacités — dix capacités, flux entre capacités';
+  const title = state.view === 'focus' ? `${state.cs} : entrée, sous-capacités, logigrammes et services habilitants ; effet souverain produit`
+    : state.view === 'workflow' ? `${GRAPH.byId.get(state.wf)?.label ?? ''} : flux étape par étape (décisions, branches, boucles)`
+    : state.view === 'registre' ? "Registre des points d'architecture : ce que le corpus ne tranche pas, par nature"
+    : state.view === 'garanties' ? 'Garanties transverses : les sept garanties du cadrage, capacité par capacité'
+    : state.view === 'phase0' ? 'Phase 0 : composantes, jalons et livrables, mois par mois'
+    : 'Carte des capacités : dix capacités et les flux qui les relient';
   const viewKey = (state.view === 'focus' ? `focus:${state.cs}` : state.view === 'workflow' ? `wf:${state.wf}` : state.view)
     + `:${layout.direction}:${presenting ? 'p' : 'n'}`;
 
@@ -229,7 +229,7 @@ export default function App() {
       )}
       {path && (
         <div className="sd-isolated">
-          Chemin isolé — {pathLabel(GRAPH, path)}
+          Chemin isolé : {pathLabel(GRAPH, path)}
           <button type="button" onClick={() => setIsolated('')}>Afficher tout le flux</button>
         </div>
       )}

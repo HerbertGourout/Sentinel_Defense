@@ -71,7 +71,7 @@ export function buildRevealSteps(layout: Layout): RevealStep[] {
     for (const b of bands) seenNodes.add(b.id);
     const ready = layout.edges.filter(e => !seenEdges.has(e.id) && seenNodes.has(e.from) && seenNodes.has(e.to));
     for (const e of ready) seenEdges.add(e.id);
-    steps.push({ kind: 'bands', label: `${listLabel(bands)} — transverses`, nodes: bands.map(b => b.id), edges: ready.map(e => e.id) });
+    steps.push({ kind: 'bands', label: `${listLabel(bands)} (transverses)`, nodes: bands.map(b => b.id), edges: ready.map(e => e.id) });
   }
 
   // garde-fou : rien ne doit rester invisible à la fin (liens dont une extrémité manque, cas non prévu)

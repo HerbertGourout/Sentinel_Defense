@@ -64,7 +64,7 @@ export function CommandRail(p: CommandRailProps) {
         <Lien nav={p.nav} to={{ view: 'map' }} titre="Revenir à la carte des dix capacités">Carte</Lien>
         <Lien nav={p.nav} to={{ view: 'garanties' }} titre="Les sept garanties transverses confrontées aux dix capacités">Garanties</Lien>
         <Lien nav={p.nav} to={{ view: 'registre' }} titre="Les points d'architecture : ce que le corpus ne tranche pas">Registre</Lien>
-        <Lien nav={p.nav} to={{ view: 'phase0' }} titre="Phase 0 — préfiguration et expérimentation : composantes, jalons, livrables">Phase 0</Lien>
+        <Lien nav={p.nav} to={{ view: 'phase0' }} titre="Phase 0, préfiguration et expérimentation : composantes, jalons, livrables">Phase 0</Lien>
         <select value={p.state.view === 'focus' ? p.state.cs : ''} aria-label="Focus capacité"
           onChange={(e: ChangeEvent<HTMLSelectElement>) => e.target.value && p.nav({ view: 'focus', cs: e.target.value })}>
           <option value="">Capacité…</option>
@@ -72,7 +72,7 @@ export function CommandRail(p: CommandRailProps) {
             const n = capabilityCounts(GRAPH, c.id);
             return (
               <option key={c.id} value={c.id}>
-                {c.id} — {c.label} · {n.subs} sous-cap. · {n.workflows} logigr. · {n.services} serv.
+                {c.id} - {c.label} · {n.subs} sous-cap. · {n.workflows} logigr. · {n.services} serv.
                 {n.open > 0 ? ` · ${n.open} point${n.open > 1 ? 's' : ''} ouvert${n.open > 1 ? 's' : ''}` : ''}
               </option>
             );
@@ -84,7 +84,7 @@ export function CommandRail(p: CommandRailProps) {
           {/* groupés par la capacité qui les porte : la liste disait les workflows sans dire de quoi
               ils relèvent, alors que le graphe le sait (une arête REALIZED_BY par workflow) */}
           {parCapacite.map(({ cs, list }) => (
-            <optgroup key={cs.id} label={`${cs.id} — ${cs.label}`}>
+            <optgroup key={cs.id} label={`${cs.id} - ${cs.label}`}>
               {list.map(w => {
                 const n = workflowCounts(GRAPH, w.id);
                 return (
@@ -127,7 +127,7 @@ export function CommandRail(p: CommandRailProps) {
           <button onClick={() => fitView({ padding: 0.12 })} title="Ajuster à la fenêtre">Ajuster</button>
         </span>
         <ExportMenu layout={p.layout} title={p.title} theme={p.options.theme} />
-        <button onClick={p.onPresent} title="Mode présentation — plein écran, commandes masquées (Échap pour sortir)">⛶ Présentation</button>
+        <button onClick={p.onPresent} title="Mode présentation : plein écran, commandes masquées (Échap pour sortir)">⛶ Présentation</button>
       </Group>}
 
       {schema && <Group label="Lecture">

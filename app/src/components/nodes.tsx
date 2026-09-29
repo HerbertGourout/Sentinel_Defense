@@ -148,7 +148,7 @@ export function WorkflowNodeView({ data, selected }: NodeProps<WorkflowNode>) {
         </div>
       ))}
       {!!data.reste && (
-        <div style={{ fontSize: 10, color: C.muted, fontStyle: 'italic' }}>+ {data.reste} autres services — voir le logigramme</div>
+        <div style={{ fontSize: 10, color: C.muted, fontStyle: 'italic' }}>+ {data.reste} autres services, à lire dans le logigramme</div>
       )}
       {!liste.length && (
         <span style={{ fontSize: 9.5, color: C.muted, fontVariantNumeric: 'tabular-nums' }}>{data.nSteps} ét. · {data.nServices} serv.</span>
@@ -344,7 +344,7 @@ export function CellNodeView({ data }: NodeProps<CellNode>) {
       borderStyle: faible ? 'dashed' : 'solid',
       borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: e.pal.stroke,
       padding: '7px 10px', display: 'flex', flexDirection: 'column', gap: 4,
-    })} title={`${data.cs} · ${data.garantie} — ${data.label}`}>
+    })} title={`${data.cs} · ${data.garantie} : ${data.label}`}>
       <span style={{ fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: .09, color: e.pal.stroke }}>
         {e.mot}
       </span>

@@ -308,7 +308,7 @@ export function registryLayout(ix: GraphIndex): Layout {
     const palette = NATURE_PALETTE[g.kind] ?? 'core';
     nodes.push({
       id: `nature:${g.kind}`, kind: 'phase', x: 0, y, w: PT_BAND_W - 30, h,
-      data: { label: `${g.kind} — ${g.items.length}`, palette },
+      data: { label: `${g.kind} (${g.items.length})`, palette },
     });
     g.items.forEach((p, i) => {
       nodes.push({

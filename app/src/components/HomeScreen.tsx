@@ -13,9 +13,9 @@ import type { Nav } from '../App';
 
 const NIVEAUX = [
   { n: 'Niveau 1', type: 'Capability' as const, nom: 'Capacités souveraines', quoi: "ce que l'État acquiert, formulé en effets et stable dans le temps" },
-  { n: 'Niveau 2', type: 'SubCapability' as const, nom: 'Sous-capacités', quoi: 'la décomposition en résultats, jamais en technologies' },
+  { n: 'Niveau 2', type: 'SubCapability' as const, nom: 'Sous-capacités', quoi: 'la décomposition en résultats, et non en technologies' },
   { n: 'Niveau 3', type: 'Workflow' as const, nom: 'Logigrammes', quoi: 'les processus, considérés comme des réalisations qui supportent les capacités' },
-  { n: 'Niveau 4', type: 'Service' as const, nom: 'Services habilitants', quoi: "ce que la plateforme apporte à chaque étape — et le seul endroit où la technologie apparaît" },
+  { n: 'Niveau 4', type: 'Service' as const, nom: 'Services habilitants', quoi: "ce que la plateforme apporte à chaque étape ; c'est le seul endroit où la technologie apparaît" },
 ];
 
 /**
@@ -89,7 +89,7 @@ export function HomeScreen({ nav }: { nav: Nav }) {
           <p className="sd-home-eyebrow">Blueprint d'architecture de capacités · corpus du {meta.corpus}</p>
           <h1>Quelles capacités souveraines<br />l'État acquiert-il ?</h1>
           <p className="sd-home-lede">
-            Une question de décideur, pas une question de mise en œuvre.
+            Une question de décideur, avant toute question de mise en œuvre.
           </p>
         </header>
 
@@ -121,7 +121,7 @@ export function HomeScreen({ nav }: { nav: Nav }) {
         <section className="sd-home-caps" aria-label="Les dix capacités">
           <h2 className="sd-home-caps-t">Les {caps.length} capacités, et ce que chacune porte</h2>
           <p className="sd-home-caps-note">
-            Des dénombrements du graphe, pas des notes : le corpus ne mesure ni criticité ni maturité
+            Ces chiffres sont des dénombrements du graphe et non des notes : le corpus ne mesure ni criticité ni maturité
             atteinte, et l'écran n'en invente pas. Les {compte('Workflow')} logigrammes et
             les {compte('Service').toLocaleString('fr-FR')} services se répartissent sans recouvrement.
           </p>
@@ -149,10 +149,10 @@ export function HomeScreen({ nav }: { nav: Nav }) {
           <a className="sd-home-door" href={nav.href({ view: 'map' })}>
             <span className="sd-home-door-t">La carte des capacités</span>
             <span className="sd-home-door-d">
-              Les {compte('Capability')} capacités par nature — {natures} — et les flux qui les relient,
+              Les {compte('Capability')} capacités par nature ({natures}) et les flux qui les relient,
               du produit consommé en aval à la boucle de retour.
             </span>
-            <span className="sd-home-door-go">Ouvrir la carte →</span>
+            <span className="sd-home-door-go">Ouvrir la carte</span>
           </a>
           <a className="sd-home-door" href={nav.href({ view: 'focus', cs: caps[0]?.id ?? 'CS01' })}>
             <span className="sd-home-door-t">Le détail d'une capacité</span>
@@ -160,7 +160,7 @@ export function HomeScreen({ nav }: { nav: Nav }) {
               Une capacité, ses sous-capacités dans l'ordre de lecture, les logigrammes qui la réalisent
               et les services habilitants de chacune.
             </span>
-            <span className="sd-home-door-go">Entrer par {caps[0]?.id} →</span>
+            <span className="sd-home-door-go">Entrer par {caps[0]?.id}</span>
           </a>
           <a className="sd-home-door" href={nav.href({ view: 'garanties' })}>
             <span className="sd-home-door-t">Les garanties transverses</span>
@@ -169,7 +169,7 @@ export function HomeScreen({ nav }: { nav: Nav }) {
               {' '}{etats.portee} portées en propre, {etats.deleguee} assurées ailleurs,
               {' '}{etats.aconfirmer} encore à confirmer.
             </span>
-            <span className="sd-home-door-go">Ouvrir la matrice →</span>
+            <span className="sd-home-door-go">Ouvrir la matrice</span>
           </a>
           <a className="sd-home-door" href={nav.href({ view: 'workflow', wf: wfs[0]?.id ?? '' })}>
             <span className="sd-home-door-t">Un processus, étape par étape</span>
@@ -177,18 +177,18 @@ export function HomeScreen({ nav }: { nav: Nav }) {
               {compte('Workflow')} logigrammes, {compte('Step').toLocaleString('fr-FR')} étapes avec leurs décisions,
               leurs contrôles humains et leurs verrous de gouvernance.
             </span>
-            <span className="sd-home-door-go">Entrer par « {wfs[0]?.label} » →</span>
+            <span className="sd-home-door-go">Entrer par « {wfs[0]?.label} »</span>
           </a>
           {ph0 && (
             <a className="sd-home-door" href={nav.href({ view: 'phase0' })}>
-              <span className="sd-home-door-t">La Phase 0 — préfiguration et expérimentation</span>
+              <span className="sd-home-door-t">La Phase 0 : préfiguration et expérimentation</span>
               <span className="sd-home-door-d">
                 {ph0.composantes} composantes sur {ph0.duree} mois, {ph0.jalons} jalons, {ph0.livrables} familles
                 de livrables. {ph0.traites === ph0.ouverts
                   ? `Les ${ph0.ouverts} points encore ouverts du registre y sont tous instruits.`
                   : `${ph0.traites} des ${ph0.ouverts} points encore ouverts du registre y sont instruits.`}
               </span>
-              <span className="sd-home-door-go">Ouvrir le calendrier →</span>
+              <span className="sd-home-door-go">Ouvrir le calendrier</span>
             </a>
           )}
         </section>
@@ -197,10 +197,10 @@ export function HomeScreen({ nav }: { nav: Nav }) {
           {/* un vrai lien : ni role, ni tabIndex, ni onKeyDown à tenir à jour */}
           <a className="sd-home-foot-go" href={nav.href({ view: 'registre' })}
             title="Ouvrir le registre des points d'architecture">
-            <span className="sd-home-foot-t">Ce que le corpus ne tranche pas →</span>
+            <span className="sd-home-foot-t">Ce que le corpus ne tranche pas</span>
             <span className="sd-home-foot-d">
               {registre.map(([kind, n]) => accorde(kind, n)).join(' · ')}
-              {' '}— le registre des points d'architecture, chacun avec ce qu'il concerne dans le graphe.
+              {'. '}Le registre des points d'architecture les présente, chacun avec ce qu'il concerne dans le graphe.
             </span>
           </a>
           <div>

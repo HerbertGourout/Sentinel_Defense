@@ -38,7 +38,7 @@ export function AppHeader({ nav }: { nav: Nav }) {
               // le champ ne se vide que si le clic navigue ici : un Ctrl+clic ouvre un onglet et laisse la recherche en place
               <li key={h.id}>
                 <a href={nav.href({ select: h.id })} onClick={e => { if (!opensElsewhere(e)) setQ(''); }}>
-                  <b>{h.type}</b> {h.id} — {h.label}
+                  <b>{h.type}</b> {h.id} - {h.label}
                 </a>
               </li>
             ))}

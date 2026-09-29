@@ -361,7 +361,7 @@ check(p3A.nodes.size < struct.nodes.length, `le chemin isolé (${p3A.nodes.size}
 const vali = isolatePath(ix, 'step:validation:14B');
 check([...vali.edges].some(id => id.startsWith('loop:')), 'validation 14B : la boucle de retour fait partie du chemin');
 check(isolatePath(ix, 'CS01').nodes.size === 0, "isoler un nœud qui n'est pas une étape ne donne aucun chemin");
-check(pathLabel(ix, p8).startsWith('étape 8 —'), 'intitulé lisible du chemin');
+check(pathLabel(ix, p8).startsWith('étape 8 :'), 'intitulé lisible du chemin');
 
 console.log('voisinage au survol');
 // la règle qui justifie ce second calcul : sur un flux linéaire, le chemin isolé est le flux entier,

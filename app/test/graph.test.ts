@@ -278,7 +278,7 @@ check(reg.edges.length === 0, "le registre n'invente aucun lien : les relations 
 check(overlaps(reg.nodes).length === 0, 'registre : aucun chevauchement');
 // chaque bande de nature couvre verticalement les cartes de son groupe, et elles seules
 for (const b of natures) {
-  const kind = String((b.data as { label: string }).label).split(' — ')[0];
+  const kind = String((b.data as { label: string }).label).split(' (')[0];
   const miennes = cartes.filter(c => (c.data as { kind: string }).kind === kind);
   check(miennes.length > 0 && miennes.every(c => c.y >= b.y && c.y + c.h <= b.y + b.h),
     `bande « ${kind} » : ses ${miennes.length} cartes sont dans sa hauteur, et aucune autre`);
@@ -388,7 +388,7 @@ check(!!apport && apport.items.some(i => i.badge === 'orientation C05' && (i.lis
 check(titres('step:orientation:8B').includes('Sous-capacité réalisée') && titres('step:orientation:8B').includes('Place dans le logigramme'),
   "étape : sa place dans le workflow et la sous-capacité qu'elle réalise");
 const decisions = ix.graph.nodes.filter((n): n is import('../src/graph/types').Step => n.type === 'Step' && n.decision);
-check(decisions.every(d => titres(d.id).some(t => t.startsWith('Issues de la décision — '))),
+check(decisions.every(d => titres(d.id).some(t => t.startsWith('Issues de la décision : '))),
   `les ${decisions.length} décisions annoncent leurs issues, comme la cellule des documents Word`);
 check(indicatorsAtStep(ix, ix.byId.get('step:orientation:8B') as import('../src/graph/types').Step).some(i => i.label === 'Part des besoins couverts par le fonds existant'),
   "un indicateur est rattaché à l'étape que son point de mesure cite");
