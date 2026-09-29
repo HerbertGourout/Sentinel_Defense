@@ -38,8 +38,8 @@ const FIRST_NEW = CT.POINTS.findIndex(pt => pt.origine === 'analytique');
 
 // ============================================================ SECTION A — A4
 const A = [];
-A.push(p(t('CAPABILITY ARCHITECTURE  ·  ARCHITECTURE ANALYTIQUE', { size: 11, bold: true, color: C.accent, spacing: 40 }), { after: 200, before: 200, line: 240 }));
-A.push(p(t("Chaîne de mesure et tableaux de bord", { size: 28, bold: true, color: C.ink }), { after: 60, before: 120, line: 340 }));
+A.push(p(t('CAPABILITY ARCHITECTURE  ·  ARCHITECTURE ANALYTIQUE', { size: 11, bold: true, color: C.accent, spacing: 40 }), { after: 200, before: 200, line: 360 }));
+A.push(p(t("Chaîne de mesure et tableaux de bord", { size: 28, bold: true, color: C.ink }), { after: 60, before: 120, line: 360 }));
 A.push(p(t("Comment la plateforme mesure et montre — tableaux de situation, tableaux de pilotage, sept familles par rôle, six indicateurs de bout en bout", { size: 13, italic: true, color: C.muted }), { after: 200 }));
 A.push(p([t('Version ', { size: 9, color: C.muted }), t(CFG.version, { size: 9, bold: true, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }),
   t(CFG.date, { size: 9, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }), t(CFG.classification, { size: 9, bold: true, color: C.ink }),
@@ -134,7 +134,7 @@ const cnt = AN.DASHBOARDS.reduce((a, d) => { a[d.statut] = (a[d.statut] || 0) + 
 const BILAN_LIB = { produit: 'sont des produits déjà décrits par un logigramme', indicateurs: 'disposent de leurs indicateurs', partiel: 'sont partiels', 'à créer': "n'existent qu'avec les indicateurs de bout en bout", plateforme: 'relèvent de la plateforme' };
 const bilanParts = Object.keys(BILAN_LIB).filter(k => cnt[k]).map(k => `${cnt[k]} ${cnt[k] === 1 ? BILAN_LIB[k].replace(/^sont /, 'est ').replace(/^disposent /, 'dispose ').replace(/^relèvent /, 'relève ').replace(/^n'existent /, "n'existe ") : BILAN_LIB[k]}`);
 Cc.push(p([t('Bilan  ', { size: 9, bold: true, color: C.ink }),
-  t(`Sur ${AN.DASHBOARDS.length} tableaux : ${bilanParts.join(', ')}. Le corpus fournit donc l'essentiel de la matière ; ce qui manque est concentré sur la mesure de bout en bout et sur ce qui est propre aux agents.`, { size: 9, color: C.ink2 })], { before: 100, after: 0, line: 240 }));
+  t(`Sur ${AN.DASHBOARDS.length} tableaux : ${bilanParts.join(', ')}. Le corpus fournit donc l'essentiel de la matière ; ce qui manque est concentré sur la mesure de bout en bout et sur ce qui est propre aux agents.`, { size: 9, color: C.ink2 })], { before: 100, after: 0, line: 360 }));
 
 // ---- 6. indicateurs de bout en bout
 Cc.push(h1('6', "Six indicateurs de bout en bout — décision d'architecture"));
@@ -155,7 +155,7 @@ for (const e of AN.BOUT_EN_BOUT) {
 }
 Cc.push(new Table({ columnWidths: eW, width: { size: W, type: WidthType.DXA }, rows: eRows }));
 Cc.push(p([t('Décision  ', { size: 9, bold: true, color: C.ink }),
-  t("Ces six indicateurs sont retenus comme indicateurs d'effet de l'architecture, distincts des indicateurs de pilotage des logigrammes ; ils ne sont pas ajoutés aux documents de logigramme. Leur propriétaire est CS10.5 ; leur calcul suppose le contrat de mission et l'état de mission du point 17, qui donnent l'identifiant commun reliant les maillons.", { size: 9, color: C.ink2 })], { before: 100, after: 0, line: 240 }));
+  t("Ces six indicateurs sont retenus comme indicateurs d'effet de l'architecture, distincts des indicateurs de pilotage des logigrammes ; ils ne sont pas ajoutés aux documents de logigramme. Leur propriétaire est CS10.5 ; leur calcul suppose le contrat de mission et l'état de mission du point 17, qui donnent l'identifiant commun reliant les maillons.", { size: 9, color: C.ink2 })], { before: 100, after: 0, line: 360 }));
 
 // ---- 7. démarrage
 Cc.push(new Paragraph({ children: [new PageBreak()] }));
@@ -202,7 +202,7 @@ AN.POINTS_NEW.forEach((pt, i) => {
 });
 Cc.push(new Table({ columnWidths: kW, width: { size: W, type: WidthType.DXA }, rows: kRows }));
 Cc.push(p([t('Suite  ', { size: 9, bold: true, color: C.ink }),
-  t(`Établir les lignes de base avec l'institution sur les indicateurs de démarrage ; décrire l'orchestration (point 17) pour donner aux indicateurs de bout en bout leur identifiant de mission ; puis dériver l'architecture logique des ${N_SVC} services regroupés par famille, dont les services de mesure et de situation forment un domaine à part entière.`, { size: 9, color: C.ink2 })], { before: 100, after: 0, line: 240 }));
+  t(`Établir les lignes de base avec l'institution sur les indicateurs de démarrage ; décrire l'orchestration (point 17) pour donner aux indicateurs de bout en bout leur identifiant de mission ; puis dériver l'architecture logique des ${N_SVC} services regroupés par famille, dont les services de mesure et de situation forment un domaine à part entière.`, { size: 9, color: C.ink2 })], { before: 100, after: 0, line: 360 }));
 
 // ============================================================ ASSEMBLAGE
 const doc = new Document({

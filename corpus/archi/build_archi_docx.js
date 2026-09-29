@@ -42,7 +42,7 @@ const C = {
 };
 const TYPE_PAL = { 'Cœur de mission': C.core, 'Habilitante': C.habil, 'Transverse': C.gov };
 const CS_PAL = (id) => id === 'CS03' ? C.habil : id === 'CS09' ? C.gov : id === 'CS10' ? C.learn : C.core;
-const FONT = 'Calibri';
+const FONT = 'Bell MT';
 
 // ---- pages ---------------------------------------------------------------
 const A4 = { w: 11906, h: 16838 }, A3 = { w: 16838, h: 23811 };
@@ -91,7 +91,7 @@ function h2(num, text) {
   return new Paragraph({ children: [t(`${num}   `, { size: 12, bold: true, color: C.accent }), t(text, { size: 12, bold: true, color: C.ink })],
     heading: HeadingLevel.HEADING_2, spacing: { before: 240, after: 100 }, keepNext: true });
 }
-function body(runs, o = {}) { return p(runs, { after: 120, line: 276, align: AlignmentType.JUSTIFIED, ...o }); }
+function body(runs, o = {}) { return p(runs, { after: 120, align: AlignmentType.JUSTIFIED, ...o, line: 360 }); } // texte courant : interligne 1,5
 function richPara(parts) {
   // ['texte', 'gras', 'texte', ...] : les éléments d'indice impair sont en gras
   return body(parts.map((s, i) => t(s, { size: 10.5, bold: i % 2 === 1, color: i % 2 === 1 ? C.ink : C.ink2 })));
@@ -106,7 +106,7 @@ function headRow(labels, widths, o = {}) {
 function widths(total, pct) { const w = pct.map(x => Math.round(total * x / 100)); w[w.length - 1] += total - w.reduce((a, b) => a + b, 0); return w; }
 function txt(s, o = {}) { return p(t(s, { size: o.size || 9, color: o.color || C.ink2, italic: o.italic, bold: o.bold }), { after: 0, line: o.line || 250 }); }
 function bullets(items, o = {}) {
-  return items.map(it => p([t('▪  ', { size: o.size || 9, color: C.accent }), t(it, { size: o.size || 9, color: C.ink2 })], { after: 30, line: 240, indent: { left: 140, hanging: 140 } }));
+  return items.map(it => p([t('▪  ', { size: o.size || 9, color: C.accent }), t(it, { size: o.size || 9, color: C.ink2 })], { after: 30, line: 360, indent: { left: 140, hanging: 140 } }));
 }
 function image(file, widthPx, heightPx) {
   // Paragraphe sans interligne imposé : un « line » explicite fait clipper l'image par LibreOffice.
@@ -150,7 +150,7 @@ const W = A4L_W;
 const A = [];
 
 // bloc de titre
-A.push(p(t('CAPABILITY ARCHITECTURE', { size: 11, bold: true, color: C.accent, spacing: 40 }), { after: 200, before: 200, line: 240 }));
+A.push(p(t('CAPABILITY ARCHITECTURE', { size: 11, bold: true, color: C.accent, spacing: 40 }), { after: 200, before: 200, line: 360 }));
 A.push(p(t('SENTINEL DEFENSE', { size: 30, bold: true, color: C.ink }), { after: 60, before: 120, line: 360 }));
 A.push(p(t('Quelles capacités souveraines l\'État acquiert-il grâce à SENTINEL DEFENSE ?', { size: 14, italic: true, color: C.muted }), { after: 200 }));
 A.push(p(t(CFG.subtitle, { size: 10.5, color: C.ink2 }), { after: 120 }));
@@ -195,7 +195,7 @@ for (const c of CT.L1) {
   ]));
 }
 A.push(new Table({ columnWidths: l1W, width: { size: W, type: WidthType.DXA }, rows: l1Rows }));
-A.push(p(t(RESERVES.Capability, { size: 8.5, italic: true, color: C.muted }), { before: 100, after: 0, line: 240 }));
+A.push(p(t(RESERVES.Capability, { size: 8.5, italic: true, color: C.muted }), { before: 100, after: 0, line: 360 }));
 
 // =========================================================================
 // SECTION B — diagramme capability map (A3 paysage)
@@ -294,7 +294,7 @@ CT.POINTS.forEach((pt, i) => {
   ]));
 });
 E.push(new Table({ columnWidths: pW, width: { size: W, type: WidthType.DXA }, rows: pRows }));
-E.push(p(t(`Ce document se lit avec les dix fiches détaillées (étape 2), les dix flux de capacité, le modèle d'exploitation agentique et l'architecture analytique, qui rattachent les ${N_SVC} services habilitants (niveau 4). Les points 6, 7 et 16 sont portés par les logigrammes continuite, habilitations et homologation. Les points 13 à 15, 17 à 20 et 21 à 22, tous vérifiés dans le corpus, sont à instruire avec l'autorité de sécurité, les unités de terrain et la direction de la transformation ; les points 8, 13, 14 et 19, qui relèvent de la doctrine de sécurité, font chacun l'objet d'une fiche de décision.`, { size: 9.5, bold: true, color: C.ink }), { before: 160, after: 0 }));
+E.push(p(t(`Ce document se lit avec les dix fiches détaillées (étape 2), les dix flux de capacité, le modèle d'exploitation agentique et l'architecture analytique, qui rattachent les ${N_SVC} services habilitants (niveau 4). Les points 6, 7 et 16 sont portés par les logigrammes continuite, habilitations et homologation. Les points 13 à 15, 17 à 20 et 21 à 22, tous vérifiés dans le corpus, sont à instruire avec l'autorité de sécurité, les unités de terrain et la direction de la transformation ; les points 8, 13, 14 et 19, qui relèvent de la doctrine de sécurité, font chacun l'objet d'une fiche de décision.`, { size: 9.5, bold: true, color: C.ink }), { before: 160, after: 0, line: 360 }));
 
 // annexe A — source Mermaid
 E.push(new Paragraph({ children: [new PageBreak()] }));

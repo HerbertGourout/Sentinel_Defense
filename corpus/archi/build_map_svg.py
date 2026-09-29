@@ -10,7 +10,7 @@ from pathlib import Path
 
 W, H = 1800, 980
 M = 40
-FONT = "Carlito, Calibri, 'Liberation Sans', Arial, sans-serif"
+FONT = "'Bell MT', Carlito, Calibri, 'Liberation Sans', Arial, sans-serif"
 
 C = dict(ink="#0B1220", ink2="#1F2937", muted="#64748B", muted2="#94A3B8", line="#D8DEE6", white="#FFFFFF",
          core_fill="#EEF2F5", core_stroke="#566573", core_badge="#566573", core_band="#F8FAFC",

@@ -120,7 +120,7 @@ const BRANCH = [
   { fg:'CC0000', bg:'F4CCCC' }, { fg:'0B7285', bg:'D3F0F4' }, { fg:'B45309', bg:'FCE5CD' },
   { fg:'6B4E16', bg:'F1E3B8' }, { fg:'8A1C6C', bg:'F6D5EA' },
 ];
-const FONT = 'Calibri';
+const FONT = 'Bell MT';
 
 // =====================================================================
 // PAGE A3 portrait + colonnes
@@ -794,8 +794,8 @@ const legendBlock = [
 ];
 const body = [
   p(t(cfg.title, { size: 26, bold: true, color: C.ink }), { align: AlignmentType.CENTER, after: 40, line: cfg.titleLine, lineRule: cfg.titleLineRule }),
-  ...(cfg.subtitle ? [p(t(cfg.subtitle, { size: 11.5, color: C.muted, italic: true }), { align: AlignmentType.CENTER, after: 60 })] : []),
-  p(t(statsLine, { size: 9.5, color: C.muted, spacing: 0 }), { align: AlignmentType.CENTER, after: 120 }),
+  ...(cfg.subtitle ? [p(t(cfg.subtitle, { size: 11.5, color: C.muted, italic: true }), { align: AlignmentType.CENTER, after: 60, line: 360 })] : []),
+  p(t(statsLine, { size: 9.5, color: C.muted, spacing: 0 }), { align: AlignmentType.CENTER, after: 120, line: 360 }),
   guideTable,
   p(t('', { size: 4 }), { after: 40 }),
   new Table({ columnWidths: COLS, width: { size: CONTENT_W, type: WidthType.DXA }, borders: TABLE_NO_BORDERS, rows }),

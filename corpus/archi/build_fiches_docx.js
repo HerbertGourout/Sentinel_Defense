@@ -123,7 +123,7 @@ function fiche(cs, index) {
       ]));
       out.push(new Table({ columnWidths: sW, width: { size: W, type: WidthType.DXA }, rows: rws }));
     } else {
-      out.push(p(t(missing ? 'Aucun service habilitant : la sous-capacité n\'est portée par aucun logigramme. À traiter avant de considérer la capacité comme couverte.' : 'Aucun service habilitant rattaché.', { size: 9, italic: true, color: C.gov.badge }), { before: 60, after: 60 }));
+      out.push(p(t(missing ? 'Aucun service habilitant : la sous-capacité n\'est portée par aucun logigramme. À traiter avant de considérer la capacité comme couverte.' : 'Aucun service habilitant rattaché.', { size: 9, italic: true, color: C.gov.badge }), { before: 60, after: 60, line: 360 }));
     }
   }
 
@@ -221,7 +221,7 @@ function fiche(cs, index) {
 
 // ----------------------------------------------------------------- document
 const A = [];
-A.push(p(t('CAPABILITY ARCHITECTURE  ·  DEUXIÈME ÉTAPE', { size: 11, bold: true, color: C.accent, spacing: 40 }), { after: 200, before: 200, line: 240 }));
+A.push(p(t('CAPABILITY ARCHITECTURE  ·  DEUXIÈME ÉTAPE', { size: 11, bold: true, color: C.accent, spacing: 40 }), { after: 200, before: 200, line: 360 }));
 A.push(p(t('Fiches de capacité CS01 à CS10', { size: 30, bold: true, color: C.ink }), { after: 60, before: 120, line: 360 }));
 A.push(p(t('Dix capacités souveraines, décrites jusqu\'aux services habilitants qui les réalisent', { size: 14, italic: true, color: C.muted }), { after: 200 }));
 A.push(p([t('Version ', { size: 9, color: C.muted }), t(CFG.version, { size: 9, bold: true, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }),
@@ -284,7 +284,7 @@ A.push(new Table({ columnWidths: ovW, width: { size: W, type: WidthType.DXA }, r
   const multi = Object.values(seen).filter(n => n > 1).length;
   const orphelines = TOT.sub - TOT.cov;
   A.push(p(t(`Les ${distincts} services habilitants du corpus donnent ${TOT.svc} rattachements : ${multi} servent plusieurs sous-capacités parce qu'ils portent une garantie transverse — chiffrement (CS09.7) ou retour d'expérience (CS10.5). ${orphelines === 0 ? 'Aucune sous-capacité n\'est sans logigramme.' : `${orphelines} sous-capacité(s) restent sans logigramme.`}`,
-    { size: 8.5, italic: true, color: C.muted }), { before: 100, after: 0, line: 240 }));
+    { size: 8.5, italic: true, color: C.muted }), { before: 100, after: 0, line: 360 }));
 }
 
 // fiches

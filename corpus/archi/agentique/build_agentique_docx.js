@@ -33,8 +33,8 @@ const FIRST_NEW = CT.POINTS.findIndex(pt => pt.origine === 'agentique');   // in
 
 // ============================================================ SECTION A — A4
 const A = [];
-A.push(p(t('CAPABILITY ARCHITECTURE  ·  MODÈLE D\'EXPLOITATION AGENTIQUE', { size: 11, bold: true, color: C.accent, spacing: 40 }), { after: 200, before: 200, line: 240 }));
-A.push(p(t("Le modèle agentique aligné sur les dix capacités souveraines", { size: 28, bold: true, color: C.ink }), { after: 60, before: 120, line: 340 }));
+A.push(p(t('CAPABILITY ARCHITECTURE  ·  MODÈLE D\'EXPLOITATION AGENTIQUE', { size: 11, bold: true, color: C.accent, spacing: 40 }), { after: 200, before: 200, line: 360 }));
+A.push(p(t("Le modèle agentique aligné sur les dix capacités souveraines", { size: 28, bold: true, color: C.ink }), { after: 60, before: 120, line: 360 }));
 A.push(p(t("Comment la plateforme s'organise pour réaliser CS01 à CS10 — équipes d'agents, mission gouvernée, plateforme commune, autorité humaine", { size: 13, italic: true, color: C.muted }), { after: 200 }));
 A.push(p([t('Version ', { size: 9, color: C.muted }), t(CFG.version, { size: 9, bold: true, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }),
   t(CFG.date, { size: 9, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }), t(CFG.classification, { size: 9, bold: true, color: C.ink }),
@@ -86,7 +86,7 @@ for (const tm of AG.TEAMS) {
 }
 Cc.push(new Table({ columnWidths: tW, width: { size: W, type: WidthType.DXA }, rows: tRows }));
 Cc.push(p([t('Bilan de l\'alignement  ', { size: 9, bold: true, color: C.ink }),
-  t("Quatre frontières précisées : l'orientation entre commandement de mission et T1 ; les alertes entièrement en T5 ; la logistique en T8 ; la diffusion contrôlée en T9. Trois porteurs à ajouter : disponibilité des moyens (T8), réponse à incident (T9), assistance à la validation (T2). Deux sous-capacités portées par la plateforme et non par une équipe : CS09.6 et CS09.7. Un mécanisme sans porteur : le commandement de mission (point 17). Aucune équipe ne décide, ne valide ni ne clôture : ces étapes restent humaines dans les dix capacités.", { size: 9, color: C.ink2 })], { before: 100, after: 0, line: 240 }));
+  t("Quatre frontières précisées : l'orientation entre commandement de mission et T1 ; les alertes entièrement en T5 ; la logistique en T8 ; la diffusion contrôlée en T9. Trois porteurs à ajouter : disponibilité des moyens (T8), réponse à incident (T9), assistance à la validation (T2). Deux sous-capacités portées par la plateforme et non par une équipe : CS09.6 et CS09.7. Un mécanisme sans porteur : le commandement de mission (point 17). Aucune équipe ne décide, ne valide ni ne clôture : ces étapes restent humaines dans les dix capacités.", { size: 9, color: C.ink2 })], { before: 100, after: 0, line: 360 }));
 
 Cc.push(new Paragraph({ children: [new PageBreak()] }));
 Cc.push(h1('4', "La plateforme cognitive partagée lue depuis les services habilitants"));
@@ -106,7 +106,7 @@ for (const L of AG.PLATFORM) {
 }
 Cc.push(new Table({ columnWidths: pW, width: { size: W, type: WidthType.DXA }, rows: pRows }));
 Cc.push(p([t('Lecture  ', { size: 9, bold: true, color: C.ink }),
-  t("Huit couches sur onze sont déjà largement portées par les services habilitants ; les manques se concentrent sur ce qui est propre aux agents (identité, autonomie, cycle de vie, communication entre agents, ressources) et sur deux sujets de sécurité que les logigrammes n'abordent pas (prévention des fuites, ressources bornées). Les couches 5, 9, 10 et 11 mêlent niveau logique et niveau technique : la frontière sera tracée dans l'architecture logique, qui ne choisit pas de produits.", { size: 9, color: C.ink2 })], { before: 100, after: 0, line: 240 }));
+  t("Huit couches sur onze sont déjà largement portées par les services habilitants ; les manques se concentrent sur ce qui est propre aux agents (identité, autonomie, cycle de vie, communication entre agents, ressources) et sur deux sujets de sécurité que les logigrammes n'abordent pas (prévention des fuites, ressources bornées). Les couches 5, 9, 10 et 11 mêlent niveau logique et niveau technique : la frontière sera tracée dans l'architecture logique, qui ne choisit pas de produits.", { size: 9, color: C.ink2 })], { before: 100, after: 0, line: 360 }));
 
 Cc.push(h1('5', "Points d'architecture 16 à 20 — révélés par le modèle agentique"));
 Cc.push(body(t("Chaque point a été vérifié dans le corpus avant d'être écrit : les services et les étapes qui s'en approchent sont cités, l'absence est établie par leur lecture. Ils figurent au registre de l'étape 1 et en rubrique .9 des fiches concernées (étape 2).", { size: 10, color: C.ink2 })));
@@ -139,9 +139,9 @@ Cc.push(new Table({ columnWidths: sW, width: { size: W, type: WidthType.DXA }, r
 Cc.push(h1('7', "Conclusion et suite"));
 Cc.push(p([t('Message de conclusion, en vocabulaire institutionnel  ', { size: 9, bold: true, color: C.sentinel.badge }),
   t("SENTINEL DEFENSE est une organisation numérique souveraine, pas un assistant conversationnel. Chaque demande devient une mission gouvernée ; des équipes numériques spécialisées, une par capacité souveraine, sont mobilisées selon la mission et son risque, s'appuient sur une plateforme commune, conservent leurs preuves et restent soumises aux politiques de sécurité. Les autorités humaines valident, arbitrent et décident : le ministère conserve la maîtrise des données, des modèles, des agents, des infrastructures et de toutes les décisions sensibles.", { size: 9.5, color: C.ink2, italic: true })],
-  { before: 40, after: 0, line: 245, border: { left: { style: 'single', size: 18, color: C.sentinel.stroke, space: 8 } }, indent: { left: 120 } }));
+  { before: 40, after: 0, line: 360, border: { left: { style: 'single', size: 18, color: C.sentinel.stroke, space: 8 } }, indent: { left: 120 } }));
 Cc.push(p([t('Suite  ', { size: 9, bold: true, color: C.ink }),
-  t(`L'architecture logique — domaines, services logiques, interfaces, responsabilités techniques, sans choix de produits — peut être dérivée des ${N_SVC} services habilitants regroupés par famille, avec la même garantie de cohérence que le reste du corpus, le tableau 4 servant de principe d'organisation. Préalable : décrire l'orchestration (point 17) ; le cycle de vie des agents est décrit par le logigramme homologation.`, { size: 9, color: C.ink2 })], { before: 80, after: 0, line: 240 }));
+  t(`L'architecture logique — domaines, services logiques, interfaces, responsabilités techniques, sans choix de produits — peut être dérivée des ${N_SVC} services habilitants regroupés par famille, avec la même garantie de cohérence que le reste du corpus, le tableau 4 servant de principe d'organisation. Préalable : décrire l'orchestration (point 17) ; le cycle de vie des agents est décrit par le logigramme homologation.`, { size: 9, color: C.ink2 })], { before: 80, after: 0, line: 360 }));
 
 // ============================================================ ASSEMBLAGE
 const doc = new Document({

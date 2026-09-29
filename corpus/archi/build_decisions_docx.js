@@ -60,7 +60,7 @@ for (const d of DECISIONS) {
   if (pt.kind === 'Décision prise') throw new Error(`fiche ${d.n} : le point ${d.point} est tranché`);
 }
 A.push(new Table({ columnWidths: sw, width: { size: W, type: WidthType.DXA }, rows: sumRows }));
-A.push(p(t('Les références « logigramme Cnn » citées dans les fiches sont vérifiées contre les exports des documents de logigramme : une référence inconnue fait échouer la génération du graphe.', { size: 8.5, italic: true, color: C.muted }), { before: 100, after: 0, line: 240 }));
+A.push(p(t('Les références « logigramme Cnn » citées dans les fiches sont vérifiées contre les exports des documents de logigramme : une référence inconnue fait échouer la génération du graphe.', { size: 8.5, italic: true, color: C.muted }), { before: 100, after: 0, line: 360 }));
 
 // ----------------------------------------------------------------- une fiche
 function fiche(d) {
@@ -102,7 +102,7 @@ function fiche(d) {
 
   out.push(spacer(120));
   out.push(band('Ce que le corpus établit — constat, non recommandation', C.learn, W, { size: 9 }));
-  out.push(p(t(d.eclairage, { size: 9.5, color: C.ink }), { after: 120, line: 276, align: AlignmentType.JUSTIFIED }));
+  out.push(p(t(d.eclairage, { size: 9.5, color: C.ink }), { after: 120, line: 360, align: AlignmentType.JUSTIFIED }));
 
   out.push(h2('Effets sur la carte si la décision est prise'));
   out.push(body([t(d.effets, { size: 9.5 })]));

@@ -14,7 +14,7 @@ DATA = json.loads((HERE / "analytique_data.json").read_text(encoding="utf-8"))
 
 W, H = 2000, 1150
 M = 36
-FONT = "Carlito, Calibri, 'Liberation Sans', Arial, sans-serif"
+FONT = "'Bell MT', Carlito, Calibri, 'Liberation Sans', Arial, sans-serif"
 C = dict(ink="#0B1220", ink2="#1F2937", muted="#64748B", muted2="#94A3B8", line="#D8DEE6", white="#FFFFFF", bg="#F3F5F8",
          core_fill="#EEF2F5", core_stroke="#566573", core_badge="#566573",
          hab_fill="#D9EAD3", hab_stroke="#38761D", hab_badge="#2F6B23", hab_band="#F6FBF4",

@@ -18,7 +18,7 @@ const C = {
   accent: 'B45F06',
 };
 const CS_PAL = (id) => id === 'CS03' ? C.habil : id === 'CS09' ? C.gov : id === 'CS10' ? C.learn : C.core;
-const FONT = 'Calibri';
+const FONT = 'Bell MT';
 
 const A4 = { w: 11906, h: 16838 }, A3 = { w: 16838, h: 23811 };
 const MARG = { top: convertMillimetersToTwip(30), bottom: convertMillimetersToTwip(20), left: convertMillimetersToTwip(15), right: convertMillimetersToTwip(15) };
@@ -61,14 +61,14 @@ const h1 = (num, text) => new Paragraph({
 const h2 = (text, o = {}) => new Paragraph({
   children: [t(text, { size: 11.5, bold: true, color: o.color || C.ink })],
   heading: HeadingLevel.HEADING_2, spacing: { before: 220, after: 90 }, ...(o.keepNext === false ? {} : { keepNext: true }) });
-const body = (runs, o = {}) => p(runs, { after: 120, line: 276, align: AlignmentType.JUSTIFIED, ...o });
+const body = (runs, o = {}) => p(runs, { after: 120, align: AlignmentType.JUSTIFIED, ...o, line: 360 }); // texte courant : interligne 1,5
 const badge = (text, pal, size = 9) => t(` ${text} `, { size, bold: true, color: C.white, fill: pal.badge });
 const headRow = (labels, widths) => row(labels.map((l, i) => cell(p(t(l, { size: 8.5, bold: true, color: C.white, spacing: 6 }), { after: 0, line: 240, keepNext: true }), widths[i],
   { fill: C.ink2, valign: VerticalAlign.CENTER, borders: { top: bd(C.ink2), bottom: bd(C.ink2), left: bd(C.ink2), right: bd(C.ink2) } })), { header: true });
 const widths = (total, pct) => { const w = pct.map(x => Math.round(total * x / 100)); w[w.length - 1] += total - w.reduce((a, b) => a + b, 0); return w; };
 const txt = (s, o = {}) => p(t(s, { size: o.size || 9, color: o.color || C.ink2, italic: o.italic, bold: o.bold }), { after: o.after ?? 0, line: o.line || 250, align: o.align });
 const bullets = (items, o = {}) => items.map(it => p([t('▪  ', { size: o.size || 9.5, color: o.color || C.accent }), t(it, { size: o.size || 9.5, color: C.ink2 })],
-  { after: 50, line: 250, indent: { left: 160, hanging: 160 }, align: AlignmentType.JUSTIFIED }));
+  { after: 50, line: 360, indent: { left: 160, hanging: 160 }, align: AlignmentType.JUSTIFIED }));
 const image = (file, widthPx, heightPx) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 0, after: 120 },
   children: [new ImageRun({ type: 'png', data: fs.readFileSync(file), transformation: { width: widthPx, height: heightPx } })] });
 const band = (text, pal, width, o = {}) => new Table({ columnWidths: [width], width: { size: width, type: WidthType.DXA }, borders: TABLE_NOB,

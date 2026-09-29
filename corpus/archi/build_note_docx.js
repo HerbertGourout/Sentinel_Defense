@@ -71,7 +71,7 @@ for (const s of N.PERIMETRE) A.push(body(rich(s)));
 if (META) {
   A.push(spacer(80));
   A.push(band('Types de données prévus par le modèle et volontairement laissés vides', C.gov, W, { size: 9 }));
-  A.push(p(t(META.emptyTypes.join('   ·   '), { size: 9.5, bold: true, color: C.gov.badge }), { after: 120, line: 260 }));
+  A.push(p(t(META.emptyTypes.join('   ·   '), { size: 9.5, bold: true, color: C.gov.badge }), { after: 120, line: 360 }));
 }
 
 // ---------------------------------------------------------------- 3. ce que contient le dossier
@@ -96,7 +96,7 @@ for (const [l, n, d] of INV) {
 A.push(new Table({ columnWidths: iw, width: { size: W, type: WidthType.DXA }, rows: inv }));
 if (META) {
   A.push(p(t(`L'ensemble est également remis sous forme d'un graphe exploitable par machine : ${META.nodes} objets et ${META.edges} relations typées, dérivés mécaniquement des mêmes sources. Il permet d'interroger le dossier — « quels services portent cette sous-capacité », « quels processus touche ce point d'architecture » — sans relire les documents.`,
-    { size: 8.5, italic: true, color: C.muted }), { before: 100, after: 0, line: 240 }));
+    { size: 8.5, italic: true, color: C.muted }), { before: 100, after: 0, line: 360 }));
 }
 
 // ---------------------------------------------------------------- 4. comment le lire
@@ -173,7 +173,7 @@ B.push(new Table({ columnWidths: pw, width: { size: W, type: WidthType.DXA }, ro
 B.push(h1('6', 'Ce que le ministère seul peut construire'));
 for (const s of N.CONSTRUIRE) B.push(body(rich(s)));
 B.push(...bullets(COUCHES.map(c => c.titre), { size: 9.5 }));
-B.push(p(t(RESERVES.emptyTypes, { size: 8.5, italic: true, color: C.muted }), { before: 80, after: 0, line: 240 }));
+B.push(p(t(RESERVES.emptyTypes, { size: 8.5, italic: true, color: C.muted }), { before: 80, after: 0, line: 360 }));
 
 // ---------------------------------------------------------------- 7. traçabilité
 B.push(h1('7', 'Traçabilité et vérifiabilité'));

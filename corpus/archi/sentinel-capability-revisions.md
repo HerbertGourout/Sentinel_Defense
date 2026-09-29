@@ -5,6 +5,21 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 29 septembre 2026 — Bell MT et interligne 1,5
+
+Demande : Bell MT et un interligne de 1,5 pour tous les documents Word.
+
+- **Police** : Bell MT dans la charte (`charte.js`), le générateur de l'étape 1 et celui des logigrammes
+  (`mermaid2docx.js`), ainsi que dans les schémas embarqués (générateurs SVG). Bell MT est livrée avec
+  Office ; sur un poste qui ne l'a pas, Word la remplace par une police voisine.
+- **Interligne 1,5** pour le texte courant (`body()`, `bullets()`, paragraphes libres, sous-titre et ligne
+  de statistiques des logigrammes). Les cellules de tableau et les schémas des logigrammes gardent un
+  interligne serré, pour tenir sur la page — choix retenu avec l'utilisateur.
+- **Effet** : Bell MT étant un peu plus étroite que Calibri, huit logigrammes gagnent une page ; les fiches
+  passent de 99 à 95 pages, l'étape 1 de 25 à 26. Aucun débordement relevé à la relecture visuelle.
+- Les 51 références de `docx/ref` sont renouvelées ; `check` à 0 écart. Les documents du dossier de
+  mission suivent la même charte.
+
 ## 29 septembre 2026 — Des documents présentés comme une version unique
 
 Constat : à la lecture, certains documents laissaient paraître des versions plus anciennes — numéros de
