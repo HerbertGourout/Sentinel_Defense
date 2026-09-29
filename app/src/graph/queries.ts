@@ -76,12 +76,13 @@ export const indicatorsOf = (ix: GraphIndex, wfId: string): Indicator[] => nodes
  * effets attendus — et les capacités qui l'alimentent ou qu'elle alimente. Tout vient du graphe :
  * `entree` et `effet` de la capacité, sa liste d'`effets`, et ses arêtes `DEPENDS_ON`.
  *
- * `lien` ne cite que les capacités concernées ; le texte de chaque dépendance reste sur l'arête
- * « Alimente » de l'inspecteur, où le document le met aussi.
+ * `lien` cite les capacités concernées ; `apports` dit, comme le nœud d'entrée ou d'effet du document,
+ * ce que chacune fournit : « Reçoit de CS05 · CS07 - Orientation : … ». Les dépendances de même texte
+ * sont regroupées, comme dans le document, qui les écrit par ligne de `DEPS`.
  */
 export interface CapabilityFraming {
-  entree: { titre: string; desc: string; lien: string };
-  effet: { titre: string; desc: string; lien: string };
+  entree: { titre: string; desc: string; lien: string; apports: string[] };
+  effet: { titre: string; desc: string; lien: string; apports: string[] };
 }
 export function capabilityFraming(ix: GraphIndex, csId: string): CapabilityFraming {
   const cs = get<Capability>(ix, csId);
@@ -95,16 +96,23 @@ export function capabilityFraming(ix: GraphIndex, csId: string): CapabilityFrami
   const amont = (ix.inn.get(csId) ?? []).filter(e => e.type === 'DEPENDS_ON' && e.nature !== 'transverse' && !e.all);
   const aval = (ix.out.get(csId) ?? []).filter(e => e.type === 'DEPENDS_ON' && !e.all);
   const nomme = (es: typeof amont, bout: 'from' | 'to') => liste(es.map(e => e[bout]));
+  const detaille = (es: typeof amont, bout: 'from' | 'to', verbe: string) => {
+    const parQuoi = new Map<string, string[]>();
+    for (const e of es) parQuoi.set(String(e.quoi ?? ''), [...(parQuoi.get(String(e.quoi ?? '')) ?? []), e[bout]]);
+    return [...parQuoi].map(([quoi, ids]) => `${verbe} ${liste(ids)}${quoi ? ` - ${quoi}` : ''}`);
+  };
   return {
     entree: {
       titre: cs.entree?.titre ?? '',
       desc: cs.entree?.desc ?? '',
       lien: amont.length ? `Reçoit de ${nomme(amont, 'from')}` : '',
+      apports: detaille(amont, 'from', 'Reçoit de'),
     },
     effet: {
       titre: cs.effet?.titre ?? '',
       desc: cs.effets.join(' · '),
       lien: aval.length ? `Fournit à ${nomme(aval, 'to')}` : '',
+      apports: detaille(aval, 'to', 'Fournit à'),
     },
   };
 }

@@ -186,6 +186,55 @@ check(avecService.every(n => {
   return /^C\d\d$/.test(v.ref) && v.label.length > 0;
 }), "chaque service cité l'est par sa référence Cnn et son intitulé du corpus");
 
+// Fidélité aux logigrammes : une carte porte le contenu entier du service, pas son seul intitulé.
+// Défaut signalé à l'usage : « Construction du plan de recherche » paraissait être tout le contenu de
+// orientation C08, alors que le logigramme en énumère cinq éléments.
+console.log('fidélité aux logigrammes');
+{
+  type Carte = { ref: string; workflow: string; bullets: string[]; valeur: string; etapes: { num: string }[]; issue?: { decision: string; label: string; parmi: number } };
+  const fluxTous = (ix.byType.get('Workflow') ?? []).map(w => workflowLayout(ix, w.id));
+  const portes = fluxTous.flatMap(l => l.nodes.filter(n => n.kind === 'step').flatMap(n => (n.data as { services: Carte[] }).services));
+  const svcTous = (ix.byType.get('Service') ?? []) as { id: string; ref: string; workflow: string; bullets: string[]; valeur: string; steps: string[] }[];
+  const attendu = svcTous.reduce((a, v) => a + v.steps.length, 0);
+  check(portes.length === attendu && portes.every(c => {
+    const v = svcTous.find(x => x.ref === c.ref && x.workflow === c.workflow);
+    return v && c.bullets.join('|') === v.bullets.join('|') && c.valeur === v.valeur;
+  }), `flux : les ${attendu} rattachements étape-service portent les éléments et la valeur ajoutée du logigramme, en entier`);
+  check(fluxTous.every(l => overlaps(l.nodes.filter(n => n.kind === 'step')).length === 0),
+    'flux : les étapes grandies par leur contenu ne se chevauchent pas');
+
+  const f1 = focusLayout(ix, 'CS01', 'CS01.1');
+  const c08 = f1.nodes.find(n => n.id === 'svc:orientation:C08')?.data as Carte | undefined;
+  check(c08 && c08.bullets.length === 5 && c08.etapes.map(e => e.num).join() === '8A'
+    && c08.issue?.decision === '7' && c08.issue.label === 'Plan de recherche' && c08.issue.parmi === 3,
+    "focus : orientation C08 porte ses cinq éléments, l'étape 8A et l'issue « Plan de recherche » de la décision 7 (une sur trois)");
+  const c05 = f1.nodes.find(n => n.id === 'svc:orientation:C05')?.data as Carte | undefined;
+  check(c05 && !c05.issue, "focus : un service d'étape ordinaire ne porte aucune issue de décision");
+  const wfCard = f1.nodes.find(n => n.id === 'wf:orientation')?.data as { spec: string; controles: string[] };
+  check(wfCard.spec === 'étapes 1 à 8C' && wfCard.controles.join(' | ') === 'Contrôle humain : ét. 6 | Gouvernance ou sécurité : ét. 5 | Décision : ét. 7 | Boucle : 8C vers 2',
+    `focus : la carte de logigramme porte la plage et les contrôles du segment, comme le document de capacité (${wfCard.controles.join(' · ')})`);
+  // toutes les capacités, toutes les sous-capacités : chaque service affiché porte les étapes qu'il enrichit
+  let n = 0, ok = true;
+  for (const c of capabilities(ix)) for (const s of subCapabilities(ix, c.id)) {
+    const l = focusLayout(ix, c.id, s.id);
+    for (const nd of l.nodes.filter(x => x.kind === 'service')) {
+      n++;
+      const d = nd.data as Carte, v = svcTous.find(x => x.id === nd.id)!;
+      if (d.etapes.map(e => e.num).sort().join() !== [...v.steps].sort().join() || d.bullets.length !== v.bullets.length) ok = false;
+    }
+    if (overlaps(l.nodes).length) ok = false;
+  }
+  // entrée et effet : ce que chaque capacité voisine fournit, écrit dans le nœud comme dans le document
+  const cad = capabilityFraming(ix, 'CS01');
+  check(cad.entree.apports.join() === 'Reçoit de CS05 · CS07 - Orientation : besoin de renseignement à couvrir (decision : étape 8 ; detection : étape 11)'
+    && cad.effet.apports.join() === 'Fournit à CS02 - Information qualifiée, identifiée et tracée',
+    "focus : l'entrée et l'effet disent ce que chaque capacité voisine fournit, comme le document de capacité");
+  const svgs = [...capabilities(ix).map(c => layoutToSvg(focusLayout(ix, c.id), { title: c.id, colors: PALETTES.charte })),
+    ...(ix.byType.get('Workflow') ?? []).map(w => layoutToSvg(workflowLayout(ix, w.id), { title: w.id, colors: PALETTES.charte }))];
+  check(svgs.every(s => !/>undefined</.test(s)), "export SVG : aucun « undefined » à la place d'un texte (entrée et effet n'ont pas d'intitulé)");
+  check(ok && n > 0, `focus : ${n} cartes de service sur les ${ix.byType.get('SubCapability')?.length} sous-capacités, chacune avec ses étapes et ses éléments, sans chevauchement`);
+}
+
 console.log('garanties transverses');
 const gars = ix.byType.get('Guarantee') ?? [];
 check(gars.length === 7, `${gars.length} garanties du cadrage`);

@@ -5,22 +5,15 @@
  * aperçus hors navigateur de test/preview.ts. Le SVG produit est autonome : il ne dépend d'aucune
  * variable CSS, les couleurs y sont écrites en clair, ce qui le rend lisible dans n'importe quel outil.
  */
-import { concernLabel, issuesLabel, reachLabel, type LNode, type Layout } from './layout';
+import { concernLabel, etapeLabel, issueLabel, issuesLabel, reachLabel, type LNode, type Layout, type ServiceCard } from './layout';
+import { wrap } from './texte';
 import type { Colors, Palette } from '../theme';
 import { csPalette, paletteByName } from '../theme';
 
 export const esc = (s: unknown): string =>
   String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-export function wrap(s: string, max: number): string[] {
-  const words = s.split(/\s+/), lines: string[] = [];
-  let cur = '';
-  for (const w of words) {
-    if ((cur + ' ' + w).trim().length > max && cur) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim();
-  }
-  if (cur) lines.push(cur);
-  return lines;
-}
+export { wrap } from './texte';
 
 const palOf = (n: LNode, c: Colors): Palette => {
   const d = n.data as Record<string, unknown>;
@@ -96,18 +89,43 @@ export function layoutToSvg(l: Layout, { title, colors: c }: SvgOptions): string
       parts.push(`<rect x="${n.x + 8}" y="${n.y + 7}" width="${badge.length * 6.4 + 10}" height="14" rx="3" fill="${p.badge}"/><text x="${n.x + 13}" y="${n.y + 17.5}" font-size="10" font-weight="700" fill="${c.white}">${esc(badge)}</text>`);
       y += 14;
     }
-    for (const line of wrap(String(d.label), Math.floor(n.w / 6.2)).slice(0, 3)) {
-      parts.push(`<text x="${n.x + 10}" y="${y + 2}" font-size="11.5" font-weight="700" fill="${c.ink}">${esc(line)}</text>`);
-      y += 14;
-    }
+    // lignes de texte coupées à la largeur du nœud ; la hauteur du nœud a été calculée pour les contenir
+    const ecrire = (texte: string, taille: number, attrs: string, retrait = 0) => {
+      for (const line of wrap(texte, Math.floor((n.w - 20 - retrait) / (taille * 0.5)))) {
+        parts.push(`<text x="${n.x + 10 + retrait}" y="${y + 2}" font-size="${taille}" ${attrs}>${esc(line)}</text>`);
+        y += taille + 3;
+      }
+    };
+    const service = (s: ServiceCard, avecRef: boolean) => {
+      ecrire(avecRef ? `${s.ref} ${s.label}` : s.label, 10.5, `font-weight="700" fill="${c.ink}"`);
+      for (const b of s.bullets) {
+        parts.push(`<text x="${n.x + 10}" y="${y + 2}" font-size="10" font-weight="700" fill="${c.sentinel.stroke}">•</text>`);
+        ecrire(b, 9.5, `fill="${c.ink2}"`, 10);
+      }
+      if (s.valeur) ecrire(s.valeur, 9.5, `font-style="italic" fill="${c.ink2}"`);
+      y += 4;
+    };
+    if (n.kind === 'service') {
+      const s = d as unknown as ServiceCard;
+      if (s.issue) ecrire(issueLabel(s.issue), 9.5, `font-weight="700" fill="${c.decision.stroke}"`);
+      for (const e of s.etapes) ecrire(etapeLabel(e), 9.5, `fill="${c.muted}"`);
+      service(s, false);
+    } else if (n.kind === 'effect') {
+      // entrée et effet souverain : ils n'ont pas d'intitulé, mais un titre, une description et des apports
+      ecrire(String(d.titre ?? ''), 11, `font-weight="700" fill="${c.ink}"`);
+      if (d.desc) ecrire(String(d.desc), 9.5, `fill="${c.ink2}"`);
+      for (const a of (d.apports ?? []) as string[]) ecrire(a, 9.5, `font-weight="700" fill="${p.stroke}"`);
+    } else ecrire(String(d.label), 11.5, `font-weight="700" fill="${c.ink}"`);
+    if (n.kind === 'sub' && d.desc) ecrire(String(d.desc), 9.5, `fill="${c.muted}"`);
     const issues = (d.issues ?? []) as { label: string; to: string }[];
     if (n.kind === 'step' && d.decision && issues.length) {
       // mêmes issues que la cellule de décision des documents Word
-      parts.push(`<text x="${n.x + 10}" y="${y + 3}" font-size="10" font-weight="700" fill="${p.stroke}">${esc(issuesLabel(issues))}</text>`);
-      y += 12;
-    } else if (n.kind === 'step' && d.desc) for (const line of wrap(String(d.desc), Math.floor(n.w / 5.6)).slice(0, 2)) {
-      parts.push(`<text x="${n.x + 10}" y="${y + 2}" font-size="10" fill="${c.muted}">${esc(line)}</text>`);
-      y += 12;
+      ecrire(issuesLabel(issues), 10, `font-weight="700" fill="${p.stroke}"`);
+    } else if (n.kind === 'step' && d.desc) ecrire(String(d.desc), 10, `fill="${c.muted}"`);
+    if (n.kind === 'step') for (const s of (d.services ?? []) as ServiceCard[]) { y += 4; service(s, true); }
+    if (n.kind === 'workflow') {
+      if (d.spec) ecrire(String(d.spec), 9.5, `fill="${c.ink2}"`);
+      for (const t of (d.controles ?? []) as string[]) ecrire(t, 9.5, `fill="${c.muted}"`);
     }
     // registre : l'étendue du point, dénombrée depuis le graphe — même texte qu'à l'écran
     if (n.kind === 'point') {

@@ -5,6 +5,7 @@
  */
 import type { ArchitecturePoint, Capability, GraphEdge, GraphIndex, Guarantee, Service, Step, SubCapability, Workflow } from './types';
 import type { Direction } from './viewOptions';
+import { PUCE, textHeight, type TxtKind } from './texte';
 import {
   architecturePoints, capabilities, capabilityFraming, concernCounts, dependencies, flowsOf, gateWindows, guaranteesOf, ofType, programme, reachCounts,
   servicesOfStep, servicesOfSub, sheetOf, stepsOf, subCapabilities, workflowsOf, workflowsOfSub,
@@ -89,9 +90,117 @@ const cap = (c: Capability) => ({ label: c.label, kind: c.kind, objectif: c.obje
  * en plus — **ce qui déclenche la capacité et l'effet souverain qu'elle produit** — encadre désormais
  * la capacité dans sa colonne. L'effet est le seul endroit où le dossier énonce l'apport : il n'était
  * visible que dans l'inspecteur, donc seulement pour qui cliquait.
+ *
+ * Les cartes de logigramme et de service portent ce que disent les documents, sans le couper : la
+ * carte de logigramme, la plage d'étapes et les **contrôles** de la sous-capacité choisie (comme la carte
+ * de réalisation du document de capacité) ; la carte de service, **l'étape qu'il enrichit**, l'issue de
+ * décision quand cette étape en est une, **ses éléments** et sa valeur ajoutée (comme la carte SENTINEL
+ * du document de logigramme). Sans l'étape et l'issue, les services d'une même décision (C08, C09, C10
+ * d'`orientation`, issues exclusives de la décision 7) se lisaient comme une suite ; sans les éléments,
+ * un service se réduisait à son intitulé.
  */
-const SUB_W = 300, SUB_H = 92, WF_W = 260, WF_H = 78, SVC_W = 300, SVC_H = 70, COL_GAP = 110;
-const FRAME_H = 150, FRAME_GAP = 20;
+const SUB_W = 300, SUB_H = 92, WF_W = 280, WF_H = 78, SVC_W = 340, SVC_GAP = 14, COL_GAP = 110;
+const FRAME_H = 110, FRAME_GAP = 20;
+/** marges intérieures d'une carte (9 px haut et bas, 12 px côtés, bordures comprises) */
+const PAD_V = 20, PAD_H = 28, BADGE_H = 18;
+
+/** Ce qu'une carte de service dit, pour l'écran comme pour l'export. */
+export interface ServiceCard {
+  ref: string; label: string; workflow: string; bullets: string[]; valeur: string;
+  /** étapes enrichies, dans l'ordre du logigramme */
+  etapes: { num: string; label: string }[];
+  /** l'étape enrichie est l'issue d'une décision : le service ne sert que sur cette branche */
+  issue?: { decision: string; label: string; parmi: number };
+}
+
+export function serviceCard(ix: GraphIndex, sv: Service): ServiceCard {
+  const etapes = (ix.out.get(sv.id) ?? []).filter(e => e.type === 'SUPPORTS')
+    .map(e => ix.byId.get(e.to) as Step).filter(Boolean).sort((a, b) => a.order - b.order);
+  let issue: ServiceCard['issue'];
+  for (const st of etapes) {
+    const e = (ix.inn.get(st.id) ?? []).find(x => x.type === 'FLOWS_TO' && (ix.byId.get(x.from) as Step | undefined)?.decision);
+    if (!e) continue;
+    const dec = ix.byId.get(e.from) as Step;
+    issue = { decision: dec.num, label: e.label ?? '', parmi: (ix.out.get(dec.id) ?? []).filter(x => x.type === 'FLOWS_TO').length };
+    break;
+  }
+  return {
+    ref: sv.ref, label: sv.label, workflow: sv.workflow, bullets: sv.bullets, valeur: sv.valeur,
+    etapes: etapes.map(s => ({ num: s.num, label: s.label })), issue,
+  };
+}
+
+/** Libellés d'une carte de service, calculés une fois pour l'écran et l'export. */
+export const issueLabel = (i: NonNullable<ServiceCard['issue']>): string =>
+  `◆ Issue « ${i.label} » de la décision ${i.decision}${i.parmi > 1 ? ` (une sur ${i.parmi})` : ''}`;
+export const etapeLabel = (e: { num: string; label: string }): string => `Étape ${e.num} · ${e.label}`;
+
+/** Hauteur du corps d'un service (intitulé, éléments, valeur) dans une largeur `w`. */
+function serviceBodyHeight(c: ServiceCard, w: number, titre: TxtKind, avecRef: boolean): number {
+  return textHeight(avecRef ? `${c.ref} ${c.label}` : c.label, w, titre)
+    + (c.bullets.length ? 4 : 0) + c.bullets.reduce((h, b) => h + textHeight(b, w - PUCE, 'element'), 0)
+    + (c.valeur ? 11 + textHeight(c.valeur, w, 'valeur') : 0);
+}
+
+/** Hauteur de la carte de service du focus. */
+function serviceCardHeight(c: ServiceCard): number {
+  const w = SVC_W - PAD_H;
+  return PAD_V + BADGE_H + 6
+    + (c.issue ? 5 + textHeight(issueLabel(c.issue), w, 'mention') : 0)
+    + c.etapes.reduce((h, e) => h + textHeight(etapeLabel(e), w, 'mention'), 4)
+    + 5 + serviceBodyHeight(c, w, 'titreCarte', false) + 4;
+}
+
+/**
+ * Contrôles portés par les étapes d'un segment de logigramme — mêmes rubriques et même écriture que la
+ * carte de réalisation du document de capacité (`build_capa_flows.js`, `controls`).
+ */
+export function segmentControls(ix: GraphIndex, wfId: string, nums: string[]): string[] {
+  const all = stepsOf(ix, wfId);
+  const pris = nums.length ? all.filter(s => nums.includes(s.num)) : all;
+  const ids = new Set(pris.map(s => s.id));
+  const et = (l: string[]) => 'ét. ' + l.join(', ');
+  const hum = pris.filter(s => s.human).map(s => s.num), gov = pris.filter(s => s.governance).map(s => s.num);
+  const dec = pris.filter(s => s.decision).map(s => s.num);
+  const loops = flowsOf(ix, wfId).loops.filter(e => ids.has(e.from))
+    .map(e => `${(ix.byId.get(e.from) as Step).num} vers ${(ix.byId.get(e.to) as Step).num}`);
+  const parts: string[] = [];
+  if (hum.length) parts.push('Contrôle humain : ' + et(hum));
+  if (gov.length) parts.push('Gouvernance ou sécurité : ' + et(gov));
+  if (dec.length) parts.push((dec.length > 1 ? 'Décisions : ' : 'Décision : ') + et(dec));
+  if (loops.length) parts.push((loops.length > 1 ? 'Boucles : ' : 'Boucle : ') + loops.join(', '));
+  return parts;
+}
+
+/** Hauteur de la carte de logigramme du focus, pour un segment donné (plage et contrôles). */
+function workflowCardHeight(label: string, spec: string, controles: string[]): number {
+  const w = WF_W - PAD_H;
+  return Math.max(WF_H, PAD_V + 13 + 3 + textHeight(label, w, 'titreCarte')
+    + (spec ? 3 + textHeight(spec, w, 'mention') : 0)
+    + (controles.length ? 3 + 13 + controles.reduce((h, c) => h + textHeight(c, w, 'mention'), 0) : 0)
+    + 3 + 13 + 4);
+}
+
+/** Hauteur d'un nœud d'entrée ou d'effet : titre, description et apports, en entier. */
+function frameHeight(f: { titre: string; desc: string; apports: string[] }): number {
+  const w = CAP_W - PAD_H;
+  return Math.max(FRAME_H, PAD_V + textHeight(f.titre, w, 'cadreTitre')
+    + (f.desc ? 5 + textHeight(f.desc, w, 'cadreDesc') : 0)
+    + f.apports.reduce((h, a) => h + 5 + textHeight(a, w, 'cadreDesc'), 0) + 4);
+}
+
+/** Hauteur d'une sous-capacité : son intitulé et sa description, comme le nœud du document de capacité. */
+function subHeight(s: SubCapability): number {
+  const w = SUB_W - PAD_H;
+  return Math.max(SUB_H, PAD_V + BADGE_H + 6 + textHeight(s.label, w, 'titreCarte') + (s.desc ? 3 + textHeight(s.desc, w, 'cadreDesc') : 0) + 4);
+}
+
+/** Empile des hauteurs avec un écart, centrées sur une hauteur de référence. */
+const hauteurPile = (hs: number[], gap: number) => hs.reduce((a, b) => a + b, 0) + Math.max(0, hs.length - 1) * gap;
+const pile = (hs: number[], gap: number, H: number): number[] => {
+  let y = (H - hauteurPile(hs, gap)) / 2;
+  return hs.map(h => { const r = y; y += h + gap; return r; });
+};
 
 export function focusLayout(ix: GraphIndex, csId: string, selectedSub?: string): Layout & { selectedSub: string } {
   const cs = ix.byId.get(csId) as Capability;
@@ -102,12 +211,26 @@ export function focusLayout(ix: GraphIndex, csId: string, selectedSub?: string):
   const extra = new Map<string, Workflow>();
   for (const s of subs) for (const { wf } of workflowsOfSub(ix, s.id)) if (!wfs.some(w => w.id === wf.id)) extra.set(wf.id, wf);
   const wfList = [...wfs, ...extra.values()];
-  const services = sel ? servicesOfSub(ix, sel) : [];
+  const cartesDe = (subId: string) => servicesOfSub(ix, subId).map(sv => ({ sv, carte: serviceCard(ix, sv) }));
+  const services = sel ? cartesDe(sel) : [];
+
+  // segment de chaque workflow pour chaque sous-capacité : plage lisible et contrôles
+  const segments = new Map<string, Map<string, { spec: string; controles: string[] }>>();
+  for (const s of subs) for (const { wf, spec, steps } of workflowsOfSub(ix, s.id)) {
+    const m = segments.get(wf.id) ?? new Map<string, { spec: string; controles: string[] }>();
+    m.set(s.id, { spec, controles: segmentControls(ix, wf.id, steps) });
+    segments.set(wf.id, m);
+  }
+  /**
+   * Hauteur d'une carte de logigramme : la plus grande sur toutes les sous-capacités qui l'emploient,
+   * et non celle du segment choisi — sinon choisir une sous-capacité déplacerait toute la colonne.
+   */
+  const wfH = wfList.map(w => Math.max(WF_H, ...[...(segments.get(w.id)?.values() ?? [])].map(g => workflowCardHeight(w.label, g.spec, g.controles))));
 
   const nodes: LNode[] = [];
-  const colSubH = subs.length * (SUB_H + 24) - 24;
-  const colWfH = wfList.length * (WF_H + 24) - 24;
-  const colSvcH = services.length * (SVC_H + 14) - 14;
+  const subH = subs.map(subHeight);
+  const colSubH = hauteurPile(subH, 24);
+  const colWfH = hauteurPile(wfH, 24);
   /**
    * Hauteur de référence : calculée sur la **plus longue** colonne de services de la capacité, et non
    * sur celle de la sous-capacité choisie.
@@ -116,7 +239,7 @@ export function focusLayout(ix: GraphIndex, csId: string, selectedSub?: string):
    * une sous-capacité plus fournie déplaçait d'un coup la capacité, les sept sous-capacités et les
    * workflows — mesuré à 168 px sur CS01. Le schéma sautait sous le curseur à chaque clic.
    */
-  const colSvcMax = Math.max(0, ...subs.map(s => servicesOfSub(ix, s.id).length * (SVC_H + 14) - 14));
+  const colSvcMax = Math.max(0, ...subs.map(s => hauteurPile(cartesDe(s.id).map(x => serviceCardHeight(x.carte)), SVC_GAP)));
   const H = Math.max(colSubH, colWfH, colSvcMax, CAP_H);
 
   const yCap = (H - CAP_H) / 2;
@@ -125,18 +248,29 @@ export function focusLayout(ix: GraphIndex, csId: string, selectedSub?: string):
   // entrée au-dessus, effet souverain au-dessous : le cadre que pose le document de capacité
   const cadre = capabilityFraming(ix, csId);
   const entryId = `entry:${cs.id}`, effectId = `effect:${cs.id}`;
+  const hEntree = frameHeight(cadre.entree), hEffet = frameHeight(cadre.effet);
   nodes.push({
-    id: entryId, kind: 'effect', x: 0, y: yCap - FRAME_GAP - FRAME_H, w: CAP_W, h: FRAME_H,
+    id: entryId, kind: 'effect', x: 0, y: yCap - FRAME_GAP - hEntree, w: CAP_W, h: hEntree,
     data: { ...cadre.entree, sortie: false },
   });
   nodes.push({
-    id: effectId, kind: 'effect', x: 0, y: yCap + CAP_H + FRAME_GAP, w: CAP_W, h: FRAME_H,
+    id: effectId, kind: 'effect', x: 0, y: yCap + CAP_H + FRAME_GAP, w: CAP_W, h: hEffet,
     data: { ...cadre.effet, sortie: true },
   });
   const xSub = CAP_W + COL_GAP, xWf = xSub + SUB_W + COL_GAP, xSvc = xWf + WF_W + COL_GAP;
-  subs.forEach((s, i) => nodes.push({ id: s.id, kind: 'sub', x: xSub, y: (H - colSubH) / 2 + i * (SUB_H + 24), w: SUB_W, h: SUB_H, data: { label: s.label, sub: s.id, selected: s.id === sel } }));
-  wfList.forEach((w, i) => nodes.push({ id: w.id, kind: 'workflow', x: xWf, y: (H - colWfH) / 2 + i * (WF_H + 24), w: WF_W, h: WF_H, data: { label: w.label, key: w.key, nSteps: w.nSteps, nServices: w.nServices, external: extra.has(w.id) } }));
-  services.forEach((sv, i) => nodes.push({ id: sv.id, kind: 'service', x: xSvc, y: (H - colSvcH) / 2 + i * (SVC_H + 14), w: SVC_W, h: SVC_H, data: { label: sv.label, ref: sv.ref, workflow: sv.workflow, valeur: sv.valeur } }));
+  const ySub = pile(subH, 24, H);
+  subs.forEach((s, i) => nodes.push({ id: s.id, kind: 'sub', x: xSub, y: ySub[i], w: SUB_W, h: subH[i], data: { label: s.label, desc: s.desc, sub: s.id, selected: s.id === sel } }));
+  const yWf = pile(wfH, 24, H);
+  wfList.forEach((w, i) => {
+    const seg = segments.get(w.id)?.get(sel);
+    nodes.push({
+      id: w.id, kind: 'workflow', x: xWf, y: yWf[i], w: WF_W, h: wfH[i],
+      data: { label: w.label, key: w.key, nSteps: w.nSteps, nServices: w.nServices, external: extra.has(w.id), spec: seg?.spec ?? '', controles: seg?.controles ?? [] },
+    });
+  });
+  const svcH = services.map(x => serviceCardHeight(x.carte));
+  const ySvc = pile(svcH, SVC_GAP, H);
+  services.forEach(({ sv, carte }, i) => nodes.push({ id: sv.id, kind: 'service', x: xSvc, y: ySvc[i], w: SVC_W, h: svcH[i], data: { ...carte } }));
 
   const edges: LEdge[] = [];
   edges.push({ id: `${entryId}>${cs.id}`, from: entryId, to: cs.id, style: 'flow', orientation: 'v' });
@@ -145,14 +279,32 @@ export function focusLayout(ix: GraphIndex, csId: string, selectedSub?: string):
   for (const s of subs) for (const { wf, spec } of workflowsOfSub(ix, s.id)) {
     edges.push({ id: `${s.id}>${wf.id}`, from: s.id, to: wf.id, label: s.id === sel ? spec : undefined, style: s.id === sel ? 'flow' : 'link', orientation: 'h' });
   }
-  for (const sv of services) edges.push({ id: `wf:${sv.workflow}>${sv.id}`, from: `wf:${sv.workflow}`, to: sv.id, style: 'flow', orientation: 'h' });
+  for (const { sv } of services) edges.push({ id: `wf:${sv.workflow}>${sv.id}`, from: `wf:${sv.workflow}`, to: sv.id, style: 'flow', orientation: 'h' });
   return { nodes, edges, direction: 'LR', selectedSub: sel };
 }
 
 // ---------------------------------------------------------------------------------------------
 // Vue 3 — flux d'un workflow : une ligne par numéro d'étape, branches côte à côte, boucles en pointillé
 // ---------------------------------------------------------------------------------------------
-const STEP_W = 320, STEP_H = 132, STEP_GAP_X = 40, STEP_GAP_Y = 56, PHASE_W = 220;
+/**
+ * Chaque étape porte tout ce que sa ligne du logigramme dit : description entière, issues de la
+ * décision, et pour chaque service habilitant qui l'enrichit (la colonne SENTINEL DEFENSE du document)
+ * son intitulé, ses éléments et sa valeur ajoutée. La hauteur d'une ligne suit donc son texte.
+ */
+const STEP_W = 340, STEP_H = 110, STEP_GAP_X = 40, STEP_GAP_Y = 56, PHASE_W = 220;
+
+/** Hauteur du bloc des services habilitants au pied d'une étape (vide si aucun service). */
+export function apportHeight(cartes: ServiceCard[], w: number): number {
+  if (!cartes.length) return 0;
+  return 14 + cartes.reduce((h, c) => h + serviceBodyHeight(c, w, 'titreService', true), 0) + (cartes.length - 1) * 8;
+}
+
+function stepHeight(s: Step, issues: { label: string; to: string }[], cartes: ServiceCard[]): number {
+  const w = STEP_W - PAD_H;
+  const corps = s.decision && issues.length ? 5 + textHeight(issuesLabel(issues), w, 'issues')
+    : s.desc ? 4 + textHeight(s.desc, w, 'desc') : 0;
+  return Math.max(STEP_H, PAD_V + BADGE_H + 6 + textHeight(s.label, w, 'titreEtape') + corps + apportHeight(cartes, w) + 4);
+}
 
 export function workflowLayout(ix: GraphIndex, wfId: string): Layout {
   const steps = stepsOf(ix, wfId);
@@ -168,8 +320,7 @@ export function workflowLayout(ix: GraphIndex, wfId: string): Layout {
     else { rows.push([s.id]); rowOf.set(s.id, rows.length - 1); }
   }
   // issues d'une décision : les branches sortantes avec leur libellé, dans l'ordre des étapes cibles.
-  // Les documents Word les listent dans la cellule de décision (« Oui → 11A · Non → 11B ») ; l'écran
-  // les affichait pas, alors que le graphe les porte.
+  // Les documents Word les listent dans la cellule de décision (« Oui → 11A · Non → 11B »).
   const issuesOf = new Map<string, { label: string; to: string }[]>();
   for (const e of flow) {
     const target = ix.byId.get(e.to) as Step | undefined;
@@ -180,6 +331,13 @@ export function workflowLayout(ix: GraphIndex, wfId: string): Layout {
   }
   for (const list of issuesOf.values()) list.sort((a, b) => a.to.localeCompare(b.to, 'fr', { numeric: true }));
 
+  const cartesOf = new Map(steps.map(s => [s.id, servicesOfStep(ix, s.id).map(v => serviceCard(ix, v))]));
+  const hOf = new Map(steps.map(s => [s.id, stepHeight(s, s.decision ? issuesOf.get(s.id) ?? [] : [], cartesOf.get(s.id) ?? [])]));
+  // hauteur de ligne : celle de sa plus haute étape, que toutes les étapes de la ligne prennent
+  const rowH = rows.map(r => Math.max(...r.map(id => hOf.get(id) ?? STEP_H)));
+  const rowY: number[] = [];
+  rowH.reduce((y, h, i) => { rowY[i] = y; return y + h + STEP_GAP_Y; }, 0);
+
   const maxCols = Math.max(...rows.map(r => r.length));
   const totalW = maxCols * STEP_W + (maxCols - 1) * STEP_GAP_X;
   const nodes: LNode[] = [];
@@ -188,13 +346,13 @@ export function workflowLayout(ix: GraphIndex, wfId: string): Layout {
     row.forEach((id, ci) => {
       const s = ix.byId.get(id) as Step;
       nodes.push({
-        id, kind: 'step', x: PHASE_W + (totalW - rowW) / 2 + ci * (STEP_W + STEP_GAP_X), y: ri * (STEP_H + STEP_GAP_Y), w: STEP_W, h: STEP_H,
+        id, kind: 'step', x: PHASE_W + (totalW - rowW) / 2 + ci * (STEP_W + STEP_GAP_X), y: rowY[ri], w: STEP_W, h: rowH[ri],
         data: {
           num: s.num, label: s.label, desc: s.desc, decision: s.decision, governance: s.governance, human: s.human, nature: s.nature,
           issues: s.decision ? issuesOf.get(id) ?? [] : [],
-          // colonne SENTINEL DEFENSE du document de workflow : le service qui enrichit l'étape, et sa
-          // valeur ajoutée. C'est là que le dossier dit ce que la plateforme apporte, étape par étape.
-          services: servicesOfStep(ix, id).map(v => ({ ref: v.ref, label: v.label, valeur: v.valeur })),
+          // colonne SENTINEL DEFENSE du document de logigramme : les services qui enrichissent l'étape, avec
+          // leurs éléments et leur valeur ajoutée. C'est là que le dossier dit ce que la plateforme apporte.
+          services: cartesOf.get(id) ?? [],
         },
       });
     });
@@ -207,7 +365,7 @@ export function workflowLayout(ix: GraphIndex, wfId: string): Layout {
     const anchor = steps.find(s => s.num === ph.at);
     if (!anchor) continue;
     const ri = rowOf.get(anchor.id)!;
-    nodes.push({ id: ph.id, kind: 'phase', x: 0, y: ri * (STEP_H + STEP_GAP_Y), w: PHASE_W - 30, h: STEP_H, data: { label: ph.label, palette: ph.palette } });
+    nodes.push({ id: ph.id, kind: 'phase', x: 0, y: rowY[ri], w: PHASE_W - 30, h: Math.min(rowH[ri], 160), data: { label: ph.label, palette: ph.palette } });
   }
   const edges: LEdge[] = [];
   for (const e of flow) edges.push({ id: `${e.from}>${e.to}`, from: e.from, to: e.to, label: e.label || undefined, style: e.decision ? 'branch' : 'flow', orientation: 'v' });
@@ -226,8 +384,8 @@ const G_ROW_W = 230, G_COL_W = 218, G_H = 104, G_GAP = 10, G_HEAD_H = 52;
  * faute de donnée. Chaque cellule affiche le texte du corpus et son état, lu dans ce texte
  * (`guaranteeStatus`) : portée en propre, déléguée à une autre capacité, ou encore à confirmer.
  *
- * Les cellules ne sont pas des nœuds du graphe : elles ne sont donc pas sélectionnables. Le texte
- * intégral se lit dans l'inspecteur, sur l'arête « Garanties assurées » de la capacité.
+ * Les cellules ne sont pas des nœuds du graphe : elles ne sont donc pas sélectionnables. Leur texte est
+ * affiché en entier : la hauteur d'une ligne est celle de sa cellule la plus fournie.
  */
 /** Teintes metier des trois etats, et le mot qui les nomme — un seul endroit pour l'ecran et l'export. */
 const CELL_PALETTE: Record<string, string> = { portee: 'habil', deleguee: 'core', aconfirmer: 'governance' };
@@ -244,25 +402,29 @@ export function guaranteesLayout(ix: GraphIndex): Layout {
     data: { label: g.label, palette: 'core' },
   }));
 
-  caps.forEach((cs, r) => {
-    const y = G_HEAD_H + G_GAP + r * (G_H + G_GAP);
+  // cellule : 7 px de marge haute et basse, 10 px de côté, bordures ; le mot d'état puis le texte
+  const hCellule = (t: string) => 16 + 12 + 4 + textHeight(t, G_COL_W - 24, 'cellule') + 4;
+  let y = G_HEAD_H + G_GAP;
+  caps.forEach(cs => {
+    const cells = guaranteesOf(ix, cs.id);
+    const hLigne = Math.max(G_H, ...cells.map(c => hCellule(c.text)));
     nodes.push({
-      id: cs.id, kind: 'capability', x: 0, y, w: G_ROW_W, h: G_H,
+      id: cs.id, kind: 'capability', x: 0, y, w: G_ROW_W, h: hLigne,
       data: { label: cs.label, kind: cs.kind, objectif: cs.objectif, nSub: cs.ordreLecture.length },
     });
-    const cells = guaranteesOf(ix, cs.id);
     gars.forEach((g, c) => {
       const cell = cells.find(x => x.guarantee.id === g.id);
       if (!cell) return; // le graphe ne porte pas l'arête : on ne dessine rien plutôt que d'inventer
       nodes.push({
         id: `cell:${cs.id}:${g.id}`, kind: 'cell',
-        x: G_ROW_W + c * (G_COL_W + G_GAP), y, w: G_COL_W, h: G_H,
+        x: G_ROW_W + c * (G_COL_W + G_GAP), y, w: G_COL_W, h: hLigne,
         data: {
           label: cell.text, statut: cell.status, cs: cs.id, garantie: g.label,
           palette: CELL_PALETTE[cell.status], mot: CELL_MOT[cell.status],
         },
       });
     });
+    y += hLigne + G_GAP;
   });
   return { nodes, edges: [], direction: 'LR' };
 }
@@ -303,9 +465,13 @@ export function registryLayout(ix: GraphIndex): Layout {
 
   const nodes: LNode[] = [];
   let y = 0;
+  // carte : marges, pastille, titre entier, ligne d'étendue (écarts de 5 px entre les trois)
+  const hPoint = (p: ArchitecturePoint) => Math.max(PT_H, PAD_V + BADGE_H + 5 + textHeight(p.label, PT_W - PAD_H, 'titrePoint') + 5 + 13 + 8);
   for (const g of groups) {
     const rows = Math.ceil(g.items.length / PT_COLS);
-    const h = rows * PT_H + (rows - 1) * PT_GAP_Y;
+    const hRang = Array.from({ length: rows }, (_, r) => Math.max(...g.items.slice(r * PT_COLS, (r + 1) * PT_COLS).map(hPoint)));
+    const yRang = hRang.map((_, r) => hRang.slice(0, r).reduce((a, b) => a + b + PT_GAP_Y, 0));
+    const h = hauteurPile(hRang, PT_GAP_Y);
     const palette = NATURE_PALETTE[g.kind] ?? 'core';
     nodes.push({
       id: `nature:${g.kind}`, kind: 'phase', x: 0, y, w: PT_BAND_W - 30, h,
@@ -315,8 +481,8 @@ export function registryLayout(ix: GraphIndex): Layout {
       nodes.push({
         id: p.id, kind: 'point',
         x: PT_BAND_W + (i % PT_COLS) * (PT_W + PT_GAP_X),
-        y: y + Math.floor(i / PT_COLS) * (PT_H + PT_GAP_Y),
-        w: PT_W, h: PT_H,
+        y: y + yRang[Math.floor(i / PT_COLS)],
+        w: PT_W, h: hRang[Math.floor(i / PT_COLS)],
         data: {
           num: p.id.replace('point:', ''), label: p.label, kind: p.kind, detail: p.detail, palette,
           concerne: concernCounts(ix, p.id), instruit: !!sheetOf(ix, p.id),
@@ -367,18 +533,24 @@ export function phase0Layout(ix: GraphIndex): Layout {
     }
     y += MOIS_H + WS_GAP;
     for (const w of f.engagees) {
+      const larg = colX(w.fin) + MOIS_W - colX(w.debut), lt = larg - 30;
+      // pastille, intitulé, objectif, portée : chacun en entier (bordure gauche de 4 px)
+      const hWs = Math.max(WS_H, PAD_V + BADGE_H + 4 + textHeight(w.label, lt, 'titrePh0') + 4 + textHeight(w.objectif, lt, 'textePh0') + 4 + 13 + 4);
       push({
-        id: w.id, kind: 'workstream', x: colX(w.debut), y, w: colX(w.fin) + MOIS_W - colX(w.debut), h: WS_H,
+        id: w.id, kind: 'workstream', x: colX(w.debut), y, w: larg, h: hWs,
         data: { label: w.label, num: String(w.order), debut: w.debut, fin: w.fin, objectif: w.objectif, portee: reachCounts(ix, w.id), palette: PH0_PALETTE.workstream },
       });
-      y += WS_H + WS_GAP;
+      y += hWs + WS_GAP;
     }
     const x0 = colX(f.debut), largeur = colX(f.fin) + MOIS_W - x0;
+    const tiret = g.label.indexOf(' - ');
+    const hGate = Math.max(GATE_H, PAD_V + BADGE_H + 3 + textHeight(tiret >= 0 ? g.label.slice(tiret + 3) : g.label, largeur - PAD_H, 'titrePh0')
+      + 3 + textHeight(g.condition, largeur - PAD_H, 'textePh0') + 4);
     push({
-      id: g.id, kind: 'gate', x: x0, y, w: largeur, h: GATE_H,
+      id: g.id, kind: 'gate', x: x0, y, w: largeur, h: hGate,
       data: { label: g.label, mois: g.mois, condition: g.condition, palette: PH0_PALETTE.gate },
     });
-    y += GATE_H + DLV_GAP;
+    y += hGate + DLV_GAP;
     // les livrables se rangent sous le jalon, un par colonne de sa fenêtre, à la ligne s'il le faut
     const cols = f.fin - f.debut + 1;
     f.livrables.forEach((d, i) => push({

@@ -9,7 +9,8 @@
  */
 import type { CSSProperties } from 'react';
 import { Handle, Position, type Node, type NodeProps } from '@xyflow/react';
-import { concernLabel, issuesLabel, reachLabel } from '../graph/layout';
+import { concernLabel, etapeLabel, issueLabel, issuesLabel, reachLabel, type ServiceCard } from '../graph/layout';
+import { PUCE, TXT, type TxtKind } from '../graph/texte';
 import { C, csPalette, paletteByName, type Palette } from '../theme';
 
 const Handles = () => (
@@ -45,6 +46,9 @@ const box = (pal: Palette, selected: boolean | undefined, extra: CSSProperties =
   transform: selected ? 'translateY(-1px)' : undefined,
   ...extra,
 });
+
+/** Taille et interligne d'un texte de carte : ceux avec lesquels la mise en page a calculé la hauteur. */
+const txt = (k: TxtKind): CSSProperties => ({ fontSize: TXT[k].size, lineHeight: `${TXT[k].line}px` });
 
 const Badge = ({ text, pal }: { text: string; pal: Palette }) => (
   <span style={{
@@ -106,28 +110,23 @@ export function SubNodeView({ data, selected }: NodeProps<SubNode>) {
     })}>
       <Handles />
       <Badge text={data.sub} pal={pal} />
-      <div style={{ fontSize: 12, fontWeight: 600, marginTop: 6, lineHeight: 1.28, color: C.ink }}>{data.label}</div>
-      {data.desc && (
-        <div style={{ fontSize: 10, color: C.muted, marginTop: 3, lineHeight: 1.32, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-          {data.desc}
-        </div>
-      )}
+      <div style={{ ...txt('titreCarte'), fontWeight: 600, marginTop: 6, color: C.ink }}>{data.label}</div>
+      {data.desc && <div style={{ ...txt('cadreDesc'), color: C.muted, marginTop: 3 }}>{data.desc}</div>}
     </div>
   );
 }
 
 // ---- segment de workflow (vue capacité) -------------------------------------------------------
-// Reprend la carte de réalisation du document Word : « SENTINEL DEFENSE », l'intitulé du workflow et
-// sa plage d'étapes, puis les services habilitants énumérés — cinq, puis le nombre restant. C'est là
-// que le dossier dit ce que la plateforme apporte à cette sous-capacité.
+// Reprend la carte de réalisation du document de capacité : « SENTINEL DEFENSE », l'intitulé du
+// logigramme, la plage d'étapes qui réalise la sous-capacité choisie et les contrôles de ces étapes.
+// Les services sont dans la colonne suivante, chacun avec son contenu : on ne les répète pas ici.
 export type WorkflowData = {
   label: string; key: string; nSteps: number; nServices: number; external: boolean;
-  spec?: string; services?: string[]; reste?: number;
+  spec: string; controles: string[];
 };
 export type WorkflowNode = Node<WorkflowData, 'workflow'>;
 export function WorkflowNodeView({ data, selected }: NodeProps<WorkflowNode>) {
   const pal = data.external ? C.link : C.sentinel;
-  const liste = data.services ?? [];
   return (
     <div style={box(pal, selected, {
       background: C.surface, ...sides(C.line),
@@ -135,24 +134,20 @@ export function WorkflowNodeView({ data, selected }: NodeProps<WorkflowNode>) {
       display: 'flex', flexDirection: 'column', gap: 3,
     })}>
       <Handles />
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-        <span style={{ fontSize: 9, fontWeight: 750, letterSpacing: .12, textTransform: 'uppercase', color: pal.stroke }}>
-          {data.external ? 'autre capacité' : 'Sentinel Defense'}
-        </span>
-        {data.spec && <span style={{ fontSize: 9.5, color: C.muted, whiteSpace: 'nowrap' }}>{data.spec}</span>}
-      </div>
-      <div style={{ fontSize: 12, fontWeight: 650, color: C.ink, lineHeight: 1.22 }}>{data.label}</div>
-      {liste.map(t => (
-        <div key={t} style={{ fontSize: 10, color: C.ink2, lineHeight: 1.3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-          <span style={{ color: pal.stroke, fontWeight: 700 }}>•</span> {t}
+      <span style={{ fontSize: 9, lineHeight: '13px', fontWeight: 750, letterSpacing: .12, textTransform: 'uppercase', color: pal.stroke }}>
+        {data.external ? 'autre capacité' : 'Sentinel Defense'}
+      </span>
+      <div style={{ ...txt('titreCarte'), fontWeight: 650, color: C.ink }}>{data.label}</div>
+      {data.spec && <div style={{ ...txt('mention'), color: C.ink2 }}>{data.spec}</div>}
+      {data.controles.length > 0 && (
+        <div>
+          <div style={{ fontSize: 9, lineHeight: '13px', fontWeight: 750, letterSpacing: .1, textTransform: 'uppercase', color: C.muted }}>Contrôles</div>
+          {data.controles.map(c => <div key={c} style={{ ...txt('mention'), color: C.ink2 }}>{c}</div>)}
         </div>
-      ))}
-      {!!data.reste && (
-        <div style={{ fontSize: 10, color: C.muted, fontStyle: 'italic' }}>+ {data.reste} autres services, à lire dans le logigramme</div>
       )}
-      {!liste.length && (
-        <span style={{ fontSize: 9.5, color: C.muted, fontVariantNumeric: 'tabular-nums' }}>{data.nSteps} ét. · {data.nServices} serv.</span>
-      )}
+      <span style={{ fontSize: 9.5, lineHeight: '13px', color: C.muted, fontVariantNumeric: 'tabular-nums', marginTop: 'auto' }}>
+        {data.nSteps} ét. · {data.nServices} serv.
+      </span>
     </div>
   );
 }
@@ -160,7 +155,7 @@ export function WorkflowNodeView({ data, selected }: NodeProps<WorkflowNode>) {
 // ---- entrée et effet souverain (vue capacité) --------------------------------------------------
 // Les deux nœuds qui ouvrent et ferment le schéma du document de capacité. L'effet est le seul endroit
 // où le dossier énonce ce que la capacité produit : il porte donc l'accent.
-export type EffectData = { titre: string; desc: string; lien: string; sortie: boolean };
+export type EffectData = { titre: string; desc: string; lien: string; apports: string[]; sortie: boolean };
 export type EffectNode = Node<EffectData, 'effect'>;
 export function EffectNodeView({ data }: NodeProps<EffectNode>) {
   const pal = data.sortie ? C.habil : C.core;
@@ -172,25 +167,47 @@ export function EffectNodeView({ data }: NodeProps<EffectNode>) {
       display: 'flex', flexDirection: 'column', gap: 5,
     })}>
       <Handles />
-      <div style={{
-        fontSize: 11.5, fontWeight: 700, color: C.ink, lineHeight: 1.28,
-        display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden',
-      }}>{data.titre}</div>
-      {data.desc && (
-        <div style={{ fontSize: 10, color: C.ink2, lineHeight: 1.35, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-          {data.desc}
-        </div>
-      )}
-      {data.lien && (
-        <div style={{ fontSize: 9.5, color: pal.stroke, fontWeight: 650, marginTop: 'auto' }}>{data.lien}</div>
-      )}
+      <div style={{ ...txt('cadreTitre'), fontWeight: 700, color: C.ink }}>{data.titre}</div>
+      {data.desc && <div style={{ ...txt('cadreDesc'), color: C.ink2 }}>{data.desc}</div>}
+      {data.apports.map(a => <div key={a} style={{ ...txt('cadreDesc'), color: pal.stroke, fontWeight: 650 }}>{a}</div>)}
     </div>
   );
 }
 
+/**
+ * Corps d'un service habilitant : intitulé, éléments, valeur ajoutée. C'est la carte SENTINEL DEFENSE du
+ * document de logigramme (mermaid2docx.js, `senCell`) : le filet tireté orange et l'italique de la valeur
+ * sont ceux du document. Tailles et interlignes viennent de `TXT` : la mise en page a compté avec eux.
+ */
+function CorpsService({ s, titre, avecRef }: { s: ServiceCard; titre: 'titreService' | 'titreCarte'; avecRef: boolean }) {
+  return (
+    <>
+      <div style={{ ...txt(titre), fontWeight: 650, color: C.ink }}>
+        {avecRef && <b style={{ color: C.sentinel.stroke, fontWeight: 750 }}>{s.ref} </b>}{s.label}
+      </div>
+      {s.bullets.length > 0 && (
+        <ul style={{ listStyle: 'none', margin: '4px 0 0', padding: 0 }}>
+          {s.bullets.map(b => (
+            <li key={b} style={{ ...txt('element'), color: C.ink2, display: 'flex' }}>
+              <span style={{ color: C.sentinel.stroke, fontWeight: 700, width: PUCE, flex: 'none' }}>•</span><span>{b}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {s.valeur && (
+        <div style={{
+          ...txt('valeur'), color: C.ink2, fontStyle: 'italic', marginTop: 6, paddingTop: 4,
+          borderTopWidth: 1, borderTopStyle: 'dashed', borderTopColor: C.sentinel.stroke,
+        }}>{s.valeur}</div>
+      )}
+    </>
+  );
+}
+
 // ---- service habilitant (focus) --------------------------------------------------------------
-export type ServiceData = { label: string; ref: string; workflow: string; valeur: string };
-export type ServiceNode = Node<ServiceData, 'service'>;
+// L'étape enrichie et, quand elle est l'issue d'une décision, cette issue : sans elles, les services
+// des branches exclusives d'une même décision se lisaient comme une suite.
+export type ServiceNode = Node<ServiceCard & Record<string, unknown>, 'service'>;
 export function ServiceNodeView({ data, selected }: NodeProps<ServiceNode>) {
   return (
     <div style={box(C.sentinel, selected, {
@@ -198,35 +215,31 @@ export function ServiceNodeView({ data, selected }: NodeProps<ServiceNode>) {
     })}>
       <Handles />
       <Badge text={`${data.workflow} ${data.ref}`} pal={C.sentinel} />
-      <div style={{ fontSize: 11.5, marginTop: 6, lineHeight: 1.28, color: C.ink }}>{data.label}</div>
+      <div style={{ marginTop: 6 }}>
+        {data.issue && <div style={{ ...txt('mention'), color: C.decision.stroke, fontWeight: 650, marginTop: 5 }}>{issueLabel(data.issue)}</div>}
+        <div style={{ marginTop: 4 }}>
+          {data.etapes.map(e => <div key={e.num} style={{ ...txt('mention'), color: C.muted }}>{etapeLabel(e)}</div>)}
+        </div>
+        <div style={{ marginTop: 5 }}><CorpsService s={data} titre="titreCarte" avecRef={false} /></div>
+      </div>
     </div>
   );
 }
 
 /**
- * Ce que la plateforme apporte à une étape : le service habilitant et sa valeur ajoutée.
+ * Ce que la plateforme apporte à une étape : chaque service habilitant qui l'enrichit, en entier.
  *
- * C'est la **colonne SENTINEL DEFENSE** du document de workflow, reprise au pied de l'étape plutôt
- * qu'en seconde colonne : la forme du flux ne change pas, et l'apport cesse d'être réservé à qui
- * clique. Le filet tireté orange et l'italique de la valeur sont ceux du document.
+ * C'est la **colonne SENTINEL DEFENSE** du document de logigramme, reprise au pied de l'étape plutôt
+ * qu'en seconde colonne : la forme du flux ne change pas, et l'apport cesse d'être réservé à qui clique.
  */
-function Apport({ services }: { services?: { ref: string; label: string; valeur: string }[] }) {
-  const s = services?.[0];
-  if (!s) return null;
+function Apport({ services }: { services?: ServiceCard[] }) {
+  if (!services?.length) return null;
   return (
     <div style={{
-      marginTop: 'auto', paddingTop: 5,
+      marginTop: 8, paddingTop: 5, display: 'flex', flexDirection: 'column', gap: 8,
       borderTopWidth: 1, borderTopStyle: 'dashed', borderTopColor: C.sentinel.stroke,
     }}>
-      <div style={{ fontSize: 9.5, lineHeight: 1.25, color: C.ink2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-        <b style={{ color: C.sentinel.stroke, fontWeight: 750 }}>{s.ref}</b> {s.label}
-        {services && services.length > 1 && <span style={{ color: C.muted }}> +{services.length - 1}</span>}
-      </div>
-      {s.valeur && (
-        <div style={{ fontSize: 9, lineHeight: 1.25, color: C.muted, fontStyle: 'italic', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-          {s.valeur}
-        </div>
-      )}
+      {services.map(s => <div key={s.ref}><CorpsService s={s} titre="titreService" avecRef /></div>)}
     </div>
   );
 }
@@ -237,7 +250,7 @@ function Apport({ services }: { services?: { ref: string; label: string; valeur:
 export type StepData = {
   num: string; label: string; desc: string; decision: boolean; governance: boolean; human: boolean; nature: string;
   issues: { label: string; to: string }[];
-  services?: { ref: string; label: string; valeur: string }[];
+  services?: ServiceCard[];
 };
 export type StepNode = Node<StepData, 'step'>;
 export function StepNodeView({ data, selected }: NodeProps<StepNode>) {
@@ -258,10 +271,10 @@ export function StepNodeView({ data, selected }: NodeProps<StepNode>) {
           <span style={{ fontSize: 9.5, color: pal.stroke, fontWeight: 650, textTransform: 'uppercase', letterSpacing: .07, whiteSpace: 'nowrap' }}>{data.nature}</span>
         )}
       </div>
-      <div style={{ fontSize: 12.5, fontWeight: 600, marginTop: 6, color: C.ink, lineHeight: 1.25 }}>{data.label}</div>
+      <div style={{ ...txt('titreEtape'), fontWeight: 600, marginTop: 6, color: C.ink }}>{data.label}</div>
       {data.decision && data.issues.length > 0
-        ? <div style={{ fontSize: 10.5, color: pal.stroke, marginTop: 5, fontWeight: 650, lineHeight: 1.2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{issuesLabel(data.issues)}</div>
-        : data.desc && <div style={{ fontSize: 10.5, color: C.muted, marginTop: 4, lineHeight: 1.3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{data.desc}</div>}
+        ? <div style={{ ...txt('issues'), color: pal.stroke, marginTop: 5, fontWeight: 650 }}>{issuesLabel(data.issues)}</div>
+        : data.desc && <div style={{ ...txt('desc'), color: C.muted, marginTop: 4 }}>{data.desc}</div>}
       <Apport services={data.services} />
     </div>
   );
@@ -312,9 +325,7 @@ export function PointNodeView({ data, selected }: NodeProps<PointNode>) {
           </span>
         )}
       </div>
-      <div style={{ fontSize: 12, fontWeight: 600, color: C.ink, lineHeight: 1.25, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-        {data.label}
-      </div>
+      <div style={{ ...txt('titrePoint'), fontWeight: 600, color: C.ink }}>{data.label}</div>
       <div style={{ fontSize: 10, color: C.muted, marginTop: 'auto', fontVariantNumeric: 'tabular-nums' }}>
         concerne {concernLabel(data.concerne)}
       </div>
@@ -324,8 +335,8 @@ export function PointNodeView({ data, selected }: NodeProps<PointNode>) {
 
 // ---- cellule de la matrice des garanties -----------------------------------------------------
 // Trois états, lus dans le texte du corpus et non décidés ici : portée en propre, déléguée à une
-// autre capacité (« — »), ou encore à confirmer. La cellule n'est pas un nœud du graphe : elle ne se
-// sélectionne pas, et le texte intégral se lit sur l'arête « Garanties assurées » de la capacité.
+// autre capacité, ou encore à confirmer. La cellule n'est pas un nœud du graphe : elle ne se
+// sélectionne pas. Son texte est entier : la mise en page donne à la ligne la hauteur qu'il demande.
 const ETAT: Record<string, { pal: Palette; mot: string }> = {
   portee: { pal: C.habil, mot: 'portée' },
   deleguee: { pal: C.core, mot: 'assurée ailleurs' },
@@ -345,13 +356,10 @@ export function CellNodeView({ data }: NodeProps<CellNode>) {
       borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: e.pal.stroke,
       padding: '7px 10px', display: 'flex', flexDirection: 'column', gap: 4,
     })} title={`${data.cs} · ${data.garantie} : ${data.label}`}>
-      <span style={{ fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: .09, color: e.pal.stroke }}>
+      <span style={{ fontSize: 9, lineHeight: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: .09, color: e.pal.stroke }}>
         {e.mot}
       </span>
-      <span style={{
-        fontSize: 10, lineHeight: 1.35, color: faible ? C.muted : C.ink2,
-        display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden',
-      }}>{data.label}</span>
+      <span style={{ ...txt('cellule'), color: faible ? C.muted : C.ink2 }}>{data.label}</span>
     </div>
   );
 }
@@ -368,7 +376,6 @@ export type WorkstreamData = { label: string; num: string; debut: number; fin: n
 export type WorkstreamNode = Node<WorkstreamData, 'workstream'>;
 export function WorkstreamNodeView({ data, selected }: NodeProps<WorkstreamNode>) {
   const pal = paletteByName(data.palette);
-  const large = data.fin > data.debut;
   return (
     <div style={box(pal, selected, {
       background: `linear-gradient(100deg, ${pal.band}, ${C.surface})`,
@@ -378,11 +385,11 @@ export function WorkstreamNodeView({ data, selected }: NodeProps<WorkstreamNode>
       <Handles />
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
         <Badge text={`${data.num} · ${mois(data.debut, data.fin)}`} pal={pal} />
-        {large && <span style={{ fontSize: 10, color: C.muted, ...clamp(1) }}>{data.objectif}</span>}
       </div>
-      <div style={{ fontSize: 12.5, fontWeight: 650, color: C.ink, lineHeight: 1.24, ...clamp(2) }}>{data.label}</div>
+      <div style={{ ...txt('titrePh0'), fontWeight: 650, color: C.ink }}>{data.label}</div>
+      {data.objectif && <div style={{ ...txt('textePh0'), color: C.muted }}>{data.objectif}</div>}
       {data.portee.length > 0 && (
-        <div style={{ fontSize: 10, color: C.muted, marginTop: 'auto', fontVariantNumeric: 'tabular-nums', ...clamp(1) }}>
+        <div style={{ fontSize: 10, lineHeight: '13px', color: C.muted, marginTop: 'auto', fontVariantNumeric: 'tabular-nums', ...clamp(1) }}>
           {reachLabel(data.portee)}
         </div>
       )}
@@ -406,10 +413,10 @@ export function GateNodeView({ data, selected }: NodeProps<GateNode>) {
         <Badge text={`◆ ${dash >= 0 ? data.label.slice(0, dash) : 'Jalon'}`} pal={pal} />
         <span style={{ fontSize: 10, color: pal.stroke, fontWeight: 700 }}>M{data.mois}</span>
       </div>
-      <div style={{ fontSize: 12, fontWeight: 650, color: C.ink, lineHeight: 1.24, ...clamp(2) }}>
+      <div style={{ ...txt('titrePh0'), fontWeight: 650, color: C.ink }}>
         {dash >= 0 ? data.label.slice(dash + 3) : data.label}
       </div>
-      <div style={{ fontSize: 10, color: C.ink2, lineHeight: 1.3, ...clamp(1) }}>{data.condition}</div>
+      <div style={{ ...txt('textePh0'), color: C.ink2 }}>{data.condition}</div>
     </div>
   );
 }
