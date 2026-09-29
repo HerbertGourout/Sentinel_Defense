@@ -42,9 +42,12 @@ const NATURES: { style: LEdge['style']; label: string }[] = [
   { style: 'transverse', label: 'Gouvernance transverse' },
 ];
 
+/** La légende ne s'affiche que si le schéma mêle au moins deux natures de liens. */
+const legendeUtile = (present: Set<string>) => NATURES.filter(n => present.has(n.style)).length >= 2;
+
 function Legend({ colors, present }: { colors: Colors; present: Set<string> }) {
   const shown = NATURES.filter(n => present.has(n.style));
-  if (shown.length < 2) return null;
+  if (!legendeUtile(present)) return null;
   return (
     <div className="sd-legend">
       {shown.map(n => {
@@ -129,6 +132,8 @@ const HOVER_DIMMED = 0.3;
 export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, revealed, path, hoverPath, onHover, bare = false, focus }: FlowCanvasProps) {
   const colors = PALETTES[options.theme];
   const reversed = layout.direction === 'RL' || layout.direction === 'BT';
+  const stylesPresents = useMemo(() => new Set<string>(layout.edges.map(e => e.style)), [layout]);
+  const legendeVisible = !bare && legendeUtile(stylesPresents);
 
   // la révélation progressive joue sur l'opacité : les positions ne bougent pas, le schéma ne « saute » jamais
   const nodes = useMemo<Node[]>(() => layout.nodes.map(n => {
@@ -185,9 +190,12 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
       // scène et masquait le premier rang des vues dont le contenu touche le haut du cadre (registre).
       // En présentation il n'y a pas de bandeau, et le schéma doit occuper tout ce qu'il peut : la
       // borne de zoom y est relevée, sans quoi un schéma peu dense reste petit sur un écran de salle.
+      // Même logique en bas quand une légende est affichée : posée en surimpression dans le coin, elle
+      // masquait le début de la dernière bande de la carte (CS10) au cadrage initial. Elle est posée au-dessus
+      // des contrôles du canevas : son bord haut est à environ 212 px du bas (mesuré), d'où 225 px.
       fitViewOptions={bare
         ? { padding: '2%', maxZoom: 2.2 }
-        : { padding: { top: '62px', right: '2%', bottom: '2%', left: '2%' }, maxZoom: 1.35 }}
+        : { padding: { top: '62px', right: '2%', bottom: legendeVisible ? '225px' : '2%', left: '2%' }, maxZoom: 1.35 }}
       minZoom={0.15}
       // React Flow recadre la vue sur le nœud qui prend le focus : un clic près du bord faisait
       // glisser tout le schéma. On ne déplace la vue que lorsque le lecteur le demande.
@@ -202,7 +210,7 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
     >
       <FocusOn box={focus} active={bare} />
       <Background variant={BackgroundVariant.Dots} color={colors.line} gap={22} size={1.4} />
-      {!bare && <Legend colors={colors} present={new Set(layout.edges.map(e => e.style))} />}
+      {!bare && <Legend colors={colors} present={stylesPresents} />}
       {!bare && <Controls showInteractive={false} />}
       {/* pas de mini-carte quand la scène est cadrée chapitre par chapitre : elle couvrait le bas du chapitre */}
       {!bare && !focus && (

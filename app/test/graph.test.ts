@@ -75,6 +75,16 @@ check(map.nodes.length === 10, 'carte : 10 nœuds');
 check(overlaps(map.nodes).length === 0, 'carte : aucun chevauchement');
 const cs04 = map.nodes.find(n => n.id === 'CS04')!, cs05 = map.nodes.find(n => n.id === 'CS05')!;
 check(cs04.x === cs05.x && cs04.y !== cs05.y, 'carte : CS04 et CS05 empilées');
+// Comme la carte du document d'étape 1 : l'habilitante et chaque transverse couvrent toute la chaîne,
+// chacune sur sa ligne. Partagée, la largeur laissait croire qu'une transverse n'en couvrait qu'une partie.
+{
+  const chaine = map.nodes.filter(n => n.kind === 'capability');
+  const gauche = Math.min(...chaine.map(n => n.x)), droite = Math.max(...chaine.map(n => n.x + n.w));
+  const bandes = map.nodes.filter(n => n.kind === 'band');
+  check(bandes.map(b => b.id).join() === 'CS03,CS09,CS10' && bandes.every(b => b.x === gauche && b.x + b.w === droite)
+    && new Set(bandes.map(b => b.y)).size === bandes.length,
+    'carte : CS03, CS09 et CS10 en couches pleine largeur, une par ligne');
+}
 check(map.edges.every(e => map.nodes.some(n => n.id === e.from) && map.nodes.some(n => n.id === e.to)), 'carte : arêtes résolues');
 for (const cs of capabilities(ix)) {
   const f = focusLayout(ix, cs.id);

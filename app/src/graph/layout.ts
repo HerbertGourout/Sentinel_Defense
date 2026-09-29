@@ -62,9 +62,10 @@ export function capabilityMapLayout(ix: GraphIndex): Layout {
     nodes.push({ id: c.id, kind: 'capability', x: (col - 1) * (CAP_W + GAP_X), y: (rowH - stackH) / 2 + i * (CAP_H + GAP_Y), w: CAP_W, h: CAP_H, data: cap(c) });
   }
   let y = rowH + GAP_Y + 20;
-  for (const c of habil) { nodes.push({ id: c.id, kind: 'band', x: 0, y, w: totalW, h: 74, data: cap(c) }); y += 74 + GAP_Y / 2; }
-  const tw = (totalW - GAP_X * (trans.length - 1)) / Math.max(1, trans.length);
-  trans.forEach((c, i) => nodes.push({ id: c.id, kind: 'band', x: i * (tw + GAP_X), y, w: tw, h: 74, data: cap(c) }));
+  // Habilitante puis transverses, chacune en couche pleine largeur, comme la carte du document d'étape 1 :
+  // une capacité transverse s'applique à chaque capacité de la chaîne. Partager la largeur entre CS09 et
+  // CS10 laissait croire que chacune ne couvrait que la moitié de la chaîne.
+  for (const c of [...habil, ...trans]) { nodes.push({ id: c.id, kind: 'band', x: 0, y, w: totalW, h: 74, data: cap(c) }); y += 74 + GAP_Y / 2; }
 
   const edges: LEdge[] = [];
   for (const c of all) for (const d of dependencies(ix, c.id)) {
