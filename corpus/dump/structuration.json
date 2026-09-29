@@ -1,16 +1,16 @@
 {
  "title": "Logigramme de structuration de l'information",
- "subtitle": "Lecture, extraction, normalisation et enrichissement — du contenu qualifié à l'information prête pour exploitation.",
+ "subtitle": "Lecture, extraction, normalisation et enrichissement : du contenu qualifié à l'information prête pour exploitation.",
  "nSteps": 21,
  "nSen": 14,
  "nDec": 2,
  "nBranches": 8,
  "zones": [
-  "Zone 1 · Réception et identification — étapes 1 à 3",
-  "Zone 2 · Lecture et extraction — étapes 4 et 5",
-  "Zone 3 · Normalisation et enrichissement — étapes 6 et 7",
-  "Zone 4 · Contrôle et confiance — étapes 8 à 11",
-  "Zone 5 · Structuration et mise à disposition — étapes 12 à 14"
+  "Zone 1 · Réception et identification : étapes 1 à 3",
+  "Zone 2 · Lecture et extraction : étapes 4 et 5",
+  "Zone 3 · Normalisation et enrichissement : étapes 6 et 7",
+  "Zone 4 · Contrôle et confiance : étapes 8 à 11",
+  "Zone 5 · Structuration et mise à disposition : étapes 12 à 14"
  ],
  "services": [
   {
@@ -391,27 +391,27 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Réception et identification — étapes 1 à 3",
+   "label": "Zone 1 · Réception et identification : étapes 1 à 3",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Lecture et extraction — étapes 4 et 5",
+   "label": "Zone 2 · Lecture et extraction : étapes 4 et 5",
    "at": "4",
    "palette": "business"
   },
   {
-   "label": "Zone 3 · Normalisation et enrichissement — étapes 6 et 7",
+   "label": "Zone 3 · Normalisation et enrichissement : étapes 6 et 7",
    "at": "6",
    "palette": "business"
   },
   {
-   "label": "Zone 4 · Contrôle et confiance — étapes 8 à 11",
+   "label": "Zone 4 · Contrôle et confiance : étapes 8 à 11",
    "at": "8",
    "palette": "decision"
   },
   {
-   "label": "Zone 5 · Structuration et mise à disposition — étapes 12 à 14",
+   "label": "Zone 5 · Structuration et mise à disposition : étapes 12 à 14",
    "at": "12",
    "palette": "human"
   }

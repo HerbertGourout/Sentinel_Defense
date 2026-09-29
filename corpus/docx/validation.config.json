@@ -6,22 +6,22 @@
   "zones": [
     {
       "at": "A",
-      "label": "Zone 1 · Contrôle du contenu — étapes 1 à 6",
+      "label": "Zone 1 · Contrôle du contenu : étapes 1 à 6",
       "palette": "business"
     },
     {
       "at": "G",
-      "label": "Zone 2 · Expertise spécialisée — étapes 7 à 9",
+      "label": "Zone 2 · Expertise spécialisée : étapes 7 à 9",
       "palette": "decision"
     },
     {
       "at": "K",
-      "label": "Zone 3 · Validation hiérarchique — étapes 10 à 12",
+      "label": "Zone 3 · Validation hiérarchique : étapes 10 à 12",
       "palette": "human"
     },
     {
       "at": "O",
-      "label": "Zone 4 · Statut final et archivage — étapes 13 à 16",
+      "label": "Zone 4 · Statut final et archivage : étapes 13 à 16",
       "palette": "business"
     }
   ],

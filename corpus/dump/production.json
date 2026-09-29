@@ -6,9 +6,9 @@
  "nDec": 0,
  "nBranches": 0,
  "zones": [
-  "Zone 1 · Déclenchement et cadrage du produit — étapes 1 à 3",
-  "Zone 2 · Consolidation et construction analytique — étapes 4 à 8",
-  "Zone 3 · Contrôle, validation et diffusion — étapes 9 à 12"
+  "Zone 1 · Déclenchement et cadrage du produit : étapes 1 à 3",
+  "Zone 2 · Consolidation et construction analytique : étapes 4 à 8",
+  "Zone 3 · Contrôle, validation et diffusion : étapes 9 à 12"
  ],
  "services": [
   {
@@ -291,17 +291,17 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Déclenchement et cadrage du produit — étapes 1 à 3",
+   "label": "Zone 1 · Déclenchement et cadrage du produit : étapes 1 à 3",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Consolidation et construction analytique — étapes 4 à 8",
+   "label": "Zone 2 · Consolidation et construction analytique : étapes 4 à 8",
    "at": "4",
    "palette": "business"
   },
   {
-   "label": "Zone 3 · Contrôle, validation et diffusion — étapes 9 à 12",
+   "label": "Zone 3 · Contrôle, validation et diffusion : étapes 9 à 12",
    "at": "9",
    "palette": "governance"
   }

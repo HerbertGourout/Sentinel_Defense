@@ -6,12 +6,12 @@
  "nDec": 2,
  "nBranches": 5,
  "zones": [
-  "Zone 1 · Détection et constitution du dossier — étapes 1 et 2",
-  "Zone 2 · Qualification, gravité et confiance — étapes 3 à 5",
-  "Zone 3 · Confirmation humaine et suite à donner — étapes 6 à 8",
-  "Zone 4 · Notification ciblée et prise en compte — étapes 9 à 12",
-  "Zone 5 · Suivi, délais et escalade — étapes 13 à 15",
-  "Zone 6 · Clôture, retour d'expérience et preuve — étapes 16 à 18"
+  "Zone 1 · Détection et constitution du dossier : étapes 1 et 2",
+  "Zone 2 · Qualification, gravité et confiance : étapes 3 à 5",
+  "Zone 3 · Confirmation humaine et suite à donner : étapes 6 à 8",
+  "Zone 4 · Notification ciblée et prise en compte : étapes 9 à 12",
+  "Zone 5 · Suivi, délais et escalade : étapes 13 à 15",
+  "Zone 6 · Clôture, retour d'expérience et preuve : étapes 16 à 18"
  ],
  "services": [
   {
@@ -224,7 +224,7 @@
     "Délais consommés",
     "Risques d'aggravation"
    ],
-   "valeur": "Le commandement voit l'ensemble des alertes en cours, pas seulement les siennes",
+   "valeur": "Le commandement voit l'ensemble des alertes en cours, y compris celles des autres échelons",
    "steps": [
     "13"
    ]
@@ -486,32 +486,32 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Détection et constitution du dossier — étapes 1 et 2",
+   "label": "Zone 1 · Détection et constitution du dossier : étapes 1 et 2",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Qualification, gravité et confiance — étapes 3 à 5",
+   "label": "Zone 2 · Qualification, gravité et confiance : étapes 3 à 5",
    "at": "3",
    "palette": "business"
   },
   {
-   "label": "Zone 3 · Confirmation humaine et suite à donner — étapes 6 à 8",
+   "label": "Zone 3 · Confirmation humaine et suite à donner : étapes 6 à 8",
    "at": "6",
    "palette": "decision"
   },
   {
-   "label": "Zone 4 · Notification ciblée et prise en compte — étapes 9 à 12",
+   "label": "Zone 4 · Notification ciblée et prise en compte : étapes 9 à 12",
    "at": "9",
    "palette": "governance"
   },
   {
-   "label": "Zone 5 · Suivi, délais et escalade — étapes 13 à 15",
+   "label": "Zone 5 · Suivi, délais et escalade : étapes 13 à 15",
    "at": "13",
    "palette": "business"
   },
   {
-   "label": "Zone 6 · Clôture, retour d'expérience et preuve — étapes 16 à 18",
+   "label": "Zone 6 · Clôture, retour d'expérience et preuve : étapes 16 à 18",
    "at": "16",
    "palette": "human"
   }

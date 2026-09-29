@@ -134,7 +134,7 @@ console.log("cadre d'une capacité — entrée et effet souverain");
 // L'arbre de lecture ne change pas. Ce que le document Word de capacité dit en plus est ajouté :
 // ce qui déclenche la capacité, et l'effet souverain qu'elle produit.
 const cadre01 = capabilityFraming(ix, 'CS01');
-check(cadre01.entree.titre.startsWith('Entrée —') && cadre01.effet.titre.startsWith('Effet souverain —'),
+check(cadre01.entree.titre.startsWith('Entrée : ') && cadre01.effet.titre.startsWith('Effet souverain : '),
   'CS01 : les deux nœuds portent les intitulés du corpus');
 check(cadre01.effet.desc === (ix.byId.get('CS01') as { effets: string[] }).effets.join(' · '),
   "l'effet énumère les effets attendus de la capacité, sans reformulation");
@@ -198,7 +198,8 @@ const etats = cellules.reduce((a: Record<string, number>, c) => {
 }, {});
 check(etats.portee + etats.deleguee + etats.aconfirmer === cellules.length,
   `états lus dans le texte du corpus : ${etats.portee} portées, ${etats.deleguee} assurées ailleurs, ${etats.aconfirmer} à confirmer`);
-check(guaranteeStatus('— (assurée par CS09).') === 'deleguee', "« — » se lit « assurée ailleurs »");
+check(guaranteeStatus('Assurée par CS09.') === 'deleguee' && guaranteeStatus('Non portée ; À confirmer avec les parties prenantes.') === 'deleguee',
+  "« Assurée par… » et « Non portée… » se lisent « assurée ailleurs »");
 check(guaranteeStatus('Formats : À confirmer avec les parties prenantes.') === 'aconfirmer',
   '« À confirmer » se lit ainsi même au milieu d\'une phrase');
 check(guaranteeStatus('Chiffrement local (collecte, service C03).') === 'portee', 'un texte qui cite un service porte la garantie');

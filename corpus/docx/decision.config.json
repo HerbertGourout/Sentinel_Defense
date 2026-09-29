@@ -7,22 +7,22 @@
   "zones": [
     {
       "at": "A",
-      "label": "Zone 1 · Consolidation et évaluation de la situation — étapes 1 à 3",
+      "label": "Zone 1 · Consolidation et évaluation de la situation : étapes 1 à 3",
       "palette": "business"
     },
     {
       "at": "D",
-      "label": "Zone 2 · Scénarios et dossier d'aide à la décision — étapes 4 et 5",
+      "label": "Zone 2 · Scénarios et dossier d'aide à la décision : étapes 4 et 5",
       "palette": "business"
     },
     {
       "at": "F",
-      "label": "Zone 3 · Analyse, arbitrage et décision — étapes 6 à 8",
+      "label": "Zone 3 · Analyse, arbitrage et décision : étapes 6 à 8",
       "palette": "human"
     },
     {
       "at": "I",
-      "label": "Zone 4 · Diffusion et mise en exécution — étapes 9 et 10",
+      "label": "Zone 4 · Diffusion et mise en exécution : étapes 9 et 10",
       "palette": "business"
     }
   ],

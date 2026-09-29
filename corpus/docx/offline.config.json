@@ -7,17 +7,17 @@
   "zones": [
     {
       "at": "A",
-      "label": "Zone 1 · Travail local sur le terrain — étapes 1 à 5",
+      "label": "Zone 1 · Travail local sur le terrain : étapes 1 à 5",
       "palette": "business"
     },
     {
       "at": "F",
-      "label": "Zone 2 · Connectivité et synchronisation — étapes 6 à 9",
+      "label": "Zone 2 · Connectivité et synchronisation : étapes 6 à 9",
       "palette": "decision"
     },
     {
       "at": "K",
-      "label": "Zone 3 · Cohérence et reprise de la mission — étapes 10 à 12",
+      "label": "Zone 3 · Cohérence et reprise de la mission : étapes 10 à 12",
       "palette": "business"
     }
   ],

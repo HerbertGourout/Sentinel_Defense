@@ -6,10 +6,10 @@
  "nDec": 2,
  "nBranches": 4,
  "zones": [
-  "Zone 1 · Cadrage de la diffusion — étapes 1 à 4",
-  "Zone 2 · Contrôles de sécurité et décision d'accès — étapes 5 à 8",
-  "Zone 3 · Transmission, réception et consultation — étapes 9 à 13",
-  "Zone 4 · Révision des droits, preuve et clôture — étapes 14 à 17"
+  "Zone 1 · Cadrage de la diffusion : étapes 1 à 4",
+  "Zone 2 · Contrôles de sécurité et décision d'accès : étapes 5 à 8",
+  "Zone 3 · Transmission, réception et consultation : étapes 9 à 13",
+  "Zone 4 · Révision des droits, preuve et clôture : étapes 14 à 17"
  ],
  "services": [
   {
@@ -440,22 +440,22 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Cadrage de la diffusion — étapes 1 à 4",
+   "label": "Zone 1 · Cadrage de la diffusion : étapes 1 à 4",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Contrôles de sécurité et décision d'accès — étapes 5 à 8",
+   "label": "Zone 2 · Contrôles de sécurité et décision d'accès : étapes 5 à 8",
    "at": "5",
    "palette": "governance"
   },
   {
-   "label": "Zone 3 · Transmission, réception et consultation — étapes 9 à 13",
+   "label": "Zone 3 · Transmission, réception et consultation : étapes 9 à 13",
    "at": "9",
    "palette": "business"
   },
   {
-   "label": "Zone 4 · Révision des droits, preuve et clôture — étapes 14 à 17",
+   "label": "Zone 4 · Révision des droits, preuve et clôture : étapes 14 à 17",
    "at": "14",
    "palette": "decision"
   }

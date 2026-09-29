@@ -209,10 +209,10 @@ check(csAt('CS01') < csAt('CS02') && csAt('CS02') < csAt('CS03'),
 check(carteSteps[carteSteps.length - 1].kind === 'bands', 'carte : les capacités transverses ferment le déroulé');
 
 console.log('rail narratif (phases)');
-const lab = splitPhaseLabel('Zone 4 · Contrôle et confiance — étapes 8 à 11');
+const lab = splitPhaseLabel('Zone 4 · Contrôle et confiance : étapes 8 à 11');
 check(lab.rank === 'Zone 4' && lab.title === 'Contrôle et confiance' && lab.detail === 'étapes 8 à 11',
   'libellé découpé en rang, titre et complément');
-const lab2 = splitPhaseLabel('Phase 1 · Orienter — du besoin exprimé aux ordres de recherche');
+const lab2 = splitPhaseLabel('Phase 1 · Orienter : du besoin exprimé aux ordres de recherche');
 check(lab2.rank === 'Phase 1' && lab2.title === 'Orienter', 'découpe valable aussi pour les flux de capacité');
 const lab3 = splitPhaseLabel('Un libellé sans séparateur');
 check(lab3.rank === '' && lab3.title === 'Un libellé sans séparateur' && lab3.detail === '',

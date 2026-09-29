@@ -66,7 +66,7 @@ MAILLONS = [
     ("M9", "Quel effet réel", "Retour d'expérience", "CS10", "retex"),
 ]
 ay, ah = 62, 372
-band(ay, ah, "A · LA CHAÎNE DE MESURE — les capacités lues comme une suite de mesures ; au-dessus, les six indicateurs de bout en bout que les logigrammes ne peuvent pas donner",
+band(ay, ah, "A · LA CHAÎNE DE MESURE : les capacités lues comme une suite de mesures ; au-dessus, les six indicateurs de bout en bout que les logigrammes ne peuvent pas donner",
      C["white"], C["core_stroke"], C["core_stroke"], note="comptes : indicateurs de pilotage des 25 logigrammes, répartis mécaniquement par maillon")
 n = len(MAILLONS); gap = 14; x0 = M + 16; x1 = W - M - 16
 bw = (x1 - x0 - gap * (n - 1)) / n
@@ -87,16 +87,16 @@ for i, (mid, q, nom, cs, wfs) in enumerate(MAILLONS):
 # maillon transverse
 ty = by + bh + 12
 rect(x0, ty, x1 - x0, 30, C["gov_fill"], C["gov_stroke"], sw=1.5, r=6)
-text(x0 + 14, ty + 20, "Sous quelle confiance — gouvernance et sécurité, transverse à toute la chaîne", size=12.5, weight="bold", fill=C["gov_badge"])
+text(x0 + 14, ty + 20, "Sous quelle confiance : gouvernance et sécurité, transverse à toute la chaîne", size=12.5, weight="bold", fill=C["gov_badge"])
 badge(x0 + 560, ty + 5, "CS09", C["gov_badge"])
-text(x1 - 14, ty + 20, f'acces · diffusion · audit · incident · ia · continuite  —  {DATA["parMaillon"].get("MT", 0)} indicateurs de pilotage', size=11, fill=C["gov_badge"], anchor="end", italic=True)
+text(x1 - 14, ty + 20, f'acces · diffusion · audit · incident · ia · continuite : {DATA["parMaillon"].get("MT", 0)} indicateurs de pilotage', size=11, fill=C["gov_badge"], anchor="end", italic=True)
 
 # indicateurs de bout en bout : accolades au-dessus des maillons
 E2E = [  # (niveau, de, à, libellé, couleur)
-    (0, "M1", "M8", "2 · Temps plateforme contre temps d'attente humaine — à interpréter, pas à réduire aveuglément", C["hab_stroke"]),
+    (0, "M1", "M8", "2 · Temps plateforme contre temps d'attente humaine : à interpréter, pas à réduire aveuglément", C["hab_stroke"]),
     (1, "M1", "M7", "1 · Délai événement → décision, décomposé par maillon", C["eff_stroke"]),
-    (2, "M1", "M5", "5 · Sources silencieuses — l'absence de signal est un signal", C["eff_stroke"]),
-    (2, "M5", "M9", "3 · Prévision contre réalité — règle les règles de détection sur des faits", C["lrn_stroke"]),
+    (2, "M1", "M5", "5 · Sources silencieuses : l'absence de signal est un signal", C["eff_stroke"]),
+    (2, "M5", "M9", "3 · Prévision contre réalité : règle les règles de détection sur des faits", C["lrn_stroke"]),
     (3, "M1", "M3", "6 · Taux de ressaisie manuelle", C["eff_stroke"]),
     (3, "M7", "M9", "4 · Effet attendu contre effet observé d'une décision", C["lrn_stroke"]),
 ]
@@ -107,11 +107,11 @@ for lvl, a, b, lab, col in E2E:
     xb = cx[b][1] - 6 - (6 if b == "M5" and lvl == 2 else 0)
     add(f'<path d="M {xa} {yy + 10} L {xa} {yy} L {xb} {yy} L {xb} {yy + 10}" fill="none" stroke="{col}" stroke-width="2"/>')
     text((xa + xb) / 2, yy - 5, lab, size=11.5, weight="bold", fill=col, anchor="middle")
-text(x0, ay + 44, "Indicateurs de bout en bout — décision d'architecture, portés par CS10.5 ; aucune cible avant une ligne de base mesurée", size=11.5, fill=C["muted"], italic=True)
+text(x0, ay + 44, "Indicateurs de bout en bout : décision d'architecture, portés par CS10.5 ; aucune cible avant une ligne de base mesurée", size=11.5, fill=C["muted"], italic=True)
 
 # ---- B. tableaux de situation --------------------------------------------------------
 sy, sh = 450, 108
-band(sy, sh, "B · TABLEAUX DE SITUATION — le monde tel que la plateforme le montre : des produits des capacités, pas des indicateurs",
+band(sy, sh, "B · TABLEAUX DE SITUATION : le monde tel que la plateforme le montre : des produits des capacités, pas des indicateurs",
      C["eff_band"], C["eff_stroke"], C["eff_badge"], note="on ne pilote pas la plateforme avec une carte ; on ne comprend pas une situation avec un taux de rejet")
 SIT = [("Carte de situation et vues par habilitation", "geospatial C10, C16, C17, C19"), ("Chronologies et antécédents", "recherche C06, C08"),
        ("Anomalies, corrélations, hypothèses", "detection C07–C09"), ("Alertes ouvertes et supervision", "alertes C15"),
@@ -126,16 +126,16 @@ for i, (t, ref) in enumerate(SIT):
 
 # ---- C. sept familles ----------------------------------------------------------------
 fy, fh = 574, 232
-band(fy, fh, "C · SEPT FAMILLES DE TABLEAUX DE BORD, PAR RÔLE — les mêmes données, des vues adaptées ; jamais des chiffres différents selon la direction",
+band(fy, fh, "C · SEPT FAMILLES DE TABLEAUX DE BORD, PAR RÔLE : les mêmes données, des vues adaptées ; jamais des chiffres différents selon la direction",
      C["bg"], C["core_stroke"], C["core_stroke"], note="comptes : indicateurs de pilotage existants, répartis mécaniquement par famille")
 FAM = [
     ("F1", "Situation opérationnelle", "Commandement, cellules, permanence", "M1 · M4 · M5", "core", "manque : sources silencieuses (5)"),
     ("F2", "Analyse et menaces", "Analystes, experts, veille", "M4 · M5 · M6", "core", "manque : prévision contre réalité (3)"),
     ("F3", "Mission et exécution", "Commandement, responsables de mission, logistique", "M7 · M8", "core", "manque : effet attendu / observé (4), délai événement → décision (1)"),
-    ("F4", "Données et connaissance", "Gestionnaires de données, opérateurs", "M1 · M2 · M3", "habil", "manque : taux de ressaisie (6) ; notation des sources — point 21"),
-    ("F5", "Sécurité et audit", "Autorité de sécurité, auditeurs", "transverse — CS09", "gov", "manque : prévention des fuites — point 19"),
-    ("F6", "Exploitation des agents et des modèles", "Équipe IA et plateforme, responsable IA", "plateforme", "learn", "manque : cycle de vie, coûts — points 16, 20"),
-    ("F7", "Valeur ministérielle", "Ministère, direction", "toute la chaîne — effets", "effect", "règle : ligne de base avant tout chiffre — point 22"),
+    ("F4", "Données et connaissance", "Gestionnaires de données, opérateurs", "M1 · M2 · M3", "habil", "manque : taux de ressaisie (6) ; notation des sources, point 21"),
+    ("F5", "Sécurité et audit", "Autorité de sécurité, auditeurs", "transverse : CS09", "gov", "manque : prévention des fuites, point 19"),
+    ("F6", "Exploitation des agents et des modèles", "Équipe IA et plateforme, responsable IA", "plateforme", "learn", "manque : cycle de vie, coûts, points 16, 20"),
+    ("F7", "Valeur ministérielle", "Ministère, direction", "toute la chaîne : effets", "effect", "règle : ligne de base avant tout chiffre, point 22"),
 ]
 n = len(FAM); gap = 12; cw = (x1 - x0 - gap * (n - 1)) / n
 for i, (fid, nom, roles, mail, pal, manque) in enumerate(FAM):
@@ -171,7 +171,7 @@ for i, (fid, nom, roles, mail, pal, manque) in enumerate(FAM):
 
 # ---- D. ensemble de démarrage -----------------------------------------------------------
 dy, dh = 822, 104
-band(dy, dh, "D · ENSEMBLE DE DÉMARRAGE — six tableaux, chacun rattaché à une décision et à un rôle ; le tableau de valeur ministérielle vient après les lignes de base",
+band(dy, dh, "D · ENSEMBLE DE DÉMARRAGE : six tableaux, chacun rattaché à une décision et à un rôle ; le tableau de valeur ministérielle vient après les lignes de base",
      C["hab_band"], C["hab_stroke"], C["hab_badge"])
 DEM = [("Situation opérationnelle", "où porter l'attention et les moyens", "F1"), ("Alertes et menaces en cours", "confirmer, écarter, escalader, clôturer", "F2"),
        ("Exécution des décisions", "relancer, corriger, réaffecter", "F3"), ("Qualité des données entrantes", "retourner, former, régler un contrôle", "F4"),
@@ -186,10 +186,10 @@ for i, (t, dec, fam) in enumerate(DEM):
 # ---- E. garde-fous -----------------------------------------------------------------------
 gy, gh = 942, 104
 band(gy, gh, "E · GARDE-FOUS", C["gov_band"], C["gov_stroke"], C["gov_badge"])
-GF = [("1 · Aucun chiffre de valeur sans ligne de base mesurée", "point 22 — décision prise"),
+GF = [("1 · Aucun chiffre de valeur sans ligne de base mesurée", "point 22 : décision prise"),
       ("2 · Une criticité explicable, pas une probabilité non calibrée", "detection C09–C10 · alertes C04–C05"),
-      ("3 · Notation des sources et des unités gouvernée, jamais un classement affiché", "point 21 — CS09.1, CS10.3"),
-      ("4 · Corrélation n'est pas causalité — l'interface le rappelle", "detection C08 · recherche C09")]
+      ("3 · Notation des sources et des unités gouvernée, jamais un classement affiché", "point 21 : CS09.1, CS10.3"),
+      ("4 · Corrélation n'est pas causalité : l'interface le rappelle", "detection C08 · recherche C09")]
 n = len(GF); gap = 12; cw = (x1 - x0 - gap * (n - 1)) / n
 for i, (t, ref) in enumerate(GF):
     x = x0 + i * (cw + gap)

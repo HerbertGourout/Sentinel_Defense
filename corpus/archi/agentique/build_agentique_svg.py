@@ -73,12 +73,12 @@ add(f'<rect width="{W}" height="{H}" fill="{C["white"]}"/>')
 
 # ---- en-tête ----------------------------------------------------------------
 text(M, 34, "SENTINEL DEFENSE  ·  MODÈLE D'EXPLOITATION AGENTIQUE  ·  VUE DE SYNTHÈSE MINISTÉRIELLE", size=13, weight="bold", fill=C["accent"], spacing=1.6)
-text(W - M, 34, "Comment la plateforme s'organise pour réaliser les dix capacités souveraines — sous autorité humaine", size=13, fill=C["muted"], anchor="end", italic=True)
+text(W - M, 34, "Comment la plateforme s'organise pour réaliser les dix capacités souveraines : sous autorité humaine", size=13, fill=C["muted"], anchor="end", italic=True)
 add(f'<line x1="{M}" y1="46" x2="{W - M}" y2="46" stroke="{C["line"]}" stroke-width="1"/>')
 
 # ---- 1. intention -------------------------------------------------------------
 y = 62
-step_band(y, 104, 1, "L'autorité humaine exprime une intention — ce n'est pas un message à un assistant, c'est l'entrée d'une capacité",
+step_band(y, 104, 1, "L'autorité humaine exprime une intention : ce n'est pas un message à un assistant, c'est l'entrée d'une capacité",
           C["eff_band"], C["eff_stroke"], C["eff_badge"], note="chaque intention est le nœud d'entrée d'un flux de capacité")
 chips(y + 42, [("Besoin de renseignement", "CS01.1 · orientation"), ("Question de situation", "CS04.1 · recherche, geospatial"),
                ("Production à déclencher", "CS06.1 · production, BRQ"), ("Alerte à vérifier", "CS05.5 · alertes"),
@@ -88,11 +88,11 @@ arrow_down(W / 2, y + 104, y + 124)
 
 # ---- 2. mission gouvernée --------------------------------------------------------
 y = 186
-step_band(y, 104, 2, "L'intention devient une mission gouvernée — un contrat de mission, proportionné au risque, avant toute mobilisation",
+step_band(y, 104, 2, "L'intention devient une mission gouvernée : un contrat de mission, proportionné au risque, avant toute mobilisation",
           C["gov_band"], C["gov_stroke"], C["gov_badge"], note="aucune équipe d'agents n'est mobilisée avant ce contrôle")
 chips(y + 42, [("Qui demande", "CS09.1 · acces C01–C02"), ("Pour quelle finalité, quel périmètre", "CS04.1, CS06.1 · diffusion C03"),
                ("Avec quelles informations", "CS09.1 · acces C03–C04, C07"), ("Sous quelle classification", "CS09.2 · acces C05, diffusion C02"),
-               ("Dans quels délais", "indicateurs de pilotage des logigrammes"), ("Sous quelles validations", "points de contrôle humain — étape 6")],
+               ("Dans quels délais", "indicateurs de pilotage des logigrammes"), ("Sous quelles validations", "points de contrôle humain : étape 6")],
       C["gov_fill"], C["gov_stroke"])
 arrow_down(W / 2, y + 104, y + 124)
 
@@ -104,15 +104,15 @@ text(M + 26, y + 36, "3", size=15, weight="bold", fill=C["cmd_fill"], anchor="mi
 text(M + 50, y + 27, "Le commandement de mission et l'orchestration composent l'état-major numérique adapté à la mission et à son niveau de risque", size=15, weight="bold", fill=C["white"])
 text(M + 50, y + 48, "Interprète l'intention (orientation C01–C04) · sélectionne les capacités requises · mobilise les équipes responsables et contributrices (orientation C11, execution C02–C04) · applique politiques et validations · supervise de bout en bout (execution C09–C11)",
      size=12, fill="#DCE6F2")
-text(W - M - 16, y + 27, "mécanisme transverse sans porteur dans le corpus — point d'architecture 17", size=12, fill="#FBF0C4", anchor="end", italic=True)
+text(W - M - 16, y + 27, "mécanisme transverse sans porteur dans le corpus : point d'architecture 17", size=12, fill="#FBF0C4", anchor="end", italic=True)
 arrow_down(W / 2, y + 62, y + 82)
 
 # ---- 4. équipes -----------------------------------------------------------------
 y = 392
 bh = 262
-step_band(y, bh, 4, "Les équipes d'agents mobilisées — une équipe responsable par capacité souveraine, alignée sur CS01–CS10 et les 25 logigrammes",
+step_band(y, bh, 4, "Les équipes d'agents mobilisées : une équipe responsable par capacité souveraine, alignée sur CS01–CS10 et les 25 logigrammes",
           C["core_band"] if "core_band" in C else C["bg"], C["core_stroke"], C["core_stroke"],
-          note="* frontière d'équipe précisée — voir tableau 3")
+          note="* frontière d'équipe précisée : voir tableau 3")
 TEAMS = [
     ("T1", "CS01", "Acquisition, orientation*", "et documents", ["Capturer, contrôler, transmettre ;", "conduire la recherche jusqu'au", "besoin satisfait"], "collecte · offline · qualification · orientation", "team"),
     ("T2", "CS02", "Ingénierie de la", "connaissance", ["Lire, extraire, normaliser,", "qualifier la confiance ; assister", "la validation humaine"], "structuration · validation", "team"),
@@ -120,7 +120,7 @@ TEAMS = [
     ("T4", "CS04", "Compréhension", "de situation", ["Rechercher, contextualiser dans", "le temps et sur le territoire,", "qualifier faits et lacunes"], "recherche · geospatial", "team"),
     ("T5", "CS05", "Détection, veille", "et alertes*", ["Surveiller, détecter, formuler", "des hypothèses ; constituer et", "suivre les alertes"], "detection · alertes", "team"),
     ("T6", "CS06", "Production du", "renseignement", ["Consolider, analyser, rédiger un", "projet sourcé, contrôler", "cohérence et sources"], "production · brq", "team"),
-    ("T7", "CS07", "Aide à la décision", "— jamais la décision", ["Consolider la situation, évaluer,", "comparer des scénarios,", "préparer le dossier"], "decision", "team"),
+    ("T7", "CS07", "Aide à la décision", "sans trancher", ["Consolider la situation, évaluer,", "comparer des scénarios,", "préparer le dossier"], "decision", "team"),
     ("T8", "CS08", "Suivi d'exécution", "et soutien logistique*", ["Décomposer, doter en moyens,", "suivre, détecter les écarts,", "escalader, rendre compte"], "execution · logistique", "team"),
     ("T9", "CS09", "Sécurité, confiance", "et gouvernance*", ["Identités, droits, classification,", "diffusion contrôlée, audit,", "usage de l'IA, incidents"], "acces · diffusion · audit · incident · ia", "gov"),
     ("T10", "CS10", "Apprentissage", "continu", ["Collecter les résultats, analyser,", "faire valider, faire évoluer,", "diffuser les enseignements"], "retex", "lrn"),
@@ -153,7 +153,7 @@ arrow_down(W / 2, y + bh, y + bh + 20)
 
 # ---- 5. fusion avec preuves ----------------------------------------------------------
 y = 674
-step_band(y, 104, 5, "Les contributions sont fusionnées avec leurs preuves — une réponse non prouvée ne devient pas un produit officiel",
+step_band(y, 104, 5, "Les contributions sont fusionnées avec leurs preuves : une réponse non prouvée ne devient pas un produit officiel",
           C["bg"], C["core_stroke"], C["core_stroke"], note="contrôles déjà portés par les services habilitants")
 chips(y + 42, [("Provenance", "memoire C02, C05 · qualification C01"), ("Citations et sources", "production C09 · brq C09"),
                ("Fraîcheur", "detection C04 · recherche C05"), ("Classification", "diffusion C02 · qualification C07"),
@@ -164,14 +164,14 @@ arrow_down(W / 2, y + 104, y + 124)
 
 # ---- 6. autorité humaine ---------------------------------------------------------
 y = 798
-step_band(y, 118, 6, "L'humain conserve l'autorité — les étapes vertes des dix flux de capacité",
+step_band(y, 118, 6, "L'humain conserve l'autorité : les étapes vertes des dix flux de capacité",
           C["hab_band"], C["hab_stroke"], C["hab_badge"], note="la plateforme prépare, propose et exécute ce qui est autorisé ; elle ne décide pas")
-HUM = [("Personnel de terrain", "confirme les observations et l'exécution réelle", "CS01.6 · collecte ét. 5 — CS08.4 · execution ét. 10"),
-       ("Analystes et experts", "valident faits, hypothèses, sources et analyses", "CS02.5 · CS04.6 · CS05.5 — validation ét. 8A–12, alertes ét. 6"),
-       ("Chefs de cellule", "approuvent les produits et les plans", "CS06.6 · CS08.5 — production ét. 10, execution ét. 14"),
-       ("Commandement", "arbitre, décide et autorise l'action", "CS07.5 · decision ét. 6–8 — CS08.1"),
-       ("Autorités de sécurité et de gouvernance", "valident politiques, exceptions et évolutions", "CS09 · diffusion ét. 8B, incident ét. 14, 17 — CS10.3 · retex ét. 6"),
-       ("Responsable IA", "suspend ou retire un agent", "rôle nouveau — point d'architecture 18")]
+HUM = [("Personnel de terrain", "confirme les observations et l'exécution réelle", "CS01.6 · collecte ét. 5 : CS08.4 · execution ét. 10"),
+       ("Analystes et experts", "valident faits, hypothèses, sources et analyses", "CS02.5 · CS04.6 · CS05.5 - validation ét. 8A–12, alertes ét. 6"),
+       ("Chefs de cellule", "approuvent les produits et les plans", "CS06.6 · CS08.5 - production ét. 10, execution ét. 14"),
+       ("Commandement", "arbitre, décide et autorise l'action", "CS07.5 · decision ét. 6–8 : CS08.1"),
+       ("Autorités de sécurité et de gouvernance", "valident politiques, exceptions et évolutions", "CS09 · diffusion ét. 8B, incident ét. 14, 17 : CS10.3 · retex ét. 6"),
+       ("Responsable IA", "suspend ou retire un agent", "rôle nouveau : point d'architecture 18")]
 n = len(HUM); gap = 12; cw = (x1 - x0 - gap * (n - 1)) / n
 for i, (who, what, ref) in enumerate(HUM):
     x = x0 + i * (cw + gap)
@@ -184,10 +184,10 @@ arrow_down(W / 2, y + 118, y + 138)
 
 # ---- 7. apprentissage -----------------------------------------------------------
 y = 936
-step_band(y, 96, 7, "Chaque mission enrichit l'institution — sans jamais modifier seule les agents en production",
-          C["lrn_band"], C["lrn_stroke"], C["lrn_badge"], note="CS10 · retex C01–C10 — toute évolution passe par la validation institutionnelle (CS10.3)")
+step_band(y, 96, 7, "Chaque mission enrichit l'institution : sans jamais modifier seule les agents en production",
+          C["lrn_band"], C["lrn_stroke"], C["lrn_badge"], note="CS10 · retex C01–C10 : toute évolution passe par la validation institutionnelle (CS10.3)")
 CH = [("Résultats, écarts, incidents", "CS10.1, CS10.5 · retex C01–C02"), ("Analyse des causes", "CS10.2 · retex C03"),
-      ("Proposition d'évolution", "CS10.2 · retex C04"), ("Validation institutionnelle", "CS10.3 · retex C05 — humaine"),
+      ("Proposition d'évolution", "CS10.2 · retex C04"), ("Validation institutionnelle", "CS10.3 · retex C05 : humaine"),
       ("Test et versionnement", "retex C06–C08 · ia C07"), ("Homologation et déploiement progressif", "point d'architecture 16"),
       ("Mesure", "indicateurs de pilotage · retex C02"), ("Retour arrière possible", "point d'architecture 16")]
 n = len(CH); gap = 26; cw = (x1 - x0 - gap * (n - 1)) / n
@@ -205,7 +205,7 @@ for i, (t, ref) in enumerate(CH):
 y = 1052
 rect(M, y, W - 2 * M, 132, C["white"], C["core_stroke"], sw=1.5, r=10, dash="7 5")
 text(M + 20, y + 26, "PLATEFORME COMMUNE SOUVERAINE", size=13, weight="bold", fill=C["core_stroke"], spacing=1.4)
-text(M + 300, y + 26, "— les équipes n'ont ni bases, ni modèles, ni connecteurs propres : elles utilisent des services partagés, remplaçables sans toucher aux capacités ni aux logigrammes", size=12, fill=C["muted"], italic=True)
+text(M + 300, y + 26, "les équipes n'ont ni bases, ni modèles, ni connecteurs propres : elles utilisent des services partagés, remplaçables sans toucher aux capacités ni aux logigrammes", size=12, fill=C["muted"], italic=True)
 PLT = [("Connaissance et recherche", "recherche C03–C05 · memoire C11 · structuration C01–C03"),
        ("Mémoire", "CS03 · memoire C01–C12 · situations actives : alertes C15, execution C21"),
        ("Modèles souverains", "ia C01–C07 · structuration C03 (lecture, vision, audio)"),
@@ -235,7 +235,7 @@ lx = M
 for lab, fill, stroke, dash in [("Entrée d'une capacité", C["eff_fill"], C["eff_stroke"], None), ("Équipe d'agents", C["team_fill"], C["team_stroke"], None),
                                 ("Gouvernance et sécurité", C["gov_fill"], C["gov_stroke"], None), ("Autorité humaine", C["hab_fill"], C["hab_stroke"], None),
                                 ("Apprentissage", C["lrn_fill"], C["lrn_stroke"], None), ("Service partagé", C["core_fill"], C["core_stroke"], None),
-                                ("Sans porteur dans le corpus — point d'architecture", C["white"], C["core_stroke"], "5 4")]:
+                                ("Sans porteur dans le corpus : point d'architecture", C["white"], C["core_stroke"], "5 4")]:
     rect(lx, ly - 12, 30, 17, fill, stroke, sw=1.2, r=3, dash=dash)
     text(lx + 38, ly + 1, lab, size=12, fill=C["ink2"])
     lx += 38 + len(lab) * 6.6 + 30

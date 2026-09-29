@@ -6,11 +6,11 @@
  "nDec": 1,
  "nBranches": 3,
  "zones": [
-  "Zone 1 · Cadrage du besoin et du périmètre — étapes 1 à 3",
-  "Zone 2 · Normalisation et rattachement territorial — étapes 4 à 7",
-  "Zone 3 · Analyses spatiales et temporelles — étapes 8 à 12",
-  "Zone 4 · Validation et production de la carte — étapes 13 et 14",
-  "Zone 5 · Adaptation, diffusion et partage — étapes 15 à 17"
+  "Zone 1 · Cadrage du besoin et du périmètre : étapes 1 à 3",
+  "Zone 2 · Normalisation et rattachement territorial : étapes 4 à 7",
+  "Zone 3 · Analyses spatiales et temporelles : étapes 8 à 12",
+  "Zone 4 · Validation et production de la carte : étapes 13 et 14",
+  "Zone 5 · Adaptation, diffusion et partage : étapes 15 à 17"
  ],
  "services": [
   {
@@ -438,27 +438,27 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Cadrage du besoin et du périmètre — étapes 1 à 3",
+   "label": "Zone 1 · Cadrage du besoin et du périmètre : étapes 1 à 3",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Normalisation et rattachement territorial — étapes 4 à 7",
+   "label": "Zone 2 · Normalisation et rattachement territorial : étapes 4 à 7",
    "at": "4",
    "palette": "decision"
   },
   {
-   "label": "Zone 3 · Analyses spatiales et temporelles — étapes 8 à 12",
+   "label": "Zone 3 · Analyses spatiales et temporelles : étapes 8 à 12",
    "at": "8",
    "palette": "business"
   },
   {
-   "label": "Zone 4 · Validation et production de la carte — étapes 13 et 14",
+   "label": "Zone 4 · Validation et production de la carte : étapes 13 et 14",
    "at": "13",
    "palette": "human"
   },
   {
-   "label": "Zone 5 · Adaptation, diffusion et partage — étapes 15 à 17",
+   "label": "Zone 5 · Adaptation, diffusion et partage : étapes 15 à 17",
    "at": "15",
    "palette": "governance"
   }

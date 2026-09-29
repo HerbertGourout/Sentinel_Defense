@@ -7,22 +7,22 @@
   "zones": [
     {
       "at": "A",
-      "label": "Zone 1 · Déclenchement et cadrage — étapes 1 à 3",
+      "label": "Zone 1 · Déclenchement et cadrage : étapes 1 à 3",
       "palette": "business"
     },
     {
       "at": "D",
-      "label": "Zone 2 · Consolidation, analyse et génération — étapes 4 à 8",
+      "label": "Zone 2 · Consolidation, analyse et génération : étapes 4 à 8",
       "palette": "business"
     },
     {
       "at": "I",
-      "label": "Zone 3 · Contrôle qualité et relecture — étapes 9 et 10",
+      "label": "Zone 3 · Contrôle qualité et relecture : étapes 9 et 10",
       "palette": "business"
     },
     {
       "at": "K",
-      "label": "Zone 4 · Validation, diffusion et archivage — étapes 11 à 13",
+      "label": "Zone 4 · Validation, diffusion et archivage : étapes 11 à 13",
       "palette": "governance"
     }
   ],

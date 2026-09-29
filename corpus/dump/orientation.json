@@ -6,11 +6,11 @@
  "nDec": 2,
  "nBranches": 5,
  "zones": [
-  "Zone 1 · Expression et analyse du besoin — étapes 1 à 4",
-  "Zone 2 · Lacunes, arbitrage et suite à donner — étapes 5 à 8",
-  "Zone 3 · Attribution et conduite de la recherche — étapes 9 à 12",
-  "Zone 4 · Réception et mesure de la couverture — étapes 13 à 16",
-  "Zone 5 · Restitution et capitalisation — étapes 17 à 19"
+  "Zone 1 · Expression et analyse du besoin : étapes 1 à 4",
+  "Zone 2 · Lacunes, arbitrage et suite à donner : étapes 5 à 8",
+  "Zone 3 · Attribution et conduite de la recherche : étapes 9 à 12",
+  "Zone 4 · Réception et mesure de la couverture : étapes 13 à 16",
+  "Zone 5 · Restitution et capitalisation : étapes 17 à 19"
  ],
  "services": [
   {
@@ -108,7 +108,7 @@
     "Moyens disponibles",
     "Traçabilité de la suite donnée"
    ],
-   "valeur": "Une demande écartée l'est pour un motif enregistré, jamais par silence",
+   "valeur": "Toute demande écartée l'est pour un motif enregistré",
    "steps": [
     "7"
    ]
@@ -318,7 +318,7 @@
   },
   {
    "ref": "C22",
-   "title": "Continuité besoin — collecte — réponse",
+   "title": "Continuité besoin, collecte, réponse",
    "bullets": [
     "Besoin d'origine et son demandeur",
     "Questions et capteurs engagés",
@@ -500,27 +500,27 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Expression et analyse du besoin — étapes 1 à 4",
+   "label": "Zone 1 · Expression et analyse du besoin : étapes 1 à 4",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Lacunes, arbitrage et suite à donner — étapes 5 à 8",
+   "label": "Zone 2 · Lacunes, arbitrage et suite à donner : étapes 5 à 8",
    "at": "5",
    "palette": "decision"
   },
   {
-   "label": "Zone 3 · Attribution et conduite de la recherche — étapes 9 à 12",
+   "label": "Zone 3 · Attribution et conduite de la recherche : étapes 9 à 12",
    "at": "9",
    "palette": "business"
   },
   {
-   "label": "Zone 4 · Réception et mesure de la couverture — étapes 13 à 16",
+   "label": "Zone 4 · Réception et mesure de la couverture : étapes 13 à 16",
    "at": "13",
    "palette": "business"
   },
   {
-   "label": "Zone 5 · Restitution et capitalisation — étapes 17 à 19",
+   "label": "Zone 5 · Restitution et capitalisation : étapes 17 à 19",
    "at": "17",
    "palette": "human"
   }

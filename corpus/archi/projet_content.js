@@ -21,7 +21,7 @@
 /** Le constat qui ouvre le dossier. Il n'a pas de nœud : il ne se rattache à rien, il ouvre le propos. */
 const CONSTAT = {
   titre: "Constat : une richesse opérationnelle inexploitée",
-  intro: "Les forces armées produisent chaque mois un volume important de bulletins de renseignement quotidiens, comptes rendus, rapports et fiches. Ces documents, majoritairement sur papier, contiennent des informations cruciales pour la défense et la protection du territoire — incidents de frontière, activités de groupes armés, tensions localisées, situation logistique — et demeurent pourtant peu exploités.",
+  intro: "Les forces armées produisent chaque mois un volume important de bulletins de renseignement quotidiens, comptes rendus, rapports et fiches. Ces documents, majoritairement sur papier, contiennent des informations cruciales pour la défense et la protection du territoire (incidents de frontière, activités de groupes armés, tensions localisées, situation logistique) et demeurent pourtant peu exploités.",
   difficultes: [
     { titre: "Support papier non valorisé", texte: "Les rapports sont principalement sur papier. C'est adapté au terrain, mais cela limite l'analyse globale et l'exploitation stratégique de toutes les informations produites." },
     { titre: "Recherche impossible", texte: "Les archives sont complexes à interroger rapidement : il n'existe pas d'outil simple pour chercher par zone, unité, type d'incident ou période dans l'ensemble des documents." },
@@ -34,10 +34,10 @@ const CONSTAT = {
 };
 
 const PROGRAMME = {
-  titre: "Phase 0 — préfiguration et expérimentation",
+  titre: "Phase 0 : préfiguration et expérimentation",
   sousTitre: "Préfiguration et expérimentation de SENTINEL-DEFENSE",
   duree: 12,
-  raison: "La Phase 0 n'est pas une étude : c'est une phase de préfiguration et d'expérimentation qui achète, avant tout engagement national, la connaissance du terrain, les preuves techniques, les compétences et la réduction de risque nécessaires pour décider de la Phase 1. Le cadre d'architecture déjà livré en est le point de départ.",
+  raison: "La Phase 0 est une phase de préfiguration et d'expérimentation. Elle achète, avant tout engagement national, la connaissance du terrain, les preuves techniques, les compétences et la réduction de risque nécessaires pour décider de la Phase 1. Le cadre d'architecture établi à l'étape préalable en est le point de départ.",
   raisons: [
     { titre: "Éviter les échecs coûteux des solutions imposées", texte: "De nombreux projets ont échoué parce qu'ils ont déployé des solutions généralistes, importées, non adaptées au terrain : OCR qui ne lit pas le manuscrit des registres, interfaces inutilisables hors ligne, systèmes incompatibles avec les pratiques locales. La Phase 0 adapte la technologie au terrain au lieu de l'importer." },
     { titre: "Valider la faisabilité technique sur données réelles", texte: "La question n'est pas de savoir si l'IA fonctionne en laboratoire, mais si elle fonctionne sur des documents réels, dans des contextes opérationnels réels, avec écritures variables, connectivité limitée et hétérogénéité documentaire. Seule une validation peut répondre à ces questions." },
@@ -45,9 +45,9 @@ const PROGRAMME = {
   ],
   resultats: [
     { titre: "Comprendre", couvre: "Ministère, données, SI, terrain : organisation, processus, circuits de l'information, archives, réseaux, infrastructures, cybersécurité, énergie, sites, utilisateurs, contraintes opérationnelles.", livrables: ['d1', 'd2', 'd3', 'd4'] },
-    { titre: "Prouver", couvre: "Lab souverain, prototypes IA, RAG, agents, logigrammes, mode déconnecté, analytique — expérimentés sur les données et contraintes réelles, pas sur quelques PDF.", livrables: ['d6', 'd8', 'd9', 'd10', 'd12'] },
+    { titre: "Prouver", couvre: "Lab souverain, prototypes IA, RAG, agents, logigrammes, mode déconnecté, analytique : expérimentés sur les données et les contraintes réelles du ministère.", livrables: ['d6', 'd8', 'd9', 'd10', 'd12'] },
     { titre: "Sécuriser et transférer", couvre: "Cybersécurité éprouvée par des tiers, chaîne de développement souveraine, compétences reprises par les équipes du ministère.", livrables: ['d4', 'd7', 'd11', 'd13'] },
-    { titre: "Préparer l'industrialisation", couvre: "Architecture définie, dimensionnement mesuré, trajectoire et organisation de la Phase 1 — pour décider rationnellement.", livrables: ['d5', 'd14'] },
+    { titre: "Préparer l'industrialisation", couvre: "Architecture définie, dimensionnement mesuré, trajectoire et organisation de la Phase 1 : pour décider rationnellement.", livrables: ['d5', 'd14'] },
   ],
   sortie: "À la sortie, le ministère sait quoi construire, avec quelle architecture, quelles données, quelles infrastructures, quelles équipes, quels risques et selon quelle trajectoire.",
 };
@@ -124,11 +124,11 @@ const LIVRABLES = [
 
 /** Jalons de libération. `exige` : livrables (dN) ou composante (cN) à achever pour franchir le jalon. */
 const JALONS = [
-  { id: 'g0', titre: "Gate 0 — lancement", condition: "Pilotage installé, engagement institutionnel sécurisé, périmètre posé.", exige: ['c1'] },
-  { id: 'g1', titre: "Gate 1 — diagnostic terminé", condition: "Le ministère, ses données, son SI et son terrain sont décrits tels qu'ils sont.", exige: ['d1', 'd2', 'd3', 'd4'] },
-  { id: 'g2', titre: "Gate 2 — Lab opérationnel", condition: "L'environnement souverain expérimental et la chaîne de développement sont en service.", exige: ['d6', 'd7'] },
-  { id: 'g3', titre: "Gate 3 — prototypes évalués", condition: "Ce qui fonctionne réellement sur les données et contraintes du ministère est mesuré.", exige: ['d8', 'd9', 'd10'] },
-  { id: 'g4', titre: "Gate 4 — Phase 0 validée et décision Phase 1", condition: "Pilote validé, sécurité éprouvée, compétences transférées, architecture et Blueprint remis : la Phase 1 peut être décidée.", exige: ['d5', 'd11', 'd12', 'd13', 'd14'] },
+  { id: 'g0', titre: "Gate 0 - lancement", condition: "Pilotage installé, engagement institutionnel sécurisé, périmètre posé.", exige: ['c1'] },
+  { id: 'g1', titre: "Gate 1 - diagnostic terminé", condition: "Le ministère, ses données, son SI et son terrain sont décrits tels qu'ils sont.", exige: ['d1', 'd2', 'd3', 'd4'] },
+  { id: 'g2', titre: "Gate 2 - Lab opérationnel", condition: "L'environnement souverain expérimental et la chaîne de développement sont en service.", exige: ['d6', 'd7'] },
+  { id: 'g3', titre: "Gate 3 - prototypes évalués", condition: "Ce qui fonctionne réellement sur les données et contraintes du ministère est mesuré.", exige: ['d8', 'd9', 'd10'] },
+  { id: 'g4', titre: "Gate 4 - Phase 0 validée et décision Phase 1", condition: "Pilote validé, sécurité éprouvée, compétences transférées, architecture et Blueprint remis : la Phase 1 peut être décidée.", exige: ['d5', 'd11', 'd12', 'd13', 'd14'] },
 ];
 
 /**
@@ -149,7 +149,7 @@ const DOSSIER = {
         { titre: "Accord institutionnel formel", texte: "Obtenir l'approbation formelle du ministère, de l'état-major, des directions concernées et des commandements pilotes, formalisée par une note de validation, une lettre de mission ou tout document institutionnel reconnu, afin de sécuriser l'engagement." },
         { titre: "Cadre de gouvernance", texte: "Qui décide (comité de pilotage stratégique), qui pilote (chef de projet, PMO), qui opère (équipe technique nationale), qui contrôle (comité d'audit et de souveraineté). Fréquences de réunion, modalités de reporting, circuits de validation et mécanismes d'arbitrage en cas de désaccord." },
         { titre: "Périmètre et calendrier", texte: "Sites pilotes prioritaires ; calendrier progressif de déploiement, avec des jalons validés, des critères de passage et des boucles de retour d'expérience entre chaque étape." },
-        { titre: "Principes directeurs", texte: "Hébergement national, propriété des données par l'État, confidentialité des données classifiées, propriété intellectuelle des développements réalisés — formalisés dans un document fondateur signé par les parties prenantes, opposable à tout prestataire externe." },
+        { titre: "Principes directeurs", texte: "Hébergement national, propriété des données par l'État, confidentialité des données classifiées, propriété intellectuelle des développements réalisés : formalisés dans un document fondateur signé par les parties prenantes, opposable à tout prestataire externe." },
       ] },
     { titre: "Les deux instances",
       intro: "Leur composition et la désignation des titulaires relèvent de l'institution ; le dossier en fixe le mandat.",
@@ -162,7 +162,7 @@ const DOSSIER = {
     { titre: "Ateliers de validation",
       items: [
         { titre: "Standardisation des fiches opérationnelles", texte: "Définir un format unique : champs obligatoires et optionnels, taxonomies défense, compatibilité avec les modèles existants ; valider les champs critiques pour l'OCR.", liste: ["Livrable : format standard des fiches opérationnelles, v1"] },
-        { titre: "Flux d'information inter-institutionnel", texte: "Cartographier le flux actuel et définir le flux futur — qui rédige, qui reçoit, qui archive — et établir les règles d'accès par profil et par niveau de classification.", liste: ["Livrable : schéma de flux et matrice d'accès (qui, quoi, quand)"] },
+        { titre: "Flux d'information inter-institutionnel", texte: "Cartographier le flux actuel et définir le flux futur (qui rédige, qui reçoit, qui archive) et établir les règles d'accès par profil et par niveau de classification.", liste: ["Livrable : schéma de flux et matrice d'accès (qui, quoi, quand)"] },
         { titre: "Sécurité et souveraineté numérique", texte: "Valider le chiffrement de bout en bout, les niveaux de confidentialité, l'hébergement entièrement souverain, le protocole d'audit et la traçabilité immuable.", liste: ["Livrable : charte de gouvernance des données et de sécurité"] },
       ] },
     { titre: "Propriété de la plateforme",
@@ -176,7 +176,7 @@ const DOSSIER = {
 
   c2: [
     { titre: "Ce que l'étude terrain doit faire",
-      intro: "L'étude terrain est la première pierre de la Phase 0 : observer, écouter et documenter, pas supposer. Elle est menée sur le terrain, avec les acteurs réels — visites, entretiens, observations — et fournit une base empirique : une preuve, pas une hypothèse.",
+      intro: "L'étude terrain est la première pierre de la Phase 0 : observer, écouter et documenter, pas supposer. Elle est menée sur le terrain, avec les acteurs réels (visites, entretiens, observations) et fournit une base empirique solide pour la suite du projet.",
       items: [
         { titre: "Décrire les pratiques réelles", texte: "Documenter la production, la circulation, l'archivage et l'usage des documents opérationnels dans leur diversité géographique et institutionnelle : unités urbaines, périurbaines, rurales, états-majors, directions centrales et chaînes de transmission." },
         { titre: "Identifier les contraintes", texte: "Cartographier les obstacles opérationnels, techniques, humains et organisationnels : connectivité, électricité, équipement, charge de travail, confidentialité, habitudes documentaires, hétérogénéité des supports." },
@@ -228,13 +228,13 @@ const DOSSIER = {
       ] },
     { titre: "Démarche par niveau",
       items: [
-        { titre: "Niveau 1 — unités opérationnelles", texte: "Le point d'entrée du système d'information de défense : c'est là que naissent la plupart des comptes rendus initiaux.",
+        { titre: "Niveau 1 : unités opérationnelles", texte: "Le point d'entrée du système d'information de défense : c'est là que naissent la plupart des comptes rendus initiaux.",
           liste: ["Prise de contact : accord de la hiérarchie locale, point focal désigné", "Atelier de cadrage : objectifs, périmètre, garanties de confidentialité", "Questionnaire auprès des agents et encadrants", "Collecte documentaire : scan ou photo haute résolution des documents réels", "Observation directe d'un flux réel pendant une demi-journée", "Groupe de discussion : irritants, contournements, attentes prioritaires", "Rapport de site"] },
-        { titre: "Niveau 2 — échelons intermédiaires", texte: "Ils reçoivent, consolident et redistribuent l'information des unités ; leur besoin principal est une vue consolidée et fiable de leur zone, aujourd'hui très partielle.",
+        { titre: "Niveau 2 : échelons intermédiaires", texte: "Ils reçoivent, consolident et redistribuent l'information des unités ; leur besoin principal est une vue consolidée et fiable de leur zone, aujourd'hui très partielle.",
           liste: ["Réunion de cadrage avec le chef de structure", "Questionnaire auprès des cadres et responsables de cellule", "Collecte : synthèses, tableaux de situation, registres consolidés", "Cartographie des flux : qui envoie quoi, à qui, comment, à quel rythme", "Discussion sur les besoins : incidents prioritaires, indicateurs manquants", "Rapport de site"] },
-        { titre: "Niveau 3 — analyse et renseignement", texte: "Le cœur analytique : signaux faibles, liens entre faits isolés, profils de menace, synthèses d'aide à la décision.",
+        { titre: "Niveau 3 : analyse et renseignement", texte: "Le cœur analytique : signaux faibles, liens entre faits isolés, profils de menace, synthèses d'aide à la décision.",
           liste: ["Réunion de direction", "Questionnaire aux analystes : analyses produites, sources, limites, besoins non couverts", "Collecte d'analyses types", "Signaux faibles manqués : hypothèses aujourd'hui non testables", "Requêtes complexes prioritaires pour la recherche sémantique", "Rapport de site"] },
-        { titre: "Niveau 4 — ministère et état-major", texte: "Consolidation stratégique nationale, arbitrages de sécurité, cohérence inter-institutionnelle et validation du cadre du projet.",
+        { titre: "Niveau 4 : ministère et état-major", texte: "Consolidation stratégique nationale, arbitrages de sécurité, cohérence inter-institutionnelle et validation du cadre du projet.",
           liste: ["Vision souveraine", "Alignement stratégique", "Gouvernance inter-institutionnelle", "Validation méthodologique"] },
       ] },
   ],
@@ -255,12 +255,12 @@ const DOSSIER = {
         { titre: "Postes terrain", liste: ["Fonctionnement hors ligne des ordinateurs et tablettes", "Synchronisation quotidienne sans perte dès que le réseau revient", "Cache local robuste : documents, métadonnées, transactions critiques", "Synchronisation opportuniste à chaque fenêtre de connectivité"] },
       ] },
     { titre: "Capacité de l'infrastructure",
-      intro: "Valider par dimensionnement et tests que l'infrastructure absorbe la croissance sur trois ans — au minimum la trajectoire de la première année, et la montée en charge progressive jusqu'au déploiement national. Une infrastructure sous-dimensionnée échoue au moment précis où elle devait prouver sa valeur.",
+      intro: "Valider par dimensionnement et tests que l'infrastructure absorbe la croissance sur trois ans : au minimum la trajectoire de la première année, et la montée en charge progressive jusqu'au déploiement national. Une infrastructure sous-dimensionnée échoue au moment précis où elle devait prouver sa valeur.",
       items: [
         { titre: "Charges à tenir, dérivées des volumes mesurés", liste: ["Requêtes simultanées des utilisateurs terrain : saisie, consultation, synchronisation", "Requêtes analytiques : recherche sémantique, génération de synthèses", "Consolidation des tableaux de bord et des alertes", "Traitements OCR/IA en arrière-plan"] },
       ] },
     { titre: "Plan de reprise d'activité",
-      intro: "Un plan de reprise jamais testé n'est pas un plan, c'est un rituel : des tests réels, réguliers et documentés, conformes au logigramme de continuité et de reprise du cadre d'architecture.",
+      intro: "Un plan de reprise ne vaut que s'il est éprouvé : des tests réels, réguliers et documentés, conformes au logigramme de continuité et de reprise.",
       items: [
         { titre: "Règle 3-2-1", texte: "Trois copies des données critiques, sur deux supports différents, dont une hors site, géographiquement distante du siège." },
         { titre: "Instantanés de la base", texte: "Instantanés réguliers et réplication continue vers un site secondaire. La fréquence et la perte de données admissible (RPO) relèvent de la doctrine de continuité : la Phase 0 en teste la faisabilité." },
@@ -316,7 +316,7 @@ const DOSSIER = {
         { titre: "Rapports multipages", texte: "Taux de succès d'au moins 80 %." },
       ] },
     { titre: "Chaîne OCR/IA",
-      intro: "Ingestion → prétraitement → segmentation → OCR → extraction, sur deux catégories de documents.",
+      intro: "Ingestion, prétraitement, segmentation, OCR puis extraction, sur deux catégories de documents.",
       items: [
         { titre: "Rapports simples", texte: "Formulaires structurés, formats homogènes, champs prévisibles : cible OCR prioritaire de la Phase 0." },
         { titre: "Rapports complexes", texte: "Documents narratifs multipages, structure variable : cible de validation avancée, cruciale pour les synthèses analytiques." },
@@ -378,9 +378,9 @@ const DOSSIER = {
   c8: [
     { titre: "Support à trois niveaux",
       items: [
-        { titre: "Niveau 1 — support local", liste: ["Temps de réponse inférieur à 2 heures au niveau de chaque relais régional ou commandement", "Canaux légers : messagerie interne sécurisée, téléphone, SMS", "Base de connaissances hors ligne pour les équipes locales"] },
-        { titre: "Niveau 2 — centre de support", liste: ["Temps de réponse inférieur à 4 heures", "Accès distant sécurisé et diagnostic des journaux, sans compromettre les données", "Expertise avancée : système, base de données, sécurité, OCR/IA"] },
-        { titre: "Niveau 3 — escalade expert", liste: ["Procédures d'escalade pour les incidents critiques", "Réactivité des ressources expertes en cas de sinistre majeur", "Résolution des problèmes complexes dans des délais compatibles avec la criticité"] },
+        { titre: "Niveau 1 : support local", liste: ["Temps de réponse inférieur à 2 heures au niveau de chaque relais régional ou commandement", "Canaux légers : messagerie interne sécurisée, téléphone, SMS", "Base de connaissances hors ligne pour les équipes locales"] },
+        { titre: "Niveau 2 : centre de support", liste: ["Temps de réponse inférieur à 4 heures", "Accès distant sécurisé et diagnostic des journaux, sans compromettre les données", "Expertise avancée : système, base de données, sécurité, OCR/IA"] },
+        { titre: "Niveau 3 : escalade expert", liste: ["Procédures d'escalade pour les incidents critiques", "Réactivité des ressources expertes en cas de sinistre majeur", "Résolution des problèmes complexes dans des délais compatibles avec la criticité"] },
       ] },
     { titre: "Former et accompagner",
       items: [
@@ -393,7 +393,7 @@ const DOSSIER = {
     { titre: "Rapports de fin de Phase 0",
       items: [
         { titre: "Consolidation", texte: "Rassembler les données du terrain, des évaluations techniques, du prototype et de la gouvernance pour en tirer des hypothèses de dimensionnement." },
-        { titre: "Rapport de faisabilité", texte: "Niveau de risque, viabilité technique et organisationnelle, scénarios de mise en œuvre — de façon intelligible." },
+        { titre: "Rapport de faisabilité", texte: "Niveau de risque, viabilité technique et organisationnelle, scénarios de mise en œuvre : de façon intelligible." },
         { titre: "Gouvernance des données", liste: ["Principes de propriété, d'accès, de confidentialité", "Processus de décision", "Escalade et résolution des conflits"] },
         { titre: "Sécurité et souveraineté numérique", liste: ["Standards de chiffrement, d'authentification, d'audit", "Hébergement entièrement souverain", "Certification et conformité"] },
         { titre: "Normes de flux inter-institutionnels", liste: ["Matrice d'accès par rôle et institution", "Protocoles d'échange : API, formats, authentification", "Niveaux de service : disponibilité et performance"] },
@@ -407,7 +407,7 @@ const DOSSIER = {
       ] },
     { titre: "Décisions à formaliser en fin de Phase 0",
       items: [
-        { titre: "Périmètre de la Phase 1", texte: "Composantes pilotes et commandements prioritaires ; zones pilotes — deux garnisons et une zone rurale ou frontalière ; durée de déploiement fixée à l'issue de la Phase 0." },
+        { titre: "Périmètre de la Phase 1", texte: "Composantes pilotes et commandements prioritaires ; zones pilotes : deux garnisons et une zone rurale ou frontalière ; durée de déploiement fixée à l'issue de la Phase 0." },
         { titre: "Standardisation des fiches opérationnelles", texte: "Format standard v1 approuvé par toutes les composantes ; champs obligatoires et optionnels ; taxonomies communes (types d'opérations, niveaux de classification, gravité)." },
         { titre: "Hébergement et infrastructure", texte: "Centre de données national certifié défense ; stratégie de sauvegarde et de reprise validée (3-2-1, plan testé) ; RTO et RPO définis et contractualisés." },
         { titre: "Gouvernance et pilotage de la Phase 1", texte: "Comité de pilotage et comité technique confirmés ; cellule projet renforcée, responsable de la Phase 1 nommé ; Phase 1 approuvée et engagée." },
@@ -434,7 +434,7 @@ const DOSSIER = {
         { titre: "Performance et faisabilité OCR/IA", texte: "F1, CER, WER, analyse des erreurs, multipages." },
         { titre: "Faisabilité RAG", texte: "Cas d'usage, limites, garde-fous contre les hallucinations, recommandation." },
         { titre: "Validation sécurité", texte: "Contrôle d'accès, chiffrement, coffre-fort, audit, tests d'intrusion." },
-        { titre: "Runbooks de maintien en condition", texte: "Support, maintenance, restauration — validés." },
+        { titre: "Runbooks de maintien en condition", texte: "Support, maintenance, restauration : validés." },
       ] },
   ],
 };

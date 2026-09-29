@@ -6,10 +6,10 @@
  "nDec": 0,
  "nBranches": 0,
  "zones": [
-  "Zone 1 · Collecte et analyse des résultats — étapes 1 à 4",
-  "Zone 2 · Améliorations et validation institutionnelle — étapes 5 et 6",
-  "Zone 3 · Mise à jour des référentiels et des assistants — étapes 7 à 9",
-  "Zone 4 · Diffusion et capitalisation — étapes 10 et 11"
+  "Zone 1 · Collecte et analyse des résultats : étapes 1 à 4",
+  "Zone 2 · Améliorations et validation institutionnelle : étapes 5 et 6",
+  "Zone 3 · Mise à jour des référentiels et des assistants : étapes 7 à 9",
+  "Zone 4 · Diffusion et capitalisation : étapes 10 et 11"
  ],
  "services": [
   {
@@ -248,22 +248,22 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Collecte et analyse des résultats — étapes 1 à 4",
+   "label": "Zone 1 · Collecte et analyse des résultats : étapes 1 à 4",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Améliorations et validation institutionnelle — étapes 5 et 6",
+   "label": "Zone 2 · Améliorations et validation institutionnelle : étapes 5 et 6",
    "at": "5",
    "palette": "human"
   },
   {
-   "label": "Zone 3 · Mise à jour des référentiels et des assistants — étapes 7 à 9",
+   "label": "Zone 3 · Mise à jour des référentiels et des assistants : étapes 7 à 9",
    "at": "7",
    "palette": "business"
   },
   {
-   "label": "Zone 4 · Diffusion et capitalisation — étapes 10 et 11",
+   "label": "Zone 4 · Diffusion et capitalisation : étapes 10 et 11",
    "at": "10",
    "palette": "business"
   }

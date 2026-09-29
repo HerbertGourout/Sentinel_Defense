@@ -6,10 +6,10 @@
  "nDec": 2,
  "nBranches": 5,
  "zones": [
-  "Zone 1 · Événement de gestion et besoin d'en connaître — étapes 1 à 5",
-  "Zone 2 · Instruction et décision d'habilitation — étapes 6 à 9C",
-  "Zone 3 · Ouverture des droits et revue périodique — étapes 10 à 15B",
-  "Zone 4 · Fin de droits, retrait et preuve — étapes 16 à 20"
+  "Zone 1 · Événement de gestion et besoin d'en connaître : étapes 1 à 5",
+  "Zone 2 · Instruction et décision d'habilitation : étapes 6 à 9C",
+  "Zone 3 · Ouverture des droits et revue périodique : étapes 10 à 15B",
+  "Zone 4 · Fin de droits, retrait et preuve : étapes 16 à 20"
  ],
  "services": [
   {
@@ -218,7 +218,7 @@
     "Compartiments devenus inutiles",
     "Comparaison à la fonction exercée"
    ],
-   "valeur": "La revue porte sur des écarts identifiés, pas sur une liste à relire en entier",
+   "valeur": "La revue se concentre sur les écarts identifiés",
    "steps": [
     "13"
    ]
@@ -275,7 +275,7 @@
     "Décision de l'autorité de sécurité",
     "Déclenchement sans attendre le signalement"
    ],
-   "valeur": "La fin des droits est un événement traité, pas un oubli constaté plus tard",
+   "valeur": "La fin des droits est traitée dès l'événement qui la déclenche",
    "steps": [
     "16"
    ]
@@ -305,7 +305,7 @@
     "Automatismes agissant pour un compte fermé",
     "Écarts remontés à l'autorité de sécurité"
    ],
-   "valeur": "La question « reste-t-il un accès ouvert » reçoit une réponse vérifiée, pas une présomption",
+   "valeur": "La question « reste-t-il un accès ouvert » reçoit une réponse vérifiée",
    "steps": [
     "18"
    ]
@@ -519,22 +519,22 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Événement de gestion et besoin d'en connaître — étapes 1 à 5",
+   "label": "Zone 1 · Événement de gestion et besoin d'en connaître : étapes 1 à 5",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Instruction et décision d'habilitation — étapes 6 à 9C",
+   "label": "Zone 2 · Instruction et décision d'habilitation : étapes 6 à 9C",
    "at": "6",
    "palette": "decision"
   },
   {
-   "label": "Zone 3 · Ouverture des droits et revue périodique — étapes 10 à 15B",
+   "label": "Zone 3 · Ouverture des droits et revue périodique : étapes 10 à 15B",
    "at": "10",
    "palette": "governance"
   },
   {
-   "label": "Zone 4 · Fin de droits, retrait et preuve — étapes 16 à 20",
+   "label": "Zone 4 · Fin de droits, retrait et preuve : étapes 16 à 20",
    "at": "16",
    "palette": "governance"
   }

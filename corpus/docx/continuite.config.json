@@ -7,27 +7,27 @@
   "zones": [
     {
       "at": "A",
-      "label": "Zone 1 · Préparation de la continuité — étapes 1 à 4",
+      "label": "Zone 1 · Préparation de la continuité : étapes 1 à 4",
       "palette": "business"
     },
     {
       "at": "E",
-      "label": "Zone 2 · Sauvegarde et réplication souveraines — étapes 5 à 8",
+      "label": "Zone 2 · Sauvegarde et réplication souveraines : étapes 5 à 8",
       "palette": "governance"
     },
     {
       "at": "I",
-      "label": "Zone 3 · Détection et posture de continuité — étapes 9 à 12C",
+      "label": "Zone 3 · Détection et posture de continuité : étapes 9 à 12C",
       "palette": "decision"
     },
     {
       "at": "O",
-      "label": "Zone 4 · Reprise et retour au service — étapes 13 à 17B",
+      "label": "Zone 4 · Reprise et retour au service : étapes 13 à 17B",
       "palette": "business"
     },
     {
       "at": "U",
-      "label": "Zone 5 · Preuve et enseignements — étapes 18 à 20",
+      "label": "Zone 5 · Preuve et enseignements : étapes 18 à 20",
       "palette": "human"
     }
   ],

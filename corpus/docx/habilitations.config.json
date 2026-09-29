@@ -7,22 +7,22 @@
   "zones": [
     {
       "at": "A",
-      "label": "Zone 1 · Événement de gestion et besoin d'en connaître — étapes 1 à 5",
+      "label": "Zone 1 · Événement de gestion et besoin d'en connaître : étapes 1 à 5",
       "palette": "business"
     },
     {
       "at": "F",
-      "label": "Zone 2 · Instruction et décision d'habilitation — étapes 6 à 9C",
+      "label": "Zone 2 · Instruction et décision d'habilitation : étapes 6 à 9C",
       "palette": "decision"
     },
     {
       "at": "L",
-      "label": "Zone 3 · Ouverture des droits et revue périodique — étapes 10 à 15B",
+      "label": "Zone 3 · Ouverture des droits et revue périodique : étapes 10 à 15B",
       "palette": "governance"
     },
     {
       "at": "S",
-      "label": "Zone 4 · Fin de droits, retrait et preuve — étapes 16 à 20",
+      "label": "Zone 4 · Fin de droits, retrait et preuve : étapes 16 à 20",
       "palette": "governance"
     }
   ],

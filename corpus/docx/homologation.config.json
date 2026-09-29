@@ -7,22 +7,22 @@
   "zones": [
     {
       "at": "A",
-      "label": "Zone 1 · Demande, cadrage et dossier — étapes 1 à 4",
+      "label": "Zone 1 · Demande, cadrage et dossier : étapes 1 à 4",
       "palette": "business"
     },
     {
       "at": "E",
-      "label": "Zone 2 · Évaluation et décision d'homologation — étapes 5 à 10C",
+      "label": "Zone 2 · Évaluation et décision d'homologation : étapes 5 à 10C",
       "palette": "decision"
     },
     {
       "at": "M",
-      "label": "Zone 3 · Mise en service progressive et observation — étapes 11 à 15B",
+      "label": "Zone 3 · Mise en service progressive et observation : étapes 11 à 15B",
       "palette": "governance"
     },
     {
       "at": "S",
-      "label": "Zone 4 · Vie en service, réévaluation et sortie — étapes 16 à 19",
+      "label": "Zone 4 · Vie en service, réévaluation et sortie : étapes 16 à 19",
       "palette": "human"
     }
   ],

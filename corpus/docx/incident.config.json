@@ -7,27 +7,27 @@
   "zones": [
     {
       "at": "A",
-      "label": "Zone 1 · Détection, qualification et confirmation — étapes 1 à 5",
+      "label": "Zone 1 · Détection, qualification et confirmation : étapes 1 à 5",
       "palette": "decision"
     },
     {
       "at": "H",
-      "label": "Zone 2 · Confinement et périmètre exposé — étapes 6 à 9",
+      "label": "Zone 2 · Confinement et périmètre exposé : étapes 6 à 9",
       "palette": "governance"
     },
     {
       "at": "L",
-      "label": "Zone 3 · Notification aux autorités — étapes 10 et 11",
+      "label": "Zone 3 · Notification aux autorités : étapes 10 et 11",
       "palette": "governance"
     },
     {
       "at": "O",
-      "label": "Zone 4 · Investigation et remédiation — étapes 12 à 16",
+      "label": "Zone 4 · Investigation et remédiation : étapes 12 à 16",
       "palette": "business"
     },
     {
       "at": "T",
-      "label": "Zone 5 · Clôture et enseignements — étapes 17 à 19",
+      "label": "Zone 5 · Clôture et enseignements : étapes 17 à 19",
       "palette": "human"
     }
   ],

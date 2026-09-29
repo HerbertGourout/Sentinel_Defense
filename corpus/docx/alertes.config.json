@@ -7,32 +7,32 @@
   "zones": [
     {
       "at": "A",
-      "label": "Zone 1 · Détection et constitution du dossier — étapes 1 et 2",
+      "label": "Zone 1 · Détection et constitution du dossier : étapes 1 et 2",
       "palette": "business"
     },
     {
       "at": "C",
-      "label": "Zone 2 · Qualification, gravité et confiance — étapes 3 à 5",
+      "label": "Zone 2 · Qualification, gravité et confiance : étapes 3 à 5",
       "palette": "business"
     },
     {
       "at": "F",
-      "label": "Zone 3 · Confirmation humaine et suite à donner — étapes 6 à 8",
+      "label": "Zone 3 · Confirmation humaine et suite à donner : étapes 6 à 8",
       "palette": "decision"
     },
     {
       "at": "K",
-      "label": "Zone 4 · Notification ciblée et prise en compte — étapes 9 à 12",
+      "label": "Zone 4 · Notification ciblée et prise en compte : étapes 9 à 12",
       "palette": "governance"
     },
     {
       "at": "O",
-      "label": "Zone 5 · Suivi, délais et escalade — étapes 13 à 15",
+      "label": "Zone 5 · Suivi, délais et escalade : étapes 13 à 15",
       "palette": "business"
     },
     {
       "at": "S",
-      "label": "Zone 6 · Clôture, retour d'expérience et preuve — étapes 16 à 18",
+      "label": "Zone 6 · Clôture, retour d'expérience et preuve : étapes 16 à 18",
       "palette": "human"
     }
   ],

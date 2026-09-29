@@ -123,7 +123,7 @@ export function capabilityFraming(ix: GraphIndex, csId: string): CapabilityFrami
  */
 export type GuaranteeStatus = 'portee' | 'deleguee' | 'aconfirmer';
 export const guaranteeStatus = (text: string): GuaranteeStatus =>
-  text.trim().startsWith('—') ? 'deleguee' : /À confirmer/.test(text) ? 'aconfirmer' : 'portee';
+  /^(Assurée par|Non portée)/.test(text.trim()) ? 'deleguee' : /À confirmer/.test(text) ? 'aconfirmer' : 'portee';
 
 export interface GuaranteeCell { guarantee: Guarantee; text: string; status: GuaranteeStatus }
 

@@ -6,11 +6,11 @@
  "nDec": 2,
  "nBranches": 5,
  "zones": [
-  "Zone 1 · Détection, qualification et confirmation — étapes 1 à 5",
-  "Zone 2 · Confinement et périmètre exposé — étapes 6 à 9",
-  "Zone 3 · Notification aux autorités — étapes 10 et 11",
-  "Zone 4 · Investigation et remédiation — étapes 12 à 16",
-  "Zone 5 · Clôture et enseignements — étapes 17 à 19"
+  "Zone 1 · Détection, qualification et confirmation : étapes 1 à 5",
+  "Zone 2 · Confinement et périmètre exposé : étapes 6 à 9",
+  "Zone 3 · Notification aux autorités : étapes 10 et 11",
+  "Zone 4 · Investigation et remédiation : étapes 12 à 16",
+  "Zone 5 · Clôture et enseignements : étapes 17 à 19"
  ],
  "services": [
   {
@@ -37,7 +37,7 @@
     "Niveau de classification touché",
     "Incidents comparables déjà traités"
    ],
-   "valeur": "La réaction démarre sur une description commune, pas sur un récit oral",
+   "valeur": "La réaction démarre sur une description commune",
    "steps": [
     "2"
    ]
@@ -241,7 +241,7 @@
     "Actions de formation ciblées",
     "Responsable et échéance par mesure"
    ],
-   "valeur": "La cause est traitée, pas seulement l'effet constaté",
+   "valeur": "La cause est traitée en même temps que l'effet constaté",
    "steps": [
     "13"
    ]
@@ -319,7 +319,7 @@
   },
   {
    "ref": "C22",
-   "title": "Continuité détection — clôture",
+   "title": "Continuité détection : clôture",
    "bullets": [
     "Signalement d'origine",
     "Décisions de qualification et de notification",
@@ -507,27 +507,27 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Détection, qualification et confirmation — étapes 1 à 5",
+   "label": "Zone 1 · Détection, qualification et confirmation : étapes 1 à 5",
    "at": "1",
    "palette": "decision"
   },
   {
-   "label": "Zone 2 · Confinement et périmètre exposé — étapes 6 à 9",
+   "label": "Zone 2 · Confinement et périmètre exposé : étapes 6 à 9",
    "at": "6",
    "palette": "governance"
   },
   {
-   "label": "Zone 3 · Notification aux autorités — étapes 10 et 11",
+   "label": "Zone 3 · Notification aux autorités : étapes 10 et 11",
    "at": "10",
    "palette": "governance"
   },
   {
-   "label": "Zone 4 · Investigation et remédiation — étapes 12 à 16",
+   "label": "Zone 4 · Investigation et remédiation : étapes 12 à 16",
    "at": "12",
    "palette": "business"
   },
   {
-   "label": "Zone 5 · Clôture et enseignements — étapes 17 à 19",
+   "label": "Zone 5 · Clôture et enseignements : étapes 17 à 19",
    "at": "17",
    "palette": "human"
   }

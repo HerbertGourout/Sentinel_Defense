@@ -1,15 +1,15 @@
 {
  "title": "Logigramme de qualification de l'information",
- "subtitle": "Chaîne de traitement, contrôles et capacités d'automatisation — de la réception brute au statut exploitable.",
+ "subtitle": "Chaîne de traitement, contrôles et capacités d'automatisation : de la réception brute au statut exploitable.",
  "nSteps": 15,
  "nSen": 14,
  "nDec": 1,
  "nBranches": 4,
  "zones": [
-  "Zone 1 · Contrôles amont — étapes 1 à 4",
-  "Zone 2 · Contrôles de qualification — étapes 5 à 8",
-  "Zone 3 · Décision et circuits — étape 9 et issues 10A à 10D",
-  "Zone 4 · Sortie qualifiée — étapes 11 et 12"
+  "Zone 1 · Contrôles amont : étapes 1 à 4",
+  "Zone 2 · Contrôles de qualification : étapes 5 à 8",
+  "Zone 3 · Décision et circuits : étape 9 et issues 10A à 10D",
+  "Zone 4 · Sortie qualifiée : étapes 11 et 12"
  ],
  "services": [
   {
@@ -330,22 +330,22 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Contrôles amont — étapes 1 à 4",
+   "label": "Zone 1 · Contrôles amont : étapes 1 à 4",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Contrôles de qualification — étapes 5 à 8",
+   "label": "Zone 2 · Contrôles de qualification : étapes 5 à 8",
    "at": "5",
    "palette": "business"
   },
   {
-   "label": "Zone 3 · Décision et circuits — étape 9 et issues 10A à 10D",
+   "label": "Zone 3 · Décision et circuits : étape 9 et issues 10A à 10D",
    "at": "9",
    "palette": "decision"
   },
   {
-   "label": "Zone 4 · Sortie qualifiée — étapes 11 et 12",
+   "label": "Zone 4 · Sortie qualifiée : étapes 11 et 12",
    "at": "11",
    "palette": "human"
   }

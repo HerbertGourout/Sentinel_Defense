@@ -6,10 +6,10 @@
  "nDec": 3,
  "nBranches": 7,
  "zones": [
-  "Zone 1 · Contrôle du contenu — étapes 1 à 6",
-  "Zone 2 · Expertise spécialisée — étapes 7 à 9",
-  "Zone 3 · Validation hiérarchique — étapes 10 à 12",
-  "Zone 4 · Statut final et archivage — étapes 13 à 16"
+  "Zone 1 · Contrôle du contenu : étapes 1 à 6",
+  "Zone 2 · Expertise spécialisée : étapes 7 à 9",
+  "Zone 3 · Validation hiérarchique : étapes 10 à 12",
+  "Zone 4 · Statut final et archivage : étapes 13 à 16"
  ],
  "services": [
   {
@@ -457,22 +457,22 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Contrôle du contenu — étapes 1 à 6",
+   "label": "Zone 1 · Contrôle du contenu : étapes 1 à 6",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Expertise spécialisée — étapes 7 à 9",
+   "label": "Zone 2 · Expertise spécialisée : étapes 7 à 9",
    "at": "7",
    "palette": "decision"
   },
   {
-   "label": "Zone 3 · Validation hiérarchique — étapes 10 à 12",
+   "label": "Zone 3 · Validation hiérarchique : étapes 10 à 12",
    "at": "10",
    "palette": "human"
   },
   {
-   "label": "Zone 4 · Statut final et archivage — étapes 13 à 16",
+   "label": "Zone 4 · Statut final et archivage : étapes 13 à 16",
    "at": "13",
    "palette": "business"
   }

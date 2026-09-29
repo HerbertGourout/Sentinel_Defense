@@ -7,27 +7,27 @@
   "zones": [
     {
       "at": "A",
-      "label": "Zone 1 · Événement et identification du moyen — étapes 1 et 2",
+      "label": "Zone 1 · Événement et identification du moyen : étapes 1 et 2",
       "palette": "business"
     },
     {
       "at": "C",
-      "label": "Zone 2 · État du parc, disponibilité et impact — étapes 3 à 6",
+      "label": "Zone 2 · État du parc, disponibilité et impact : étapes 3 à 6",
       "palette": "business"
     },
     {
       "at": "G",
-      "label": "Zone 3 · Choix de la réponse logistique — étapes 7 et 8",
+      "label": "Zone 3 · Choix de la réponse logistique : étapes 7 et 8",
       "palette": "decision"
     },
     {
       "at": "L",
-      "label": "Zone 4 · Arbitrage, engagement et suivi — étapes 9 à 13",
+      "label": "Zone 4 · Arbitrage, engagement et suivi : étapes 9 à 13",
       "palette": "human"
     },
     {
       "at": "R",
-      "label": "Zone 5 · Confirmation, mise à jour et récurrences — étapes 14 à 17",
+      "label": "Zone 5 · Confirmation, mise à jour et récurrences : étapes 14 à 17",
       "palette": "business"
     }
   ],

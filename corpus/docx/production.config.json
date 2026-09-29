@@ -7,17 +7,17 @@
   "zones": [
     {
       "at": "A",
-      "label": "Zone 1 · Déclenchement et cadrage du produit — étapes 1 à 3",
+      "label": "Zone 1 · Déclenchement et cadrage du produit : étapes 1 à 3",
       "palette": "business"
     },
     {
       "at": "D",
-      "label": "Zone 2 · Consolidation et construction analytique — étapes 4 à 8",
+      "label": "Zone 2 · Consolidation et construction analytique : étapes 4 à 8",
       "palette": "business"
     },
     {
       "at": "I",
-      "label": "Zone 3 · Contrôle, validation et diffusion — étapes 9 à 12",
+      "label": "Zone 3 · Contrôle, validation et diffusion : étapes 9 à 12",
       "palette": "governance"
     }
   ],

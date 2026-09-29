@@ -6,10 +6,10 @@
  "nDec": 2,
  "nBranches": 5,
  "zones": [
-  "Zone 1 · Demande, cadrage et dossier — étapes 1 à 4",
-  "Zone 2 · Évaluation et décision d'homologation — étapes 5 à 10C",
-  "Zone 3 · Mise en service progressive et observation — étapes 11 à 15B",
-  "Zone 4 · Vie en service, réévaluation et sortie — étapes 16 à 19"
+  "Zone 1 · Demande, cadrage et dossier : étapes 1 à 4",
+  "Zone 2 · Évaluation et décision d'homologation : étapes 5 à 10C",
+  "Zone 3 · Mise en service progressive et observation : étapes 11 à 15B",
+  "Zone 4 · Vie en service, réévaluation et sortie : étapes 16 à 19"
  ],
  "services": [
   {
@@ -95,7 +95,7 @@
     "Capacité à dire « je ne sais pas »",
     "Explication du cheminement"
    ],
-   "valeur": "La qualité d'un agent se constate sur preuve, pas sur impression d'usage",
+   "valeur": "La qualité d'un agent se constate sur preuve",
    "steps": [
     "6"
    ]
@@ -223,7 +223,7 @@
     "Comportements anormaux",
     "Écarts aux conditions d'emploi"
    ],
-   "valeur": "Ce qui se passe en service réel est mesuré, pas seulement ce qui se passait à l'évaluation",
+   "valeur": "Le comportement en service réel est mesuré, au-delà de l'évaluation",
    "steps": [
     "13"
    ]
@@ -251,7 +251,7 @@
     "Mesure conservée entre paliers",
     "Réversibilité à chaque palier"
    ],
-   "valeur": "L'agent gagne du terrain à mesure qu'il fait ses preuves, jamais avant",
+   "valeur": "L'autonomie de l'agent s'étend à mesure qu'il fait ses preuves",
    "steps": [
     "15A"
    ]
@@ -266,7 +266,7 @@
     "Travaux en cours préservés",
     "Décision et motif journalisés"
    ],
-   "valeur": "Arrêter un agent est une opération prévue, pas une improvisation",
+   "valeur": "L'arrêt d'un agent est une opération prévue",
    "steps": [
     "15B"
    ]
@@ -502,22 +502,22 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Demande, cadrage et dossier — étapes 1 à 4",
+   "label": "Zone 1 · Demande, cadrage et dossier : étapes 1 à 4",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Évaluation et décision d'homologation — étapes 5 à 10C",
+   "label": "Zone 2 · Évaluation et décision d'homologation : étapes 5 à 10C",
    "at": "5",
    "palette": "decision"
   },
   {
-   "label": "Zone 3 · Mise en service progressive et observation — étapes 11 à 15B",
+   "label": "Zone 3 · Mise en service progressive et observation : étapes 11 à 15B",
    "at": "11",
    "palette": "governance"
   },
   {
-   "label": "Zone 4 · Vie en service, réévaluation et sortie — étapes 16 à 19",
+   "label": "Zone 4 · Vie en service, réévaluation et sortie : étapes 16 à 19",
    "at": "16",
    "palette": "human"
   }

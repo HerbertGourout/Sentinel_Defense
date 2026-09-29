@@ -1,15 +1,15 @@
 {
  "title": "Logigramme de collecte et transmission de l'information",
- "subtitle": "Continuité opérationnelle, traçabilité et fonctionnement hors ligne — de l'apparition du fait à l'information disponible.",
+ "subtitle": "Continuité opérationnelle, traçabilité et fonctionnement hors ligne : de l'apparition du fait à l'information disponible.",
  "nSteps": 13,
  "nSen": 12,
  "nDec": 1,
  "nBranches": 2,
  "zones": [
-  "Zone 1 · Production et enregistrement — étapes 1 à 4",
-  "Zone 2 · Contrôle local et préparation — étapes 5 et 6",
-  "Zone 3 · Transmission et connectivité — étape 7 et parcours 8A / 8B",
-  "Zone 4 · Réception et mise à disposition — étapes 10 à 12"
+  "Zone 1 · Production et enregistrement : étapes 1 à 4",
+  "Zone 2 · Contrôle local et préparation : étapes 5 et 6",
+  "Zone 3 · Transmission et connectivité : étape 7 et parcours 8A / 8B",
+  "Zone 4 · Réception et mise à disposition : étapes 10 à 12"
  ],
  "services": [
   {
@@ -297,22 +297,22 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Production et enregistrement — étapes 1 à 4",
+   "label": "Zone 1 · Production et enregistrement : étapes 1 à 4",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Contrôle local et préparation — étapes 5 et 6",
+   "label": "Zone 2 · Contrôle local et préparation : étapes 5 et 6",
    "at": "5",
    "palette": "human"
   },
   {
-   "label": "Zone 3 · Transmission et connectivité — étape 7 et parcours 8A / 8B",
+   "label": "Zone 3 · Transmission et connectivité : étape 7 et parcours 8A / 8B",
    "at": "7",
    "palette": "decision"
   },
   {
-   "label": "Zone 4 · Réception et mise à disposition — étapes 10 à 12",
+   "label": "Zone 4 · Réception et mise à disposition : étapes 10 à 12",
    "at": "10",
    "palette": "business"
   }

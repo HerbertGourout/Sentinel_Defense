@@ -1,26 +1,26 @@
 {
   "title": "Logigramme de collecte et transmission de l'information",
-  "subtitle": "Continuité opérationnelle, traçabilité et fonctionnement hors ligne — de l'apparition du fait à l'information disponible.",
+  "subtitle": "Continuité opérationnelle, traçabilité et fonctionnement hors ligne : de l'apparition du fait à l'information disponible.",
   "version": "v1.0",
   "zones": [
     {
       "at": "A",
-      "label": "Zone 1 · Production et enregistrement — étapes 1 à 4",
+      "label": "Zone 1 · Production et enregistrement : étapes 1 à 4",
       "palette": "business"
     },
     {
       "at": "E",
-      "label": "Zone 2 · Contrôle local et préparation — étapes 5 et 6",
+      "label": "Zone 2 · Contrôle local et préparation : étapes 5 et 6",
       "palette": "human"
     },
     {
       "at": "G",
-      "label": "Zone 3 · Transmission et connectivité — étape 7 et parcours 8A / 8B",
+      "label": "Zone 3 · Transmission et connectivité : étape 7 et parcours 8A / 8B",
       "palette": "decision"
     },
     {
       "at": "K",
-      "label": "Zone 4 · Réception et mise à disposition — étapes 10 à 12",
+      "label": "Zone 4 · Réception et mise à disposition : étapes 10 à 12",
       "palette": "business"
     }
   ],

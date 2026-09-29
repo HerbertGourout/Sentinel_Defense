@@ -49,7 +49,7 @@ function expand(k, spec) {
 function parseWf(wf) {
   const res = [];
   for (const seg of wf.split(';')) {
-    const m = seg.trim().match(/^([a-z]+)\s+—\s+(étapes?.*)$/i);
+    const m = seg.trim().match(/^([a-z]+)\s+(?:—|:)\s+(étapes?.*)$/i);
     // spec : le libellé lisible de la plage, débarrassé des parenthèses et des réserves (« — À confirmer… »)
     if (m && dumps[m[1]]) res.push({ k: m[1], steps: expand(m[1], m[2]), spec: m[2].replace(/\(.*?\)/g, '').replace(/\s+—.*$/, '').trim() });
   }

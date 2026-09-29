@@ -6,9 +6,9 @@
  "nDec": 1,
  "nBranches": 2,
  "zones": [
-  "Zone 1 · Travail local sur le terrain — étapes 1 à 5",
-  "Zone 2 · Connectivité et synchronisation — étapes 6 à 9",
-  "Zone 3 · Cohérence et reprise de la mission — étapes 10 à 12"
+  "Zone 1 · Travail local sur le terrain : étapes 1 à 5",
+  "Zone 2 · Connectivité et synchronisation : étapes 6 à 9",
+  "Zone 3 · Cohérence et reprise de la mission : étapes 10 à 12"
  ],
  "services": [
   {
@@ -270,17 +270,17 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Travail local sur le terrain — étapes 1 à 5",
+   "label": "Zone 1 · Travail local sur le terrain : étapes 1 à 5",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Connectivité et synchronisation — étapes 6 à 9",
+   "label": "Zone 2 · Connectivité et synchronisation : étapes 6 à 9",
    "at": "6",
    "palette": "decision"
   },
   {
-   "label": "Zone 3 · Cohérence et reprise de la mission — étapes 10 à 12",
+   "label": "Zone 3 · Cohérence et reprise de la mission : étapes 10 à 12",
    "at": "10",
    "palette": "business"
   }

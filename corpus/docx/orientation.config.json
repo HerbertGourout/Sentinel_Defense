@@ -7,27 +7,27 @@
   "zones": [
     {
       "at": "A",
-      "label": "Zone 1 · Expression et analyse du besoin — étapes 1 à 4",
+      "label": "Zone 1 · Expression et analyse du besoin : étapes 1 à 4",
       "palette": "business"
     },
     {
       "at": "E",
-      "label": "Zone 2 · Lacunes, arbitrage et suite à donner — étapes 5 à 8",
+      "label": "Zone 2 · Lacunes, arbitrage et suite à donner : étapes 5 à 8",
       "palette": "decision"
     },
     {
       "at": "K",
-      "label": "Zone 3 · Attribution et conduite de la recherche — étapes 9 à 12",
+      "label": "Zone 3 · Attribution et conduite de la recherche : étapes 9 à 12",
       "palette": "business"
     },
     {
       "at": "O",
-      "label": "Zone 4 · Réception et mesure de la couverture — étapes 13 à 16",
+      "label": "Zone 4 · Réception et mesure de la couverture : étapes 13 à 16",
       "palette": "business"
     },
     {
       "at": "T",
-      "label": "Zone 5 · Restitution et capitalisation — étapes 17 à 19",
+      "label": "Zone 5 · Restitution et capitalisation : étapes 17 à 19",
       "palette": "human"
     }
   ],

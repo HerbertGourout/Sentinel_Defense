@@ -7,22 +7,22 @@
   "zones": [
     {
       "at": "A",
-      "label": "Zone 1 · Cadrage de la diffusion — étapes 1 à 4",
+      "label": "Zone 1 · Cadrage de la diffusion : étapes 1 à 4",
       "palette": "business"
     },
     {
       "at": "E",
-      "label": "Zone 2 · Contrôles de sécurité et décision d'accès — étapes 5 à 8",
+      "label": "Zone 2 · Contrôles de sécurité et décision d'accès : étapes 5 à 8",
       "palette": "governance"
     },
     {
       "at": "J",
-      "label": "Zone 3 · Transmission, réception et consultation — étapes 9 à 13",
+      "label": "Zone 3 · Transmission, réception et consultation : étapes 9 à 13",
       "palette": "business"
     },
     {
       "at": "O",
-      "label": "Zone 4 · Révision des droits, preuve et clôture — étapes 14 à 17",
+      "label": "Zone 4 · Révision des droits, preuve et clôture : étapes 14 à 17",
       "palette": "decision"
     }
   ],

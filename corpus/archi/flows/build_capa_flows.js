@@ -36,7 +36,7 @@ const CFG_BASE = {
   proposedBy: 'HIDIYA', proposedByDesc: 'Cabinet de conseil stratégique en innovation logicielle et intelligence artificielle',
   sentinelLabel: 'SENTINEL DEFENSE',
   leftColumnTitle: 'SOUS-CAPACITÉS (NIVEAU 2)',
-  rightColumnTitle: 'MISE EN ŒUVRE SENTINEL DEFENSE — LOGIGRAMMES (NIVEAU 3) ET SERVICES (NIVEAU 4)',
+  rightColumnTitle: 'MISE EN ŒUVRE SENTINEL DEFENSE : LOGIGRAMMES (NIVEAU 3) ET SERVICES (NIVEAU 4)',
   titleLine: 240, titleLineRule: 'auto', keepBands: true, linkLine: false,
   stepWord: 'Sous-capacité', decisionWord: 'Décision', linkVerb: 'Réalise',
   cardLabel: 'Logigramme', cardRefPrefix: 'L', valueLabel: 'Contrôles',
@@ -49,7 +49,7 @@ const CFG_BASE = {
   },
   mergeBandText: 'Le flux se poursuit à ',
   legendNote: "CS01.1, CS01.2… : identifiants de niveau 2 de la Capability Architecture · D1, D1a… : décisions de parcours de ce document · L01, L02… : segments de logigramme, dans l'ordre de lecture · C01, C02… : références du document de logigramme cité.",
-  indicatorsNote: "Indicateurs structurants hérités des logigrammes réalisateurs — l'ensemble figure dans la fiche de capacité. Les cibles relèvent de la doctrine de l'institution.",
+  indicatorsNote: "Indicateurs structurants hérités des logigrammes réalisateurs : l'ensemble figure dans la fiche de capacité. Les cibles relèvent de la doctrine de l'institution.",
 };
 const TYPE_LABEL = { 'Cœur de mission': 'Capacité de cœur de mission', 'Habilitante': 'Capacité habilitante', 'Transverse': 'Capacité transverse' };
 const LEGEND = {
@@ -77,7 +77,7 @@ function controls(k, steps) {
   const d = dumps[k], parts = [];
   const hum = d.human.filter(s => steps.has(s)), gov = d.governance.filter(s => steps.has(s));
   const dec = d.decisions.filter(x => steps.has(x.step)).map(x => x.step);
-  const loops = d.loops.filter(l => steps.has(l.from)).map(l => `${l.from} → ${l.to}`);
+  const loops = d.loops.filter(l => steps.has(l.from)).map(l => `${l.from} vers ${l.to}`);
   if (hum.length) parts.push('Contrôle humain : ' + fmtSteps(hum));
   if (gov.length) parts.push('Gouvernance ou sécurité : ' + fmtSteps(gov));
   if (dec.length) parts.push((dec.length > 1 ? 'Décisions : ' : 'Décision : ') + fmtSteps(dec));
@@ -91,7 +91,7 @@ function card(k, seg) {
   let bullets = svcs.map(sv => `${sv.ref} · ${sv.title}`);
   if (bullets.length > MAX_SERVICES) {
     const rest = bullets.length - (MAX_SERVICES - 1);
-    bullets = bullets.slice(0, MAX_SERVICES - 1).concat([`+ ${rest} autres services — voir le logigramme`]);
+    bullets = bullets.slice(0, MAX_SERVICES - 1).concat([`+ ${rest} autres services : voir le logigramme`]);
   }
   if (!bullets.length) bullets = ['Aucun service habilitant rattaché à ces étapes'];
   const title = `${DOCS[k]} · ${seg.spec}`;
@@ -115,8 +115,8 @@ function buildOne(cs) {
   const amont = CT.DEPS.filter(d => d.vers.includes(cs.id) && d.nature !== 'transverse');
   // l'apport générique de toutes les capacités à CS10 est porté par la bande transverse de fin, pas par le nœud d'effet
   const aval = CT.DEPS.filter(d => d.de.includes(cs.id));
-  const entreeDesc = [D.entree.desc, ...amont.map(d => `Reçoit de ${capList(d.de)} — ${d.quoi}.`)].join(' ');
-  const effetDesc = [cs.effets.join(' · ') + '.', ...aval.map(d => `Fournit à ${capList(d.vers)} — ${d.quoi}.`)].join(' ');
+  const entreeDesc = [D.entree.desc, ...amont.map(d => `Reçoit de ${capList(d.de)} - ${d.quoi}.`)].join(' ');
+  const effetDesc = [cs.effets.join(' · ') + '.', ...aval.map(d => `Fournit à ${capList(d.vers)} - ${d.quoi}.`)].join(' ');
   node('E', `${esc(D.entree.titre)}<br/><small>${esc(entreeDesc)}</small>`);
   node('EFF', `${esc(D.effet.titre)}<br/><small>${esc(effetDesc)}</small>`);
 
@@ -162,14 +162,14 @@ function buildOne(cs) {
   // indicateurs structurants : 4 à 6, choisis parmi ceux des logigrammes réalisateurs
   const indicators = D.indicateurs.map(([k, label]) => {
     const i = dumps[k].indicators.find(x => x.label === label);
-    if (!i) throw new Error(`${cs.id} : indicateur introuvable dans ${k} — « ${label} »`);
+    if (!i) throw new Error(`${cs.id} : indicateur introuvable dans ${k}« ${label} »`);
     return { label: i.label, at: `${DOCS[k]} · ${i.at}`, sens: i.sens === 'À augmenter' ? 'up' : 'down', famille: i.famille };
   });
   if (indicators.length < 4 || indicators.length > 6) throw new Error(`${cs.id} : ${indicators.length} indicateurs (4 à 6 attendus)`);
 
   const nSubs = D.ordre.length;
   const cfg = { ...CFG_BASE,
-    title: `Capacité ${cs.id} — ${cs.nom}`,
+    title: `Capacité ${cs.id} - ${cs.nom}`,
     subtitle: `${TYPE_LABEL[cs.type]} · ${cs.objectif} · Bénéficiaires : ${cs.beneficiaires}`,
     guide: { ...CFG_BASE.guide, numSample: D.ordre[0] },
     statsLine: `${nSubs} sous-capacités · ${wfUsed.size} logigramme${wfUsed.size > 1 ? 's' : ''} réalisateur${wfUsed.size > 1 ? 's' : ''} · ${nSeg} segment${nSeg > 1 ? 's' : ''} · ${nSvc} services habilitants · ${nDec} décision${nDec > 1 ? 's' : ''} de parcours`,
@@ -190,4 +190,4 @@ const wanted = process.argv.slice(2);
 const list = CT.L1.filter(cs => !wanted.length || wanted.includes(cs.id));
 const results = list.map(buildOne);
 const tot = results.reduce((a, r) => ({ nSubs: a.nSubs + r.nSubs, nSeg: a.nSeg + r.nSeg, nSvc: a.nSvc + r.nSvc, nDec: a.nDec + r.nDec }), { nSubs: 0, nSeg: 0, nSvc: 0, nDec: 0 });
-console.log(`— ${results.length} document(s) : ${tot.nSubs} sous-capacités, ${tot.nSeg} segments de logigramme, ${tot.nSvc} rattachements de services, ${tot.nDec} décisions de parcours`);
+console.log(`- ${results.length} document(s) : ${tot.nSubs} sous-capacités, ${tot.nSeg} segments de logigramme, ${tot.nSvc} rattachements de services, ${tot.nDec} décisions de parcours`);

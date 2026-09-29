@@ -6,10 +6,10 @@
  "nDec": 0,
  "nBranches": 0,
  "zones": [
-  "Zone 1 · Cadrage du besoin et du périmètre autorisé — étapes 1 à 3",
-  "Zone 2 · Recherche et sélection — étapes 4 et 5",
-  "Zone 3 · Contextualisation et mise en relation — étapes 6 à 9",
-  "Zone 4 · Qualification et restitution — étapes 10 à 12"
+  "Zone 1 · Cadrage du besoin et du périmètre autorisé : étapes 1 à 3",
+  "Zone 2 · Recherche et sélection : étapes 4 et 5",
+  "Zone 3 · Contextualisation et mise en relation : étapes 6 à 9",
+  "Zone 4 · Qualification et restitution : étapes 10 à 12"
  ],
  "services": [
   {
@@ -290,22 +290,22 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Cadrage du besoin et du périmètre autorisé — étapes 1 à 3",
+   "label": "Zone 1 · Cadrage du besoin et du périmètre autorisé : étapes 1 à 3",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Recherche et sélection — étapes 4 et 5",
+   "label": "Zone 2 · Recherche et sélection : étapes 4 et 5",
    "at": "4",
    "palette": "business"
   },
   {
-   "label": "Zone 3 · Contextualisation et mise en relation — étapes 6 à 9",
+   "label": "Zone 3 · Contextualisation et mise en relation : étapes 6 à 9",
    "at": "6",
    "palette": "business"
   },
   {
-   "label": "Zone 4 · Qualification et restitution — étapes 10 à 12",
+   "label": "Zone 4 · Qualification et restitution : étapes 10 à 12",
    "at": "10",
    "palette": "business"
   }

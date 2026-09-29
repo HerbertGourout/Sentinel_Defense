@@ -7,27 +7,27 @@
   "zones": [
     {
       "at": "A",
-      "label": "Zone 1 · De la décision au plan d'action — étapes 1 à 6",
+      "label": "Zone 1 · De la décision au plan d'action : étapes 1 à 6",
       "palette": "business"
     },
     {
       "at": "G",
-      "label": "Zone 2 · Transmission, exécution et contrôle — étapes 7 à 11",
+      "label": "Zone 2 · Transmission, exécution et contrôle : étapes 7 à 11",
       "palette": "business"
     },
     {
       "at": "L",
-      "label": "Zone 3 · Écarts et mesures correctives — étapes 12 et 13",
+      "label": "Zone 3 · Écarts et mesures correctives : étapes 12 et 13",
       "palette": "decision"
     },
     {
       "at": "P",
-      "label": "Zone 4 · Validation du résultat et clôture — étapes 14 à 16",
+      "label": "Zone 4 · Validation du résultat et clôture : étapes 14 à 16",
       "palette": "human"
     },
     {
       "at": "T",
-      "label": "Zone 5 · Compte rendu et capitalisation — étapes 17 à 19",
+      "label": "Zone 5 · Compte rendu et capitalisation : étapes 17 à 19",
       "palette": "business"
     }
   ],

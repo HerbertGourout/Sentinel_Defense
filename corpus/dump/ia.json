@@ -6,10 +6,10 @@
  "nDec": 1,
  "nBranches": 2,
  "zones": [
-  "Zone 1 · Droits et contexte autorisé — étapes 1 à 3",
-  "Zone 2 · Assistance, contrôle qualité et explicabilité — étapes 4 à 6",
-  "Zone 3 · Analyse et validation humaines — étapes 7 à 9",
-  "Zone 4 · Usage opérationnel et apprentissage contrôlé — étape 10"
+  "Zone 1 · Droits et contexte autorisé : étapes 1 à 3",
+  "Zone 2 · Assistance, contrôle qualité et explicabilité : étapes 4 à 6",
+  "Zone 3 · Analyse et validation humaines : étapes 7 à 9",
+  "Zone 4 · Usage opérationnel et apprentissage contrôlé : étape 10"
  ],
  "services": [
   {
@@ -217,22 +217,22 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Droits et contexte autorisé — étapes 1 à 3",
+   "label": "Zone 1 · Droits et contexte autorisé : étapes 1 à 3",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Assistance, contrôle qualité et explicabilité — étapes 4 à 6",
+   "label": "Zone 2 · Assistance, contrôle qualité et explicabilité : étapes 4 à 6",
    "at": "4",
    "palette": "business"
   },
   {
-   "label": "Zone 3 · Analyse et validation humaines — étapes 7 à 9",
+   "label": "Zone 3 · Analyse et validation humaines : étapes 7 à 9",
    "at": "7",
    "palette": "human"
   },
   {
-   "label": "Zone 4 · Usage opérationnel et apprentissage contrôlé — étape 10",
+   "label": "Zone 4 · Usage opérationnel et apprentissage contrôlé : étape 10",
    "at": "10",
    "palette": "business"
   }

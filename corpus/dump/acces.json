@@ -6,10 +6,10 @@
  "nDec": 1,
  "nBranches": 2,
  "zones": [
-  "Zone 1 · Demande et identification — étapes 1 à 3",
-  "Zone 2 · Vérifications de sécurité — étapes 4 à 7",
-  "Zone 3 · Décision d'accès — étapes 8 et 9",
-  "Zone 4 · Journalisation et surveillance — étapes 10 à 12"
+  "Zone 1 · Demande et identification : étapes 1 à 3",
+  "Zone 2 · Vérifications de sécurité : étapes 4 à 7",
+  "Zone 3 · Décision d'accès : étapes 8 et 9",
+  "Zone 4 · Journalisation et surveillance : étapes 10 à 12"
  ],
  "services": [
   {
@@ -269,22 +269,22 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Demande et identification — étapes 1 à 3",
+   "label": "Zone 1 · Demande et identification : étapes 1 à 3",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Vérifications de sécurité — étapes 4 à 7",
+   "label": "Zone 2 · Vérifications de sécurité : étapes 4 à 7",
    "at": "4",
    "palette": "business"
   },
   {
-   "label": "Zone 3 · Décision d'accès — étapes 8 et 9",
+   "label": "Zone 3 · Décision d'accès : étapes 8 et 9",
    "at": "8",
    "palette": "decision"
   },
   {
-   "label": "Zone 4 · Journalisation et surveillance — étapes 10 à 12",
+   "label": "Zone 4 · Journalisation et surveillance : étapes 10 à 12",
    "at": "10",
    "palette": "business"
   }

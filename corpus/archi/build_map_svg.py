@@ -98,7 +98,7 @@ band(M, hy, W - 2 * M, hh, "CAPACITÉ HABILITANTE  ·  connaissance et continuit
 rect(M + 28, hy + 30, W - 2 * M - 56, 62, C["hab_fill"], C["hab_stroke"], sw=2, r=8)
 badge(M + 46, hy + 49, "CS03", C["hab_badge"])
 text(M + 122, hy + 56, "Construire et préserver la mémoire nationale de défense", size=18, weight="bold")
-text(M + 122, hy + 78, "Un patrimoine informationnel durable, relié, versionné et gouverné — indépendant des individus et des supports, au service de toutes les capacités de mission.",
+text(M + 122, hy + 78, "Un patrimoine informationnel durable, relié, versionné et gouverné : indépendant des individus et des supports, au service de toutes les capacités de mission.",
      size=13.5, fill=C["ink2"], italic=True)
 
 # ---- bande transverse ---------------------------------------------------
@@ -111,7 +111,7 @@ for j, (cid, fill, stroke, bdg, name, desc) in enumerate([
      "Habilitations et besoin d'en connaître · classification et compartimentation · traçabilité et audit · traitement des incidents · contrôle des usages de l'IA · souveraineté et résilience de l'hébergement"),
     ("CS10", C["lrn_fill"], C["lrn_stroke"], C["lrn_badge"],
      "Apprendre et améliorer continuellement les capacités",
-     "Retours d'expérience · indicateurs de pilotage · corrections humaines · incidents · mesures de qualité · évaluation des modèles — toute évolution reste sous validation institutionnelle"),
+     "Retours d'expérience · indicateurs de pilotage · corrections humaines · incidents · mesures de qualité · évaluation des modèles : toute évolution reste sous validation institutionnelle"),
 ]):
     y = ty + 34 + j * 100
     rect(M + 28, y, W - 2 * M - 56, 78, fill, stroke, sw=2, r=8)
@@ -132,7 +132,7 @@ for lab, fill, stroke in [("Cœur de mission", C["core_fill"], C["core_stroke"])
 add(f'<path d="M {lx} {ly - 2} l 9 -9 l 9 9" fill="none" stroke="{C["muted2"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(90 {lx + 9} {ly - 2})"/>')
 text(lx + 30, ly + 3, "sens de lecture du cycle (les dépendances font l'objet d'une vue dédiée)", size=13.5, fill=C["ink2"])
 
-text(M, ly + 40, "Niveau 1 — capacités souveraines  ·  Niveau 2 — sous-capacités  ·  Niveau 3 — logigrammes opérationnels (25 documents)  ·  Niveau 4 — services habilitants SENTINEL DEFENSE",
+text(M, ly + 40, "Niveau 1, capacités souveraines  ·  Niveau 2, sous-capacités  ·  Niveau 3 (logigrammes opérationnels (25 documents)  ·  Niveau 4) services habilitants SENTINEL DEFENSE",
      size=12.5, fill=C["muted"])
 text(W - M, ly + 40, "Proposé par HIDIYA  ·  DIFFUSION RESTREINTE", size=12.5, fill=C["muted"], anchor="end")
 

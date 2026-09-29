@@ -6,11 +6,11 @@
  "nDec": 2,
  "nBranches": 6,
  "zones": [
-  "Zone 1 · Événement et identification du moyen — étapes 1 et 2",
-  "Zone 2 · État du parc, disponibilité et impact — étapes 3 à 6",
-  "Zone 3 · Choix de la réponse logistique — étapes 7 et 8",
-  "Zone 4 · Arbitrage, engagement et suivi — étapes 9 à 13",
-  "Zone 5 · Confirmation, mise à jour et récurrences — étapes 14 à 17"
+  "Zone 1 · Événement et identification du moyen : étapes 1 et 2",
+  "Zone 2 · État du parc, disponibilité et impact : étapes 3 à 6",
+  "Zone 3 · Choix de la réponse logistique : étapes 7 et 8",
+  "Zone 4 · Arbitrage, engagement et suivi : étapes 9 à 13",
+  "Zone 5 · Confirmation, mise à jour et récurrences : étapes 14 à 17"
  ],
  "services": [
   {
@@ -52,7 +52,7 @@
     "Niveaux de stock par site",
     "Moyens mobilisables par zone"
    ],
-   "valeur": "Le commandement voit l'ensemble des moyens, pas seulement ceux de son échelon",
+   "valeur": "Le commandement voit l'ensemble des moyens, au-delà de son propre échelon",
    "steps": [
     "3"
    ]
@@ -491,27 +491,27 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Événement et identification du moyen — étapes 1 et 2",
+   "label": "Zone 1 · Événement et identification du moyen : étapes 1 et 2",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · État du parc, disponibilité et impact — étapes 3 à 6",
+   "label": "Zone 2 · État du parc, disponibilité et impact : étapes 3 à 6",
    "at": "3",
    "palette": "business"
   },
   {
-   "label": "Zone 3 · Choix de la réponse logistique — étapes 7 et 8",
+   "label": "Zone 3 · Choix de la réponse logistique : étapes 7 et 8",
    "at": "7",
    "palette": "decision"
   },
   {
-   "label": "Zone 4 · Arbitrage, engagement et suivi — étapes 9 à 13",
+   "label": "Zone 4 · Arbitrage, engagement et suivi : étapes 9 à 13",
    "at": "9",
    "palette": "human"
   },
   {
-   "label": "Zone 5 · Confirmation, mise à jour et récurrences — étapes 14 à 17",
+   "label": "Zone 5 · Confirmation, mise à jour et récurrences : étapes 14 à 17",
    "at": "14",
    "palette": "business"
   }

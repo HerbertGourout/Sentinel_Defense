@@ -33,11 +33,13 @@ export function splitPhaseLabel(label: string): { rank: string; title: string; d
   const m = label.match(/^([^·]+?)\s*·\s*(.+)$/);
   if (!m) return { rank: '', title: label.trim(), detail: '' };
   const rest = m[2];
-  const dash = rest.indexOf(' — ');
+  // séparateur entre le titre et son complément : « : » (ou « — », accepté aussi)
+  const sep = rest.match(/\s(?::|—)\s/);
+  const dash = sep ? sep.index! : -1;
   return {
     rank: m[1].trim(),
     title: (dash >= 0 ? rest.slice(0, dash) : rest).trim(),
-    detail: dash >= 0 ? rest.slice(dash + 3).trim() : '',
+    detail: dash >= 0 ? rest.slice(dash + sep![0].length).trim() : '',
   };
 }
 
@@ -69,7 +71,7 @@ export function phaseCards(ix: GraphIndex, wfId: string): PhaseCard[] {
  */
 export function gateCards(ix: GraphIndex): PhaseCard[] {
   return gateWindows(ix).map(f => {
-    const g = f.gate, dash = g.label.indexOf(' — ');
+    const g = f.gate, dash = g.label.indexOf(' - ');
     return {
       id: g.id,
       rank: dash >= 0 ? g.label.slice(0, dash) : '',

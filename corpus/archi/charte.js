@@ -67,7 +67,7 @@ const headRow = (labels, widths) => row(labels.map((l, i) => cell(p(t(l, { size:
   { fill: C.ink2, valign: VerticalAlign.CENTER, borders: { top: bd(C.ink2), bottom: bd(C.ink2), left: bd(C.ink2), right: bd(C.ink2) } })), { header: true });
 const widths = (total, pct) => { const w = pct.map(x => Math.round(total * x / 100)); w[w.length - 1] += total - w.reduce((a, b) => a + b, 0); return w; };
 const txt = (s, o = {}) => p(t(s, { size: o.size || 9, color: o.color || C.ink2, italic: o.italic, bold: o.bold }), { after: o.after ?? 0, line: o.line || 250, align: o.align });
-const bullets = (items, o = {}) => items.map(it => p([t('▪  ', { size: o.size || 9.5, color: o.color || C.accent }), t(it, { size: o.size || 9.5, color: C.ink2 })],
+const bullets = (items, o = {}) => items.map(it => p([t('•  ', { size: o.size || 9.5, color: o.color || C.accent }), t(it, { size: o.size || 9.5, color: C.ink2 })],
   { after: 50, line: 360, indent: { left: 160, hanging: 160 }, align: AlignmentType.JUSTIFIED }));
 const image = (file, widthPx, heightPx) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 0, after: 120 },
   children: [new ImageRun({ type: 'png', data: fs.readFileSync(file), transformation: { width: widthPx, height: heightPx } })] });
@@ -97,7 +97,7 @@ function headerFor(width, CFG) {
 function footerFor(width, CFG) {
   return new Footer({ children: [pTabs([
     t(CFG.orgShort, { size: 7.5, bold: true, color: C.ink }), t(`  ·  ${CFG.title}  ·  ${CFG.version}  ·  Proposé par `, { size: 7.5, color: C.muted }),
-    t(CFG.proposedBy, { size: 7.5, bold: true, color: C.ink }), t(`  —  ${CFG.proposedByDesc}`, { size: 7.5, color: C.muted, italic: true }),
+    t(CFG.proposedBy, { size: 7.5, bold: true, color: C.ink }), t(`  -  ${CFG.proposedByDesc}`, { size: 7.5, color: C.muted, italic: true }),
     t('\tPage ', { size: 7.5, bold: true, color: C.accent }),
     new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 15, bold: true, color: C.ink }),
     t(' / ', { size: 7.5, color: C.muted }), new TextRun({ children: [PageNumber.TOTAL_PAGES], font: FONT, size: 15, bold: true, color: C.ink }),

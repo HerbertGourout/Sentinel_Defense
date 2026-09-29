@@ -18,7 +18,7 @@ const notes = {
   maturite: "Échelle commune aux dix capacités. Le corpus de logigrammes et de services habilitants décrit la cible de niveau 4 (surlignée) ; le niveau 5 suppose la levée des points ouverts de la rubrique .9. Le niveau de départ de l'institution n'est pas établi par le corpus : cette échelle est une proposition, à calibrer avec elle.",
 
   // type Capability — clé de lecture des trois natures, et ce que le cadrage initial n'a pas retenu
-  Capability: "Lecture des types — Cœur de mission : produit directement un effet opérationnel. Habilitante : conditionne la durée et la profondeur de toutes les autres. Transverse : s'applique à chaque étape de chaque capacité. Les notions « partage et continuité opérationnelle » et « disponibilité et résilience » sont portées en sous-capacités (CS01.3, CS09.2, CS09.6) et non en capacités de niveau 1.",
+  Capability: "Lecture des types : Cœur de mission : produit directement un effet opérationnel. Habilitante : conditionne la durée et la profondeur de toutes les autres. Transverse : s'applique à chaque étape de chaque capacité. Les notions « partage et continuité opérationnelle » et « disponibilité et résilience » sont portées en sous-capacités (CS01.3, CS09.2, CS09.6) et non en capacités de niveau 1.",
 
   // type Indicator — le corpus donne un sens (à réduire, à augmenter), jamais une cible chiffrée
   Indicator: "Les cibles sont à fixer par l'institution : elles relèvent de la doctrine, non de l'outil.",
@@ -28,14 +28,14 @@ const notes = {
 
   // types Programme, Workstream, Gate — la Phase 0 est une proposition, pas la trajectoire
   Programme: "Proposition du cabinet HIDIYA, à valider par l'institution. La Phase 0 prépare la trajectoire, elle ne la fixe pas : la trajectoire se construit au ministère (couche vide « RoadmapItem »). Le budget de la proposition n'est pas repris ici.",
-  Workstream: "Calendrier indicatif : les composantes se chevauchent. Le rattachement aux points d'architecture, aux logigrammes et aux indicateurs dit ce que la composante instruit ou met à l'épreuve — pas ce qu'elle livre.",
+  Workstream: "Calendrier indicatif : les composantes se chevauchent. Le rattachement aux points d'architecture, aux logigrammes et aux indicateurs dit ce que la composante instruit ou met à l'épreuve : pas ce qu'elle livre.",
   Gate: "Le mois d'un jalon n'est pas fixé : il se déduit de la fin de la dernière composante qui produit ce que le jalon exige. Le franchissement d'un jalon est prononcé par l'institution.",
 
   // propriété dossier (Workstream, Gate) — le détail du dossier de projet : ce qu'il faut vérifier, non des engagements
   dossier: "Détail repris du dossier de projet. Les seuils, volumes et ordres de grandeur sont ceux que la Phase 0 doit vérifier ou mesurer, pas des engagements : ils s'arrêtent avec l'institution. La composition des instances et la désignation des personnes relèvent d'elle.",
 
   // meta.emptyTypes — d'où viennent les couches que le ministère construira
-  emptyTypes: "Ces quatre couches se construisent sur le gabarit du modèle de données remis, à partir des textes officiels publiés — et non à partir de documents transmis à titre privé.",
+  emptyTypes: "Ces quatre couches se construisent sur le gabarit du modèle de données remis, à partir des textes officiels publiés : et non à partir de documents transmis à titre privé.",
 };
 
 /** Les quatre couches que le ministère seul peut construire, et les types du graphe qu'elles rempliront. */

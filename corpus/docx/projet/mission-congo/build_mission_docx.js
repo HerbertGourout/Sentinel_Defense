@@ -66,7 +66,7 @@ const D = [];
 // 00 — Programme du séjour (à transmettre à l'hôte)
 // =====================================================================================================
 D.push(write('00_Programme_du_sejour.docx', 'Programme du séjour de présentation', [
-  ...cover('Programme du séjour de présentation', `Présentation du projet SENTINEL-DEFENSE au Ministère de la Défense nationale — cinq jours, du ${DATE} au ${DATE}`),
+  ...cover('Programme du séjour de présentation', `Présentation du projet SENTINEL-DEFENSE au Ministère de la Défense nationale : cinq jours, du ${DATE} au ${DATE}`),
   h1('1', 'Objet'),
   para("Ce séjour a pour objet de présenter au Ministère de la Défense nationale le projet de plateforme nationale d'intelligence de défense SENTINEL-DEFENSE, d'en discuter avec les autorités et les services concernés, et de convenir des suites à lui donner. Le programme est organisé en séquences : si l'agenda des autorités l'exige, une séquence peut glisser d'un jour à l'autre sans remettre en cause les suivantes."),
   h1('2', 'Déroulé proposé'),
@@ -94,19 +94,19 @@ D.push(write('00_Programme_du_sejour.docx', 'Programme du séjour de présentati
     ['Relevé de conclusions', 'Cabinet, point focal', 'Jour 5'],
   ], { size: 9 }),
   spacer(120),
-  txt('Contact : Herbert N\'DZONDZI GOUROUT, HIDIYA — [téléphone] — [adresse électronique]', { size: 9.5, italic: true, color: C.muted }),
+  txt('Contact : Herbert N\'DZONDZI GOUROUT, HIDIYA, [téléphone], [adresse électronique]', { size: 9.5, italic: true, color: C.muted }),
 ]));
 
 // =====================================================================================================
 // 01 — Note de synthèse pour le Ministre
 // =====================================================================================================
 const DIFF = PJ.CONSTAT.difficultes;
-D.push(write('01_Note_de_synthese.docx', 'Note de synthèse — projet SENTINEL-DEFENSE', [
-  ...cover('Plateforme nationale d\'intelligence de défense SENTINEL-DEFENSE', `Note de synthèse à l'attention de Monsieur le Ministre de la Défense nationale — ${DATE}`),
+D.push(write('01_Note_de_synthese.docx', 'Note de synthèse : projet SENTINEL-DEFENSE', [
+  ...cover('Plateforme nationale d\'intelligence de défense SENTINEL-DEFENSE', `Note de synthèse à l'attention de Monsieur le Ministre de la Défense nationale : ${DATE}`),
   h1('1', 'Objet'),
   para("Cette note présente le projet SENTINEL-DEFENSE et la démarche proposée pour le conduire. Elle appelle une décision de principe : engager l'étape préalable et préparer la Phase 0 de préfiguration et d'expérimentation, dans les conditions décrites au point 6."),
   h1('2', 'Le constat : une richesse opérationnelle inexploitée'),
-  para("Les forces armées produisent chaque mois un volume important de bulletins de renseignement quotidiens, comptes rendus, rapports et fiches. Ces documents, majoritairement sur papier, contiennent des informations cruciales pour la défense et la protection du territoire — incidents de frontière, activités de groupes armés, tensions localisées, situation logistique — et demeurent pourtant peu exploités."),
+  para("Les forces armées produisent chaque mois un volume important de bulletins de renseignement quotidiens, comptes rendus, rapports et fiches. Ces documents, majoritairement sur papier, contiennent des informations cruciales pour la défense et la protection du territoire (incidents de frontière, activités de groupes armés, tensions localisées, situation logistique) et demeurent pourtant peu exploités."),
   table(['Difficulté', 'Ce qu\'elle produit'], [26, 74], DIFF.map(d => [d.titre, d.texte]), { size: 8.5 }),
   para(PJ.CONSTAT.conclusion),
   h1('3', 'La réponse : une plateforme nationale, introduite sans rupture'),
@@ -118,7 +118,7 @@ D.push(write('01_Note_de_synthese.docx', 'Note de synthèse — projet SENTINEL-
   ], { size: 10 }),
   h2('Les bénéfices attendus'),
   ...bullets([
-    "Connaissance consolidée de la situation : réduire fortement le délai de consolidation de la situation opérationnelle nationale — objectif chiffré après mesure de la situation actuelle en Phase 0.",
+    "Connaissance consolidée de la situation : réduire fortement le délai de consolidation de la situation opérationnelle nationale, objectif chiffré après mesure de la situation actuelle en Phase 0.",
     "Prévision et anticipation : signaux faibles, détection précoce d'anomalies, alertes opérationnelles en quasi temps réel.",
     "Détection des menaces et vulnérabilités : récurrences, zones sensibles, schémas adverses, incidents logistiques critiques.",
     "Souveraineté informationnelle : infrastructure nationale, sécurisée, auditée, sans dépendance vis-à-vis d'API ou de plateformes étrangères.",
@@ -136,7 +136,7 @@ D.push(write('01_Note_de_synthese.docx', 'Note de synthèse — projet SENTINEL-
   h1('6', 'La démarche et la décision demandée'),
   table(['Temps', 'Contenu', 'Durée'], [22, 62, 16], [
     ['Étape préalable', "Le cadre d'architecture de capacités : carte des capacités, fiches, logigrammes de référence, architecture analytique, registre des points à trancher, explorateur interactif. Point de départ de la Phase 0.", '[à préciser]'],
-    ['Phase 0 — préfiguration et expérimentation', "Comprendre (diagnostic institutionnel, données, SI, terrain) ; prouver (laboratoire souverain, prototypes sur données réelles, pilote avec les utilisateurs) ; sécuriser et transférer (sécurité éprouvée par des tiers, compétences reprises par le ministère) ; préparer l'industrialisation (architecture, trajectoire de la Phase 1).", `${PJ.PROGRAMME.duree} mois`],
+    ['Phase 0 : préfiguration et expérimentation', "Comprendre (diagnostic institutionnel, données, SI, terrain) ; prouver (laboratoire souverain, prototypes sur données réelles, pilote avec les utilisateurs) ; sécuriser et transférer (sécurité éprouvée par des tiers, compétences reprises par le ministère) ; préparer l'industrialisation (architecture, trajectoire de la Phase 1).", `${PJ.PROGRAMME.duree} mois`],
   ], { size: 8.5 }),
   para("La Phase 0 n'est pas une étude : elle achète, avant tout engagement national, la connaissance du terrain, les preuves techniques, les compétences et la réduction de risque nécessaires pour décider de la Phase 1. Son budget est libéré par jalons, chacun conditionné à des livrables vérifiables ; la proposition financière détaillée est remise en séance restreinte."),
   h2('Décision demandée'),
@@ -153,13 +153,13 @@ D.push(write('01_Note_de_synthese.docx', 'Note de synthèse — projet SENTINEL-
 const POSTES = [
   ['Ressources humaines & expertises', '1 500', '42,9 %', "Direction et architecture (240), IA/RAG/agentique (300), data et connaissance (210), plateforme logicielle (220), cyber/infra/réseau (200), métier/UX/PMO/conduite du changement (180), expertise ponctuelle (150)."],
   ['Infrastructure expérimentale souveraine', '350', '10,0 %', "Sentinel Sovereign Lab : calcul IA (150), calcul général (50), stockage (70), sauvegarde et réseau de lab (50), intégration (30)."],
-  ['Sovereign Software & AI Factory', '250', '7,1 %', "Git, CI/CD, registres, registre de modèles et de jeux de données, évaluation, DevSecOps, SBOM, secrets, infrastructure as code, sandboxing, audit — livrable L-SAF-01."],
+  ['Sovereign Software & AI Factory', '250', '7,1 %', "Git, CI/CD, registres, registre de modèles et de jeux de données, évaluation, DevSecOps, SBOM, secrets, infrastructure as code, sandboxing, audit : livrable L-SAF-01."],
   ['Équipements & terminaux', '220', '6,3 %', "Stations analystes et IA, portables sécurisés, tablettes terrain, prototypes edge, numérisation, matériel réseau terrain."],
   ['Terrain & logistique', '200', '5,7 %', "Missions nationales, sites et régions, experts de la diaspora et internationaux, hébergement et transport, ateliers, logistique du pilote."],
   ['Réseau & énergie', '100', '2,9 %', "Réseau de lab et du pilote, segmentation, onduleurs et conditionnement électrique, connectivité des sites pilotes, tests hors ligne et edge."],
   ['Cybersécurité & audits', '130', '3,7 %', "Diagnostic, modélisation des menaces, revue d'architecture, tests d'intrusion, red teaming IA, chaîne d'approvisionnement, IAM, vérification, audit final."],
   ['UAT, formation & transfert', '100', '2,9 %', "Campagnes de tests utilisateurs, supports pédagogiques, formations utilisateur, technique et IA/data/sécurité, runbooks, évaluation des compétences."],
-  ['Logiciels & services spécialisés', '50', '1,4 %', "Licences temporaires, support éditeur ponctuel, certificats, services de test — open source et souveraineté privilégiés."],
+  ['Logiciels & services spécialisés', '50', '1,4 %', "Licences temporaires, support éditeur ponctuel, certificats, services de test : open source et souveraineté privilégiés."],
   ['Réserve contrôlée', '600', '17,1 %', "Mobilisée risque par risque, sur autorisation (détail ci-dessous)."],
 ];
 const RESERVE = [
@@ -167,17 +167,17 @@ const RESERVE = [
   ['Exigences cyber découvertes', '70'], ['Données et numérisation imprévues', '50'], ['Terrain et sites', '40'],
   ['Matériel, GPU, pièces de rechange', '40'], ['Planning, prolongation ciblée', '40'], ['Autres risques autorisés', '50'],
 ];
-D.push(write('07_Proposition_financiere.docx', 'Proposition financière — restreint', [
-  ...cover('Proposition financière', `Étape préalable et Phase 0 de préfiguration et d'expérimentation — ${DATE}`, 'Document restreint : à remettre uniquement en séance restreinte. Montants en millions de francs CFA (M FCFA), hors taxes.'),
+D.push(write('07_Proposition_financiere.docx', 'Proposition financière : restreint', [
+  ...cover('Proposition financière', `Étape préalable et Phase 0 de préfiguration et d'expérimentation : ${DATE}`, 'Document restreint : à remettre uniquement en séance restreinte. Montants en millions de francs CFA (M FCFA), hors taxes.'),
   h1('1', 'Vue d\'ensemble'),
   table(['Poste', 'Montant', 'Nature'], [40, 22, 38], [
-    ['Étape préalable — cadre d\'architecture de capacités', '65 M FCFA HT (≈ 99 000 €)', 'Prestation HIDIYA, licence distincte, facturée séparément'],
-    ['Phase 0 — budget de base', '2 900 M FCFA', `${PJ.PROGRAMME.duree} mois, libéré par jalons`],
-    ['Phase 0 — réserve contrôlée', '600 M FCFA', 'Mobilisée risque par risque, sur autorisation'],
-    ['Phase 0 — enveloppe maximale', '3 500 M FCFA (environ 5,3 M€)', 'Base + réserve'],
+    ['Étape préalable : cadre d\'architecture de capacités', '65 M FCFA HT (≈ 99 000 €)', 'Prestation HIDIYA, licence distincte, facturée séparément'],
+    ['Phase 0 : budget de base', '2 900 M FCFA', `${PJ.PROGRAMME.duree} mois, libéré par jalons`],
+    ['Phase 0 : réserve contrôlée', '600 M FCFA', 'Mobilisée risque par risque, sur autorisation'],
+    ['Phase 0 : enveloppe maximale', '3 500 M FCFA (environ 5,3 M€)', 'Base + réserve'],
   ], { size: 9 }),
   h1('2', 'Étape préalable : le cadre d\'architecture de capacités'),
-  para("Avant la Phase 0, un cadre d'architecture de capacités est établi : il décrit ce que l'État doit acquérir. Il est générique et non classifié ; il se peuple au ministère, avec les données réelles, pendant la Phase 0, dont il est le point de départ — il ne la remplace pas et n'en réduit pas le périmètre."),
+  para("Avant la Phase 0, un cadre d'architecture de capacités est établi : il décrit ce que l'État doit acquérir. Il est générique et non classifié ; il se peuple au ministère, avec les données réelles, pendant la Phase 0, dont il est le point de départ : il ne la remplace pas et n'en réduit pas le périmètre."),
   table(['Livrable', 'Contenu'], [30, 70], [
     ['Carte des capacités', "Les capacités souveraines et leurs sous-capacités, leurs dépendances, le registre des points d'architecture à trancher."],
     ['Fiches de capacité', "Pour chaque capacité : énoncé, apports, garanties, contrôles, indicateurs, conditions de réussite, échelle de maturité."],
@@ -189,10 +189,10 @@ D.push(write('07_Proposition_financiere.docx', 'Proposition financière — rest
   para("Montant : 65 M FCFA HT (≈ 99 000 €), hors enveloppe de la Phase 0. Modalités de règlement : [à préciser]."),
   h1('3', 'Phase 0 : ventilation du budget'),
   table(['Poste', 'M FCFA', '%', 'Ce qu\'il finance'], [26, 10, 9, 55], [...POSTES, ['TOTAL', '3 500', '100 %', 'Budget de base 2 900 M + réserve contrôlée 600 M.']], { size: 8, align: [undefined, AlignmentType.RIGHT, AlignmentType.RIGHT] }),
-  para("Les 3,5 Md FCFA ne financent pas une étude : ils financent quatre résultats — comprendre, prouver, sécuriser et transférer, préparer l'industrialisation. Lecture d'ensemble : 1,5 Md pour les compétences, 0,6 Md pour le Lab et l'AI Factory, 0,8 Md pour les travaux opérationnels, la cybersécurité, le terrain, l'équipement, la formation et les services, et 0,6 Md de réserve contrôlée."),
+  para("Les 3,5 Md FCFA ne financent pas une étude : ils financent quatre résultats, comprendre, prouver, sécuriser et transférer, préparer l'industrialisation. Lecture d'ensemble : 1,5 Md pour les compétences, 0,6 Md pour le Lab et l'AI Factory, 0,8 Md pour les travaux opérationnels, la cybersécurité, le terrain, l'équipement, la formation et les services, et 0,6 Md de réserve contrôlée."),
   h2('La réserve contrôlée'),
   table(['Risque couvert', 'M FCFA'], [75, 25], [...RESERVE, ['TOTAL réserve', '600']], { size: 9, align: [undefined, AlignmentType.RIGHT] }),
-  para("La réserve n'est pas une caisse libre : chaque mobilisation suit la chaîne risque matérialisé → justification → estimation → autorisation → décaissement. Si 250 M de risques se matérialisent, le coût réel est de 3,15 Md."),
+  para("La réserve n'est pas une caisse libre : chaque mobilisation suit la même chaîne : risque matérialisé, justification, estimation, autorisation, puis décaissement. Si 250 M de risques se matérialisent, le coût réel est de 3,15 Md."),
   h1('4', 'Libération par jalons'),
   table(['Jalon', 'Condition', 'Livrables exigés'], [24, 44, 32], PJ.JALONS.map(g => [
     g.titre, g.condition,
@@ -200,7 +200,7 @@ D.push(write('07_Proposition_financiere.docx', 'Proposition financière — rest
   ]), { size: 8.5 }),
   para("L'échéancier de décaissement associé à chaque jalon est arrêté au contrat : [à préciser]."),
   h1('5', 'Ce que la Phase 0 ne finance pas'),
-  para("Le déploiement national, les centres de données définitifs, l'équipement de toutes les unités, l'infrastructure GPU nationale, la numérisation de toutes les archives, le centre opérationnel de sécurité national, le fonctionnement 24/7 — cela appartient aux phases suivantes."),
+  para("Le déploiement national, les centres de données définitifs, l'équipement de toutes les unités, l'infrastructure GPU nationale, la numérisation de toutes les archives, le centre opérationnel de sécurité national, le fonctionnement 24/7 : cela appartient aux phases suivantes."),
   h1('6', 'Conditions'),
   ...bullets([
     'Montants hors taxes ; taxes applicables : [à préciser].',
@@ -213,14 +213,14 @@ D.push(write('07_Proposition_financiere.docx', 'Proposition financière — rest
 // 08 — Projet de lettre d'intention et termes de référence de la Phase 0
 // =====================================================================================================
 const TDR = PJ.COMPOSANTES.map((c, i) => [`${i + 1}. ${c.titre}`, c.objectif, c.debut === c.fin ? `M${c.debut}` : `M${c.debut}–M${c.fin}`, c.livrables]);
-D.push(write('08_Projet_lettre_intention_et_TdR.docx', 'Projet de lettre d\'intention — SENTINEL-DEFENSE', [
-  ...cover('Projet de lettre d\'intention', 'Proposition de rédaction soumise au Ministère de la Défense nationale — à amender librement', 'Projet : ce document n\'engage aucune des parties tant qu\'il n\'est pas signé par l\'autorité compétente.'),
-  txt('RÉPUBLIQUE DU CONGO — MINISTÈRE DE LA DÉFENSE NATIONALE', { size: 10, bold: true }),
+D.push(write('08_Projet_lettre_intention_et_TdR.docx', 'Projet de lettre d\'intention : SENTINEL-DEFENSE', [
+  ...cover('Projet de lettre d\'intention', 'Proposition de rédaction soumise au Ministère de la Défense nationale : à amender librement', 'Projet : ce document n\'engage aucune des parties tant qu\'il n\'est pas signé par l\'autorité compétente.'),
+  txt('RÉPUBLIQUE DU CONGO : MINISTÈRE DE LA DÉFENSE NATIONALE', { size: 10, bold: true }),
   txt('[Cabinet / Direction]', { size: 9.5, color: C.muted }),
   spacer(120),
   txt(`Brazzaville, le ${DATE}`, { size: 10, align: AlignmentType.RIGHT }),
   spacer(120),
-  txt('À l\'attention de HIDIYA — M. Herbert N\'DZONDZI GOUROUT', { size: 10 }),
+  txt('À l\'attention de HIDIYA : M. Herbert N\'DZONDZI GOUROUT', { size: 10 }),
   spacer(80),
   txt('Objet : lettre d\'intention relative au projet de plateforme nationale d\'intelligence de défense SENTINEL-DEFENSE', { size: 10, bold: true }),
   spacer(160),
@@ -229,7 +229,7 @@ D.push(write('08_Projet_lettre_intention_et_TdR.docx', 'Projet de lettre d\'inte
   ...bullets([
     "Le Ministère approuve le principe d'une plateforme nationale d'intelligence de défense souveraine, fondée sur l'autorité humaine : l'intelligence artificielle prépare, un responsable identifié valide.",
     "Il désigne [nom, fonction] comme point focal du projet, chargé de coordonner les échanges avec HIDIYA et d'organiser l'accès aux interlocuteurs et aux sites.",
-    "Il entend engager l'étape préalable — l'établissement du cadre d'architecture de capacités — et préparer la Phase 0 de préfiguration et d'expérimentation, dont les termes de référence figurent en annexe.",
+    "Il entend engager l'étape préalable, l'établissement du cadre d'architecture de capacités, et préparer la Phase 0 de préfiguration et d'expérimentation, dont les termes de référence figurent en annexe.",
     "Les principes de souveraineté suivants s'appliquent à toutes les phases : hébergement national ; propriété exclusive et inaliénable de l'État sur les données ; propriété de l'État sur le code source, sous séquestre ; confidentialité des informations échangées.",
     "Les modalités contractuelles et financières feront l'objet d'un acte distinct, après examen de la proposition financière.",
   ], { size: 10 }),
@@ -237,7 +237,7 @@ D.push(write('08_Projet_lettre_intention_et_TdR.docx', 'Projet de lettre d\'inte
   spacer(200),
   txt('[Nom, fonction, signature et cachet]', { size: 10, align: AlignmentType.RIGHT }),
   pageBreak(),
-  h1('Annexe', 'Termes de référence de la Phase 0 — préfiguration et expérimentation'),
+  h1('Annexe', 'Termes de référence de la Phase 0 : préfiguration et expérimentation'),
   h2('Objectif'),
   para(PJ.PROGRAMME.raison),
   h2('Résultats attendus'),
@@ -260,7 +260,7 @@ D.push(write('08_Projet_lettre_intention_et_TdR.docx', 'Projet de lettre d\'inte
 // 09 — Informations demandées au ministère
 // =====================================================================================================
 D.push(write('09_Informations_demandees.docx', 'Informations demandées pour préparer la Phase 0', [
-  ...cover('Informations demandées pour préparer la Phase 0', 'Ce dont le projet a besoin pour démarrer sur le réel — à remettre au point focal'),
+  ...cover('Informations demandées pour préparer la Phase 0', 'Ce dont le projet a besoin pour démarrer sur le réel : à remettre au point focal'),
   para("La Phase 0 part du terrain et des données réels, pas d'hypothèses. Les informations ci-dessous permettent de préparer le diagnostic et le choix des sites. Aucune n'est à transmettre hors des circuits autorisés par le Ministère : certaines peuvent être consultées sur place, sans copie."),
   table(['Information', 'Pourquoi', 'Forme souhaitée', 'Échéance'], [30, 36, 20, 14], [
     ['Point focal et suppléant', "Coordonner le projet et l'accès aux interlocuteurs.", 'Nom, fonction, contact', '[date]'],
@@ -280,8 +280,8 @@ D.push(write('09_Informations_demandees.docx', 'Informations demandées pour pr�
 // =====================================================================================================
 // 11 — Relevé de conclusions (modèle à compléter sur place)
 // =====================================================================================================
-D.push(write('11_Releve_de_conclusions_modele.docx', 'Relevé de conclusions — séjour de présentation', [
-  ...cover('Relevé de conclusions', 'Séjour de présentation du projet SENTINEL-DEFENSE — modèle à compléter en séance de restitution'),
+D.push(write('11_Releve_de_conclusions_modele.docx', 'Relevé de conclusions : séjour de présentation', [
+  ...cover('Relevé de conclusions', 'Séjour de présentation du projet SENTINEL-DEFENSE : modèle à compléter en séance de restitution'),
   table(['Rubrique', 'À compléter'], [28, 72], [
     ['Date et lieu', DATE], ['Présidence de la séance', '[nom, fonction]'], ['Participants', '[liste]'], ['Rédacteur', '[nom]'],
   ], { size: 9.5 }),
@@ -295,7 +295,7 @@ D.push(write('11_Releve_de_conclusions_modele.docx', 'Relevé de conclusions —
   h1('3', 'Orientations et décisions retenues'),
   table(['N°', 'Orientation ou décision', 'Responsable', 'Échéance'], [7, 55, 22, 16], [['1', '', '', ''], ['2', '', '', ''], ['3', '', '', ''], ['4', '', '', ''], ['5', '', '', '']], { size: 10 }),
   h1('4', 'Prochaines étapes'),
-  ...bullets(['Désignation du point focal : [nom] — [date]', 'Transmission des informations demandées : [date]', 'Retour sur la proposition financière : [date]', 'Prochaine réunion : [date, format]'], { size: 10 }),
+  ...bullets(['Désignation du point focal : [nom], [date]', 'Transmission des informations demandées : [date]', 'Retour sur la proposition financière : [date]', 'Prochaine réunion : [date, format]'], { size: 10 }),
   spacer(200),
   table(['Pour le Ministère de la Défense nationale', 'Pour HIDIYA'], [50, 50], [['\n\n\n[nom, fonction, signature]', '\n\n\nHerbert N\'DZONDZI GOUROUT']], { size: 9.5, fillFirst: false, boldFirst: false }),
 ]));
@@ -303,15 +303,15 @@ D.push(write('11_Releve_de_conclusions_modele.docx', 'Relevé de conclusions —
 // =====================================================================================================
 // 12 — HIDIYA et le consultant
 // =====================================================================================================
-D.push(write('12_HIDIYA_et_CV.docx', 'HIDIYA — présentation et références', [
-  ...cover('HIDIYA', 'Conseil stratégique en innovation logicielle et intelligence artificielle — porteur du projet SENTINEL-DEFENSE'),
+D.push(write('12_HIDIYA_et_CV.docx', 'HIDIYA : présentation et références', [
+  ...cover('HIDIYA', 'Conseil stratégique en innovation logicielle et intelligence artificielle : porteur du projet SENTINEL-DEFENSE'),
   h1('1', 'Ce que HIDIYA apporte au projet'),
   ...bullets([
     "Le cadre d'architecture de capacités de SENTINEL-DEFENSE : ce que l'État doit acquérir, décrit en capacités, en logigrammes et en indicateurs, avant toute technologie.",
     "La direction de la Phase 0 : diagnostic terrain, laboratoire souverain, prototypes sur données réelles, sécurité éprouvée, transfert de compétences.",
     "Une démarche de souveraineté : développement local, hébergement au Congo, aucune dépendance vis-à-vis de fournisseurs étrangers ; propriété de l'État sur les données et le code.",
   ], { size: 10 }),
-  h1('2', 'Herbert N\'DZONDZI GOUROUT — consultant senior en science des données et IA'),
+  h1('2', 'Herbert N\'DZONDZI GOUROUT : consultant senior en science des données et IA'),
   para("Expert franco-congolais spécialisé en science des données et en intelligence artificielle, Herbert N'DZONDZI GOUROUT possède plus de sept années d'expérience dans la conception, le développement et le déploiement de solutions d'intelligence artificielle robustes, sécurisées et industrialisables. Son expertise couvre les modèles de langage et de vision, l'exploitation de données non structurées et l'industrialisation de systèmes d'IA en production."),
   table(['Référence', 'Réalisation', 'Pertinence pour la défense'], [16, 48, 36], [
     ['Fnac-Darty', "Pilotage du développement d'un assistant IA pour les techniciens du service après-vente : réponses structurées à partir de descriptions brutes, en s'appuyant sur des bases de connaissances internes (architecture RAG, recherche sémantique, retour d'expérience continu).", "Directement transposable à l'exploitation des comptes rendus et à l'assistance des analystes."],
@@ -319,30 +319,30 @@ D.push(write('12_HIDIYA_et_CV.docx', 'HIDIYA — présentation et références',
     ['Stellantis', "Industrialisation de chaînes MLOps traçables : versionnement des données, suivi des expériences, déploiement automatisé, surveillance en production, alertes de dérive.", "Auditabilité, reproductibilité et sécurité : chaque donnée, modèle et décision contrôlés dans la durée."],
   ], { size: 8.5 }),
   spacer(120),
-  txt('Contact : [téléphone] — [adresse électronique]', { size: 10, italic: true, color: C.muted }),
+  txt('Contact : [téléphone], [adresse électronique]', { size: 10, italic: true, color: C.muted }),
 ], 'DIFFUSION LIBRE'));
 
 // =====================================================================================================
 // 13 — Guide de mission (INTERNE — ne pas remettre)
 // =====================================================================================================
-D.push(write('13_Guide_de_mission_INTERNE.docx', 'Guide de mission — usage interne', [
-  ...cover('Guide de mission', 'Séjour de présentation de cinq jours — déroulé, messages, démonstration, questions attendues', 'USAGE INTERNE — ne pas remettre, ne pas projeter.'),
+D.push(write('13_Guide_de_mission_INTERNE.docx', 'Guide de mission : usage interne', [
+  ...cover('Guide de mission', 'Séjour de présentation de cinq jours : déroulé, messages, démonstration, questions attendues', 'USAGE INTERNE : ne pas remettre, ne pas projeter.'),
   h1('1', 'Les trois règles du séjour'),
   ...bullets([
     "Monter en engagement : écouter et respecter l'ordre institutionnel d'abord (J1), démontrer ensuite (J2–J3), obtenir un engagement écrit enfin (J4–J5). Sans signature, nom de point focal ou date au J5, le projet s'enlise.",
     "Le budget ne se projette jamais en plénière : il se présente en séance restreinte (J4), sur la proposition financière.",
-    "Le dossier précède tout : on parle de capacités et de logigrammes, jamais de « workflows », de numéros d'étapes ni de décomptes du cadre. Le cadre d'architecture est l'étape préalable, à engager.",
+    "Le dossier précède tout : on parle de capacités et de logigrammes, et non de « workflows », de numéros d'étapes ni de décomptes du cadre. Le cadre d'architecture est l'étape préalable, à engager.",
   ], { size: 10 }),
   h1('2', 'Jour par jour'),
   table(['Jour', 'Objectif', 'Support', 'Messages clés', 'Sortie attendue'], [9, 18, 22, 31, 20], [
     ['J1', 'Être reçu, cadrer le séjour', 'Deck 02 (9 pages) ; note 01 remise en main propre', "Une richesse inexploitée ; une transition sans rupture ; comprendre et prouver avant d'engager.", 'Programme et participants validés ; point focal connu'],
     ['J2', "Faire adhérer à la vision", 'Deck 03 (23 pages) ; démonstration', "Dix capacités souveraines ; l'IA prépare, l'humain décide ; souveraineté ; les deux échecs étrangers ; la Phase 0 en quatre résultats.", 'Questions et attentes notées ; ateliers J3 confirmés'],
     ['J3', 'Convaincre ceux qui porteront le projet', 'Matin : deck 04 ; après-midi : deck 05 ; explorateur', "Matin : le logigramme du BRQ, du bulletin reçu au bulletin diffusé ; le diagnostic terrain. Après-midi : hors ligne d'abord, énergie, trois niveaux, sécurité.", 'Besoins et contraintes relevés ; sites pilotes évoqués'],
-    ['J4', 'Rendre la décision possible', 'Deck 06 (restreint) ; proposition 07 ; lettre 08', "Libération par jalons ; réserve contrôlée, pas une caisse libre ; ce que la Phase 0 ne finance pas ; étape préalable à 65 M HT.", 'Réactions sur le budget ; projet de lettre discuté'],
+    ['J4', 'Rendre la décision possible', 'Deck 06 (restreint) ; proposition 07 ; lettre 08', "Libération par jalons ; réserve contrôlée, mobilisée sur autorisation ; ce que la Phase 0 ne finance pas ; étape préalable à 65 M HT.", 'Réactions sur le budget ; projet de lettre discuté'],
     ['J5', 'Repartir avec un engagement', 'Deck 10 ; relevé 11 ; informations 09', "Ce que nous avons entendu ; ce que nous proposons ; les prochaines étapes datées.", 'Relevé signé ou validé ; point focal ; calendrier'],
   ], { size: 8 }),
   h1('3', 'La démonstration'),
-  para("L'explorateur fonctionne sans réseau. Le lancer en mode présentation : le bandeau et ses totaux disparaissent. Il se présente comme un aperçu du cadre d'architecture — « voici à quoi ressemblera le cadre » —, jamais comme un livrable déjà remis : ne remettre ni fichier ni document détaillé, ils relèvent de l'étape préalable."),
+  para("L'explorateur fonctionne sans réseau. Le lancer en mode présentation : le bandeau et ses totaux disparaissent. Il se présente comme un aperçu du cadre d'architecture (« voici à quoi ressemblera le cadre »), et non comme un livrable déjà remis : ne remettre ni fichier ni document détaillé, ils relèvent de l'étape préalable."),
   table(['Ordre', 'Adresse', 'Ce que l\'on montre'], [8, 30, 62], [
     ['1', '#/carte', "Les dix capacités et les flux qui les relient : l'information entre, devient connaissance, éclaire la décision."],
     ['2', '#/capacite/CS06', "Une capacité : ses sous-capacités, ses logigrammes, l'effet souverain produit."],
@@ -352,20 +352,20 @@ D.push(write('13_Guide_de_mission_INTERNE.docx', 'Guide de mission — usage int
   para("En cas de panne : le PDF 14 reprend ces écrans ; l'ordinateur de secours porte la même version. Une coupure de courant pendant la démonstration est un argument : la plateforme est conçue pour fonctionner hors ligne."),
   h1('4', 'Questions attendues'),
   table(['Question', 'Réponse'], [34, 66], [
-    ["Pourquoi ne pas acheter un produit existant ?", "C'est exactement ce qui a échoué en Belgique et en France : des solutions imposées, non adaptées au terrain ni aux procédures. La Phase 0 adapte la technologie au terrain au lieu de l'importer."],
+    ["Pourquoi ne pas acheter un produit existant ?", "Ce type d'approche a échoué en Belgique et en France : des solutions imposées, non adaptées au terrain ni aux procédures. La Phase 0 adapte la technologie au terrain au lieu de l'importer."],
     ['Et si le réseau ou l\'électricité manquent ?', "La plateforme est pensée « toujours active, parfois connectée » : saisie et contrôle en local, file d'attente, synchronisation dès que le réseau revient. La Phase 0 le prouve sur des sites ruraux."],
     ["Et si l'IA se trompe ?", "Elle ne décide rien : elle propose. Aucune information ne fait foi, aucune alerte n'est confirmée, aucun rapport n'est diffusé sans validation par un responsable identifié. En cas de sources insuffisantes, elle refuse de répondre."],
     ['À qui appartiennent les données ?', "À l'État, de façon exclusive et inaliénable. Hébergement national ; code source propriété de l'État, sous séquestre."],
     ['Pourquoi douze mois et 3,5 Md ?', "Parce que la Phase 0 n'est pas une étude : elle achète la connaissance du terrain, les preuves techniques, les compétences et la réduction de risque. Le budget est libéré par jalons, contre des livrables vérifiables ; la réserve n'est mobilisée que sur autorisation. (Séance restreinte uniquement.)"],
-    ['Quel gain chiffré ?', "Aucun chiffre sans ligne de base mesurée : la Phase 0 mesure d'abord la situation actuelle — délais, champs incomplets, documents perdus — et fixe ensuite des objectifs chiffrés."],
-    ['Qui décide de la classification et des accès ?', "L'institution. La plateforme applique sa doctrine ; les questions de sécurité qui en relèvent sont instruites avec l'autorité compétente, jamais tranchées à sa place."],
+    ['Quel gain chiffré ?', "Aucun chiffre sans ligne de base mesurée : la Phase 0 mesure d'abord la situation actuelle (délais, champs incomplets, documents perdus) et fixe ensuite des objectifs chiffrés."],
+    ['Qui décide de la classification et des accès ?', "L'institution. La plateforme applique sa doctrine ; les questions de sécurité qui en relèvent sont instruites avec l'autorité compétente, et non tranchées à sa place."],
   ], { size: 8.5 }),
   h1('5', 'Matériel et confidentialité'),
   ...bullets([
     "Deux ordinateurs portant l'explorateur (version construite, sans réseau) et les decks ; adaptateurs HDMI et VGA ; télécommande de présentation ; batterie externe ; rallonge.",
     "Tous les documents imprimés avant le départ ; exemplaires numérotés ; ceux des ateliers récupérés en fin de séance.",
     "Aucune clé USB laissée sur place ; aucun document détaillé du cadre remis.",
-    "Fiche de relevé en séance : noter les noms, fonctions, demandes et objections — elles nourrissent le relevé de conclusions du J5.",
+    "Fiche de relevé en séance : noter les noms, fonctions, demandes et objections, elles nourrissent le relevé de conclusions du J5.",
   ], { size: 10 }),
 ], 'USAGE INTERNE'));
 

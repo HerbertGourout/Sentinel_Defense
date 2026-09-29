@@ -6,11 +6,11 @@
  "nDec": 2,
  "nBranches": 5,
  "zones": [
-  "Zone 1 · De la décision au plan d'action — étapes 1 à 6",
-  "Zone 2 · Transmission, exécution et contrôle — étapes 7 à 11",
-  "Zone 3 · Écarts et mesures correctives — étapes 12 et 13",
-  "Zone 4 · Validation du résultat et clôture — étapes 14 à 16",
-  "Zone 5 · Compte rendu et capitalisation — étapes 17 à 19"
+  "Zone 1 · De la décision au plan d'action : étapes 1 à 6",
+  "Zone 2 · Transmission, exécution et contrôle : étapes 7 à 11",
+  "Zone 3 · Écarts et mesures correctives : étapes 12 et 13",
+  "Zone 4 · Validation du résultat et clôture : étapes 14 à 16",
+  "Zone 5 · Compte rendu et capitalisation : étapes 17 à 19"
  ],
  "services": [
   {
@@ -514,27 +514,27 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · De la décision au plan d'action — étapes 1 à 6",
+   "label": "Zone 1 · De la décision au plan d'action : étapes 1 à 6",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Transmission, exécution et contrôle — étapes 7 à 11",
+   "label": "Zone 2 · Transmission, exécution et contrôle : étapes 7 à 11",
    "at": "7",
    "palette": "business"
   },
   {
-   "label": "Zone 3 · Écarts et mesures correctives — étapes 12 et 13",
+   "label": "Zone 3 · Écarts et mesures correctives : étapes 12 et 13",
    "at": "12",
    "palette": "decision"
   },
   {
-   "label": "Zone 4 · Validation du résultat et clôture — étapes 14 à 16",
+   "label": "Zone 4 · Validation du résultat et clôture : étapes 14 à 16",
    "at": "14",
    "palette": "human"
   },
   {
-   "label": "Zone 5 · Compte rendu et capitalisation — étapes 17 à 19",
+   "label": "Zone 5 · Compte rendu et capitalisation : étapes 17 à 19",
    "at": "17",
    "palette": "business"
   }

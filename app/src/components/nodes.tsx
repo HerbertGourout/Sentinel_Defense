@@ -394,7 +394,7 @@ export type GateData = { label: string; mois: number; condition: string; palette
 export type GateNode = Node<GateData, 'gate'>;
 export function GateNodeView({ data, selected }: NodeProps<GateNode>) {
   const pal = paletteByName(data.palette);
-  const dash = data.label.indexOf(' — ');
+  const dash = data.label.indexOf(' - ');
   return (
     <div style={box(pal, selected, {
       background: `linear-gradient(160deg, ${pal.fill}, ${pal.band})`,

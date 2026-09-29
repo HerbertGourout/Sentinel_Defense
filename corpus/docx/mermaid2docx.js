@@ -519,7 +519,7 @@ function emitChain(from, stop, opts = {}) {
         listRuns.push(t(' → ' + (st.num ? st.num : st.title) + (i < branches.length - 1 ? '      ' : ''), { size: 8.5, bold: true, color: C.ink2 }));
       });
     } else {
-      listRuns.push(t(`${branches.length} parcours possibles — voir ci-dessous`, { size: 8.5, bold: true, color: C.decision.badge }));
+      listRuns.push(t(`${branches.length} parcours possibles : voir ci-dessous`, { size: 8.5, bold: true, color: C.decision.badge }));
     }
     emitNode(cur, { ...(first ? opts : {}), extra: [p(listRuns, { align: AlignmentType.CENTER, before: 110, after: 0, line: 270 })] });
     first = false;
@@ -551,7 +551,7 @@ function emitChain(from, stop, opts = {}) {
 emitChain(start, null);
 rows.push(...pendingBands); pendingBands = [];   // rien ne suit : les bandes restantes sont posées telles quelles
 if (cfg.showEndBand && lastEmitted) {
-  const endBand = bandRow([t(cfg.endBandText || ('Fin du flux — ' + stepOf[lastEmitted].title), { size: 10, bold: true, color: C.human.bandText, spacing: 4 })], C.human.band);
+  const endBand = bandRow([t(cfg.endBandText || ('Fin du flux : ' + stepOf[lastEmitted].title), { size: 10, bold: true, color: C.human.bandText, spacing: 4 })], C.human.band);
   if (cfg.keepBands && rows.length > 1) {
     // keepBands : la bande de fin reste solidaire de la dernière ligne du flux
     const last = rows.pop();
@@ -707,7 +707,7 @@ const footer = new Footer({ children: [
       t(cfg.orgShort, { size: 8.5, bold: true, color: C.ink }),
       t('  ·  ' + cfg.title + '  ·  ' + cfg.version + '  ·  Proposé par ', { size: 8.5, color: C.muted }),
       t(cfg.proposedBy, { size: 8.5, bold: true, color: C.ink }),
-      t('  —  ' + cfg.proposedByDesc, { size: 8, color: C.muted, italic: true }),
+      t('  -  ' + cfg.proposedByDesc, { size: 8, color: C.muted, italic: true }),
       t('\tPage ', { size: 8.5, bold: true, color: C.sentinel.stroke }),
       new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 17, bold: true, color: C.sentinel.stroke }),
       t(' / ', { size: 8.5, bold: true, color: C.sentinel.stroke }),
@@ -755,7 +755,7 @@ const indicatorsBlock = !(cfg.indicators || []).length ? [] : (() => {
     const fill = n % 2 ? C.bg : undefined;
     return row([
       indCell(t(ind.label, { size: 9, color: C.ink }), IND_W[0], { fill }),
-      indCell(t(ind.at || '—', { size: 9, color: C.muted }), IND_W[1], { fill }),
+      indCell(t(ind.at || '-', { size: 9, color: C.muted }), IND_W[1], { fill }),
       indCell(t(ind.sens === 'up' ? '▲' : '▼',
         { size: 10, bold: true, color: ind.sens === 'up' ? C.human.stroke : C.sentinel.stroke }),
         IND_W[2], { fill, align: AlignmentType.CENTER }),

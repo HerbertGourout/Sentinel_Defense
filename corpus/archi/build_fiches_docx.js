@@ -20,7 +20,7 @@ const { C, t, p, cell, row, h1, h2, body, badge, headRow, widths, txt, bullets, 
 
 const OUT = path.join(__dirname, 'SENTINEL_DEFENSE_Capability_Architecture_Etape2_Fiches.docx');
 const CFG = {
-  title: 'Capability Architecture SENTINEL DEFENSE — Fiches de capacité',
+  title: 'Capability Architecture SENTINEL DEFENSE : Fiches de capacité',
   version: 'v1.0', classification: 'DIFFUSION RESTREINTE',
   org: 'SENTINEL DEFENSE  ·  DIRECTION DE LA TRANSFORMATION DATA', orgShort: 'SENTINEL DEFENSE',
   proposedBy: 'HIDIYA', proposedByDesc: 'Cabinet de conseil stratégique en innovation logicielle et intelligence artificielle',
@@ -42,7 +42,7 @@ function pointsFor(cs) {
   return CT.POINTS.filter(pt => (pt.titre + ' ' + pt.detail).includes(cs.id) || wfs.some(w => new RegExp('\\b' + w + '\\b', 'i').test(pt.titre + ' ' + pt.detail)));
 }
 const note = (text, pal) => new Table({ columnWidths: [W], width: { size: W, type: WidthType.DXA }, borders: TABLE_NOB,
-  rows: [row([cell(p([t('Hypothèse de travail retenue — ', { size: 9, bold: true, color: pal.badge }), t(text, { size: 9, color: C.ink2, italic: true })], { after: 0, line: 250 }), W,
+  rows: [row([cell(p([t('Hypothèse de travail retenue : ', { size: 9, bold: true, color: pal.badge }), t(text, { size: 9, color: C.ink2, italic: true })], { after: 0, line: 250 }), W,
     { fill: pal.fill, margins: { top: 90, bottom: 90, left: 140, right: 140 }, borders: { top: NOB.top, bottom: NOB.bottom, left: bd(pal.stroke, 18), right: NOB.right } })])] });
 
 // ----------------------------------------------------------------- une fiche
@@ -75,8 +75,8 @@ function fiche(cs, index) {
       ...[
         ['Type', cs.type], ['Bénéficiaires', cs.beneficiaires],
         ['Réalisateurs (niveau 3)', cs.workflows.map(wfTitle).join(' · ')],
-        ['Contributeurs', contribs.length ? contribs.map(wfTitle).join(' · ') : '—'],
-        ['Sous-capacités', `${subs.length} — dont ${covered} couvertes par un logigramme`],
+        ['Contributeurs', contribs.length ? contribs.map(wfTitle).join(' · ') : '-'],
+        ['Sous-capacités', `${subs.length}dont ${covered} couvertes par un logigramme`],
         ['Services habilitants (niveau 4)', `${nSvc}`],
         ['Contrôles humains et de gouvernance', `${controls.length}`],
         ['Indicateurs de pilotage', `${inds.length}`],
@@ -90,10 +90,10 @@ function fiche(cs, index) {
 
   // ---- 3. garanties
   const gW = widths(W, [16, 84]);
-  const gRows = [headRow(['Garantie', 'Comment la capacité la porte — étape ou service qui l\'assure'], gW)];
+  const gRows = [headRow(['Garantie', 'Comment la capacité la porte : étape ou service qui l\'assure'], gW)];
   for (const [key, label] of GARANTIES) {
-    const v = F.garanties[key] || '—';
-    const weak = /^—|À confirmer/.test(v);
+    const v = F.garanties[key] || '-';
+    const weak = /^(Assurée par|Non portée)|À confirmer/.test(v);
     gRows.push(row([
       cell(txt(label, { bold: true, size: 9, color: weak ? C.muted : C.ink }), gW[0], { fill: weak ? undefined : pal.fill }),
       cell(txt(v, { size: 9, color: weak ? C.muted : C.ink2, italic: weak }), gW[1]),
@@ -119,7 +119,7 @@ function fiche(cs, index) {
         cell([p([t(sv.ref, { size: 8.5, bold: true, color: C.sentinel.badge }), t('  ·  ét. ' + sv.steps.join(', '), { size: 8, color: C.muted })], { after: 10, line: 230 }),
               p(t(sv.doc, { size: 7.5, color: C.muted, italic: true }), { after: 0, line: 220 })], sW[0]),
         cell(txt(sv.title, { bold: true, size: 9, color: C.ink }), sW[1]),
-        cell(txt(sv.valeur || '—', { size: 8.5, italic: true }), sW[2]),
+        cell(txt(sv.valeur || '-', { size: 8.5, italic: true }), sW[2]),
       ]));
       out.push(new Table({ columnWidths: sW, width: { size: W, type: WidthType.DXA }, rows: rws }));
     } else {
@@ -153,7 +153,7 @@ function fiche(cs, index) {
     cell(p(badge(s.nature, NPAL[s.nature], 7.5), { after: 0 }), cW[2]), cell(txt(s.title, { size: 9, color: C.ink }), cW[3]),
   ]));
   out.push(new Table({ columnWidths: cW, width: { size: W, type: WidthType.DXA }, rows: cRows }));
-  const loops = cs.workflows.flatMap(k => dumps[k].loops.map(l => `${wfTitle(k)} : ${l.label} (${l.from} → ${l.to})`));
+  const loops = cs.workflows.flatMap(k => dumps[k].loops.map(l => `${wfTitle(k)} : ${l.label} (${l.from} vers ${l.to})`));
   if (loops.length) out.push(p([t('Boucles et raccords  ', { size: 8.5, bold: true, color: C.ink }), t(loops.join('  ·  '), { size: 8.5, color: C.ink2 })], { before: 80, after: 0, line: 240 }));
 
   // ---- 7. indicateurs
@@ -175,9 +175,9 @@ function fiche(cs, index) {
   const dW = widths(W, [50, 50]);
   out.push(new Table({ columnWidths: dW, width: { size: W, type: WidthType.DXA }, borders: TABLE_NOB, rows: [row([
     cell([p(t('Reçoit de', { size: 9, bold: true, color: pal.badge, spacing: 8 }), { after: 50 }),
-      ...(amont.length ? bullets(amont.map(d => `${d.de} — ${d.quoi}`), { size: 9, color: pal.badge }) : [txt('—', { size: 9 })])], dW[0], { borders: NOB, margins: { top: 0, bottom: 0, left: 0, right: 200 } }),
+      ...(amont.length ? bullets(amont.map(d => `${d.de} - ${d.quoi}`), { size: 9, color: pal.badge }) : [txt('-', { size: 9 })])], dW[0], { borders: NOB, margins: { top: 0, bottom: 0, left: 0, right: 200 } }),
     cell([p(t('Fournit à', { size: 9, bold: true, color: pal.badge, spacing: 8 }), { after: 50 }),
-      ...(aval.length ? bullets(aval.map(d => `${d.vers} — ${d.quoi}`), { size: 9, color: pal.badge }) : [txt('—', { size: 9 })])], dW[1], { borders: NOB, margins: { top: 0, bottom: 0, left: 0, right: 0 } }),
+      ...(aval.length ? bullets(aval.map(d => `${d.vers} - ${d.quoi}`), { size: 9, color: pal.badge }) : [txt('-', { size: 9 })])], dW[1], { borders: NOB, margins: { top: 0, bottom: 0, left: 0, right: 0 } }),
   ], { split: true })] }));
 
   // ---- 9. conditions, hypothèse, points ouverts
@@ -197,7 +197,7 @@ function fiche(cs, index) {
     ['Logigrammes', `${cs.workflows.length} réalisateur${cs.workflows.length > 1 ? 's' : ''}, ${contribs.length} contributeur${contribs.length > 1 ? 's' : ''}`],
     ['Contrôles', `${controls.filter(c => c.nature === 'Contrôle humain').length} humains · ${controls.filter(c => c.nature === 'Gouvernance / sécurité').length} gouvernance · ${controls.filter(c => c.nature === 'Décision').length} décisions · ${loops.length} boucles`],
     ['Indicateurs', `${inds.length}, sans cible fixée`],
-    ['Garanties portées en propre', `${GARANTIES.filter(([k]) => !/^—|À confirmer/.test(F.garanties[k] || '—')).length} / 7`],
+    ['Garanties portées en propre', `${GARANTIES.filter(([k]) => !/^(Assurée par|Non portée)|À confirmer/.test(F.garanties[k] || '-')).length} / 7`],
   ];
   const kW = widths(W, [22, 78]);
   out.push(unsplittable(new Table({ columnWidths: kW, width: { size: W, type: WidthType.DXA }, rows: cov.map(([a, b]) => row([
@@ -215,7 +215,7 @@ function fiche(cs, index) {
     ]));
   });
   mRows.push(row([cell(txt(RESERVES.maturite, { size: 8.5, italic: true, color: C.muted }), W, { span: 3, borders: NOB })]));
-  out.push(unsplittable(new Table({ columnWidths: mW, width: { size: W, type: WidthType.DXA }, rows: mRows }), W, `${cs.id}.11   Niveaux de maturité — proposition à calibrer`));
+  out.push(unsplittable(new Table({ columnWidths: mW, width: { size: W, type: WidthType.DXA }, rows: mRows }), W, `${cs.id}.11   Niveaux de maturité : proposition à calibrer`));
   return out;
 }
 
@@ -226,14 +226,14 @@ A.push(p(t('Fiches de capacité CS01 à CS10', { size: 30, bold: true, color: C.
 A.push(p(t('Dix capacités souveraines, décrites jusqu\'aux services habilitants qui les réalisent', { size: 14, italic: true, color: C.muted }), { after: 200 }));
 A.push(p([t('Version ', { size: 9, color: C.muted }), t(CFG.version, { size: 9, bold: true, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }),
   t(CFG.date, { size: 9, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }), t(CFG.classification, { size: 9, bold: true, color: C.ink }),
-  t('    ·    Se lit avec le document d\'étape 1 — Capability Map', { size: 9, color: C.muted })], { after: 240 }));
+  t('    ·    Se lit avec le document d\'étape 1 : Capability Map', { size: 9, color: C.muted })], { after: 240 }));
 
 A.push(h1('0', 'Guide de lecture des fiches'));
 A.push(body(t('Chaque fiche suit la même structure en onze rubriques, de sorte qu\'un lecteur puisse comparer les capacités entre elles et retrouver, pour chacune, la même information au même endroit.', { size: 10.5 })));
 const GUIDE = [
   ['.1  Énoncé', 'Ce que la capacité permet à l\'État de faire, en une lecture ; carte d\'identité chiffrée en regard.'],
   ['.2  Ce que l\'État acquiert', 'Les effets opérationnels et de souveraineté, extraits des valeurs ajoutées des logigrammes.'],
-  ['.3  Garanties', 'Souveraineté, confidentialité, résilience, interopérabilité, auditabilité, sécurité, contrôle humain — avec l\'étape ou le service qui porte chacune. « — » : garantie assurée par CS09 ; « À confirmer » : non établie par le corpus.'],
+  ['.3  Garanties', 'Souveraineté, confidentialité, résilience, interopérabilité, auditabilité, sécurité, contrôle humain : avec l\'étape ou le service qui porte chacune. « : » : garantie assurée par CS09 ; « À confirmer » : non établie par le corpus.'],
   ['.4  Sous-capacités et services', 'Le niveau 2 et, sous chaque sous-capacité, les services habilitants de niveau 4 qui la réalisent, cités avec leur référence « Capacité Cnn » du document de logigramme.'],
   ['.5  Logigrammes', 'Réalisateurs principaux et contributeurs, avec acteurs, produits et données sensibles issus de la matrice de traçabilité.'],
   ['.6  Contrôles', 'Toutes les étapes humaines, de gouvernance et de décision des logigrammes réalisateurs, avec leurs boucles.'],
@@ -241,15 +241,15 @@ const GUIDE = [
   ['.8  Dépendances', 'Ce que la capacité reçoit des autres et ce qu\'elle leur fournit.'],
   ['.9  Conditions et points ouverts', 'Conditions de succès, hypothèse de travail retenue pour les arbitrages, renvoi aux points d\'architecture de l\'étape 1.'],
   ['.10  État de couverture', 'Sous-capacités couvertes, services, contrôles, indicateurs, garanties portées en propre.'],
-  ['.11  Niveaux de maturité', 'Échelle 0 à 5 commune aux dix capacités — fragmenté, numérisé, standardisé, intégré, automatisé et mesuré, résilient et souverain — décrite pour la capacité ; le corpus décrit la cible de niveau 4. Proposition à calibrer avec l\'institution.'],
+  ['.11  Niveaux de maturité', 'Échelle 0 à 5 commune aux dix capacités (fragmenté, numérisé, standardisé, intégré, automatisé et mesuré, résilient et souverain) décrite pour la capacité ; le corpus décrit la cible de niveau 4. Proposition à calibrer avec l\'institution.'],
 ];
 const guW = widths(W, [22, 78]);
 A.push(new Table({ columnWidths: guW, width: { size: W, type: WidthType.DXA }, rows: GUIDE.map(([a, b]) => row([
   cell(txt(a, { bold: true, size: 9.5, color: C.ink }), guW[0], { fill: C.bg }), cell(txt(b, { size: 9.5 }), guW[1])])) }));
-A.push(body(t('Les quatre arbitrages laissés ouverts à l\'issue de l\'étape 1 — production et BRQ, périmètre de la gestion des alertes, rattachement de la logistique, dualité de l\'assistance IA — sont traités avec le rattachement principal retenu dans la Capability Map ; chaque fiche concernée porte l\'hypothèse de travail en rubrique .9. Aucun contenu métier n\'est inventé : les rubriques .4 à .8 sont assemblées mécaniquement depuis les ' + Object.keys(dumps).length + ' logigrammes.', { size: 10 }), { before: 160 }));
+A.push(body(t('Les quatre arbitrages laissés ouverts à l\'issue de l\'étape 1 (production et BRQ, périmètre de la gestion des alertes, rattachement de la logistique, dualité de l\'assistance IA) sont traités avec le rattachement principal retenu dans la Capability Map ; chaque fiche concernée porte l\'hypothèse de travail en rubrique .9. Aucun contenu métier n\'est inventé : les rubriques .4 à .8 sont assemblées mécaniquement depuis les ' + Object.keys(dumps).length + ' logigrammes.', { size: 10 }), { before: 160 }));
 
 // synthèse de couverture
-A.push(h1('0 bis', 'Vue d\'ensemble — couverture des dix capacités'));
+A.push(h1('0 bis', 'Vue d\'ensemble : couverture des dix capacités'));
 const ovW = widths(W, [6, 30, 10, 12, 12, 14, 8, 8]);
 const ovRows = [headRow(['Id', 'Capacité', 'Type', 'Sous-capacités couvertes', 'Services habilitants', 'Contrôles (hum. · gouv. · déc.)', 'Indicateurs', 'Garanties'], ovW)];
 let TOT = { sub: 0, cov: 0, svc: 0, ind: 0 };
@@ -258,7 +258,7 @@ for (const cs of CT.L1) {
   const nSvc = Object.values(byCS[cs.id]).reduce((a, l) => a + l.length, 0);
   const ctrl = cs.workflows.flatMap(k => dumps[k].steps.filter(s => s.nature !== 'Étape métier'));
   const inds = cs.workflows.reduce((a, k) => a + dumps[k].indicators.length, 0);
-  const gar = GARANTIES.filter(([k]) => !/^—|À confirmer/.test(FICHES[cs.id].garanties[k] || '—')).length;
+  const gar = GARANTIES.filter(([k]) => !/^(Assurée par|Non portée)|À confirmer/.test(FICHES[cs.id].garanties[k] || '-')).length;
   TOT.sub += subs.length; TOT.cov += covered; TOT.svc += nSvc; TOT.ind += inds;
   ovRows.push(row([
     cell(p(badge(cs.id, pal, 8.5), { after: 0 }), ovW[0], { fill: pal.fill }), cell(txt(cs.nom, { size: 9, bold: true, color: C.ink }), ovW[1]),
@@ -283,7 +283,7 @@ A.push(new Table({ columnWidths: ovW, width: { size: W, type: WidthType.DXA }, r
   const distincts = Object.keys(seen).length;
   const multi = Object.values(seen).filter(n => n > 1).length;
   const orphelines = TOT.sub - TOT.cov;
-  A.push(p(t(`Les ${distincts} services habilitants du corpus donnent ${TOT.svc} rattachements : ${multi} servent plusieurs sous-capacités parce qu'ils portent une garantie transverse — chiffrement (CS09.7) ou retour d'expérience (CS10.5). ${orphelines === 0 ? 'Aucune sous-capacité n\'est sans logigramme.' : `${orphelines} sous-capacité(s) restent sans logigramme.`}`,
+  A.push(p(t(`Les ${distincts} services habilitants du corpus donnent ${TOT.svc} rattachements : ${multi} servent plusieurs sous-capacités parce qu'ils portent une garantie transverse : chiffrement (CS09.7) ou retour d'expérience (CS10.5). ${orphelines === 0 ? 'Aucune sous-capacité n\'est sans logigramme.' : `${orphelines} sous-capacité(s) restent sans logigramme.`}`,
     { size: 8.5, italic: true, color: C.muted }), { before: 100, after: 0, line: 360 }));
 }
 

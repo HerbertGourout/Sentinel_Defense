@@ -23,7 +23,7 @@ const { C, t, p, cell, row, h1, h2, body, badge, headRow, widths, txt, band, spa
 
 const OUT = path.join(__dirname, 'SENTINEL_DEFENSE_Capability_Architecture_Note_Accompagnement.docx');
 const CFG = {
-  title: 'Capability Architecture SENTINEL DEFENSE — Note d\'accompagnement',
+  title: 'Capability Architecture SENTINEL DEFENSE : Note d\'accompagnement',
   version: 'v1.0', classification: 'DIFFUSION RESTREINTE',
   org: 'SENTINEL DEFENSE  ·  DIRECTION DE LA TRANSFORMATION DATA', orgShort: 'SENTINEL DEFENSE',
   proposedBy: 'HIDIYA', proposedByDesc: 'Cabinet de conseil stratégique en innovation logicielle et intelligence artificielle',
@@ -66,7 +66,7 @@ A.push(h1('1', 'Objet du dossier'));
 for (const s of N.OBJET) A.push(body(rich(s)));
 
 // ---------------------------------------------------------------- 2. périmètre et réserves
-A.push(h1('2', 'Périmètre et réserves — à lire avant tout le reste'));
+A.push(h1('2', 'Périmètre et réserves : à lire avant tout le reste'));
 for (const s of N.PERIMETRE) A.push(body(rich(s)));
 if (META) {
   A.push(spacer(80));
@@ -79,11 +79,11 @@ A.push(h1('3', 'Ce que contient le dossier'));
 const iw = widths(W, [22, 12, 66]);
 const inv = [headRow(['Niveau', 'Nombre', 'Ce que c\'est'], iw)];
 const INV = [
-  ['Capacités souveraines', COUNT.cs, "Niveau 1 — ce que l'État acquiert, formulé en effets opérationnels et stable dans le temps."],
-  ['Sous-capacités', COUNT.sub, "Niveau 2 — la décomposition de chaque capacité en résultats, non en technologies."],
-  ['Logigrammes', COUNT.wf, "Niveau 3 — les processus opérationnels, considérés comme des réalisations qui supportent les capacités."],
+  ['Capacités souveraines', COUNT.cs, "Niveau 1 : ce que l'État acquiert, formulé en effets opérationnels et stable dans le temps."],
+  ['Sous-capacités', COUNT.sub, "Niveau 2 : la décomposition de chaque capacité en résultats, non en technologies."],
+  ['Logigrammes', COUNT.wf, "Niveau 3 : les processus opérationnels, considérés comme des réalisations qui supportent les capacités."],
   ['Étapes de processus', COUNT.steps, "Le détail des processus, avec leurs décisions, leurs contrôles humains et leurs verrous de gouvernance."],
-  ['Services habilitants', COUNT.svc, "Niveau 4 — ce que la plateforme apporte à chaque étape. C'est là, et là seulement, que les technologies apparaissent."],
+  ['Services habilitants', COUNT.svc, "Niveau 4 : ce que la plateforme apporte à chaque étape. C'est là, et là seulement, que les technologies apparaissent."],
   ['Indicateurs de pilotage', COUNT.ind, "Rattachés à une étape précise. Aucun ne porte de cible : une cible relève de la doctrine de l'institution."],
 ];
 for (const [l, n, d] of INV) {
@@ -95,7 +95,7 @@ for (const [l, n, d] of INV) {
 }
 A.push(new Table({ columnWidths: iw, width: { size: W, type: WidthType.DXA }, rows: inv }));
 if (META) {
-  A.push(p(t(`L'ensemble est également remis sous forme d'un graphe exploitable par machine : ${META.nodes} objets et ${META.edges} relations typées, dérivés mécaniquement des mêmes sources. Il permet d'interroger le dossier — « quels services portent cette sous-capacité », « quels processus touche ce point d'architecture » — sans relire les documents.`,
+  A.push(p(t(`L'ensemble est également remis sous forme d'un graphe exploitable par machine : ${META.nodes} objets et ${META.edges} relations typées, dérivés mécaniquement des mêmes sources. Il permet d'interroger le dossier (« quels services portent cette sous-capacité », « quels processus touche ce point d'architecture ») sans relire les documents.`,
     { size: 8.5, italic: true, color: C.muted }), { before: 100, after: 0, line: 360 }));
 }
 

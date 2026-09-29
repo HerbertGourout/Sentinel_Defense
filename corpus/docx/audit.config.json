@@ -7,17 +7,17 @@
   "zones": [
     {
       "at": "A",
-      "label": "Zone 1 · Qualification de l'action — étapes 1 à 4",
+      "label": "Zone 1 · Qualification de l'action : étapes 1 à 4",
       "palette": "business"
     },
     {
       "at": "E",
-      "label": "Zone 2 · Enregistrement et historisation — étapes 5 à 7",
+      "label": "Zone 2 · Enregistrement et historisation : étapes 5 à 7",
       "palette": "business"
     },
     {
       "at": "H",
-      "label": "Zone 3 · Consolidation et restitution des preuves — étapes 8 à 10",
+      "label": "Zone 3 · Consolidation et restitution des preuves : étapes 8 à 10",
       "palette": "business"
     }
   ],

@@ -20,7 +20,7 @@ const { C, t, p, cell, row, h1, h2, body, badge, headRow, widths, txt, band, spa
 
 const OUT = path.join(__dirname, 'SENTINEL_DEFENSE_Capability_Architecture_Fiches_Decision.docx');
 const CFG = {
-  title: 'Capability Architecture SENTINEL DEFENSE — Fiches de décision',
+  title: 'Capability Architecture SENTINEL DEFENSE : Fiches de décision',
   version: 'v1.0', classification: 'DIFFUSION RESTREINTE',
   org: 'SENTINEL DEFENSE  ·  DIRECTION DE LA TRANSFORMATION DATA', orgShort: 'SENTINEL DEFENSE',
   proposedBy: 'HIDIYA', proposedByDesc: 'Cabinet de conseil stratégique en innovation logicielle et intelligence artificielle',
@@ -37,11 +37,11 @@ A.push(body([
   t(`${CT.POINTS.filter(x => x.kind === 'Manque').length} manques, ${CT.POINTS.filter(x => x.kind === 'À confirmer').length} points à confirmer, ${CT.POINTS.filter(x => x.kind === 'Arbitrage').length} arbitrages`, { size: 9.5, bold: true, color: C.ink }),
   t(' et ', { size: 9.5 }),
   t(`${CT.POINTS.filter(x => x.kind === 'Décision prise').length} décisions déjà prises`, { size: 9.5, bold: true, color: C.ink }),
-  t('. Les manques qui relevaient de la modélisation — un processus absent que la logique du corpus appelait — sont portés par des logigrammes dédiés. Les quatre points instruits ici ne relèvent pas de la modélisation : ils relèvent de la doctrine de sécurité de l\'institution. Le corpus porte lui-même, pour trois d\'entre eux, la mention « à instruire avec l\'autorité de sécurité ».', { size: 9.5 }),
+  t('. Les manques qui relevaient de la modélisation (un processus absent que la logique du corpus appelait) sont portés par des logigrammes dédiés. Les quatre points instruits ici ne relèvent pas de la modélisation : ils relèvent de la doctrine de sécurité de l\'institution. Le corpus porte lui-même, pour trois d\'entre eux, la mention « à instruire avec l\'autorité de sécurité ».', { size: 9.5 }),
 ], { after: 140 }));
 A.push(body([
   t('Aucune de ces quatre fiches n\'apporte de réponse. ', { size: 9.5, bold: true, color: C.ink }),
-  t('Chacune établit ce que le corpus couvre — avec ses références de service vérifiées —, ce qu\'il ne couvre pas, qui est compétent pour décider, les options ouvertes et leurs conséquences sur la carte des capacités. La rubrique « Ce que le corpus établit » est le seul endroit où ce document se prononce, et uniquement sur des faits vérifiables dans le corpus : c\'est un constat, pas une recommandation.', { size: 9.5 }),
+  t('Chacune établit ce que le corpus couvre, avec ses références de service vérifiées, ce qu\'il ne couvre pas, qui est compétent pour décider, les options ouvertes et leurs conséquences sur la carte des capacités. La rubrique « Ce que le corpus établit » est le seul endroit où ce document se prononce, et uniquement sur des faits vérifiables dans le corpus : elle constate et ne recommande pas.', { size: 9.5 }),
 ], { after: 140 }));
 A.push(body([
   t(RESERVES.DecisionSheet, { size: 9.5, italic: true, color: C.muted }),
@@ -101,7 +101,7 @@ function fiche(d) {
   out.push(new Table({ columnWidths: ow, width: { size: W, type: WidthType.DXA }, rows: oRows }));
 
   out.push(spacer(120));
-  out.push(band('Ce que le corpus établit — constat, non recommandation', C.learn, W, { size: 9 }));
+  out.push(band('Ce que le corpus établit : constat, non recommandation', C.learn, W, { size: 9 }));
   out.push(p(t(d.eclairage, { size: 9.5, color: C.ink }), { after: 120, line: 360, align: AlignmentType.JUSTIFIED }));
 
   out.push(h2('Effets sur la carte si la décision est prise'));

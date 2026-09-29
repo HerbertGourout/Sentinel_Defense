@@ -7,22 +7,22 @@
   "zones": [
     {
       "at": "A",
-      "label": "Zone 1 · Cadrage du besoin et du périmètre autorisé — étapes 1 à 3",
+      "label": "Zone 1 · Cadrage du besoin et du périmètre autorisé : étapes 1 à 3",
       "palette": "business"
     },
     {
       "at": "D",
-      "label": "Zone 2 · Recherche et sélection — étapes 4 et 5",
+      "label": "Zone 2 · Recherche et sélection : étapes 4 et 5",
       "palette": "business"
     },
     {
       "at": "F",
-      "label": "Zone 3 · Contextualisation et mise en relation — étapes 6 à 9",
+      "label": "Zone 3 · Contextualisation et mise en relation : étapes 6 à 9",
       "palette": "business"
     },
     {
       "at": "J",
-      "label": "Zone 4 · Qualification et restitution — étapes 10 à 12",
+      "label": "Zone 4 · Qualification et restitution : étapes 10 à 12",
       "palette": "business"
     }
   ],

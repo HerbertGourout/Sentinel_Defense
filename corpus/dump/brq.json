@@ -6,10 +6,10 @@
  "nDec": 0,
  "nBranches": 0,
  "zones": [
-  "Zone 1 · Déclenchement et cadrage — étapes 1 à 3",
-  "Zone 2 · Consolidation, analyse et génération — étapes 4 à 8",
-  "Zone 3 · Contrôle qualité et relecture — étapes 9 et 10",
-  "Zone 4 · Validation, diffusion et archivage — étapes 11 à 13"
+  "Zone 1 · Déclenchement et cadrage : étapes 1 à 3",
+  "Zone 2 · Consolidation, analyse et génération : étapes 4 à 8",
+  "Zone 3 · Contrôle qualité et relecture : étapes 9 et 10",
+  "Zone 4 · Validation, diffusion et archivage : étapes 11 à 13"
  ],
  "services": [
   {
@@ -306,22 +306,22 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Déclenchement et cadrage — étapes 1 à 3",
+   "label": "Zone 1 · Déclenchement et cadrage : étapes 1 à 3",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Consolidation, analyse et génération — étapes 4 à 8",
+   "label": "Zone 2 · Consolidation, analyse et génération : étapes 4 à 8",
    "at": "4",
    "palette": "business"
   },
   {
-   "label": "Zone 3 · Contrôle qualité et relecture — étapes 9 et 10",
+   "label": "Zone 3 · Contrôle qualité et relecture : étapes 9 et 10",
    "at": "9",
    "palette": "business"
   },
   {
-   "label": "Zone 4 · Validation, diffusion et archivage — étapes 11 à 13",
+   "label": "Zone 4 · Validation, diffusion et archivage : étapes 11 à 13",
    "at": "11",
    "palette": "governance"
   }

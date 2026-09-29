@@ -24,7 +24,7 @@ const N_SVC = Object.values(DUMPS).reduce((a, d) => a + d.services.length, 0);
 const OUT = path.join(__dirname, 'SENTINEL_DEFENSE_Capability_Architecture_Etape1.docx');
 const CFG = {
   title: 'Capability Architecture SENTINEL DEFENSE',
-  subtitle: 'Première étape — Capability Map de niveau 1, décomposition de niveau 2, traçabilité des logigrammes, dépendances et points à valider',
+  subtitle: 'Première étape : Capability Map de niveau 1, décomposition de niveau 2, traçabilité des logigrammes, dépendances et points à valider',
   version: 'v1.0', classification: 'DIFFUSION RESTREINTE',
   org: 'SENTINEL DEFENSE  ·  DIRECTION DE LA TRANSFORMATION DATA', orgShort: 'SENTINEL DEFENSE',
   proposedBy: 'HIDIYA', proposedByDesc: 'Cabinet de conseil stratégique en innovation logicielle et intelligence artificielle',
@@ -106,7 +106,7 @@ function headRow(labels, widths, o = {}) {
 function widths(total, pct) { const w = pct.map(x => Math.round(total * x / 100)); w[w.length - 1] += total - w.reduce((a, b) => a + b, 0); return w; }
 function txt(s, o = {}) { return p(t(s, { size: o.size || 9, color: o.color || C.ink2, italic: o.italic, bold: o.bold }), { after: 0, line: o.line || 250 }); }
 function bullets(items, o = {}) {
-  return items.map(it => p([t('▪  ', { size: o.size || 9, color: C.accent }), t(it, { size: o.size || 9, color: C.ink2 })], { after: 30, line: 360, indent: { left: 140, hanging: 140 } }));
+  return items.map(it => p([t('•  ', { size: o.size || 9, color: C.accent }), t(it, { size: o.size || 9, color: C.ink2 })], { after: 30, line: 360, indent: { left: 140, hanging: 140 } }));
 }
 function image(file, widthPx, heightPx) {
   // Paragraphe sans interligne imposé : un « line » explicite fait clipper l'image par LibreOffice.
@@ -137,7 +137,7 @@ const headerFor = (width) => {
 };
 const footerFor = (width) => new Footer({ children: [ pTabs([
   t(CFG.orgShort, { size: 7.5, bold: true, color: C.ink }), t(`  ·  ${CFG.title}  ·  ${CFG.version}  ·  Proposé par `, { size: 7.5, color: C.muted }),
-  t(CFG.proposedBy, { size: 7.5, bold: true, color: C.ink }), t(`  —  ${CFG.proposedByDesc}`, { size: 7.5, color: C.muted, italic: true }),
+  t(CFG.proposedBy, { size: 7.5, bold: true, color: C.ink }), t(`  -  ${CFG.proposedByDesc}`, { size: 7.5, color: C.muted, italic: true }),
   t('\tPage ', { size: 7.5, bold: true, color: C.accent }),
   new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 15, bold: true, color: C.ink }),
   t(' / ', { size: 7.5, color: C.muted }), new TextRun({ children: [PageNumber.TOTAL_PAGES], font: FONT, size: 15, bold: true, color: C.ink }),
@@ -163,8 +163,8 @@ const lvlW = widths(W, [25, 25, 25, 25]);
 A.push(new Table({ columnWidths: lvlW, width: { size: W, type: WidthType.DXA }, borders: TABLE_NOB, rows: [row([
   ['Niveau 1', 'Capacités souveraines', '10 capacités formulées en effets opérationnels et en souveraineté. Le présent document.', C.core],
   ['Niveau 2', 'Sous-capacités', 'Entre 3 et 7 par capacité, formulées comme des résultats. Le présent document.', C.core],
-  ['Niveau 3', 'Logigrammes opérationnels', `${N_WF} documents A3 produits — réalisations qui supportent les capacités.`, C.habil],
-  ['Niveau 4', 'Services habilitants', `${N_SVC} services SENTINEL DEFENSE — colonne de droite des logigrammes. Seul niveau où apparaissent les technologies.`, C.learn],
+  ['Niveau 3', 'Logigrammes opérationnels', `${N_WF} documents A3 produits : réalisations qui supportent les capacités.`, C.habil],
+  ['Niveau 4', 'Services habilitants', `${N_SVC} services SENTINEL DEFENSE : colonne de droite des logigrammes. Seul niveau où apparaissent les technologies.`, C.learn],
 ].map(([a, b, c, pal], i) => cell([
   p(t(a, { size: 8, bold: true, color: pal.badge, spacing: 10 }), { after: 30 }),
   p(t(b, { size: 10.5, bold: true, color: C.ink }), { after: 50 }),
@@ -174,13 +174,13 @@ A.push(new Table({ columnWidths: lvlW, width: { size: W, type: WidthType.DXA }, 
 A.push(p(t('', { size: 4 }), { after: 200 }));
 
 // 1. synthèse exécutive
-A.push(...h1('1', 'Synthèse exécutive — de la Business Process Architecture à la Capability Architecture'));
+A.push(...h1('1', 'Synthèse exécutive : de la Business Process Architecture à la Capability Architecture'));
 for (const parts of CT.SYNTHESE) A.push(richPara(parts));
 
 // 2. capability map niveau 1
 A.push(new Paragraph({ children: [new PageBreak()] }));
-A.push(...h1('2', 'Capability Map de niveau 1 — les dix capacités souveraines'));
-A.push(body(t('Chaque capacité est identifiée CS01 à CS10 — préfixe distinct des références « Capacité Cnn » qui désignent, dans les documents de logigramme, les services habilitants de niveau 4. Le type distingue les capacités de cœur de mission, la capacité habilitante et les deux capacités transverses. Les effets sont extraits des valeurs ajoutées énoncées dans les logigrammes qui réalisent la capacité.', { size: 10, color: C.ink2 })));
+A.push(...h1('2', 'Capability Map de niveau 1 : les dix capacités souveraines'));
+A.push(body(t('Chaque capacité est identifiée CS01 à CS10 - préfixe distinct des références « Capacité Cnn » qui désignent, dans les documents de logigramme, les services habilitants de niveau 4. Le type distingue les capacités de cœur de mission, la capacité habilitante et les deux capacités transverses. Les effets sont extraits des valeurs ajoutées énoncées dans les logigrammes qui réalisent la capacité.', { size: 10, color: C.ink2 })));
 const l1W = widths(W, [5, 17, 26, 8, 16, 28]);
 const l1Rows = [headRow(['Id', 'Capacité souveraine', 'Objectif stratégique', 'Type', 'Bénéficiaires', 'Principaux effets opérationnels'], l1W)];
 for (const c of CT.L1) {
@@ -201,8 +201,8 @@ A.push(p(t(RESERVES.Capability, { size: 8.5, italic: true, color: C.muted }), { 
 // SECTION B — diagramme capability map (A3 paysage)
 // =========================================================================
 const B = [];
-B.push(...h1('3', 'Capability Map — représentation graphique'));
-B.push(body(t('Visuel exécutif à mise en page maîtrisée, dans la palette du corpus. Les capacités transverses figurent en couches pleine largeur. La source Mermaid équivalente — exportable en SVG ou PNG — est fournie en annexe A ; sa mise en page automatique ne rend pas les couches transverses sous forme de bandes, ce qui justifie le visuel maîtrisé pour l\'usage exécutif.', { size: 10, color: C.ink2 })));
+B.push(...h1('3', 'Capability Map : représentation graphique'));
+B.push(body(t('Visuel exécutif à mise en page maîtrisée, dans la palette du corpus. Les capacités transverses figurent en couches pleine largeur. La source Mermaid équivalente, exportable en SVG ou PNG, est fournie en annexe A ; sa mise en page automatique ne rend pas les couches transverses sous forme de bandes, ce qui justifie le visuel maîtrisé pour l\'usage exécutif.', { size: 10, color: C.ink2 })));
 {
   const px = Math.round((A3L_W / 1440) * 96);       // largeur utile en pixels (96 dpi)
   B.push(image(path.join(__dirname, 'capability_map_exec.png'), px, Math.round(px * 980 / 1800)));
@@ -212,8 +212,8 @@ B.push(body(t('Visuel exécutif à mise en page maîtrisée, dans la palette du 
 // SECTION C — niveau 2 + matrice (A4 paysage)
 // =========================================================================
 const Cc = [];
-Cc.push(...h1('4', 'Décomposition de niveau 2 — sous-capacités'));
-Cc.push(body(t('Chaque sous-capacité est formulée comme un résultat attendu, jamais comme une technologie. La colonne de droite indique les logigrammes qui la réalisent, avec les étapes concernées. Aucune sous-capacité n\'est sans logigramme ; CS09.7 reste diffuse — présente comme service habilitant dans plusieurs logigrammes sans constituer un processus — et la carte le dit.', { size: 10, color: C.ink2 })));
+Cc.push(...h1('4', 'Décomposition de niveau 2 : sous-capacités'));
+Cc.push(body(t('Chaque sous-capacité est formulée comme un résultat attendu et non comme une technologie. La colonne de droite indique les logigrammes qui la réalisent, avec les étapes concernées. Aucune sous-capacité n\'est sans logigramme ; CS09.7 reste diffuse (présente comme service habilitant dans plusieurs logigrammes sans constituer un processus) et la carte le dit.', { size: 10, color: C.ink2 })));
 const l2W = widths(W, [7, 27, 41, 25]);
 for (const c of CT.L1) {
   const pal = CS_PAL(c.id);
@@ -233,7 +233,7 @@ for (const c of CT.L1) {
 }
 
 Cc.push(new Paragraph({ children: [new PageBreak()] }));
-Cc.push(...h1('5', 'Matrice de traçabilité — logigramme → capacité → sous-capacités → acteurs → produits → contrôles'));
+Cc.push(...h1('5', 'Matrice de traçabilité : du logigramme aux contrôles, par capacité, sous-capacités, acteurs et produits'));
 Cc.push(body(t(`Les ${N_WF} logigrammes sont rattachés, dans l'ordre des capacités. Les acteurs sont extraits des descriptions d\'étapes ; les contrôles reprennent les étapes marquées « gouvernance », « contrôle humain », les décisions et les boucles de chaque source. Les rattachements ambigus sont signalés en italique sous le nom du logigramme.`, { size: 10, color: C.ink2 })));
 const mW = widths(W, [12, 5, 9, 7, 15, 16, 14, 22]);
 const mRows = [headRow(['Logigramme', 'CS', 'Sous-capacités', 'Contrib.', 'Acteurs concernés', 'Produits / résultats', 'Données sensibles', 'Contrôles humains et de sécurité'], mW)];
@@ -298,9 +298,9 @@ E.push(p(t(`Ce document se lit avec les dix fiches détaillées (étape 2), les 
 
 // annexe A — source Mermaid
 E.push(new Paragraph({ children: [new PageBreak()] }));
-E.push(...h1('A', 'Annexe — sources Mermaid des diagrammes'));
+E.push(...h1('A', 'Annexe : sources Mermaid des diagrammes'));
 E.push(body(t('Sources complètes, exportables en SVG ou PNG (mermaid-cli, ou tout éditeur compatible). Le style, la palette et la légende sont définis dans la source.', { size: 10, color: C.ink2 })));
-for (const [label, file] of [['A.1  Capability Map — niveau 1', 'capability_map.mmd'], ['A.2  Dépendances entre capacités', 'dependencies.mmd']]) {
+for (const [label, file] of [['A.1  Capability Map : niveau 1', 'capability_map.mmd'], ['A.2  Dépendances entre capacités', 'dependencies.mmd']]) {
   E.push(h2('', label));
   const src = fs.readFileSync(path.join(__dirname, file), 'utf8').split('\n');
   const codeRows = src.map(line => row([cell(new Paragraph({ children: [new TextRun({ text: line || ' ', font: 'Consolas', size: 14, color: C.ink2 })], spacing: { before: 0, after: 0, line: 220 } }), W,

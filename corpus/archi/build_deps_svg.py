@@ -91,7 +91,7 @@ for name, color in (("arr", C["core_stroke"]), ("arrh", C["hab_stroke"]), ("arrl
         f'<path d="M0,0 L10,5 L0,10 z" fill="{color}"/></marker>')
 add('</defs>')
 
-text(M, 36, "SENTINEL DEFENSE — dépendances entre capacités souveraines", size=21, weight="bold", spacing=0.4)
+text(M, 36, "SENTINEL DEFENSE : dépendances entre capacités souveraines", size=21, weight="bold", spacing=0.4)
 add(f'<line x1="{M}" y1="54" x2="{W - M}" y2="54" stroke="{C["line"]}" stroke-width="1"/>')
 
 # --- cadre transverse CS09 ---------------------------------------------------------------------

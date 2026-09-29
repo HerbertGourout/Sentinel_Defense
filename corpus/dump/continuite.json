@@ -6,11 +6,11 @@
  "nDec": 2,
  "nBranches": 5,
  "zones": [
-  "Zone 1 · Préparation de la continuité — étapes 1 à 4",
-  "Zone 2 · Sauvegarde et réplication souveraines — étapes 5 à 8",
-  "Zone 3 · Détection et posture de continuité — étapes 9 à 12C",
-  "Zone 4 · Reprise et retour au service — étapes 13 à 17B",
-  "Zone 5 · Preuve et enseignements — étapes 18 à 20"
+  "Zone 1 · Préparation de la continuité : étapes 1 à 4",
+  "Zone 2 · Sauvegarde et réplication souveraines : étapes 5 à 8",
+  "Zone 3 · Détection et posture de continuité : étapes 9 à 12C",
+  "Zone 4 · Reprise et retour au service : étapes 13 à 17B",
+  "Zone 5 · Preuve et enseignements : étapes 18 à 20"
  ],
  "services": [
   {
@@ -274,7 +274,7 @@
     "Retour au site nominal planifié",
     "Rétablissement des fonctions suspendues"
    ],
-   "valeur": "La sortie de crise est une décision datée, pas un glissement progressif",
+   "valeur": "La sortie de crise fait l'objet d'une décision datée",
    "steps": [
     "17A"
    ]
@@ -415,7 +415,7 @@
    "num": "7",
    "title": "Contrôle d'intégrité et de restaurabilité",
    "nature": "Étape métier",
-   "desc": "Vérification que la sauvegarde est complète, lisible et effectivement restaurable, pas seulement écrite"
+   "desc": "Vérification que la sauvegarde est complète, lisible et effectivement restaurable"
   },
   {
    "num": "8",
@@ -516,27 +516,27 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Préparation de la continuité — étapes 1 à 4",
+   "label": "Zone 1 · Préparation de la continuité : étapes 1 à 4",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Sauvegarde et réplication souveraines — étapes 5 à 8",
+   "label": "Zone 2 · Sauvegarde et réplication souveraines : étapes 5 à 8",
    "at": "5",
    "palette": "governance"
   },
   {
-   "label": "Zone 3 · Détection et posture de continuité — étapes 9 à 12C",
+   "label": "Zone 3 · Détection et posture de continuité : étapes 9 à 12C",
    "at": "9",
    "palette": "decision"
   },
   {
-   "label": "Zone 4 · Reprise et retour au service — étapes 13 à 17B",
+   "label": "Zone 4 · Reprise et retour au service : étapes 13 à 17B",
    "at": "13",
    "palette": "business"
   },
   {
-   "label": "Zone 5 · Preuve et enseignements — étapes 18 à 20",
+   "label": "Zone 5 · Preuve et enseignements : étapes 18 à 20",
    "at": "18",
    "palette": "human"
   }

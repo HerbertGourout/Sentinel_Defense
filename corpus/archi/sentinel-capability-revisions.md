@@ -5,6 +5,26 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 29 septembre 2026 : une écriture sans tics de rédaction automatique
+
+Demande : retirer des documents tout effet pouvant laisser croire à une rédaction par l'IA, à commencer par
+les tirets longs.
+
+- **Tirets longs** : plus aucun dans le texte des 66 documents remis (sources de 18 générateurs et contenus,
+  25 configurations et sources de logigrammes, schémas SVG, dossier v3). Incises entre virgules ou
+  parenthèses, explications après deux-points, « - » après un identifiant ; renvois « clé : étapes … »
+  (`map_services.js` accepte les deux formes). Les garanties déléguées, repérées jusque-là par un tiret
+  initial, commencent par « Assurée par … » ou « Non portée … » ; fiches et explorateur lisent cette forme,
+  et les comptes de la matrice des garanties sont inchangés.
+- **Flèches** : retirées des phrases et des notations de tableau (chaînes réécrites, « vers », « à »,
+  deux-points). Les noms d'indicateurs (« Délai besoin → restitution ») et les schémas les conservent.
+- **Puces** « ▪ » remplacées par « • ».
+- **Formules** : une quarantaine d'antithèses et de chutes (« X, pas Y », « …, jamais … », « un plan jamais
+  testé est un rituel », « une preuve, pas une hypothèse ») réécrites en énoncés simples, dont quatorze
+  valeurs ajoutées de logigrammes.
+- Au passage, la Phase 0 ne dit plus « le cadre d'architecture déjà livré » (étape préalable).
+- Contrôle : balayage des 66 documents ; `check` à 0 écart sur les références renouvelées ; tests verts.
+
 ## 29 septembre 2026 — Bell MT et interligne 1,5
 
 Demande : Bell MT et un interligne de 1,5 pour tous les documents Word.
