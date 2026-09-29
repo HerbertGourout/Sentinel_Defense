@@ -72,7 +72,7 @@ const PROP_LABEL: Record<string, string> = {
   options: 'Options', eclairage: 'Ce que le corpus établit', effets_: 'Effets', point: "Point d'architecture",
   detail: 'Détail', origine: 'Origine', corpus: 'Fondement dans le corpus', manques: 'Manques',
   manque: 'Manque', contenu: 'Contenu', niveau: 'Niveau', roles: 'Rôles', perimetre: 'Périmètre',
-  agents: 'Agents', ecart: 'Écart', orig: 'Dénomination d\'origine', cs: 'Capacités', sub: 'Détail',
+  agents: 'Agents', ecart: 'Choix de découpage et points de vigilance', orig: 'Dénomination technique', cs: 'Capacités', sub: 'Détail',
   statut: 'Statut', def: 'Définition', pourquoi: 'Pourquoi', de: 'De', a: 'À', palette: 'Palette',
   indicateurs: 'Indicateurs', parNature: 'Par nature', order: 'Ordre', external: 'Externe', key: 'Clé',
   sousTitre: 'Intitulé', duree: 'Durée (mois)', raison: 'Ce que la Phase 0 achète', raisons: 'Pourquoi une phase de préfiguration',

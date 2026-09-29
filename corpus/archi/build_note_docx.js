@@ -137,7 +137,7 @@ B.push(h2('L\'état du registre'));
 const rw = widths(W, [18, 10, 72]);
 const reg = [headRow(['Nature', 'Nombre', 'Ce que cela veut dire'], rw)];
 const SENS = {
-  'Manque': "Un processus ou un mécanisme absent du dossier. Les manques de modélisation ont été comblés ; ceux qui restent relèvent de la doctrine et font l'objet d'une fiche de décision.",
+  'Manque': "Un processus ou un mécanisme absent du dossier. Les manques de modélisation sont portés par des logigrammes dédiés ; ceux qui restent relèvent de la doctrine et font l'objet d'une fiche de décision.",
   'À confirmer': "Une information que les processus ne permettent pas d'établir. Elle reste vide dans le dossier plutôt que d'être supposée.",
   'Arbitrage': "Un choix de découpage défendable dans les deux sens. Une option a été retenue et documentée ; l'alternative reste écrite.",
   'Hypothèse': "Un choix retenu lors d'une revue, qui peut être infirmé sans remettre en cause la carte.",

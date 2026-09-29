@@ -48,7 +48,7 @@ const CFG_BASE = {
     num: 'identifiant de sous-capacité',
   },
   mergeBandText: 'Le flux se poursuit à ',
-  legendNote: "CS01.1, CS01.2… : identifiants de niveau 2 de la Capability Architecture · D1, D1a… : décisions de parcours de ce document · W01, W02… : segments de logigramme, dans l'ordre de lecture · C01, C02… : références du document de logigramme cité.",
+  legendNote: "CS01.1, CS01.2… : identifiants de niveau 2 de la Capability Architecture · D1, D1a… : décisions de parcours de ce document · L01, L02… : segments de logigramme, dans l'ordre de lecture · C01, C02… : références du document de logigramme cité.",
   indicatorsNote: "Indicateurs structurants hérités des logigrammes réalisateurs — l'ensemble figure dans la fiche de capacité. Les cibles relèvent de la doctrine de l'institution.",
 };
 const TYPE_LABEL = { 'Cœur de mission': 'Capacité de cœur de mission', 'Habilitante': 'Capacité habilitante', 'Transverse': 'Capacité transverse' };

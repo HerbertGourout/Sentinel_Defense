@@ -97,7 +97,7 @@
   ],
   "notes": {
    "maturite": "Échelle commune aux dix capacités. Le corpus de logigrammes et de services habilitants décrit la cible de niveau 4 (surlignée) ; le niveau 5 suppose la levée des points ouverts de la rubrique .9. Le niveau de départ de l'institution n'est pas établi par le corpus : cette échelle est une proposition, à calibrer avec elle.",
-   "Capability": "Lecture des types — Cœur de mission : produit directement un effet opérationnel. Habilitante : conditionne la durée et la profondeur de toutes les autres. Transverse : s'applique à chaque étape de chaque capacité. Les notions « partage et continuité opérationnelle » et « disponibilité et résilience » du cadrage initial sont portées en sous-capacités (CS01.3, CS09.2, CS09.6) et non en capacités de niveau 1.",
+   "Capability": "Lecture des types — Cœur de mission : produit directement un effet opérationnel. Habilitante : conditionne la durée et la profondeur de toutes les autres. Transverse : s'applique à chaque étape de chaque capacité. Les notions « partage et continuité opérationnelle » et « disponibilité et résilience » sont portées en sous-capacités (CS01.3, CS09.2, CS09.6) et non en capacités de niveau 1.",
    "Indicator": "Les cibles sont à fixer par l'institution : elles relèvent de la doctrine, non de l'outil.",
    "DecisionSheet": "Écrire un processus à la place de l'autorité compétente exposerait ce dossier à deux issues également mauvaises : être approuvé sans examen, ou être jugé hors périmètre. Ces quatre questions sont posées pour être tranchées ailleurs.",
    "Programme": "Proposition du cabinet HIDIYA, à valider par l'institution. La Phase 0 prépare la trajectoire, elle ne la fixe pas : la trajectoire se construit au ministère (couche vide « RoadmapItem »). Le budget de la proposition n'est pas repris ici.",
@@ -1019,7 +1019,7 @@
    "conditions": [
     "La valeur du dossier dépend de CS04 (situation comprise), CS05 (menaces qualifiées) et CS06 (produits) : CS07 n'ajoute pas d'information, elle la met en forme pour décider.",
     "Les critères d'évaluation multicritère (étape 3) relèvent de la doctrine ; ils ne sont pas fixés dans le corpus.",
-    "Les orientations issues de la décision (étape 8) sont désormais consommées par CS01.1 ; ce chaînage est à confirmer dans la pratique."
+    "Les orientations issues de la décision (étape 8) sont consommées par CS01.1 ; ce chaînage est à confirmer dans la pratique."
    ],
    "hypothese": "",
    "maturite": [
@@ -1291,8 +1291,8 @@
     "L'IA ne voit jamais plus que l'utilisateur, ses résultats sont contrôlés avant affichage et validés par un humain avant tout usage opérationnel."
    ],
    "conditions": [
-    "CS09.6 est désormais portée par le logigramme continuite ; deux réserves demeurent, hors corpus : les durées d'interruption et pertes de données admissibles (continuite, étape 2) relèvent de la doctrine de l'institution, et l'exploitant de la plateforme n'est pas désigné (point 11). CS09.7 (sécurisation des secrets) reste diffuse : elle apparaît comme service habilitant sans constituer un processus.",
-    "Le cycle de vie administratif des habilitations — arrivée, mutation, montée d'habilitation, départ — est couvert par le logigramme habilitations (point 7 fermé) ; les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution, et l'articulation avec les systèmes de gestion du personnel reste à établir (point 10).",
+    "CS09.6 est portée par le logigramme continuite ; deux réserves demeurent, hors corpus : les durées d'interruption et pertes de données admissibles (continuite, étape 2) relèvent de la doctrine de l'institution, et l'exploitant de la plateforme n'est pas désigné (point 11). CS09.7 (sécurisation des secrets) reste diffuse : elle apparaît comme service habilitant sans constituer un processus.",
+    "Le cycle de vie administratif des habilitations — arrivée, mutation, montée d'habilitation, départ — est couvert par le logigramme habilitations (point 7) ; les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution, et l'articulation avec les systèmes de gestion du personnel reste à établir (point 10).",
     "CS09 concentre huit logigrammes, et dix-huit étapes de gouvernance ou de sécurité sont réparties dans les logigrammes des autres capacités : ses sous-capacités doivent rester fermement délimitées pour ne pas devenir un fourre-tout."
    ],
    "hypothese": "Le logigramme d'assistance IA est rattaché à CS09.5 pour son volet de contrôle ; son volet d'assistance contribue à CS02, CS04 et CS06. Ce rattachement traduit l'intention de gouvernance et devra être expliqué pour ne pas laisser croire que l'IA n'est qu'une contrainte.",
@@ -11917,7 +11917,7 @@
    "produits": "Décision d'accès explicable ; journal ; révocation automatique.",
    "donnees": "Identités ; missions ; habilitations ; classification.",
    "controles": "Décision 8. Journalisation systématique (étape 10). Surveillance continue et révocation (étape 11).",
-   "note": "Hors cadrage initial. Le cycle de vie administratif des habilitations (arrivée, mutation, départ) est porté par le logigramme habilitations (point 7 fermé) ; acces en vérifie l'application à chaque demande d'accès.",
+   "note": "Le cycle de vie administratif des habilitations (arrivée, mutation, départ) est porté par le logigramme habilitations ; acces en vérifie l'application à chaque demande d'accès.",
    "nSteps": 13,
    "nServices": 10,
    "nDecisions": 1,
@@ -12769,7 +12769,7 @@
    "produits": "Incident confirmé et numéroté ; périmètre exposé ; notification ; plan de remédiation ; clôture ; retour d'expérience.",
    "donnees": "Périmètre exposé ; identités impliquées ; journaux d'audit.",
    "controles": "Gouvernance : étapes 6, 7, 8, 11A. Humain : étapes 14 et 17. Décisions 4 et 10. Boucles 5B → 2, 16 → 13.",
-   "note": "Hors cadrage initial — ajouté après analyse des manques.",
+   "note": "Réalise CS09.4 : de la qualification d'un incident à sa clôture, en passant par le confinement, la notification et l'investigation.",
    "nSteps": 22,
    "nServices": 22,
    "nDecisions": 2,
@@ -14439,7 +14439,7 @@
    "produits": "Plan de continuité validé ; sauvegardes contrôlées et répliquées ; posture de continuité décidée et tracée ; service rétabli ; preuve de continuité opposable.",
    "donnees": "Patrimoine informationnel et ses preuves ; journaux d'audit ; habilitations ; référentiels nationaux ; paramétrage de la plateforme.",
    "controles": "Gouvernance : étapes 2 (exigences), 6 (réplication souveraine), 12B, 12C (bascule, suspension) et 13 (information). Humain : étapes 4 (validation du plan), 8 (exercice de reprise) et 17A (retour au service nominal). Décisions 11 (trois postures) et 16. Boucle 17B → 14.",
-   "note": "Ajouté après analyse des manques : CS09.6 était la seule sous-capacité de la carte sans logigramme (point 6). Les durées d'interruption et pertes de données admissibles restent à fixer par l'institution — aucune valeur cible n'est portée par le corpus.",
+   "note": "Réalise CS09.6 : la continuité de la plateforme elle-même, là où le mode déconnecté traite le terminal isolé (point 6). Les durées d'interruption et pertes de données admissibles restent à fixer par l'institution — aucune valeur cible n'est portée par le corpus.",
    "nSteps": 23,
    "nServices": 23,
    "nDecisions": 2,
@@ -15283,7 +15283,7 @@
    "produits": "Dossier d'homologation instruit ; décision d'homologation bornée et datée ; inscription au registre des agents et des outils ; parc maîtrisé et opposable.",
    "donnees": "Jeux d'évaluation institutionnels ; résultats d'évaluation ; registre des agents (version, propriétaire, classification, statut) ; traces d'emploi.",
    "controles": "Gouvernance : étapes 2 (niveau d'autonomie), 7 (cloisonnement), 10A et 10C (homologation, refus), 11 (registre), 15B (suspension) et 18 (retrait). Humain : étapes 8 (revue d'homologation) et 17 (arbitrage de cycle de vie). Décisions 9 (trois issues) et 14. Boucles 10B → 5 et 17 → 4.",
-   "note": "Ajouté après analyse des manques : aucun logigramme ne décrivait la mise en service d'un agent ou d'un outil (point 16). La formalité est proportionnée au risque d'emploi (étape 3), conformément au point 17. Rattachement dual assumé : le contrôle relève de CS09.5, la réévaluation et la sortie de service de CS10.4.",
+   "note": "Décrit la mise en service d'un agent ou d'un outil, de l'analyse de risque au retrait (point 16). La formalité est proportionnée au risque d'emploi (étape 3), conformément au point 17. Rattachement dual assumé : le contrôle relève de CS09.5, la réévaluation et la sortie de service de CS10.4.",
    "nSteps": 22,
    "nServices": 22,
    "nDecisions": 2,
@@ -16094,7 +16094,7 @@
    "produits": "Habilitation accordée, bornée et datée ; droits effectifs ouverts dans la plateforme ; registre des habilitations à jour ; preuve du cycle de vie ; retrait vérifié.",
    "donnees": "Identités et affectations ; besoin d'en connaître ; niveaux et compartiments ; décisions d'habilitation ; dates de revue et de fin.",
    "controles": "Gouvernance : étapes 2 (effets sur les droits), 4 (besoin d'en connaître), 6 (prérequis), 9A et 9C (décision, refus), 10 (ouverture), 12 (registre), 15B (ajustement), 16 à 18 (fin de droits, retrait, absence d'accès résiduel). Humain : étapes 7 (instruction) et 13 (revue périodique). Décisions 8 (trois issues) et 14. Boucles 9B → 5 et 15A → 13.",
-   "note": "Ajouté après analyse des manques : acces vérifiait les droits, aucun logigramme ne les attribuait ni ne les retirait (point 7). L'étape 18 répond directement à la vulnérabilité que le registre nommait — un compte actif après le départ d'un agent. Les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution : aucune valeur n'est portée par le corpus.",
+   "note": "Complète acces, qui vérifie les droits : ce logigramme les attribue, les modifie et les retire (point 7). L'étape 18 répond directement à la vulnérabilité que le registre nomme — un compte actif après le départ d'un agent. Les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution : aucune valeur n'est portée par le corpus.",
    "nSteps": 23,
    "nServices": 23,
    "nDecisions": 2,
@@ -17103,7 +17103,7 @@
    "pal": "gov",
    "maillons": "MT — transverse",
    "produits": "Audit permanent et surveillance des accès (acces C08–C09) · supervision et contrôle continu de la diffusion (diffusion C14–C15) · exploration et restitution d'audit (audit C08–C09) · guichet, gravité et périmètre exposé des incidents (incident C01, C03, C10)",
-   "manques": "Prévention des fuites (point 19). Agents suspendus et outils retirés : portés par homologation C13, C18 et C21 (point 16 fermé).",
+   "manques": "Prévention des fuites (point 19). Agents suspendus et outils retirés : portés par homologation C13, C18 et C21.",
    "indicateurs": 33,
    "parNature": {
     "Délai": 9,
@@ -17121,7 +17121,7 @@
    "pal": "learn",
    "maillons": "plateforme — hors chaîne métier",
    "produits": "Contrôle qualité et explicabilité de l'IA (ia C04–C05) · apprentissage contrôlé (ia C07) · amélioration des assistants (retex C08) · registre des agents et des outils (homologation C13) · observation en service réel (homologation C15) · suspension et retour arrière (homologation C18) · réévaluation périodique (homologation C19)",
-   "manques": "Coûts, temps de calcul, appels d'outils et délégations entre agents : point 20 — couche d'observabilité de la plateforme. La réussite des tâches, les corrections humaines et les comportements anormaux sont désormais portés par homologation C15.",
+   "manques": "Coûts, temps de calcul, appels d'outils et délégations entre agents : point 20 — couche d'observabilité de la plateforme. La réussite des tâches, les corrections humaines et les comportements anormaux sont portés par homologation C15.",
    "indicateurs": 11,
    "parNature": {
     "Délai": 3,
@@ -17319,7 +17319,7 @@
    "maillon": "plateforme",
    "corpus": "homologation C13 (registre : version, propriétaire, statut), C15 (tâches réussies, corrections humaines, refus, comportements anormaux), C16–C18 (conformité d'emploi, extension, suspension), C19 (réévaluation) · indicateurs homologation (délai d'homologation, corrections humaines, suspensions, réévaluations)",
    "statut": "partiel",
-   "note": "Réussite des tâches, correction humaine, erreurs et comportements anormaux : couverts depuis l'ajout du logigramme homologation (point 16 fermé). Coût, temps de calcul, appels d'outils et délégations entre agents : point 20, couche d'observabilité de la plateforme.",
+   "note": "Réussite des tâches, correction humaine, erreurs et comportements anormaux : couverts par le logigramme homologation. Coût, temps de calcul, appels d'outils et délégations entre agents : point 20, couche d'observabilité de la plateforme.",
    "order": 16
   },
   {
@@ -17352,7 +17352,7 @@
    "maillon": "MT",
    "corpus": "acces C08–C09 (audit permanent, surveillance des accès) · diffusion C14–C17 (supervision, contrôle continu, révocation) · incident C01–C22 · habilitations C14 (registre des habilitations), C18 (retrait effectif), C19 (absence d'accès résiduel) · indicateurs acces, diffusion, incident, habilitations (refus, droits expirés non révoqués, anomalies d'accès, révocations, comptes sans titulaire, délais de confinement)",
    "statut": "indicateurs",
-   "note": "Prévention des fuites → point 19. Agents suspendus et outils retirés : homologation C13, C18, C21 (point 16 fermé). Cycle de vie des habilitations : logigramme habilitations (point 7 fermé) ; l'accès d'urgence (« break-glass ») reste à décrire — à instruire avec l'autorité de sécurité.",
+   "note": "Prévention des fuites → point 19. Agents suspendus et outils retirés : homologation C13, C18, C21. Cycle de vie des habilitations : logigramme habilitations ; l'accès d'urgence (« break-glass ») reste à décrire — à instruire avec l'autorité de sécurité.",
    "order": 19
   },
   {
@@ -17396,7 +17396,7 @@
    "maillon": "toute la chaîne",
    "corpus": "Effets de niveau 1 · échelles de maturité (fiches .11) · les six indicateurs de bout en bout · retex C10 (apprentissage national)",
    "statut": "à créer",
-   "note": "Règle 1 : aucun chiffre de valeur sans ligne de base mesurée. Les pourcentages de l'exemple initial (−78 %, −61 %, +38 %) sont des illustrations, pas des engagements.",
+   "note": "Règle 1 : aucun chiffre de valeur sans ligne de base mesurée. Un pourcentage de gain avancé sans mesure préalable n'est qu'une illustration, jamais un engagement.",
    "order": 23
   },
   {
@@ -17496,8 +17496,8 @@
    "cs": "CS01",
    "pal": "team",
    "perimetre": "CS01.1 à CS01.7 — orientation, collecte, offline, qualification.",
-   "agents": "Acquisition → collecte C01 · Document Intake → collecte C02, C10 · OCR et Transcription → structuration C03 (chez nous en CS02.1 : T1 prépare, T2 lit) · Metadata → collecte C03, memoire C04 · Data Quality → collecte C04, qualification C01–C05 · Synchronization → collecte C09, offline C07–C08",
-   "ecart": "Trois corrections. L'orientation (CS01.1, CS01.7 — orientation C01–C22) n'existe pas dans le modèle initial : l'intention relève du commandement de mission, la conduite de la recherche (attribution aux capteurs, suivi de la couverture, restitution) revient à T1. La qualification (CS01.5) est rattachée à leur C2 : elle reste en CS01 et T1 la porte. La lecture des documents (OCR, transcription) est CS02.1 chez nous."
+   "agents": "Acquisition → collecte C01 · Document Intake → collecte C02, C10 · OCR et Transcription → structuration C03 (CS02.1 : T1 prépare, T2 lit) · Metadata → collecte C03, memoire C04 · Data Quality → collecte C04, qualification C01–C05 · Synchronization → collecte C09, offline C07–C08",
+   "ecart": "Trois choix de découpage. L'orientation (CS01.1, CS01.7 — orientation C01–C22) : l'intention relève du commandement de mission, la conduite de la recherche (attribution aux capteurs, suivi de la couverture, restitution) revient à T1. La qualification (CS01.5) reste en CS01 : T1 la porte. La lecture des documents (OCR, transcription) relève de CS02.1 : T1 prépare, T2 lit."
   },
   {
    "id": "team:T2",
@@ -17507,8 +17507,8 @@
    "cs": "CS02",
    "pal": "team",
    "perimetre": "CS02.1 à CS02.4 et CS02.6 — structuration, validation (assistance).",
-   "agents": "Information Extraction → structuration C04 · Normalization → structuration C05 · Ontology → structuration C12 · Geocoding → structuration C06, geospatial C04–C05 · Knowledge Validation → structuration C07–C10 · Entity Resolution et Relationship Builder → memoire C06–C07 (chez nous CS03.2, équipe T3)",
-   "ecart": "La validation humaine (CS02.5 — validation, étapes 8A à 12) n'a pas d'agent, et c'est conforme : l'autorité reste humaine. Mais l'assistance à cette validation (validation C02, C05, C10, C14 — comparaison, qualification métier, revue, support à la décision) doit avoir un porteur : T2. Résolution d'entités et mise en relation sont des services de mémoire (CS03.2) : à transférer à T3."
+   "agents": "Information Extraction → structuration C04 · Normalization → structuration C05 · Ontology → structuration C12 · Geocoding → structuration C06, geospatial C04–C05 · Knowledge Validation → structuration C07–C10 · Entity Resolution et Relationship Builder → memoire C06–C07 (relève de CS03.2, équipe T3)",
+   "ecart": "La validation humaine (CS02.5 — validation, étapes 8A à 12) n'a pas d'agent, et c'est conforme : l'autorité reste humaine. Mais l'assistance à cette validation (validation C02, C05, C10, C14 — comparaison, qualification métier, revue, support à la décision) doit avoir un porteur : T2. Résolution d'entités et mise en relation sont des services de mémoire (CS03.2) : T3 les porte."
   },
   {
    "id": "team:T3",
@@ -17519,7 +17519,7 @@
    "pal": "team",
    "perimetre": "CS03.1 à CS03.5 — memoire.",
    "agents": "Knowledge Curator → memoire C03 · Memory Manager → memoire C01, C12 · Provenance → memoire C02, C05 · Versioning → memoire C08 · Retention → memoire C09 · Knowledge Graph → memoire C06–C07 · Referential Manager → structuration C05, geospatial C04, logistique C02 (référentiels)",
-   "ecart": "Correspondance complète. Les référentiels nationaux (toponymes, unités, désignations, moyens) n'ont pas de propriétaire institutionnel désigné (point 11) : l'équipe les gère, elle ne peut pas en être l'autorité."
+   "ecart": "Découpage aligné sur CS03. Les référentiels nationaux (toponymes, unités, désignations, moyens) n'ont pas de propriétaire institutionnel désigné (point 11) : l'équipe les gère, elle ne peut pas en être l'autorité."
   },
   {
    "id": "team:T4",
@@ -17530,7 +17530,7 @@
    "pal": "team",
    "perimetre": "CS04.1 à CS04.6 — recherche, geospatial.",
    "agents": "Mission Context → recherche C01–C02 · Search et Retrieval → recherche C03–C05 · Timeline → recherche C06, C08 · Geospatial → geospatial C03–C14 · Evidence → recherche C10 · Situation Builder → recherche C12, geospatial C16",
-   "ecart": "L'analyse géospatiale (19 services, logigramme absent des 17 initiaux) est portée par un seul agent dans le modèle : à dimensionner comme une sous-équipe. La validation par l'analyste (CS04.6 — geospatial, étape 13 ; recherche, étape 10) reste humaine."
+   "ecart": "L'analyse géospatiale (19 services) demande plus qu'un agent : à dimensionner comme une sous-équipe. La validation par l'analyste (CS04.6 — geospatial, étape 13 ; recherche, étape 10) reste humaine."
   },
   {
    "id": "team:T5",
@@ -17540,8 +17540,8 @@
    "cs": "CS05",
    "pal": "team",
    "perimetre": "CS05.1 à CS05.6 — detection, alertes.",
-   "agents": "Correlation → detection C08 · Trend → detection C05 · Anomaly Detection → detection C07 · Threat Assessment → detection C10 · Vulnerability → detection C01, C12 · Hypothesis → detection C09 · Early Warning → detection C12, alertes C01–C02 · Alert Production (venant de T6) → alertes C02–C08, C11–C19",
-   "ecart": "Dans le modèle initial la gestion des alertes est partagée entre C5 et C6 (l'agent de production d'alerte est en T6). Chez nous elle appartient entièrement à CS05 (arbitrage 2 de l'étape 1) : l'agent de production et de suivi des alertes rejoint T5. Confirmation et clôture (alertes, étapes 6 et 16) restent humaines."
+   "agents": "Correlation → detection C08 · Trend → detection C05 · Anomaly Detection → detection C07 · Threat Assessment → detection C10 · Vulnerability → detection C01, C12 · Hypothesis → detection C09 · Early Warning → detection C12, alertes C01–C02 · Alert Production → alertes C02–C08, C11–C19",
+   "ecart": "La gestion des alertes appartient entièrement à CS05 (arbitrage 2 du registre) : l'agent de production et de suivi des alertes relève de T5, et non de l'équipe de production. Confirmation et clôture (alertes, étapes 6 et 16) restent humaines."
   },
   {
    "id": "team:T6",
@@ -17552,7 +17552,7 @@
    "pal": "team",
    "perimetre": "CS06.1 à CS06.6 — production, brq.",
    "agents": "Intelligence Writer → production C06, C08 · BRQ → brq C01–C13 · Reporting → production C01–C05 · Mapping → production C07, brq C07 · Citation → production C09, brq C09 · Product Assembly → production C10–C12, brq C10–C13",
-   "ecart": "Alert Production Agent transféré à T5. Relecture, validation hiérarchique et classification (CS06.6 — production, étape 10 ; brq, étapes 10 et 11) restent humaines ; l'équipe prépare l'environnement de relecture (brq C10)."
+   "ecart": "La production d'alertes relève de T5. Relecture, validation hiérarchique et classification (CS06.6 — production, étape 10 ; brq, étapes 10 et 11) restent humaines ; l'équipe prépare l'environnement de relecture (brq C10)."
   },
   {
    "id": "team:T7",
@@ -17562,7 +17562,7 @@
    "cs": "CS07",
    "pal": "team",
    "perimetre": "CS07.1 à CS07.4 et CS07.6 — decision.",
-   "agents": "Decision Context → decision C01 · Risk et Impact → decision C02 · Scenario et Option Comparison → decision C03 · Decision Dossier → decision C04 · Resource Assessment → logistique C04 (chez nous CS08.2, équipe T8)",
+   "agents": "Decision Context → decision C01 · Risk et Impact → decision C02 · Scenario et Option Comparison → decision C03 · Decision Dossier → decision C04 · Resource Assessment → logistique C04 (relève de CS08.2, équipe T8)",
    "ecart": "Aucun agent sur CS07.5 (analyse, arbitrage, décision — étapes 6 à 8) : conforme au principe « la plateforme prépare, elle ne tranche pas » ; decision C05 (assistance à l'analyse humaine) et C06 (traçabilité) sont des services, pas des décideurs. L'évaluation des moyens relève de la logistique (T8). La diffusion de la décision (CS07.6 — decision C07) passe par la diffusion contrôlée de CS09.2 (T9)."
   },
   {
@@ -17574,7 +17574,7 @@
    "pal": "team",
    "perimetre": "CS08.1 à CS08.6 — execution, logistique.",
    "agents": "Action Planning → execution C02, C05 · Task Assignment → execution C03–C04 · Dependency → execution C06 · Mission Tracking → execution C09–C11 · Delay Detection → execution C12, logistique C15 · Escalation → execution C15, logistique C17 · Execution Reporting → execution C20–C21 · à ajouter : disponibilité des moyens → logistique C01–C11, C19–C21",
-   "ecart": "Deux corrections. Leur C8 contient « diffusion classifiée » : chez nous la diffusion est CS09.2 (T9). La logistique (CS08.2 — 21 services, logigramme absent des 17 initiaux) n'a aucun agent : un agent de disponibilité des moyens est à ajouter à T8. Validation du résultat (CS08.5 — execution, étape 14) et autorisation de l'action (commandement) restent humaines."
+   "ecart": "Deux choix de découpage. La diffusion classifiée relève de CS09.2 (T9), non du suivi d'exécution. La logistique (CS08.2 — 21 services) demande un agent de disponibilité des moyens, à ajouter à T8. Validation du résultat (CS08.5 — execution, étape 14) et autorisation de l'action (commandement) restent humaines."
   },
   {
    "id": "team:T9",
@@ -17585,7 +17585,7 @@
    "pal": "gov",
    "perimetre": "CS09.1, CS09.2, CS09.3, CS09.5 — acces, habilitations, diffusion, audit, ia, homologation ; CS09.4 (incident) à ajouter ; CS09.6 (continuite) et CS09.7 portés par la plateforme.",
    "agents": "Identity Context → acces C01–C02 · Policy → acces C06 · Access Control → acces C03–C04, C07 · Classification → acces C05, diffusion C02 · Redaction → diffusion C08 · Audit → audit C01–C09, acces C08 · AI Safety → ia C01, C04–C05 · à ajouter : diffusion contrôlée → diffusion C01–C19 ; réponse à incident → incident C01–C22",
-   "ecart": "Le traitement d'incident (CS09.4 — 22 services, logigramme absent des 17 initiaux) n'a pas d'agent : à ajouter à T9 ou à porter par la couche d'observabilité de la plateforme (gestion des incidents et anomalies). Disponibilité et reprise (CS09.6 — désormais décrite par le logigramme continuite) et secrets (CS09.7) relèvent de la plateforme (couches 11 et 9), pas d'une équipe. Le cycle de vie des habilitations (habilitations, point 7 fermé) et l'homologation des agents (homologation, point 16 fermé) sont instruits et décidés par des autorités humaines — habilitations, étapes 7, 8, 13 et 14 ; homologation, étapes 8, 9, 14 et 17 — : aucun agent n'y décide. Validation des exceptions (diffusion, étape 8B) et clôture d'incident (incident, étapes 14 et 17) restent humaines."
+   "ecart": "Le traitement d'incident (CS09.4 — 22 services) demande un agent de réponse à incident : à ajouter à T9 ou à porter par la couche d'observabilité de la plateforme (gestion des incidents et anomalies). Disponibilité et reprise (CS09.6 — logigramme continuite) et secrets (CS09.7) relèvent de la plateforme (couches 11 et 9), pas d'une équipe. Le cycle de vie des habilitations (logigramme habilitations) et l'homologation des agents (logigramme homologation) sont instruits et décidés par des autorités humaines — habilitations, étapes 7, 8, 13 et 14 ; homologation, étapes 8, 9, 14 et 17 — : aucun agent n'y décide. Validation des exceptions (diffusion, étape 8B) et clôture d'incident (incident, étapes 14 et 17) restent humaines."
   },
   {
    "id": "team:T10",
@@ -17596,7 +17596,7 @@
    "pal": "lrn",
    "perimetre": "CS10.1 à CS10.6 — retex, retours intégrés aux logigrammes.",
    "agents": "RETEX Collector → retex C01 · Lessons Learned → retex C04 · Root Cause → retex C03 · Evaluation → retex C02, ia C04 · Improvement Proposal → retex C04, C06 · Knowledge Evolution → retex C06–C08 · Training Support → retex C09",
-   "ecart": "Correspondance complète. La validation institutionnelle (CS10.3 — retex, étape 6) reste humaine. Le cycle « test → homologation → déploiement progressif → mesure → retour arrière » est désormais décrit par le logigramme homologation (point 16 fermé) : T10 en est l'utilisateur pour la réévaluation et la sortie de service (homologation C19–C21)."
+   "ecart": "Découpage aligné sur CS10. La validation institutionnelle (CS10.3 — retex, étape 6) reste humaine. Le cycle « test → homologation → déploiement progressif → mesure → retour arrière » est décrit par le logigramme homologation : T10 en est l'utilisateur pour la réévaluation et la sortie de service (homologation C19–C21)."
   },
   {
    "id": "layer:1",
@@ -17654,7 +17654,7 @@
    "label": "Outils, connecteurs et protocole d'outils",
    "contenu": "Registre d'outils (version, propriétaire, classification, statut d'homologation), passerelle d'invocation, connecteurs (GED, bases, SIG, logistique, RH, partenaires), outils métier, exécution isolée, politique d'outils par agent et par mission.",
    "corpus": "Connecteurs → collecte C01–C02 (import de documents et systèmes existants), logistique C02 (référentiel des moyens) · outils métier → geospatial C10–C13, production C07–C08 · politique d'outils → ia C01, acces C06.",
-   "manque": "Registre avec statut d'homologation : porté par homologation C13 (point 16 fermé). Exécution isolée : niveau technique. Connecteurs RH et partenaires : hors périmètre du corpus (point 10).",
+   "manque": "Registre avec statut d'homologation : porté par homologation C13. Exécution isolée : niveau technique. Connecteurs RH et partenaires : hors périmètre du corpus (point 10).",
    "niveau": "logique",
    "order": 6
   },
@@ -17694,7 +17694,7 @@
    "label": "Observabilité, évaluation et exploitation des agents",
    "contenu": "Traces distribuées, métriques, observabilité des modèles et des agents, plateforme d'évaluation, registre d'audit, contrôle d'exploitation (versions, déploiements, suspension, retour arrière, retrait), coûts et capacité, incidents et anomalies.",
    "corpus": "Registre d'audit → audit C01–C09 · évaluation → retex C02, C07–C08, ia C04 · incidents et anomalies → incident C01–C07 · métriques → les 129 indicateurs de pilotage.",
-   "manque": "Contrôle d'exploitation des agents (suspension, retour arrière, retrait) : porté par homologation C18, C20 et C21 (point 16 fermé). Coûts et capacité — point 20. Traces techniques : niveau technique.",
+   "manque": "Contrôle d'exploitation des agents (suspension, retour arrière, retrait) : porté par homologation C18, C20 et C21. Coûts et capacité — point 20. Traces techniques : niveau technique.",
    "niveau": "logique / technique",
    "order": 10
   },
@@ -17749,25 +17749,25 @@
    "type": "ArchitecturePoint",
    "label": "Orientation rattachée à CS01 plutôt qu'à CS07.",
    "kind": "Hypothèse",
-   "detail": "Validé lors de la revue préalable : orientation et collecte sont les deux phases adjacentes du cycle du renseignement. L'alternative — rattacher au commandement qui exprime le besoin — reste documentée.",
+   "detail": "Retenu : orientation et collecte sont les deux phases adjacentes du cycle du renseignement. L'alternative — rattacher au commandement qui exprime le besoin — reste documentée.",
    "origine": "capacites",
    "order": 5
   },
   {
    "id": "point:6",
    "type": "ArchitecturePoint",
-   "label": "CS09.6 — continuité et reprise de la plateforme : le logigramme manquant a été écrit.",
+   "label": "CS09.6 — continuité et reprise de la plateforme : portées par un logigramme dédié.",
    "kind": "Décision prise",
-   "detail": "Le manque était réel : le mode déconnecté traite le terminal isolé, pas la perte du centre, et CS09.6 était la seule sous-capacité de la carte qu'aucun logigramme ne réalisait. Le logigramme continuite comble l'écart — préparation et exigences, sauvegarde et réplication sur un site souverain, exercices de reprise, posture de continuité décidée en cas d'atteinte, restauration par ordre de priorité, preuve de continuité opposable. Deux réserves subsistent, qui ne relèvent pas du corpus : les durées d'interruption et les pertes de données admissibles (étape 2) sont une doctrine à fixer par l'institution, et la désignation de l'exploitant de la plateforme reste À confirmer avec les parties prenantes (point 11).",
+   "detail": "Le mode déconnecté traite le terminal isolé, pas la perte du centre : CS09.6 appelle un processus propre. Le logigramme continuite le décrit — préparation et exigences, sauvegarde et réplication sur un site souverain, exercices de reprise, posture de continuité décidée en cas d'atteinte, restauration par ordre de priorité, preuve de continuité opposable. Deux réserves demeurent, qui ne relèvent pas du corpus : les durées d'interruption et les pertes de données admissibles (étape 2) sont une doctrine à fixer par l'institution, et la désignation de l'exploitant de la plateforme reste À confirmer avec les parties prenantes (point 11).",
    "origine": "capacites",
    "order": 6
   },
   {
    "id": "point:7",
    "type": "ArchitecturePoint",
-   "label": "CS09.1 — cycle de vie des habilitations : le logigramme manquant a été écrit.",
+   "label": "CS09.1 — cycle de vie des habilitations : porté par un logigramme dédié.",
    "kind": "Décision prise",
-   "detail": "Le manque était réel : acces vérifiait les droits, mais aucun logigramme ne les attribuait, ne les modifiait ni ne les retirait. Le logigramme habilitations couvre le cycle complet — événement de gestion du personnel, besoin d'en connaître instruit, décision d'habilitation bornée et datée, ouverture des droits, revue périodique, fin de droits et retrait. Son étape 18 répond directement à la vulnérabilité nommée ici : le contrôle d'absence d'accès résiduel cherche les comptes actifs sans titulaire en fonction, les droits orphelins et les accès conservés par un partage ou un automatisme. Deux réserves demeurent, hors corpus : les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution, et l'articulation avec les systèmes de gestion du personnel reste à établir (point 10).",
+   "detail": "Vérifier les droits (acces) ne suffit pas : il faut aussi les attribuer, les modifier et les retirer. Le logigramme habilitations couvre le cycle complet — événement de gestion du personnel, besoin d'en connaître instruit, décision d'habilitation bornée et datée, ouverture des droits, revue périodique, fin de droits et retrait. Son étape 18 répond directement à la vulnérabilité nommée ici : le contrôle d'absence d'accès résiduel cherche les comptes actifs sans titulaire en fonction, les droits orphelins et les accès conservés par un partage ou un automatisme. Deux réserves demeurent, hors corpus : les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution, et l'articulation avec les systèmes de gestion du personnel reste à établir (point 10).",
    "origine": "capacites",
    "order": 7
   },
@@ -17846,9 +17846,9 @@
   {
    "id": "point:16",
    "type": "ArchitecturePoint",
-   "label": "Homologation et cycle de vie des agents et des outils : le logigramme manquant a été écrit.",
+   "label": "Homologation et cycle de vie des agents et des outils : portés par un logigramme dédié.",
    "kind": "Décision prise",
-   "detail": "Le manque était réel : CS09.5 contrôlait l'usage de l'IA (ia, étapes 1 à 10) et CS10.4 faisait évoluer règles et assistants (retex, étapes 6 à 9), mais aucun logigramme ne décrivait la mise en service d'un agent ou d'un outil. Le logigramme homologation comble l'écart sur tout le cycle : cadrage de l'autonomie, analyse de risque proportionnée, évaluation et cloisonnement, décision d'homologation bornée et datée, registre, déploiement progressif réversible, observation en service, suspension et retour arrière, réévaluation, retrait. Rattachement dual assumé : le contrôle relève de CS09.5, la réévaluation et la sortie de service de CS10.4. Reste à établir, hors corpus : la désignation de l'autorité d'homologation et du responsable IA (point 18).",
+   "detail": "CS09.5 contrôle l'usage de l'IA (ia, étapes 1 à 10) et CS10.4 fait évoluer règles et assistants (retex, étapes 6 à 9) ; la mise en service d'un agent ou d'un outil appelle un processus propre. Le logigramme homologation le décrit sur tout le cycle : cadrage de l'autonomie, analyse de risque proportionnée, évaluation et cloisonnement, décision d'homologation bornée et datée, registre, déploiement progressif réversible, observation en service, suspension et retour arrière, réévaluation, retrait. Rattachement dual assumé : le contrôle relève de CS09.5, la réévaluation et la sortie de service de CS10.4. Reste à établir, hors corpus : la désignation de l'autorité d'homologation et du responsable IA (point 18).",
    "origine": "agentique",
    "order": 16
   },

@@ -21,7 +21,7 @@ const { C, t, p, cell, row, h1, h2, body, badge, headRow, widths, txt, bullets, 
 const OUT = path.join(__dirname, 'SENTINEL_DEFENSE_Capability_Architecture_Etape2_Fiches.docx');
 const CFG = {
   title: 'Capability Architecture SENTINEL DEFENSE — Fiches de capacité',
-  version: 'v1.4', classification: 'DIFFUSION RESTREINTE',
+  version: 'v1.0', classification: 'DIFFUSION RESTREINTE',
   org: 'SENTINEL DEFENSE  ·  DIRECTION DE LA TRANSFORMATION DATA', orgShort: 'SENTINEL DEFENSE',
   proposedBy: 'HIDIYA', proposedByDesc: 'Cabinet de conseil stratégique en innovation logicielle et intelligence artificielle',
   date: '26 septembre 2026',
@@ -226,7 +226,7 @@ A.push(p(t('Fiches de capacité CS01 à CS10', { size: 30, bold: true, color: C.
 A.push(p(t('Dix capacités souveraines, décrites jusqu\'aux services habilitants qui les réalisent', { size: 14, italic: true, color: C.muted }), { after: 200 }));
 A.push(p([t('Version ', { size: 9, color: C.muted }), t(CFG.version, { size: 9, bold: true, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }),
   t(CFG.date, { size: 9, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }), t(CFG.classification, { size: 9, bold: true, color: C.ink }),
-  t('    ·    Fait suite au document d\'étape 1 — Capability Map validée    ·    v1.4 : énoncés, garanties et conditions de CS09 et CS10 alignés sur les trois logigrammes ajoutés (continuite, homologation, habilitations) ; v1.3 : points 21 et 22 (architecture analytique) en rubrique .9 ; v1.2 : points 16 à 20 ; v1.1 : rubrique .11, points 13 à 15', { size: 9, color: C.muted })], { after: 240 }));
+  t('    ·    Se lit avec le document d\'étape 1 — Capability Map', { size: 9, color: C.muted })], { after: 240 }));
 
 A.push(h1('0', 'Guide de lecture des fiches'));
 A.push(body(t('Chaque fiche suit la même structure en onze rubriques, de sorte qu\'un lecteur puisse comparer les capacités entre elles et retrouver, pour chacune, la même information au même endroit.', { size: 10.5 })));
@@ -241,7 +241,7 @@ const GUIDE = [
   ['.8  Dépendances', 'Ce que la capacité reçoit des autres et ce qu\'elle leur fournit.'],
   ['.9  Conditions et points ouverts', 'Conditions de succès, hypothèse de travail retenue pour les arbitrages, renvoi aux points d\'architecture de l\'étape 1.'],
   ['.10  État de couverture', 'Sous-capacités couvertes, services, contrôles, indicateurs, garanties portées en propre.'],
-  ['.11  Niveaux de maturité', 'Échelle 0 à 5 commune aux dix capacités — fragmenté, numérisé, standardisé, intégré, automatisé et mesuré, résilient et souverain — décrite pour la capacité ; le corpus décrit la cible de niveau 4. Proposition à calibrer avec l\'institution (ajout v1.1).'],
+  ['.11  Niveaux de maturité', 'Échelle 0 à 5 commune aux dix capacités — fragmenté, numérisé, standardisé, intégré, automatisé et mesuré, résilient et souverain — décrite pour la capacité ; le corpus décrit la cible de niveau 4. Proposition à calibrer avec l\'institution.'],
 ];
 const guW = widths(W, [22, 78]);
 A.push(new Table({ columnWidths: guW, width: { size: W, type: WidthType.DXA }, rows: GUIDE.map(([a, b]) => row([

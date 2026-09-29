@@ -23,7 +23,7 @@ const { C, t, p, cell, row, h1, h2, body, badge, headRow, widths, txt, bullets, 
 const OUT = path.join(__dirname, 'SENTINEL_DEFENSE_Capability_Architecture_Architecture_Analytique.docx');
 const CFG = {
   title: "Capability Architecture SENTINEL DEFENSE — Architecture analytique",
-  version: 'v1.1', classification: 'DIFFUSION RESTREINTE',
+  version: 'v1.0', classification: 'DIFFUSION RESTREINTE',
   org: 'SENTINEL DEFENSE  ·  DIRECTION DE LA TRANSFORMATION DATA', orgShort: 'SENTINEL DEFENSE',
   proposedBy: 'HIDIYA', proposedByDesc: 'Cabinet de conseil stratégique en innovation logicielle et intelligence artificielle',
   date: '26 septembre 2026',
@@ -43,12 +43,12 @@ A.push(p(t("Chaîne de mesure et tableaux de bord", { size: 28, bold: true, colo
 A.push(p(t("Comment la plateforme mesure et montre — tableaux de situation, tableaux de pilotage, sept familles par rôle, six indicateurs de bout en bout", { size: 13, italic: true, color: C.muted }), { after: 200 }));
 A.push(p([t('Version ', { size: 9, color: C.muted }), t(CFG.version, { size: 9, bold: true, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }),
   t(CFG.date, { size: 9, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }), t(CFG.classification, { size: 9, bold: true, color: C.ink }),
-  t("    ·    Fait suite à la Capability Map (étape 1, v1.5), aux fiches (étape 2, v1.4), aux flux de capacité et au modèle d'exploitation agentique", { size: 9, color: C.muted })], { after: 240 }));
+  t("    ·    Se lit avec la Capability Map (étape 1), les fiches (étape 2), les flux de capacité et le modèle d'exploitation agentique", { size: 9, color: C.muted })], { after: 240 }));
 
 A.push(h1('1', "Synthèse — ce que mesure la plateforme, et ce qu'elle montre"));
 for (const para of AN.SYNTHESE) A.push(body(para.map((s, i) => t(s, { size: 10.5, color: C.ink2, bold: i % 2 === 1 }))));
 A.push(h2("Source analysée et méthode"));
-A.push(body(t(`Une proposition indépendante de ${AN.DASHBOARDS.length} tableaux de bord organisés en sept familles, sur la chaîne « source → qualité → structuration → situation → détection → intelligence → décision → exécution → RETEX ». Chaque tableau a été confronté aux ${N_WF} logigrammes : les produits de situation qu'ils décrivent (services habilitants), les ${N_IND} indicateurs de pilotage qu'ils portent — répartis mécaniquement par famille et par maillon à partir des exports du générateur —, et ce qu'ils ne mesurent pas. Le rebasage a été rédigé sur vingt-deux logigrammes ; les trois ajoutés ensuite (continuite, homologation, habilitations) sont rattachés au maillon transverse et portent six indicateurs chacun.`, { size: 10, color: C.ink2 })));
+A.push(body(t(`Une proposition indépendante de ${AN.DASHBOARDS.length} tableaux de bord organisés en sept familles, sur la chaîne « source → qualité → structuration → situation → détection → intelligence → décision → exécution → RETEX ». Chaque tableau a été confronté aux ${N_WF} logigrammes : les produits de situation qu'ils décrivent (services habilitants), les ${N_IND} indicateurs de pilotage qu'ils portent — répartis mécaniquement par famille et par maillon à partir des exports du générateur —, et ce qu'ils ne mesurent pas. Les logigrammes continuite, homologation et habilitations sont rattachés au maillon transverse et portent six indicateurs chacun.`, { size: 10, color: C.ink2 })));
 A.push(h2("Position dans l'architecture"));
 const posW = widths(W, [22, 78]);
 A.push(new Table({ columnWidths: posW, width: { size: W, type: WidthType.DXA }, rows: [
@@ -111,10 +111,10 @@ for (const f of AN.FAMILLES) {
 Cc.push(new Table({ columnWidths: fW, width: { size: W, type: WidthType.DXA }, rows: fRows }));
 
 // ---- 5. les 23 tableaux rebasés
-Cc.push(h1('5', "Les vingt-trois tableaux proposés, rebasés sur le corpus"));
+Cc.push(h1('5', "Les vingt-trois tableaux proposés, confrontés au corpus"));
 Cc.push(body(t("Pour chaque tableau : la famille et le maillon, ce que le corpus fournit déjà — produit d'un logigramme ou indicateurs —, et le statut. « Produit existant » : le logigramme le décrit comme sortie ; « indicateurs existants » : les mesures sont définies et rattachées à une étape ; « partiel » : une part relève de données ou de règles non décrites ; « à créer » : il n'existe qu'avec les indicateurs de bout en bout ; « plateforme » : hors chaîne métier, couche d'observabilité.", { size: 10, color: C.ink2 })));
 const dW = widths(W, [4, 16, 7, 8, 38, 9, 18]);
-const dRows = [headRow(['N°', 'Tableau', 'Famille', 'Maillon', 'Ce que le corpus fournit', 'Statut', 'Note de rebasage'], dW)];
+const dRows = [headRow(['N°', 'Tableau', 'Famille', 'Maillon', 'Ce que le corpus fournit', 'Statut', 'Note'], dW)];
 for (const d of AN.DASHBOARDS) {
   const [sl, sp] = STATUT[d.statut];
   dRows.push(row([
@@ -176,7 +176,7 @@ for (const g of AN.DEMARRAGE) {
 Cc.push(unsplittable(new Table({ columnWidths: gW, width: { size: W, type: WidthType.DXA }, rows: gRows }), W));
 
 // ---- 8. garde-fous + points
-Cc.push(h1('8', "Garde-fous, et points 21 et 22 inscrits au registre de l'étape 1 (v1.4)"));
+Cc.push(h1('8', "Garde-fous, et points 21 et 22 inscrits au registre de l'étape 1"));
 const rW = widths(W, [4, 28, 68]);
 const rRows = [headRow(['N°', 'Règle', 'Pourquoi, et où elle s\'appuie dans le corpus'], rW)];
 for (const g of AN.GARDE_FOUS) {

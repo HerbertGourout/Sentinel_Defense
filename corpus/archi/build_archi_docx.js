@@ -25,7 +25,7 @@ const OUT = path.join(__dirname, 'SENTINEL_DEFENSE_Capability_Architecture_Etape
 const CFG = {
   title: 'Capability Architecture SENTINEL DEFENSE',
   subtitle: 'Première étape — Capability Map de niveau 1, décomposition de niveau 2, traçabilité des logigrammes, dépendances et points à valider',
-  version: 'v1.5', classification: 'DIFFUSION RESTREINTE',
+  version: 'v1.0', classification: 'DIFFUSION RESTREINTE',
   org: 'SENTINEL DEFENSE  ·  DIRECTION DE LA TRANSFORMATION DATA', orgShort: 'SENTINEL DEFENSE',
   proposedBy: 'HIDIYA', proposedByDesc: 'Cabinet de conseil stratégique en innovation logicielle et intelligence artificielle',
   date: '26 septembre 2026',
@@ -156,7 +156,7 @@ A.push(p(t('Quelles capacités souveraines l\'État acquiert-il grâce à SENTIN
 A.push(p(t(CFG.subtitle, { size: 10.5, color: C.ink2 }), { after: 120 }));
 A.push(p([t('Version ', { size: 9, color: C.muted }), t(CFG.version, { size: 9, bold: true, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }),
   t(CFG.date, { size: 9, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }), t(CFG.classification, { size: 9, bold: true, color: C.ink }),
-  t('    ·    Statut : ', { size: 9, color: C.muted }), t('Capability Map validée — v1.5 : trois manques de modélisation fermés (points 6, 7 et 16), textes alignés sur les vingt-cinq logigrammes ; v1.4 : points 21 et 22 issus de l\'architecture analytique (v1.3 : 16 à 20, modèle agentique ; v1.2 : 13 à 15, revue croisée ; v1.1 : CS01.7)', { size: 9, bold: true, color: C.accent })], { after: 240 }));
+  t('    ·    Statut : ', { size: 9, color: C.muted }), t('Capability Map validée', { size: 9, bold: true, color: C.accent })], { after: 240 }));
 
 // cartouche des quatre niveaux
 const lvlW = widths(W, [25, 25, 25, 25]);
@@ -213,7 +213,7 @@ B.push(body(t('Visuel exécutif à mise en page maîtrisée, dans la palette du 
 // =========================================================================
 const Cc = [];
 Cc.push(...h1('4', 'Décomposition de niveau 2 — sous-capacités'));
-Cc.push(body(t('Chaque sous-capacité est formulée comme un résultat attendu, jamais comme une technologie. La colonne de droite indique les logigrammes qui la réalisent, avec les étapes concernées. Depuis l\'ajout des logigrammes continuite, habilitations et homologation, aucune sous-capacité n\'est sans logigramme ; CS09.7 reste diffuse — présente comme service habilitant dans plusieurs logigrammes sans constituer un processus — et la carte le dit.', { size: 10, color: C.ink2 })));
+Cc.push(body(t('Chaque sous-capacité est formulée comme un résultat attendu, jamais comme une technologie. La colonne de droite indique les logigrammes qui la réalisent, avec les étapes concernées. Aucune sous-capacité n\'est sans logigramme ; CS09.7 reste diffuse — présente comme service habilitant dans plusieurs logigrammes sans constituer un processus — et la carte le dit.', { size: 10, color: C.ink2 })));
 const l2W = widths(W, [7, 27, 41, 25]);
 for (const c of CT.L1) {
   const pal = CS_PAL(c.id);
@@ -234,7 +234,7 @@ for (const c of CT.L1) {
 
 Cc.push(new Paragraph({ children: [new PageBreak()] }));
 Cc.push(...h1('5', 'Matrice de traçabilité — logigramme → capacité → sous-capacités → acteurs → produits → contrôles'));
-Cc.push(body(t(`Les ${N_WF} logigrammes sont rattachés, dans l'ordre des capacités — les vingt-deux du cadrage initial et les trois écrits après analyse des manques (continuite, habilitations, homologation), signalés comme tels dans la première colonne. Les acteurs sont extraits des descriptions d\'étapes ; les contrôles reprennent les étapes marquées « gouvernance », « contrôle humain », les décisions et les boucles de chaque source. Les rattachements ambigus sont signalés en italique sous le nom du logigramme.`, { size: 10, color: C.ink2 })));
+Cc.push(body(t(`Les ${N_WF} logigrammes sont rattachés, dans l'ordre des capacités. Les acteurs sont extraits des descriptions d\'étapes ; les contrôles reprennent les étapes marquées « gouvernance », « contrôle humain », les décisions et les boucles de chaque source. Les rattachements ambigus sont signalés en italique sous le nom du logigramme.`, { size: 10, color: C.ink2 })));
 const mW = widths(W, [12, 5, 9, 7, 15, 16, 14, 22]);
 const mRows = [headRow(['Logigramme', 'CS', 'Sous-capacités', 'Contrib.', 'Acteurs concernés', 'Produits / résultats', 'Données sensibles', 'Contrôles humains et de sécurité'], mW)];
 for (const m of CT.MATRIX) {
@@ -294,7 +294,7 @@ CT.POINTS.forEach((pt, i) => {
   ]));
 });
 E.push(new Table({ columnWidths: pW, width: { size: W, type: WidthType.DXA }, rows: pRows }));
-E.push(p(t(`État au 26 septembre 2026 — les dix fiches détaillées (étape 2), les dix flux de capacité, le modèle d'exploitation agentique et l'architecture analytique sont produits, avec le rattachement des ${N_SVC} services habilitants (niveau 4). Les trois manques de modélisation — points 6, 7 et 16 — sont fermés par l'écriture des logigrammes continuite, habilitations et homologation. Les points 13 à 15 (revue croisée de CS01), 17 à 20 (modèle agentique) et 21 à 22 (architecture analytique), tous vérifiés dans le corpus, sont à instruire avec l'autorité de sécurité, les unités de terrain et la direction de la transformation ; les points 8, 13, 14 et 19, qui relèvent de la doctrine de sécurité, font chacun l'objet d'une fiche de décision.`, { size: 9.5, bold: true, color: C.ink }), { before: 160, after: 0 }));
+E.push(p(t(`Ce document se lit avec les dix fiches détaillées (étape 2), les dix flux de capacité, le modèle d'exploitation agentique et l'architecture analytique, qui rattachent les ${N_SVC} services habilitants (niveau 4). Les points 6, 7 et 16 sont portés par les logigrammes continuite, habilitations et homologation. Les points 13 à 15, 17 à 20 et 21 à 22, tous vérifiés dans le corpus, sont à instruire avec l'autorité de sécurité, les unités de terrain et la direction de la transformation ; les points 8, 13, 14 et 19, qui relèvent de la doctrine de sécurité, font chacun l'objet d'une fiche de décision.`, { size: 9.5, bold: true, color: C.ink }), { before: 160, after: 0 }));
 
 // annexe A — source Mermaid
 E.push(new Paragraph({ children: [new PageBreak()] }));

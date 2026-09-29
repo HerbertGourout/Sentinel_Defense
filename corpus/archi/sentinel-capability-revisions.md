@@ -5,6 +5,26 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 29 septembre 2026 — Des documents présentés comme une version unique
+
+Constat : à la lecture, certains documents laissaient paraître des versions plus anciennes — numéros de
+version successifs (v1.1 à v1.5) et leur historique en tête de document, « fait suite à… », « les vingt-deux
+du cadrage initial et les trois écrits après analyse des manques », « le logigramme manquant a été écrit »,
+« (point 16 fermé) », « désormais », « jusqu'ici », « État au 26 septembre », et, dans le modèle agentique
+et l'architecture analytique, tout un récit de « rebasage » d'un « modèle initial » (C1–C10, W01–W17,
+« dix-sept logigrammes initiaux », « chez nous »). Un document remis doit se lire comme la version unique.
+
+- **Réécrit au présent, sans perte de fond** (77 passages dans 12 sources) : `content.js` (introduction,
+  notes de la matrice, points 5, 6, 7 et 16 — « portés par un logigramme dédié »), `fiches_content.js`,
+  `reserves.js`, `analytique_content.js`, `agentique_content.js` (colonne « Choix de découpage et points de
+  vigilance » au lieu de « Écarts avec le modèle initial ») et les générateurs Word et SVG.
+- **Versions** : tous les documents d'architecture portent `v1.0` ; « Fait suite à » devient « Se lit
+  avec ». La légende des documents de capacité (« W01… ») suit les cartes (« L01… »).
+- **Inchangé** : la nature des points du registre (« Décision prise » reste une décision du dossier, pas
+  une étape de son histoire), le vocabulaire métier des logigrammes (« signal d'origine », « révision des
+  droits », « demande initiale »), et ce journal, dont c'est l'objet.
+- Contrôle : 66 documents relus mécaniquement ; `check` à 0 écart ; tests de l'explorateur verts.
+
 ## 27 septembre 2026 — « Logigramme » plutôt que « workflow »
 
 Demande : au Congo, le terme d'usage pour un processus décrit pas à pas est « logigramme » ; « workflow »

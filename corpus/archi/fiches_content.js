@@ -180,7 +180,7 @@ const FICHES = {
     conditions: [
       "La valeur du dossier dépend de CS04 (situation comprise), CS05 (menaces qualifiées) et CS06 (produits) : CS07 n'ajoute pas d'information, elle la met en forme pour décider.",
       "Les critères d'évaluation multicritère (étape 3) relèvent de la doctrine ; ils ne sont pas fixés dans le corpus.",
-      "Les orientations issues de la décision (étape 8) sont désormais consommées par CS01.1 ; ce chaînage est à confirmer dans la pratique.",
+      "Les orientations issues de la décision (étape 8) sont consommées par CS01.1 ; ce chaînage est à confirmer dans la pratique.",
     ],
   },
 
@@ -227,8 +227,8 @@ const FICHES = {
       controle_humain: "Décision de diffusion et demande d'approbation (diffusion, étapes 8A, 8B) ; validation du plan de remédiation et clôture de l'incident (incident, étapes 14 et 17) ; analyse humaine de tout résultat IA (ia, étape 7).",
     },
     conditions: [
-      "CS09.6 est désormais portée par le logigramme continuite ; deux réserves demeurent, hors corpus : les durées d'interruption et pertes de données admissibles (continuite, étape 2) relèvent de la doctrine de l'institution, et l'exploitant de la plateforme n'est pas désigné (point 11). CS09.7 (sécurisation des secrets) reste diffuse : elle apparaît comme service habilitant sans constituer un processus.",
-      "Le cycle de vie administratif des habilitations — arrivée, mutation, montée d'habilitation, départ — est couvert par le logigramme habilitations (point 7 fermé) ; les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution, et l'articulation avec les systèmes de gestion du personnel reste à établir (point 10).",
+      "CS09.6 est portée par le logigramme continuite ; deux réserves demeurent, hors corpus : les durées d'interruption et pertes de données admissibles (continuite, étape 2) relèvent de la doctrine de l'institution, et l'exploitant de la plateforme n'est pas désigné (point 11). CS09.7 (sécurisation des secrets) reste diffuse : elle apparaît comme service habilitant sans constituer un processus.",
+      "Le cycle de vie administratif des habilitations — arrivée, mutation, montée d'habilitation, départ — est couvert par le logigramme habilitations (point 7) ; les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution, et l'articulation avec les systèmes de gestion du personnel reste à établir (point 10).",
       "CS09 concentre huit logigrammes, et dix-huit étapes de gouvernance ou de sécurité sont réparties dans les logigrammes des autres capacités : ses sous-capacités doivent rester fermement délimitées pour ne pas devenir un fourre-tout.",
     ],
     hypothese: "Le logigramme d'assistance IA est rattaché à CS09.5 pour son volet de contrôle ; son volet d'assistance contribue à CS02, CS04 et CS06. Ce rattachement traduit l'intention de gouvernance et devra être expliqué pour ne pas laisser croire que l'IA n'est qu'une contrainte.",

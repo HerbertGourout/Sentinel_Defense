@@ -110,9 +110,9 @@ arrow_down(W / 2, y + 62, y + 82)
 # ---- 4. équipes -----------------------------------------------------------------
 y = 392
 bh = 262
-step_band(y, bh, 4, "Les équipes d'agents mobilisées — une équipe responsable par capacité souveraine, rebasée sur CS01–CS10 et les 22 logigrammes",
+step_band(y, bh, 4, "Les équipes d'agents mobilisées — une équipe responsable par capacité souveraine, alignée sur CS01–CS10 et les 25 logigrammes",
           C["core_band"] if "core_band" in C else C["bg"], C["core_stroke"], C["core_stroke"],
-          note="* équipe corrigée par rapport au modèle initial (17 logigrammes) — voir tableau 3")
+          note="* frontière d'équipe précisée — voir tableau 3")
 TEAMS = [
     ("T1", "CS01", "Acquisition, orientation*", "et documents", ["Capturer, contrôler, transmettre ;", "conduire la recherche jusqu'au", "besoin satisfait"], "collecte · offline · qualification · orientation", "team"),
     ("T2", "CS02", "Ingénierie de la", "connaissance", ["Lire, extraire, normaliser,", "qualifier la confiance ; assister", "la validation humaine"], "structuration · validation", "team"),

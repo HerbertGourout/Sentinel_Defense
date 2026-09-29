@@ -37,7 +37,7 @@ A.push(body([
   t(`${CT.POINTS.filter(x => x.kind === 'Manque').length} manques, ${CT.POINTS.filter(x => x.kind === 'À confirmer').length} points à confirmer, ${CT.POINTS.filter(x => x.kind === 'Arbitrage').length} arbitrages`, { size: 9.5, bold: true, color: C.ink }),
   t(' et ', { size: 9.5 }),
   t(`${CT.POINTS.filter(x => x.kind === 'Décision prise').length} décisions déjà prises`, { size: 9.5, bold: true, color: C.ink }),
-  t('. Les manques qui relevaient de la modélisation — un processus absent que la logique du corpus appelait — ont été comblés par l\'écriture des logigrammes correspondants. Les quatre points instruits ici ne relèvent pas de la modélisation : ils relèvent de la doctrine de sécurité de l\'institution. Le corpus porte lui-même, pour trois d\'entre eux, la mention « à instruire avec l\'autorité de sécurité ».', { size: 9.5 }),
+  t('. Les manques qui relevaient de la modélisation — un processus absent que la logique du corpus appelait — sont portés par des logigrammes dédiés. Les quatre points instruits ici ne relèvent pas de la modélisation : ils relèvent de la doctrine de sécurité de l\'institution. Le corpus porte lui-même, pour trois d\'entre eux, la mention « à instruire avec l\'autorité de sécurité ».', { size: 9.5 }),
 ], { after: 140 }));
 A.push(body([
   t('Aucune de ces quatre fiches n\'apporte de réponse. ', { size: 9.5, bold: true, color: C.ink }),
