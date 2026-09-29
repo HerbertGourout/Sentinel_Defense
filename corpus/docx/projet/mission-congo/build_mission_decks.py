@@ -24,7 +24,7 @@ DECKS = {
     '06_Deck_J4_Phase0_budget_RESTREINT.pptx': [1, 21, 22, 23, 24, 25, 26, 27, 28, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66],
     '10_Deck_J5_Restitution.pptx':             [1, 5, 26, 23, 55, 63],
 }
-MONTANTS = {21, 22, 24, 25, 26, 27, 28}
+MONTANTS = {21, 22, 24, 25, 26, 27, 28, 65}
 for nom, pages in DECKS.items():
     if not nom.startswith(('06', '10')):
         assert not MONTANTS & set(pages), f'{nom} : une page à montants ne doit pas être projetée hors séance restreinte'
