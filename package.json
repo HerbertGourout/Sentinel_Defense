@@ -11,6 +11,8 @@
     "typecheck": "npm --prefix app run typecheck",
     "graph": "node corpus/graph/build_graph.js",
     "corpus": "bash corpus/build.sh",
-    "install:all": "npm --prefix corpus install && npm --prefix app install"
+    "install:all": "npm --prefix corpus install && npm --prefix app install",
+    "check": "node corpus/graph/build_graph.js --check && npm --prefix app run test && npm --prefix app run typecheck",
+    "setup": "npm run install:all && node corpus/graph/build_graph.js --check"
   }
 }
