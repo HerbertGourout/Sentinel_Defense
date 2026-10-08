@@ -55,12 +55,23 @@ export function ExportMenu({ layout, title, theme }: ExportMenuProps) {
     img.src = url;
   }, [layout, svgText, title, theme]);
 
+  const exportPdf = useCallback(() => {
+    // le schéma est imprimé seul, depuis le même SVG que l'export : la boîte d'impression propose « Enregistrer en PDF »
+    const w = window.open('', '_blank');
+    if (!w) return;
+    w.document.write(`<!doctype html><meta charset="utf-8"><style>@page{margin:10mm}body{margin:0}svg{width:100%;height:auto}</style>${svgText()}`);
+    w.document.title = title;
+    w.document.close();
+    setTimeout(() => w.print(), 400);
+  }, [svgText, title]);
+
   return (
     <details className="sd-menu">
       <summary title="Exporter le schéma">{busy ? 'Export…' : 'Export'}</summary>
       <div className="sd-menu-body">
         <button type="button" onClick={exportSvg}>SVG : schéma vectoriel</button>
         <button type="button" onClick={exportPng} disabled={busy}>PNG : image ×{PNG_SCALE}</button>
+        <button type="button" onClick={exportPdf}>PDF : imprimer le schéma</button>
       </div>
     </details>
   );

@@ -73,6 +73,7 @@ navigateur, se colle dans un document du dossier, et rouvre exactement ce qu'on 
 | Carte des capacités | `#/carte` |
 | Garanties transverses | `#/garanties` |
 | Registre des points d'architecture | `#/registre` |
+| Comparaison de deux capacités (imprimable en PDF) | `#/comparer/CS01/CS02` |
 | Phase 0 | `#/phase0` |
 | Focus d'une capacité | `#/capacite/CS01` |
 | Focus, sous-capacité dépliée | `#/capacite/CS01/CS01.3` |

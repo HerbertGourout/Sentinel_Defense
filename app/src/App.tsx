@@ -8,6 +8,7 @@ import { PhaseRail } from './components/PhaseRail';
 import { PresentationBar } from './components/PresentationBar';
 import { SplitPane } from './components/SplitPane';
 import { HomeScreen } from './components/HomeScreen';
+import { CompareView } from './components/CompareView';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { GRAPH } from './graph/load';
 import { capabilityMapLayout, focusLayout, guaranteesLayout, phase0Layout, registryLayout, workflowLayout } from './graph/layout';
@@ -118,6 +119,7 @@ export default function App() {
       : state.view === 'garanties' ? 'Garanties transverses'
       : state.view === 'registre' ? "Registre des points d'architecture"
       : state.view === 'phase0' ? 'Phase 0 : préfiguration et expérimentation'
+      : state.view === 'compare' ? `Comparer ${state.a} et ${state.b}`
       : state.view === 'focus' ? `${state.sub ?? state.cs} ${nomme(state.sub ?? state.cs)}`.trim()
       : nomme(state.wf);
     document.title = court ? `${court} - SENTINEL DEFENSE` : 'SENTINEL DEFENSE';
@@ -198,6 +200,7 @@ export default function App() {
     : state.view === 'registre' ? "Registre des points d'architecture : ce que le corpus ne tranche pas, par nature"
     : state.view === 'garanties' ? 'Garanties transverses : les sept garanties du cadrage, capacité par capacité'
     : state.view === 'phase0' ? 'Phase 0 : composantes, jalons et livrables, mois par mois'
+    : state.view === 'compare' ? `Comparaison de ${state.a} et ${state.b}`
     : 'Carte des capacités : dix capacités et les flux qui les relient';
   const viewKey = (state.view === 'focus' ? `focus:${state.cs}` : state.view === 'workflow' ? `wf:${state.wf}` : state.view)
     + `:${layout.direction}:${presenting ? 'p' : 'n'}`;
@@ -275,7 +278,9 @@ export default function App() {
         */}
         <div className="sd-main">
           <ErrorBoundary scope="la scène" resetKey={toHash(route)}>
-            {state.view === 'home' ? <HomeScreen nav={nav} /> : presenting ? stage : (
+            {state.view === 'home' ? <HomeScreen nav={nav} />
+              : state.view === 'compare' ? <CompareView nav={nav} a={state.a} b={state.b} />
+              : presenting ? stage : (
               <SplitPane
                 state={prefs.split}
                 onChange={setSplit}

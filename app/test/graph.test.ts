@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { assertGraph, buildIndex } from '../src/graph/index';
-import { architecturePoints, capabilities, capabilityCounts, capabilityFraming, concernCounts, concernedBy, flowsOf, guaranteeStatus, guaranteesOf, indicatorsOf, pointsConcerning, search, servicesOfStep, servicesOfSub, sheetOf, sheetsConcerning, stepsOf, subCapabilities, workflowCounts, workflowsOf, workflowsOfSub } from '../src/graph/queries';
+import { architecturePoints, capabilities, capabilityCounts, capabilityFraming, concernCounts, concernedBy, flowsOf, guaranteeStatus, guaranteesOf, indicatorsOf, pointsConcerning, search, servicesOfStep, servicesOfSub, sheetOf, sheetsConcerning, searchFacets, compareCapabilities, stepsOf, subCapabilities, workflowCounts, workflowsOf, workflowsOfSub } from '../src/graph/queries';
 import { capabilityMapLayout, focusLayout, guaranteesLayout, overlaps, phase0Layout, reachLabel, registryLayout, workflowLayout, type Layout } from '../src/graph/layout';
 import { feedersOf, gates, programme, reachCounts, requiredBy, workstreams } from '../src/graph/queries';
 import { buildRevealSteps } from '../src/graph/reveal';
@@ -68,6 +68,22 @@ check(servicesOfStep(ix, 'step:orientation:1').some(s => s.ref === 'C01'), 'orie
 check(indicatorsOf(ix, 'wf:orientation').length === 5, 'orientation : 5 indicateurs');
 check(pointsConcerning(ix, 'CS06').length >= 1, 'CS06 : au moins un point d\'architecture');
 check(search(ix, 'BRQ').length > 0, 'recherche « BRQ »');
+check(search(ix, 'detection').some(h => /détection/i.test(h.label)), 'recherche sans accent : « detection » trouve « Détection »');
+check(search(ix, 'DÉTECTION').length === search(ix, 'detection').length, 'recherche insensible à la casse et aux accents');
+{
+  const facettes = searchFacets(ix, 'detection');
+  check(facettes.length > 0, 'facettes par type renvoyées');
+  const t = facettes[0].type;
+  check(search(ix, 'detection', 500, [t]).every(h => h.type === t), 'filtre par type respecté');
+  check(search(ix, 'detection', 500, [t]).length === facettes[0].n, 'la facette compte exactement les résultats filtrés');
+}
+{
+  const [a, b] = capabilities(ix);
+  const cmp = compareCapabilities(ix, a.id, b.id);
+  check(cmp.countsA.services === capabilityCounts(ix, a.id).services, 'comparaison : empreinte de A identique à capabilityCounts');
+  check(cmp.guarantees.length === 7, 'comparaison : sept garanties alignées');
+  check(compareCapabilities(ix, a.id, a.id).sharedWorkflows.length >= 0, 'comparaison : une capacité avec elle-même ne plante pas');
+}
 
 console.log('mises en page');
 const map = capabilityMapLayout(ix);

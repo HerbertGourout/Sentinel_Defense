@@ -23,6 +23,7 @@
  *   #/phase0                  Phase 0 : composantes, livrables, jalons
  *   #/capacite/CS01           focus d'une capacité
  *   #/capacite/CS01/CS01.3    focus, sous-capacité dépliée
+ *   #/comparer/CS01/CS02      comparaison de deux capacités
  *   #/flux/orientation        flux d'un workflow
  *   …?n=<identifiant>         nœud désigné ; absent = le sujet propre de la vue
  */
@@ -35,9 +36,10 @@ export type ViewState =
   | { view: 'garanties' }
   | { view: 'phase0' }
   | { view: 'focus'; cs: string; sub?: string }
+  | { view: 'compare'; a: string; b: string }
   | { view: 'workflow'; wf: string };
 
-export type NavPatch = Partial<{ view: ViewState['view']; cs: string; sub: string; wf: string; select: string }>;
+export type NavPatch = Partial<{ view: ViewState['view']; cs: string; cs2: string; sub: string; wf: string; select: string }>;
 
 /** Ce que l'adresse décrit entièrement : la vue, et le nœud désigné. */
 export interface Route { state: ViewState; sel: string }
@@ -67,6 +69,7 @@ export function viewHash(state: ViewState): string {
     case 'registre': return '#/registre';
     case 'phase0': return '#/phase0';
     case 'focus': return state.sub ? `#/capacite/${state.cs}/${state.sub}` : `#/capacite/${state.cs}`;
+    case 'compare': return `#/comparer/${state.a}/${state.b}`;
     case 'workflow': return `#/flux/${state.wf.startsWith('wf:') ? state.wf.slice(3) : state.wf}`;
   }
 }
@@ -94,6 +97,7 @@ function stateFromParts(p: string[]): ViewState | null {
   }
   if (verbe === 'capacite' && p.length === 2 && ID_SAFE.test(a)) return { view: 'focus', cs: a };
   if (verbe === 'capacite' && p.length === 3 && ID_SAFE.test(a) && ID_SAFE.test(b)) return { view: 'focus', cs: a, sub: b };
+  if (verbe === 'comparer' && p.length === 3 && ID_SAFE.test(a) && ID_SAFE.test(b)) return { view: 'compare', a, b };
   if (verbe === 'flux' && p.length === 2 && ID_SAFE.test(a)) return { view: 'workflow', wf: `wf:${a}` };
   return null;
 }
@@ -144,6 +148,9 @@ export function resolveRoute(ix: GraphIndex, route: Route): Route {
       const bonne = !!sub && sub.type === 'SubCapability' && sub.capability === state.cs;
       if (!bonne) state = { view: 'focus', cs: state.cs };
     }
+  } else if (state.view === 'compare') {
+    const isCap = (id: string) => ix.byId.get(id)?.type === 'Capability';
+    if (!isCap(state.a) || !isCap(state.b) || state.a === state.b) return HOME;
   } else if (state.view === 'workflow') {
     const wf = ix.byId.get(state.wf);
     if (!wf || wf.type !== 'Workflow') return HOME;
@@ -204,6 +211,7 @@ export function applyPatch(ix: GraphIndex, route: Route, patch: NavPatch): Route
   else if (patch.view === 'garanties') state = { view: 'garanties' };
   else if (patch.view === 'phase0') state = { view: 'phase0' };
   else if (patch.view === 'focus' && patch.cs) state = { view: 'focus', cs: patch.cs, sub: patch.sub };
+  else if (patch.view === 'compare' && patch.cs && patch.cs2) state = { view: 'compare', a: patch.cs, b: patch.cs2 };
   else if (patch.view === 'workflow' && patch.wf) state = { view: 'workflow', wf: patch.wf };
   else if (patch.select !== undefined && !patch.view) state = viewFor(ix, patch.select, route.state);
 
@@ -211,7 +219,7 @@ export function applyPatch(ix: GraphIndex, route: Route, patch: NavPatch): Route
   if (patch.select !== undefined) sel = patch.select;
   else if (patch.view === 'focus' && patch.cs) sel = patch.sub ?? patch.cs;
   else if (patch.view === 'workflow' && patch.wf) sel = patch.wf;
-  else if (patch.view === 'map' || patch.view === 'home' || patch.view === 'registre' || patch.view === 'garanties' || patch.view === 'phase0') sel = '';
+  else if (patch.view === 'map' || patch.view === 'home' || patch.view === 'registre' || patch.view === 'garanties' || patch.view === 'phase0' || patch.view === 'compare') sel = '';
 
   return settle(route, resolveRoute(ix, { state, sel }));
 }

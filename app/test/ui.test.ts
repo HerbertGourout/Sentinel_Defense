@@ -30,6 +30,13 @@ let failed = 0;
 const check = (cond: unknown, msg: string) => { if (!cond) { failed++; console.error('  ✗ ' + msg); } else console.log('  ✓ ' + msg); };
 
 console.log("partage de l'espace");
+{
+  const r = routeFromHash(ix, '#/comparer/CS01/CS02');
+  check(r.state.view === 'compare' && r.state.a === 'CS01' && r.state.b === 'CS02', 'adresse de comparaison lue');
+  check(toHash(r) === '#/comparer/CS01/CS02', 'adresse de comparaison : aller-retour');
+  check(routeFromHash(ix, '#/comparer/CS01/CS01').state.view === 'home', 'comparer une capacité avec elle-même : accueil');
+  check(routeFromHash(ix, '#/comparer/CS01/XX99').state.view === 'home', 'comparaison inconnue : accueil');
+}
 check(clampRatio(0.5, 1200) === 0.5, 'ratio au milieu conservé');
 check(clampRatio(0.99, 1000) === 1 - MIN_PANE_PX / 1000, `panneau de droite jamais sous ${MIN_PANE_PX} px`);
 check(clampRatio(0.01, 1000) === MIN_PANE_PX / 1000, `panneau de gauche jamais sous ${MIN_PANE_PX} px`);

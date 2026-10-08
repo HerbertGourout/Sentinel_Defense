@@ -294,14 +294,74 @@ export function neighboursGrouped(ix: GraphIndex, id: string): { key: string; ed
   return [...groups.entries()].map(([key, items]) => ({ key, edge: items[0].edge.type, direction: items[0].direction, items }));
 }
 
-/** Recherche plein texte simple (libellé, référence, identifiant) — sans index externe. */
-export function search(ix: GraphIndex, q: string, limit = 30): GraphNode[] {
-  const s = q.trim().toLowerCase();
-  if (!s) return [];
-  const hits: GraphNode[] = [];
-  for (const n of ix.graph.nodes) {
-    const hay = `${n.id} ${n.label} ${'ref' in n ? n.ref : ''} ${'num' in n ? n.num : ''}`.toLowerCase();
-    if (hay.includes(s)) { hits.push(n); if (hits.length >= limit) break; }
-  }
-  return hits;
+/** Minuscules sans accents : « detection » retrouve « Détection ». */
+export const fold = (s: string): string => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+const haystack = (n: GraphNode): string =>
+  fold(`${n.id} ${n.label} ${'ref' in n ? n.ref : ''} ${'num' in n ? n.num : ''}`);
+
+/** Nœuds correspondant à la requête : tous les termes doivent figurer, sans tenir compte des accents ni de la casse. */
+function matches(ix: GraphIndex, q: string): GraphNode[] {
+  const terms = fold(q).split(/\s+/).filter(Boolean);
+  if (!terms.length) return [];
+  return ix.graph.nodes.filter(n => { const hay = haystack(n); return terms.every(t => hay.includes(t)); });
+}
+
+/**
+ * Recherche plein texte (libellé, référence, identifiant), sans index externe.
+ * Un identifiant ou un libellé qui commence par la requête passe avant les autres ; `types` restreint
+ * les résultats à certains types de nœuds.
+ */
+export function search(ix: GraphIndex, q: string, limit = 30, types?: readonly NodeType[]): GraphNode[] {
+  const s = fold(q.trim());
+  const rank = (n: GraphNode): number => (fold(n.id).startsWith(s) || fold(n.label).startsWith(s) ? 0 : 1);
+  const found = matches(ix, q).filter(n => !types || types.includes(n.type));
+  return found.map((n, i) => ({ n, i, r: rank(n) })).sort((a, b) => a.r - b.r || a.i - b.i).slice(0, limit).map(x => x.n);
+}
+
+/** Types des nœuds trouvés par la requête et leur nombre, du plus fréquent au moins fréquent. */
+export function searchFacets(ix: GraphIndex, q: string): { type: NodeType; n: number }[] {
+  const counts = new Map<NodeType, number>();
+  for (const n of matches(ix, q)) counts.set(n.type, (counts.get(n.type) ?? 0) + 1);
+  return [...counts.entries()].map(([type, n]) => ({ type, n })).sort((a, b) => b.n - a.n || a.type.localeCompare(b.type));
+}
+
+// ---- comparaison de deux capacités ---------------------------------------------------------
+export interface CapabilityComparison {
+  a: Capability;
+  b: Capability;
+  countsA: CapabilityCounts;
+  countsB: CapabilityCounts;
+  /** logigrammes mobilisés par les deux capacités (les leurs, et ceux que leurs sous-capacités appellent) */
+  sharedWorkflows: Workflow[];
+  /** liens de dépendance entre les deux capacités, dans un sens ou dans l'autre */
+  links: { from: Capability; to: Capability; edge: GraphEdge }[];
+  /** garanties : état de chaque garantie pour chacune des deux capacités */
+  guarantees: { guarantee: Guarantee; a: GuaranteeCell; b: GuaranteeCell }[];
+}
+
+/** Rapproche deux capacités à partir des seules arêtes du graphe : dénombrements, logigrammes communs, dépendances, garanties. */
+export function compareCapabilities(ix: GraphIndex, aId: string, bId: string): CapabilityComparison {
+  const a = get<Capability>(ix, aId);
+  const b = get<Capability>(ix, bId);
+  const mobilised = (id: string): Workflow[] => {
+    const seen = new Map<string, Workflow>(workflowsOf(ix, id).map(w => [w.id, w]));
+    for (const s of subCapabilities(ix, id)) for (const { wf } of workflowsOfSub(ix, s.id)) seen.set(wf.id, wf);
+    return [...seen.values()];
+  };
+  const idsB = new Set(mobilised(bId).map(w => w.id));
+  const links = [[a, b], [b, a]].flatMap(([from, to]) =>
+    dependencies(ix, from.id).filter(d => d.to.id === to.id).map(d => ({ from, to, edge: d.edge })));
+  const cellsB = new Map(guaranteesOf(ix, bId).map(c => [c.guarantee.id, c]));
+  return {
+    a, b,
+    countsA: capabilityCounts(ix, aId),
+    countsB: capabilityCounts(ix, bId),
+    sharedWorkflows: mobilised(aId).filter(w => idsB.has(w.id)),
+    links,
+    guarantees: guaranteesOf(ix, aId).flatMap(cell => {
+      const other = cellsB.get(cell.guarantee.id);
+      return other ? [{ guarantee: cell.guarantee, a: cell, b: other }] : [];
+    }),
+  };
 }
