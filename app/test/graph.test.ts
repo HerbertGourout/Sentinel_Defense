@@ -27,8 +27,9 @@ check(ix.byId.size === ix.graph.meta.nodes, `${ix.byId.size} nœuds indexés = m
 check(capabilities(ix).length === 10, '10 capacités CS01–CS10');
 check(capabilities(ix).map(c => c.id).join() === 'CS01,CS02,CS03,CS04,CS05,CS06,CS07,CS08,CS09,CS10', 'ordre CS01…CS10');
 check(ix.byType.get('Workflow')?.length === 25, '25 workflows');
-check(ix.byType.get('Service')?.length === 388, '388 services habilitants');
-check(ix.byType.get('Step')?.length === 412, '412 étapes');
+// voie réflexe de l'incident terrain : alertes 2, 3A, 3B et service C22 ; orientation 8D et service C23
+check(ix.byType.get('Service')?.length === 390, '390 services habilitants');
+check(ix.byType.get('Step')?.length === 416, '416 étapes');
 
 console.log('requêtes');
 const subs01 = subCapabilities(ix, 'CS01');
@@ -46,13 +47,14 @@ check(subCapabilities(ix, 'CS09').every(s => workflowsOfSub(ix, s.id).length > 0
 check(workflowsOfSub(ix, 'CS09.5').some(w => w.wf.key === 'homologation')
   && workflowsOfSub(ix, 'CS10.4').some(w => w.wf.key === 'homologation'),
   'homologation réalise CS09.5 (contrôle) et CS10.4 (réévaluation, sortie de service)');
-check(ix.byType.get('ArchitecturePoint')?.filter(p => (p as { kind: string }).kind === 'Manque').length === 4,
-  '4 manques restants au registre (7 au départ, points 6, 7 et 16 fermés)');
-// les quatre manques restants relèvent de la doctrine : ils sont instruits, pas tranchés
+check(ix.byType.get('ArchitecturePoint')?.filter(p => (p as { kind: string }).kind === 'Manque').length === 5,
+  '5 manques au registre (7 au départ, points 6, 7 et 16 fermés ; point 24, alerte réflexe, ouvert)');
+// les cinq manques restants relèvent de la doctrine : ils sont instruits, pas tranchés
 const sheets = ix.byType.get('DecisionSheet') ?? [];
-check(sheets.length === 4, '4 fiches de décision');
+check(sheets.length === 5, '5 fiches de décision');
 const instruits = ix.graph.edges.filter(e => e.type === 'INSTRUCTS');
-check(instruits.length === 4, 'chaque fiche instruit un point');
+check(instruits.length === 5, 'chaque fiche instruit un point');
+check(instruits.some(e => e.to === 'point:24'), "l'alerte réflexe (point 24) est instruite par une fiche, pas tranchée par le corpus");
 check(instruits.every(e => {
   const pt = ix.byId.get(e.to);
   return pt?.type === 'ArchitecturePoint' && (pt as { kind: string }).kind !== 'Décision prise';
@@ -62,10 +64,16 @@ check(sheets.every(s => (s as { options: unknown[] }).options.length >= 2),
 check(sheets.every(s => (ix.out.get(s.id) ?? []).some(e => e.type === 'CONCERNS')),
   'chaque fiche est rattachée à ce qu\'elle concerne');
 const steps = stepsOf(ix, 'wf:orientation');
-check(steps.length === 22 && steps[0].num === '1' && steps[7].num === '8A', 'orientation : 22 étapes dans l\'ordre du source');
+check(steps.length === 23 && steps[0].num === '1' && steps[7].num === '8A' && steps[10].num === '8D',
+  "orientation : 23 étapes dans l'ordre du source, dont le plan de recherche d'urgence 8D");
 const { flow, loops } = flowsOf(ix, 'wf:orientation');
-check(flow.length === 21 && loops.length === 2, 'orientation : 21 arêtes de flux, 2 boucles');
-check(flow.filter(e => e.decision).length === 5, 'orientation : 5 branches de décision');
+check(flow.length === 23 && loops.length === 2, 'orientation : 23 arêtes de flux, 2 boucles');
+check(flow.filter(e => e.decision).length === 6, 'orientation : 6 branches de décision (la décision 7 en a quatre)');
+const al = stepsOf(ix, 'wf:alertes');
+check(al.map(x => x.num).slice(0, 5).join() === '1,2,3A,3B,4' && (ix.byId.get('step:alertes:2') as Step).decision,
+  'alertes : la décision de danger immédiat précède la constitution du dossier');
+check(servicesOfStep(ix, 'step:alertes:3A').some(x => x.ref === 'C22') && servicesOfStep(ix, 'step:alertes:4').some(x => x.ref === 'C02'),
+  'alertes : le service ajouté prend C22, les services existants gardent leur numéro');
 check(servicesOfStep(ix, 'step:orientation:1').some(s => s.ref === 'C01'), 'orientation étape 1 enrichie par C01');
 check(indicatorsOf(ix, 'wf:orientation').length === 5, 'orientation : 5 indicateurs');
 check(pointsConcerning(ix, 'CS06').length >= 1, 'CS06 : au moins un point d\'architecture');
@@ -167,7 +175,7 @@ check(cadre01.entree.titre.startsWith('Entrée : ') && cadre01.effet.titre.start
 check(cadre01.effet.desc === (ix.byId.get('CS01') as { effets: string[] }).effets.join(' · '),
   "l'effet énumère les effets attendus de la capacité, sans reformulation");
 // le document écarte du nœud d'effet l'apport générique « toutes les capacités → CS10 »
-check(cadre01.effet.lien === 'Fournit à CS02', `CS01 : ${cadre01.effet.lien} — la dépendance générique reste hors du nœud d'effet`);
+check(cadre01.effet.lien === 'Fournit à CS02 · CS05', `CS01 : ${cadre01.effet.lien} — la dépendance générique reste hors du nœud d'effet`);
 check(cadre01.entree.lien === 'Reçoit de CS05 · CS07', `CS01 : ${cadre01.entree.lien}`);
 check(capabilities(ix).every(c => {
   const f = capabilityFraming(ix, c.id);
@@ -224,8 +232,8 @@ console.log('fidélité aux logigrammes');
   const f1 = focusLayout(ix, 'CS01', 'CS01.1');
   const c08 = f1.nodes.find(n => n.id === 'svc:orientation:C08')?.data as Carte | undefined;
   check(c08 && c08.bullets.length === 5 && c08.etapes.map(e => e.num).join() === '8A'
-    && c08.issue?.decision === '7' && c08.issue.label === 'Plan de recherche' && c08.issue.parmi === 3,
-    "focus : orientation C08 porte ses cinq éléments, l'étape 8A et l'issue « Plan de recherche » de la décision 7 (une sur trois)");
+    && c08.issue?.decision === '7' && c08.issue.label === 'Plan de recherche' && c08.issue.parmi === 4,
+    "focus : orientation C08 porte ses cinq éléments, l'étape 8A et l'issue « Plan de recherche » de la décision 7 (une sur quatre)");
   const c05 = f1.nodes.find(n => n.id === 'svc:orientation:C05')?.data as Carte | undefined;
   check(c05 && !c05.issue, "focus : un service d'étape ordinaire ne porte aucune issue de décision");
   const wfCard = f1.nodes.find(n => n.id === 'wf:orientation')?.data as { spec: string; controles: string[] };
@@ -245,7 +253,7 @@ console.log('fidélité aux logigrammes');
   // entrée et effet : ce que chaque capacité voisine fournit, écrit dans le nœud comme dans le document
   const cad = capabilityFraming(ix, 'CS01');
   check(cad.entree.apports.join() === 'Reçoit de CS05 · CS07 - Orientation : besoin de renseignement à couvrir (decision : étape 8 ; detection : étape 11)'
-    && cad.effet.apports.join() === 'Fournit à CS02 - Information qualifiée, identifiée et tracée',
+    && cad.effet.apports.join(' | ') === "Fournit à CS02 - Information qualifiée, identifiée et tracée | Fournit à CS05 - Danger immédiat signalé par une unité : compte rendu immédiat qui déclenche l'alerte",
     "focus : l'entrée et l'effet disent ce que chaque capacité voisine fournit, comme le document de capacité");
   const svgs = [...capabilities(ix).map(c => layoutToSvg(focusLayout(ix, c.id), { title: c.id, colors: PALETTES.charte })),
     ...(ix.byType.get('Workflow') ?? []).map(w => layoutToSvg(workflowLayout(ix, w.id), { title: w.id, colors: PALETTES.charte }))];
@@ -329,7 +337,7 @@ check(capabilities(ix).every(c => pointsConcerning(ix, c.id).every(p => p.type =
 check(sheetsConcerning(ix, 'CS09').length === 1 && pointsConcerning(ix, 'CS09').length === 14,
   `CS09 : 14 points d'architecture et 1 fiche, comptés séparément`);
 const cs01 = empreintes.find(e => e.id === 'CS01')!;
-check(cs01.subs === 7 && cs01.workflows === 4 && cs01.services === 58,
+check(cs01.subs === 7 && cs01.workflows === 4 && cs01.services === 59,
   `CS01 : ${cs01.subs} sous-capacités, ${cs01.workflows} workflows, ${cs01.services} services`);
 // CS10 appelle des workflows d'autres capacités : la vue focus les marque « autre capacité », le compte
 // les sépare — les additionner ferait compter deux fois le même workflow entre deux capacités.
@@ -455,7 +463,7 @@ check(etapesPh0.length === gts.length && ph0.nodes.every(n => vus.has(n.id)),
 check(etapesPh0.every((e, i) => e.nodes.includes(gts[i].id)), "chaque pas porte son jalon, dans l'ordre");
 // portée : un dénombrement d'arêtes, rendu une seule fois pour l'écran et l'export
 const c2 = reachCounts(ix, 'ph0:c2');
-check(reachLabel(c2) === '6 points · 4 logigrammes · 4 indicateurs', `portée de la composante 2 : « ${reachLabel(c2)} »`);
+check(reachLabel(c2) === '7 points · 4 logigrammes · 4 indicateurs', `portée de la composante 2 : « ${reachLabel(c2)} »`);
 const ph0Svg = layoutToSvg(ph0, { title: 'Phase 0', colors: PALETTES.charte });
 check(ph0Svg.includes('Livrable 1') && ph0Svg.includes('◆ M5') && ph0Svg.includes(reachLabel(c2)), "l'export SVG porte les mêmes badges et la même portée qu'à l'écran");
 

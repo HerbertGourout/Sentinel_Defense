@@ -44,7 +44,7 @@ const TEAMS = [
   { id: 'T5', orig: 'Threat Intelligence', nom: "Détection, veille et alertes", cs: 'CS05', pal: 'team',
     perimetre: "CS05.1 à CS05.6 - detection, alertes.",
     agents: "Correlation : detection C08 · Trend : detection C05 · Anomaly Detection : detection C07 · Threat Assessment : detection C10 · Vulnerability : detection C01, C12 · Hypothesis : detection C09 · Early Warning : detection C12, alertes C01–C02 · Alert Production : alertes C02–C08, C11–C19",
-    ecart: "La gestion des alertes appartient entièrement à CS05 (arbitrage 2 du registre) : l'agent de production et de suivi des alertes relève de T5, et non de l'équipe de production. Confirmation et clôture (alertes, étapes 6 et 16) restent humaines." },
+    ecart: "La gestion des alertes appartient entièrement à CS05 (arbitrage 2 du registre) : l'agent de production et de suivi des alertes relève de T5, et non de l'équipe de production. Confirmation et clôture (alertes, étapes 8 et 18) restent humaines." },
   { id: 'T6', orig: 'Intelligence Production', nom: "Production du renseignement", cs: 'CS06', pal: 'team',
     perimetre: "CS06.1 à CS06.6 - production, brq.",
     agents: "Intelligence Writer : production C06, C08 · BRQ : brq C01–C13 · Reporting : production C01–C05 · Mapping : production C07, brq C07 · Citation : production C09, brq C09 · Product Assembly : production C10–C12, brq C10–C13",

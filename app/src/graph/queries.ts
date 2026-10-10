@@ -259,7 +259,7 @@ export function concernCounts(ix: GraphIndex, pointId: string): { type: NodeType
  * `workflows` ne compte que les workflows **propres** à la capacité (arête `REALIZED_BY` partant d'elle),
  * `external` ceux d'une autre capacité appelés par une de ses sous-capacités — la même distinction que
  * la vue focus, qui les marque « autre capacité ». Les deux comptes se partitionnent : la somme des
- * workflows propres fait les 25 du corpus, celle des services les 388.
+ * workflows propres fait les 25 du corpus, celle des services les 390.
  */
 export interface CapabilityCounts {
   subs: number; workflows: number; external: number; services: number; points: number; open: number;

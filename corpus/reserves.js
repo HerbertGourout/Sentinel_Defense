@@ -23,8 +23,8 @@ const notes = {
   // type Indicator — le corpus donne un sens (à réduire, à augmenter), jamais une cible chiffrée
   Indicator: "Les cibles sont à fixer par l'institution : elles relèvent de la doctrine, non de l'outil.",
 
-  // type DecisionSheet — pourquoi quatre manques sont instruits et non écrits
-  DecisionSheet: "Écrire un processus à la place de l'autorité compétente exposerait ce dossier à deux issues également mauvaises : être approuvé sans examen, ou être jugé hors périmètre. Ces quatre questions sont posées pour être tranchées ailleurs.",
+  // type DecisionSheet — pourquoi des manques de doctrine sont instruits et non écrits
+  DecisionSheet: "Écrire un processus à la place de l'autorité compétente exposerait ce dossier à deux issues également mauvaises : être approuvé sans examen, ou être jugé hors périmètre. Ces questions sont posées pour être tranchées ailleurs.",
 
   // types Programme, Workstream, Gate — la Phase 0 est une proposition, pas la trajectoire
   Programme: "Proposition du cabinet HIDIYA, à valider par l'institution. La Phase 0 prépare la trajectoire, elle ne la fixe pas : la trajectoire se construit au ministère (couche vide « RoadmapItem »). Le budget de la proposition n'est pas repris ici.",

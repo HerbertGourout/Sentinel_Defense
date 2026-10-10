@@ -4,7 +4,7 @@ flowchart TB
 %% LOGIGRAMME METIER CENTRAL
 %% =====================================================
 
-A["1. Expression d'un besoin de renseignement<br/><small>Demande du commandement, préparation d'opération,<br/>zone d'incertitude ou orientation issue d'une analyse</small>"]
+A["1. Expression d'un besoin de renseignement<br/><small>Demande du commandement, préparation d'opération,<br/>zone d'incertitude, orientation issue d'une analyse,<br/>incident ou alerte confirmée</small>"]
 
 B["2. Enregistrement et qualification de la demande<br/><small>Demandeur, échéance, zone, unité concernée<br/>et niveau de classification attendu</small>"]
 
@@ -23,6 +23,8 @@ H["8A. Élaboration du plan de recherche<br/><small>Questions à couvrir, capteu
 I["8B. Réponse immédiate depuis le fonds<br/><small>Le besoin est couvert par la mémoire nationale :<br/>aucune collecte n'est déclenchée</small>"]
 
 J["8C. Demande non recevable<br/><small>Hors périmètre, hors habilitation<br/>ou formulation à préciser</small>"]
+
+X8D["8D. Plan de recherche d'urgence<br/><small>Questions prioritaires attribuées sans mise<br/>en concurrence avec les besoins en cours ;<br/>l'arbitrage est régularisé ensuite</small>"]
 
 K["9. Attribution aux capteurs et aux unités<br/><small>Unités de terrain, services spécialisés,<br/>capteurs techniques ou sources ouvertes</small>"]
 
@@ -96,6 +98,8 @@ SU["SENTINEL DEFENSE<br/><b>Capitalisation des besoins et des réponses</b><br/>
 
 SV["SENTINEL DEFENSE<br/><b>Continuité besoin, collecte, réponse</b><br/><br/>• Besoin d'origine et son demandeur<br/>• Questions et capteurs engagés<br/>• Informations collectées<br/>• Réponse restituée et sa date<br/>• Taux de satisfaction constaté<br/><br/><b>Valeur ajoutée</b><br/>Le commandement peut suivre un besoin<br/>depuis son expression jusqu'à sa réponse"]
 
+SW["SENTINEL DEFENSE<br/><b>Recherche d'urgence</b><br/><br/>• Questions prioritaires isolées<br/>• Attribution immédiate aux capteurs disponibles<br/>• Besoins en cours informés du report<br/>• Arbitrage régularisé et tracé<br/><br/><b>Valeur ajoutée</b><br/>La recherche démarre sans attendre l'arbitrage,<br/>et la priorité accordée reste justifiée"]
+
 %% =====================================================
 %% FLUX METIER
 %% =====================================================
@@ -110,6 +114,8 @@ F --> G
 G -->|Plan de recherche| H
 G -->|Réponse immédiate| I
 G -->|Non recevable| J
+G -->|Besoin urgent| X8D
+X8D --> K
 
 J -. Reformulation demandée .-> B
 
@@ -144,6 +150,7 @@ G -.-> SG
 H -.-> SH
 I -.-> SI
 J -.-> SJ
+X8D -.-> SW
 K -.-> SK
 L -.-> SL
 M -.-> SM
@@ -187,12 +194,12 @@ classDef human fill:#d9ead3,stroke:#38761d,color:#111111,stroke-width:2px;
 classDef decision fill:#fff2cc,stroke:#bf9000,color:#111111,stroke-width:2px;
 classDef governance fill:#f4cccc,stroke:#990000,color:#111111,stroke-width:2px;
 
-class A,B,C,D,H,I,J,K,L,M,N,O,P,R,S,U,V business;
+class A,B,C,D,H,I,J,K,L,M,N,O,P,R,S,U,V,X8D business;
 class F,T human;
 class G,Q decision;
 class E governance;
 
-class SA,SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SP,SQ,SR,SS,ST,SU,SV sentinel;
+class SA,SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SP,SQ,SR,SS,ST,SU,SV,SW sentinel;
 
 class LG1 business;
 class LG2 sentinel;

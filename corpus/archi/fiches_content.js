@@ -120,17 +120,17 @@ const FICHES = {
     ],
     garanties: {
       souverainete: "Surveillance sur les données nationales, situation de référence construite par l'institution (detection, étapes 2 et 3) ; typologie institutionnelle des alertes (alertes, service C03).",
-      confidentialite: "Ciblage des destinataires par habilitation, besoin d'en connaître, zone de compétence et niveau hiérarchique (alertes, étape 9) ; version de notification conforme à l'habilitation (étape 10).",
+      confidentialite: "Ciblage des destinataires par habilitation, besoin d'en connaître, zone de compétence et niveau hiérarchique (alertes, étape 11) ; version de notification conforme à l'habilitation (étape 12).",
       resilience: "Diffusion différée des alertes en mode hors ligne (alertes, service C12) ; réception des alertes à la mise à jour locale au retour du réseau (offline, service C09).",
       interoperabilite: ACONF + "les signaux entrants proviennent des logigrammes amont ; les formats de capteurs techniques ne sont pas décrits.",
-      auditabilite: "Numéro d'alerte unique, horodatage et autorité confirmante (alertes, étape 8A) ; accusés de réception tracés (étape 11) ; clôture officielle et historisée (étape 16) ; hypothèses explicables (detection, service C09).",
+      auditabilite: "Numéro d'alerte unique, horodatage et autorité confirmante (alertes, étape 10A) ; accusés de réception tracés (étape 13) ; clôture officielle et historisée (étape 18) ; hypothèses explicables (detection, service C09).",
       securite: "Diffusion sécurisée et graduée, chiffrement de bout en bout (alertes, service C12).",
-      controle_humain: "Validation humaine et orientation (detection, étape 11) ; validation humaine de l'alerte et clôture (alertes, étapes 6 et 16) ; décision de suite à donner à trois issues (alertes, décision 7).",
+      controle_humain: "Validation humaine et orientation (detection, étape 11) ; notification immédiate du commandement en cas de danger immédiat (alertes, étape 3A) ; validation humaine de l'alerte et clôture (alertes, étapes 8 et 18) ; décision de suite à donner à trois issues (alertes, décision 9).",
     },
     conditions: [
       "La détection ne vaut que par la fraîcheur des données (detection, étape 4) : elle dépend directement des délais de CS01 et CS02.",
       "Les seuils de détection et les délais cibles par niveau de gravité sont des paramètres de doctrine non fixés dans le corpus.",
-      "La frontière entre détection et coordination (alertes, étapes 9 à 16) reste un arbitrage ouvert (point 2).",
+      "La frontière entre détection et coordination (alertes, étapes 11 à 18) reste un arbitrage ouvert (point 2).",
     ],
     hypothese: "Le logigramme de gestion des alertes est rattaché en totalité à CS05 ; ses étapes de notification, d'affectation et d'escalade contribuent à CS08 sans y être transférées.",
   },
@@ -254,7 +254,7 @@ const FICHES = {
     conditions: [
       "CS10 ne mesure que ce qui est instrumenté : les 129 indicateurs de pilotage n'ont pas de cible ; leur fixation est un préalable.",
       "La boucle d'amélioration continue (retex, 11 vers 7) suppose une gouvernance des référentiels (propriétaires, fréquence de révision) qui n'est pas décrite.",
-      "Les retours d'expérience intégrés aux autres logigrammes (alertes 17, incident 18, logistique 16, orientation 18) doivent effectivement alimenter le logigramme RETEX ; le mécanisme de consolidation est " + ACONF + ".",
+      "Les retours d'expérience intégrés aux autres logigrammes (alertes 19, incident 18, logistique 16, orientation 18) doivent effectivement alimenter le logigramme RETEX ; le mécanisme de consolidation est " + ACONF + ".",
     ],
   },
 };

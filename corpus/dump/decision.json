@@ -149,7 +149,7 @@
    "num": "1",
    "title": "Situation opérationnelle à traiter",
    "nature": "Étape métier",
-   "desc": "Incident, crise, menace, vulnérabilité, besoin logistique ou situation complexe"
+   "desc": "Incident, crise, menace, vulnérabilité, besoin logistique, situation complexe ou alerte immédiate"
   },
   {
    "num": "2",

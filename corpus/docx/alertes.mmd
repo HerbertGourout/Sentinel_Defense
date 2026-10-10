@@ -6,45 +6,51 @@ flowchart TB
 
 A["1. Signal déclencheur<br/><small>Dépassement de seuil, anomalie détectée,<br/>récurrence observée ou signalement humain</small>"]
 
-B["2. Constitution du dossier d'alerte<br/><small>Faits, sources, localisation,<br/>unités concernées et historique proche</small>"]
+X2{"2. Danger immédiat ?" }
 
-C["3. Qualification de la nature de l'alerte<br/><small>Sécurité, logistique, sanitaire,<br/>technique, informationnelle ou opérationnelle</small>"]
+X3A["3A. Notification immédiate du commandement<br/><small>Compte rendu immédiat à l'autorité de permanence,<br/>sans attendre la qualification ; la qualification<br/>de l'alerte se poursuit en parallèle</small>"]
 
-D["4. Évaluation de la gravité<br/><small>Impact potentiel, population exposée,<br/>moyens menacés et cinétique</small>"]
+X3B["3B. Qualification sans urgence<br/><small>Aucun danger immédiat : l'alerte suit<br/>le circuit de qualification</small>"]
 
-E["5. Évaluation du niveau de confiance<br/><small>Fiabilité des sources, convergence des indices<br/>et contradictions éventuelles</small>"]
+B["4. Constitution du dossier d'alerte<br/><small>Faits, sources, localisation,<br/>unités concernées et historique proche</small>"]
 
-F["6. Validation humaine de l'alerte<br/><small>Contrôle par l'analyste, l'officier de permanence<br/>ou l'autorité de veille</small>"]
+C["5. Qualification de la nature de l'alerte<br/><small>Sécurité, logistique, sanitaire,<br/>technique, informationnelle ou opérationnelle</small>"]
 
-G{"7. Suite à donner ?" }
+D["6. Évaluation de la gravité<br/><small>Impact potentiel, population exposée,<br/>moyens menacés et cinétique</small>"]
 
-H["8A. Alerte confirmée<br/><small>Le signal est retenu et<br/>déclenche une prise en charge</small>"]
+E["7. Évaluation du niveau de confiance<br/><small>Fiabilité des sources, convergence des indices<br/>et contradictions éventuelles</small>"]
 
-I["8B. Complément d'information requis<br/><small>Éléments insuffisants pour trancher :<br/>vérification ou collecte complémentaire</small>"]
+F["8. Validation humaine de l'alerte<br/><small>Contrôle par l'analyste, l'officier de permanence<br/>ou l'autorité de veille</small>"]
 
-J["8C. Clôture pour fausse alerte<br/><small>Signal non confirmé, enregistré<br/>pour la mesure des faux positifs</small>"]
+G{"9. Suite à donner ?" }
 
-K["9. Détermination des destinataires<br/><small>Habilitation, besoin d'en connaître,<br/>zone de compétence et niveau hiérarchique</small>"]
+H["10A. Alerte confirmée<br/><small>Le signal est retenu et<br/>déclenche une prise en charge</small>"]
 
-L["10. Notification ciblée<br/><small>Canal adapté au degré d'urgence,<br/>version conforme à l'habilitation du destinataire</small>"]
+I["10B. Complément d'information requis<br/><small>Éléments insuffisants pour trancher :<br/>vérification ou collecte complémentaire</small>"]
 
-M["11. Accusé de réception<br/><small>Confirmation de réception et<br/>de prise en compte par le destinataire</small>"]
+J["10C. Clôture pour fausse alerte<br/><small>Signal non confirmé, enregistré<br/>pour la mesure des faux positifs</small>"]
 
-N["12. Affectation d'un responsable de traitement<br/><small>Unité, cellule ou agent chargé<br/>de la réponse et de son suivi</small>"]
+K["11. Détermination des destinataires<br/><small>Habilitation, besoin d'en connaître,<br/>zone de compétence et niveau hiérarchique</small>"]
 
-O["13. Suivi du traitement<br/><small>Actions engagées, avancement,<br/>difficultés et délais consommés</small>"]
+L["12. Notification ciblée<br/><small>Canal adapté au degré d'urgence,<br/>version conforme à l'habilitation du destinataire</small>"]
 
-P{"14. Délai de traitement<br/>respecté ?" }
+M["13. Accusé de réception<br/><small>Confirmation de réception et<br/>de prise en compte par le destinataire</small>"]
 
-Q["15A. Poursuite du traitement<br/><small>La prise en charge se déroule<br/>selon les délais attendus</small>"]
+N["14. Affectation d'un responsable de traitement<br/><small>Unité, cellule ou agent chargé<br/>de la réponse et de son suivi</small>"]
 
-R["15B. Escalade hiérarchique<br/><small>Dépassement de délai, blocage<br/>ou aggravation de la situation</small>"]
+O["15. Suivi du traitement<br/><small>Actions engagées, avancement,<br/>difficultés et délais consommés</small>"]
 
-S["16. Clôture de l'alerte<br/><small>Validation du traitement par l'autorité<br/>compétente et enregistrement du statut final</small>"]
+P{"16. Délai de traitement<br/>respecté ?" }
 
-T["17. Retour d'expérience sur l'alerte<br/><small>Délai de détection, pertinence du signal,<br/>qualité du traitement et faux positifs</small>"]
+Q["17A. Poursuite du traitement<br/><small>La prise en charge se déroule<br/>selon les délais attendus</small>"]
 
-U["18. Chaîne d'alerte maîtrisée<br/><small>Du signal à la clôture, avec responsables,<br/>délais et preuves conservés</small>"]
+R["17B. Escalade hiérarchique<br/><small>Dépassement de délai, blocage<br/>ou aggravation de la situation</small>"]
+
+S["18. Clôture de l'alerte<br/><small>Validation du traitement par l'autorité<br/>compétente et enregistrement du statut final</small>"]
+
+T["19. Retour d'expérience sur l'alerte<br/><small>Délai de détection, pertinence du signal,<br/>qualité du traitement et faux positifs</small>"]
+
+U["20. Chaîne d'alerte maîtrisée<br/><small>Du signal à la clôture, avec responsables,<br/>délais et preuves conservés</small>"]
 
 %% =====================================================
 %% CAPACITES SENTINEL DEFENSE
@@ -92,11 +98,17 @@ ST["SENTINEL DEFENSE<br/><b>Mesure de performance de la veille</b><br/><br/>• 
 
 SU["SENTINEL DEFENSE<br/><b>Continuité complète signal-clôture</b><br/><br/>• Signal d'origine<br/>• Décisions de qualification<br/>• Destinataires et accusés<br/>• Actions et responsables<br/>• Résultat et enseignements<br/><br/><b>Valeur ajoutée</b><br/>Toute alerte peut être reconstituée<br/>de son déclenchement à sa clôture"]
 
+SV["SENTINEL DEFENSE<br/><b>Alerte réflexe</b><br/><br/>• Canal prioritaire vers l'autorité de permanence<br/>• Message minimal : quoi, où, quand, qui signale<br/>• Accusé de réception exigé<br/>• Trace de qui a été informé et quand<br/><br/><b>Valeur ajoutée</b><br/>Le commandement est informé en quelques minutes ;<br/>la qualification complète suit sans le retarder"]
+
 %% =====================================================
 %% FLUX METIER
 %% =====================================================
 
-A --> B
+A --> X2
+X2 -->|Oui| X3A
+X2 -->|Non| X3B
+X3A --> B
+X3B --> B
 B --> C
 C --> D
 D --> E
@@ -150,6 +162,7 @@ R -.-> SR
 S -.-> SS
 T -.-> ST
 U -.-> SU
+X3A -.-> SV
 
 %% =====================================================
 %% LEGENDE
@@ -181,12 +194,12 @@ classDef human fill:#d9ead3,stroke:#38761d,color:#111111,stroke-width:2px;
 classDef decision fill:#fff2cc,stroke:#bf9000,color:#111111,stroke-width:2px;
 classDef governance fill:#f4cccc,stroke:#990000,color:#111111,stroke-width:2px;
 
-class A,B,C,D,E,H,I,J,L,M,N,O,Q,R,T,U business;
-class F,S human;
-class G,P decision;
+class A,B,C,D,E,H,I,J,L,M,N,O,Q,R,T,U,X3B business;
+class F,S,X3A human;
+class G,P,X2 decision;
 class K governance;
 
-class SA,SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SP,SQ,SR,SS,ST,SU sentinel;
+class SA,SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SP,SQ,SR,SS,ST,SU,SV sentinel;
 
 class LG1 business;
 class LG2 sentinel;

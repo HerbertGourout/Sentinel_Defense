@@ -1,17 +1,17 @@
 {
  "title": "Logigramme de gestion des alertes",
- "subtitle": "Du signal déclencheur à la clôture tracée : qualification, gravité, confiance, confirmation humaine, notification ciblée, suivi des délais, escalade et mesure des faux positifs.",
- "nSteps": 21,
- "nSen": 21,
- "nDec": 2,
- "nBranches": 5,
+ "subtitle": "Du signal déclencheur à la clôture tracée : voie réflexe en cas de danger immédiat, qualification, gravité, confiance, confirmation humaine, notification ciblée, suivi des délais, escalade et mesure des faux positifs.",
+ "nSteps": 24,
+ "nSen": 22,
+ "nDec": 3,
+ "nBranches": 7,
  "zones": [
-  "Zone 1 · Détection et constitution du dossier : étapes 1 et 2",
-  "Zone 2 · Qualification, gravité et confiance : étapes 3 à 5",
-  "Zone 3 · Confirmation humaine et suite à donner : étapes 6 à 8",
-  "Zone 4 · Notification ciblée et prise en compte : étapes 9 à 12",
-  "Zone 5 · Suivi, délais et escalade : étapes 13 à 15",
-  "Zone 6 · Clôture, retour d'expérience et preuve : étapes 16 à 18"
+  "Zone 1 · Détection, danger immédiat et dossier : étapes 1 à 4",
+  "Zone 2 · Qualification, gravité et confiance : étapes 5 à 7",
+  "Zone 3 · Confirmation humaine et suite à donner : étapes 8 à 10",
+  "Zone 4 · Notification ciblée et prise en compte : étapes 11 à 14",
+  "Zone 5 · Suivi, délais et escalade : étapes 15 à 17",
+  "Zone 6 · Clôture, retour d'expérience et preuve : étapes 18 à 20"
  ],
  "services": [
   {
@@ -40,7 +40,7 @@
    ],
    "valeur": "L'analyste dispose immédiatement du contexte au lieu de le reconstituer",
    "steps": [
-    "2"
+    "4"
    ]
   },
   {
@@ -54,7 +54,7 @@
    ],
    "valeur": "Orientation plus rapide vers la bonne chaîne de traitement",
    "steps": [
-    "3"
+    "5"
    ]
   },
   {
@@ -69,7 +69,7 @@
    ],
    "valeur": "Gravité appréciée selon les mêmes critères d'une unité à l'autre",
    "steps": [
-    "4"
+    "6"
    ]
   },
   {
@@ -83,7 +83,7 @@
    ],
    "valeur": "La décision distingue le fait établi de l'indice isolé",
    "steps": [
-    "5"
+    "7"
    ]
   },
   {
@@ -97,7 +97,7 @@
    ],
    "valeur": "La confirmation reste humaine, mais documentée et rapide",
    "steps": [
-    "6"
+    "8"
    ]
   },
   {
@@ -111,7 +111,7 @@
    ],
    "valeur": "Les alertes ne sont ni écartées ni déclenchées sur appréciation isolée",
    "steps": [
-    "7"
+    "9"
    ]
   },
   {
@@ -125,7 +125,7 @@
    ],
    "valeur": "Chaque alerte confirmée devient un objet suivi et non un message",
    "steps": [
-    "8A"
+    "10A"
    ]
   },
   {
@@ -139,7 +139,7 @@
    ],
    "valeur": "Le doute déclenche une vérification au lieu d'un abandon silencieux",
    "steps": [
-    "8B"
+    "10B"
    ]
   },
   {
@@ -153,7 +153,7 @@
    ],
    "valeur": "Les faux positifs sont mesurés au lieu d'être simplement effacés",
    "steps": [
-    "8C"
+    "10C"
    ]
   },
   {
@@ -168,7 +168,7 @@
    ],
    "valeur": "L'alerte atteint ceux qui doivent agir, et personne d'autre",
    "steps": [
-    "9"
+    "11"
    ]
   },
   {
@@ -183,7 +183,7 @@
    ],
    "valeur": "Une alerte urgente ne se perd pas dans un canal inadapté",
    "steps": [
-    "10"
+    "12"
    ]
   },
   {
@@ -197,7 +197,7 @@
    ],
    "valeur": "Fin de l'incertitude sur la réception réelle d'une alerte critique",
    "steps": [
-    "11"
+    "13"
    ]
   },
   {
@@ -211,7 +211,7 @@
    ],
    "valeur": "Aucune alerte confirmée ne reste sans propriétaire identifié",
    "steps": [
-    "12"
+    "14"
    ]
   },
   {
@@ -226,7 +226,7 @@
    ],
    "valeur": "Le commandement voit l'ensemble des alertes en cours, y compris celles des autres échelons",
    "steps": [
-    "13"
+    "15"
    ]
   },
   {
@@ -240,7 +240,7 @@
    ],
    "valeur": "Les dépassements sont détectés avant d'être constatés trop tard",
    "steps": [
-    "14"
+    "16"
    ]
   },
   {
@@ -254,7 +254,7 @@
    ],
    "valeur": "Suivi continu sans surcharge administrative pour le responsable",
    "steps": [
-    "15A"
+    "17A"
    ]
   },
   {
@@ -269,7 +269,7 @@
    ],
    "valeur": "Les alertes bloquées remontent au bon niveau avec leur contexte, sans perte de temps",
    "steps": [
-    "15B"
+    "17B"
    ]
   },
   {
@@ -284,7 +284,7 @@
    ],
    "valeur": "Preuve complète que l'alerte a été traitée et contrôlée",
    "steps": [
-    "16"
+    "18"
    ]
   },
   {
@@ -299,7 +299,7 @@
    ],
    "valeur": "La chaîne d'alerte se règle sur ses résultats réels",
    "steps": [
-    "17"
+    "19"
    ]
   },
   {
@@ -314,44 +314,64 @@
    ],
    "valeur": "Toute alerte peut être reconstituée de son déclenchement à sa clôture",
    "steps": [
-    "18"
+    "20"
+   ]
+  },
+  {
+   "ref": "C22",
+   "title": "Alerte réflexe",
+   "bullets": [
+    "Canal prioritaire vers l'autorité de permanence",
+    "Message minimal : quoi, où, quand, qui signale",
+    "Accusé de réception exigé",
+    "Trace de qui a été informé et quand"
+   ],
+   "valeur": "Le commandement est informé en quelques minutes ; la qualification complète suit sans le retarder",
+   "steps": [
+    "3A"
    ]
   }
  ],
  "indicators": [
   {
    "label": "Délai signal → confirmation",
-   "at": "Étape 1 → étape 8A",
+   "at": "Étape 1 → étape 10A",
+   "famille": "Délai",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Délai signal → notification réflexe",
+   "at": "Étape 1 → étape 3A",
    "famille": "Délai",
    "sens": "À réduire"
   },
   {
    "label": "Taux de faux positifs",
-   "at": "Étape 8C · décision 7",
+   "at": "Étape 10C · décision 9",
    "famille": "Qualité",
    "sens": "À réduire"
   },
   {
    "label": "Délai notification → accusé de réception",
-   "at": "Étape 10 → étape 11",
+   "at": "Étape 12 → étape 13",
    "famille": "Délai",
    "sens": "À réduire"
   },
   {
    "label": "Taux d'accusés non reçus",
-   "at": "Étape 11",
+   "at": "Étape 13",
    "famille": "Qualité",
    "sens": "À réduire"
   },
   {
    "label": "Taux d'escalade hiérarchique",
-   "at": "Étape 15B · décision 14",
+   "at": "Étape 17B · décision 16",
    "famille": "Décision",
    "sens": "À réduire"
   },
   {
    "label": "Délai de clôture d'une alerte",
-   "at": "Étape 8A → étape 16",
+   "at": "Étape 10A → étape 18",
    "famille": "Délai",
    "sens": "À réduire"
   }
@@ -365,120 +385,138 @@
   },
   {
    "num": "2",
+   "title": "Danger immédiat ?",
+   "nature": "Décision",
+   "desc": ""
+  },
+  {
+   "num": "3A",
+   "title": "Notification immédiate du commandement",
+   "nature": "Contrôle humain",
+   "desc": "Compte rendu immédiat à l'autorité de permanence, sans attendre la qualification ; la qualification de l'alerte se poursuit en parallèle"
+  },
+  {
+   "num": "3B",
+   "title": "Qualification sans urgence",
+   "nature": "Étape métier",
+   "desc": "Aucun danger immédiat : l'alerte suit le circuit de qualification"
+  },
+  {
+   "num": "4",
    "title": "Constitution du dossier d'alerte",
    "nature": "Étape métier",
    "desc": "Faits, sources, localisation, unités concernées et historique proche"
   },
   {
-   "num": "3",
+   "num": "5",
    "title": "Qualification de la nature de l'alerte",
    "nature": "Étape métier",
    "desc": "Sécurité, logistique, sanitaire, technique, informationnelle ou opérationnelle"
   },
   {
-   "num": "4",
+   "num": "6",
    "title": "Évaluation de la gravité",
    "nature": "Étape métier",
    "desc": "Impact potentiel, population exposée, moyens menacés et cinétique"
   },
   {
-   "num": "5",
+   "num": "7",
    "title": "Évaluation du niveau de confiance",
    "nature": "Étape métier",
    "desc": "Fiabilité des sources, convergence des indices et contradictions éventuelles"
   },
   {
-   "num": "6",
+   "num": "8",
    "title": "Validation humaine de l'alerte",
    "nature": "Contrôle humain",
    "desc": "Contrôle par l'analyste, l'officier de permanence ou l'autorité de veille"
   },
   {
-   "num": "7",
+   "num": "9",
    "title": "Suite à donner ?",
    "nature": "Décision",
    "desc": ""
   },
   {
-   "num": "8A",
+   "num": "10A",
    "title": "Alerte confirmée",
    "nature": "Étape métier",
    "desc": "Le signal est retenu et déclenche une prise en charge"
   },
   {
-   "num": "8B",
+   "num": "10B",
    "title": "Complément d'information requis",
    "nature": "Étape métier",
    "desc": "Éléments insuffisants pour trancher : vérification ou collecte complémentaire"
   },
   {
-   "num": "8C",
+   "num": "10C",
    "title": "Clôture pour fausse alerte",
    "nature": "Étape métier",
    "desc": "Signal non confirmé, enregistré pour la mesure des faux positifs"
   },
   {
-   "num": "9",
+   "num": "11",
    "title": "Détermination des destinataires",
    "nature": "Gouvernance / sécurité",
    "desc": "Habilitation, besoin d'en connaître, zone de compétence et niveau hiérarchique"
   },
   {
-   "num": "10",
+   "num": "12",
    "title": "Notification ciblée",
    "nature": "Étape métier",
    "desc": "Canal adapté au degré d'urgence, version conforme à l'habilitation du destinataire"
   },
   {
-   "num": "11",
+   "num": "13",
    "title": "Accusé de réception",
    "nature": "Étape métier",
    "desc": "Confirmation de réception et de prise en compte par le destinataire"
   },
   {
-   "num": "12",
+   "num": "14",
    "title": "Affectation d'un responsable de traitement",
    "nature": "Étape métier",
    "desc": "Unité, cellule ou agent chargé de la réponse et de son suivi"
   },
   {
-   "num": "13",
+   "num": "15",
    "title": "Suivi du traitement",
    "nature": "Étape métier",
    "desc": "Actions engagées, avancement, difficultés et délais consommés"
   },
   {
-   "num": "14",
+   "num": "16",
    "title": "Délai de traitement respecté ?",
    "nature": "Décision",
    "desc": ""
   },
   {
-   "num": "15A",
+   "num": "17A",
    "title": "Poursuite du traitement",
    "nature": "Étape métier",
    "desc": "La prise en charge se déroule selon les délais attendus"
   },
   {
-   "num": "15B",
+   "num": "17B",
    "title": "Escalade hiérarchique",
    "nature": "Étape métier",
    "desc": "Dépassement de délai, blocage ou aggravation de la situation"
   },
   {
-   "num": "16",
+   "num": "18",
    "title": "Clôture de l'alerte",
    "nature": "Contrôle humain",
    "desc": "Validation du traitement par l'autorité compétente et enregistrement du statut final"
   },
   {
-   "num": "17",
+   "num": "19",
    "title": "Retour d'expérience sur l'alerte",
    "nature": "Étape métier",
    "desc": "Délai de détection, pertinence du signal, qualité du traitement et faux positifs"
   },
   {
-   "num": "18",
+   "num": "20",
    "title": "Chaîne d'alerte maîtrisée",
    "nature": "Étape métier",
    "desc": "Du signal à la clôture, avec responsables, délais et preuves conservés"
@@ -486,39 +524,57 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Détection et constitution du dossier : étapes 1 et 2",
+   "label": "Zone 1 · Détection, danger immédiat et dossier : étapes 1 à 4",
    "at": "1",
    "palette": "business"
   },
   {
-   "label": "Zone 2 · Qualification, gravité et confiance : étapes 3 à 5",
-   "at": "3",
+   "label": "Zone 2 · Qualification, gravité et confiance : étapes 5 à 7",
+   "at": "5",
    "palette": "business"
   },
   {
-   "label": "Zone 3 · Confirmation humaine et suite à donner : étapes 6 à 8",
-   "at": "6",
+   "label": "Zone 3 · Confirmation humaine et suite à donner : étapes 8 à 10",
+   "at": "8",
    "palette": "decision"
   },
   {
-   "label": "Zone 4 · Notification ciblée et prise en compte : étapes 9 à 12",
-   "at": "9",
+   "label": "Zone 4 · Notification ciblée et prise en compte : étapes 11 à 14",
+   "at": "11",
    "palette": "governance"
   },
   {
-   "label": "Zone 5 · Suivi, délais et escalade : étapes 13 à 15",
-   "at": "13",
+   "label": "Zone 5 · Suivi, délais et escalade : étapes 15 à 17",
+   "at": "15",
    "palette": "business"
   },
   {
-   "label": "Zone 6 · Clôture, retour d'expérience et preuve : étapes 16 à 18",
-   "at": "16",
+   "label": "Zone 6 · Clôture, retour d'expérience et preuve : étapes 18 à 20",
+   "at": "18",
    "palette": "human"
   }
  ],
  "decisions": [
   {
-   "step": "7",
+   "step": "2",
+   "question": "Danger immédiat ?",
+   "issues": [
+    "Oui",
+    "Non"
+   ],
+   "branches": [
+    {
+     "label": "Oui",
+     "to": "3A"
+    },
+    {
+     "label": "Non",
+     "to": "3B"
+    }
+   ]
+  },
+  {
+   "step": "9",
    "question": "Suite à donner ?",
    "issues": [
     "Alerte confirmée",
@@ -528,20 +584,20 @@
    "branches": [
     {
      "label": "Alerte confirmée",
-     "to": "8A"
+     "to": "10A"
     },
     {
      "label": "Vérification requise",
-     "to": "8B"
+     "to": "10B"
     },
     {
      "label": "Fausse alerte",
-     "to": "8C"
+     "to": "10C"
     }
    ]
   },
   {
-   "step": "14",
+   "step": "16",
    "question": "Délai de traitement respecté ?",
    "issues": [
     "Oui",
@@ -550,11 +606,11 @@
    "branches": [
     {
      "label": "Oui",
-     "to": "15A"
+     "to": "17A"
     },
     {
      "label": "Non",
-     "to": "15B"
+     "to": "17B"
     }
    ]
   }
@@ -567,11 +623,21 @@
   },
   {
    "from": "2",
-   "to": "3",
+   "to": "3A",
+   "label": "Oui"
+  },
+  {
+   "from": "2",
+   "to": "3B",
+   "label": "Non"
+  },
+  {
+   "from": "3A",
+   "to": "4",
    "label": ""
   },
   {
-   "from": "3",
+   "from": "3B",
    "to": "4",
    "label": ""
   },
@@ -592,31 +658,31 @@
   },
   {
    "from": "7",
-   "to": "8A",
-   "label": "Alerte confirmée"
+   "to": "8",
+   "label": ""
   },
   {
-   "from": "7",
-   "to": "8B",
-   "label": "Vérification requise"
-  },
-  {
-   "from": "7",
-   "to": "8C",
-   "label": "Fausse alerte"
-  },
-  {
-   "from": "8A",
+   "from": "8",
    "to": "9",
    "label": ""
   },
   {
    "from": "9",
-   "to": "10",
-   "label": ""
+   "to": "10A",
+   "label": "Alerte confirmée"
   },
   {
-   "from": "10",
+   "from": "9",
+   "to": "10B",
+   "label": "Vérification requise"
+  },
+  {
+   "from": "9",
+   "to": "10C",
+   "label": "Fausse alerte"
+  },
+  {
+   "from": "10A",
    "to": "11",
    "label": ""
   },
@@ -637,47 +703,58 @@
   },
   {
    "from": "14",
-   "to": "15A",
-   "label": "Oui"
-  },
-  {
-   "from": "14",
-   "to": "15B",
-   "label": "Non"
-  },
-  {
-   "from": "15A",
-   "to": "16",
+   "to": "15",
    "label": ""
   },
   {
-   "from": "15B",
+   "from": "15",
    "to": "16",
    "label": ""
   },
   {
    "from": "16",
-   "to": "17",
+   "to": "17A",
+   "label": "Oui"
+  },
+  {
+   "from": "16",
+   "to": "17B",
+   "label": "Non"
+  },
+  {
+   "from": "17A",
+   "to": "18",
    "label": ""
   },
   {
-   "from": "17",
+   "from": "17B",
    "to": "18",
+   "label": ""
+  },
+  {
+   "from": "18",
+   "to": "19",
+   "label": ""
+  },
+  {
+   "from": "19",
+   "to": "20",
    "label": ""
   }
  ],
  "governance": [
-  "9"
+  "11"
  ],
  "human": [
-  "6",
-  "16"
+  "3A",
+  "8",
+  "18"
  ],
  "loops": [
   {
    "label": "Nouvelle vérification",
-   "from": "8B",
-   "to": "3"
+   "from": "10B",
+   "to": "5"
   }
  ]
 }
