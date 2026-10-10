@@ -16,3 +16,7 @@ corpus/archi/**/*.zip
 app/test/preview/
 # fichiers de verrou d'Office, créés tant qu'un document est ouvert
 ~$*
+# vidéo de présentation : sources, captures et rendus (plusieurs Go), conservés hors dépôt
+corpus/video/
+# réglages locaux de Visual Studio
+.vs/
