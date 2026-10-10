@@ -20,7 +20,7 @@
    "E2EIndicator": 6,
    "AgentTeam": 11,
    "PlatformLayer": 11,
-   "ArchitecturePoint": 22,
+   "ArchitecturePoint": 23,
    "DecisionSheet": 4,
    "Programme": 1,
    "Deliverable": 14,
@@ -44,23 +44,24 @@
    "MEASURES": 129,
    "REALIZES": 419,
    "ENABLES": 397,
+   "PASSES_TO": 40,
    "MAILLON_OF": 16,
    "BUILT_ON": 12,
    "GROUNDED_ON": 641,
    "SPANS": 12,
    "RESPONSIBLE_FOR": 10,
-   "CONCERNS": 149,
+   "CONCERNS": 156,
    "INSTRUCTS": 4,
    "HAS_WORKSTREAM": 9,
-   "ADDRESSES": 24,
+   "ADDRESSES": 25,
    "PRODUCES": 15,
    "EXERCISES": 23,
    "BASELINES": 6,
    "HAS_GATE": 5,
    "REQUIRES": 15
   },
-  "nodes": 1261,
-  "edges": 4282,
+  "nodes": 1262,
+  "edges": 4330,
   "emptyTypes": [
    "OrganizationUnit",
    "DataAsset",
@@ -104,6 +105,7 @@
    "Workstream": "Calendrier indicatif : les composantes se chevauchent. Le rattachement aux points d'architecture, aux logigrammes et aux indicateurs dit ce que la composante instruit ou met à l'épreuve : pas ce qu'elle livre.",
    "Gate": "Le mois d'un jalon n'est pas fixé : il se déduit de la fin de la dernière composante qui produit ce que le jalon exige. Le franchissement d'un jalon est prononcé par l'institution.",
    "dossier": "Détail repris du dossier de projet. Les seuils, volumes et ordres de grandeur sont ceux que la Phase 0 doit vérifier ou mesurer, pas des engagements : ils s'arrêtent avec l'institution. La composition des instances et la désignation des personnes relèvent d'elle.",
+   "PASSES_TO": "Un passage d'un logigramme à l'autre n'est retenu que si le texte d'une étape le nomme. L'absence de passage dit seulement que le texte des logigrammes ne nomme pas l'échange ; les circuits réels se relèvent au diagnostic métier.",
    "emptyTypes": "Ces quatre couches se construisent sur le gabarit du modèle de données remis, à partir des textes officiels publiés : et non à partir de documents transmis à titre privé."
   },
   "constat": {
@@ -1628,6 +1630,7 @@
    "workflow": "orientation",
    "order": 1,
    "zone": "zone:orientation:1",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -1642,6 +1645,7 @@
    "workflow": "orientation",
    "order": 2,
    "zone": "zone:orientation:1",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -1656,6 +1660,7 @@
    "workflow": "orientation",
    "order": 3,
    "zone": "zone:orientation:1",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -1670,6 +1675,7 @@
    "workflow": "orientation",
    "order": 4,
    "zone": "zone:orientation:1",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -1684,6 +1690,7 @@
    "workflow": "orientation",
    "order": 5,
    "zone": "zone:orientation:2",
+   "capability": "CS01",
    "decision": false,
    "governance": true,
    "human": false
@@ -1698,6 +1705,7 @@
    "workflow": "orientation",
    "order": 6,
    "zone": "zone:orientation:2",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": true
@@ -1712,6 +1720,7 @@
    "workflow": "orientation",
    "order": 7,
    "zone": "zone:orientation:2",
+   "capability": "CS01",
    "decision": true,
    "governance": false,
    "human": false
@@ -1726,6 +1735,7 @@
    "workflow": "orientation",
    "order": 8,
    "zone": "zone:orientation:2",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -1740,6 +1750,7 @@
    "workflow": "orientation",
    "order": 9,
    "zone": "zone:orientation:2",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -1754,6 +1765,7 @@
    "workflow": "orientation",
    "order": 10,
    "zone": "zone:orientation:2",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -1768,6 +1780,7 @@
    "workflow": "orientation",
    "order": 11,
    "zone": "zone:orientation:3",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -1782,6 +1795,7 @@
    "workflow": "orientation",
    "order": 12,
    "zone": "zone:orientation:3",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -1796,6 +1810,7 @@
    "workflow": "orientation",
    "order": 13,
    "zone": "zone:orientation:3",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -1810,6 +1825,7 @@
    "workflow": "orientation",
    "order": 14,
    "zone": "zone:orientation:3",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -1824,6 +1840,7 @@
    "workflow": "orientation",
    "order": 15,
    "zone": "zone:orientation:4",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -1838,6 +1855,7 @@
    "workflow": "orientation",
    "order": 16,
    "zone": "zone:orientation:4",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -1852,6 +1870,7 @@
    "workflow": "orientation",
    "order": 17,
    "zone": "zone:orientation:4",
+   "capability": "CS01",
    "decision": true,
    "governance": false,
    "human": false
@@ -1866,6 +1885,7 @@
    "workflow": "orientation",
    "order": 18,
    "zone": "zone:orientation:4",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -1880,6 +1900,7 @@
    "workflow": "orientation",
    "order": 19,
    "zone": "zone:orientation:4",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -1894,6 +1915,7 @@
    "workflow": "orientation",
    "order": 20,
    "zone": "zone:orientation:5",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": true
@@ -1908,6 +1930,7 @@
    "workflow": "orientation",
    "order": 21,
    "zone": "zone:orientation:5",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -1922,6 +1945,7 @@
    "workflow": "orientation",
    "order": 22,
    "zone": "zone:orientation:5",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -2431,6 +2455,7 @@
    "workflow": "collecte",
    "order": 1,
    "zone": "zone:collecte:1",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -2445,6 +2470,7 @@
    "workflow": "collecte",
    "order": 2,
    "zone": "zone:collecte:1",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -2459,6 +2485,7 @@
    "workflow": "collecte",
    "order": 3,
    "zone": "zone:collecte:1",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -2473,6 +2500,7 @@
    "workflow": "collecte",
    "order": 4,
    "zone": "zone:collecte:1",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -2487,6 +2515,7 @@
    "workflow": "collecte",
    "order": 5,
    "zone": "zone:collecte:2",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": true
@@ -2501,6 +2530,7 @@
    "workflow": "collecte",
    "order": 6,
    "zone": "zone:collecte:2",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -2515,6 +2545,7 @@
    "workflow": "collecte",
    "order": 7,
    "zone": "zone:collecte:3",
+   "capability": "CS01",
    "decision": true,
    "governance": false,
    "human": false
@@ -2529,6 +2560,7 @@
    "workflow": "collecte",
    "order": 8,
    "zone": "zone:collecte:3",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -2543,6 +2575,7 @@
    "workflow": "collecte",
    "order": 9,
    "zone": "zone:collecte:3",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -2557,6 +2590,7 @@
    "workflow": "collecte",
    "order": 10,
    "zone": "zone:collecte:3",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -2571,6 +2605,7 @@
    "workflow": "collecte",
    "order": 11,
    "zone": "zone:collecte:4",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -2585,6 +2620,7 @@
    "workflow": "collecte",
    "order": 12,
    "zone": "zone:collecte:4",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -2599,6 +2635,7 @@
    "workflow": "collecte",
    "order": 13,
    "zone": "zone:collecte:4",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -2930,6 +2967,7 @@
    "workflow": "qualification",
    "order": 1,
    "zone": "zone:qualification:1",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -2944,6 +2982,7 @@
    "workflow": "qualification",
    "order": 2,
    "zone": "zone:qualification:1",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -2958,6 +2997,7 @@
    "workflow": "qualification",
    "order": 3,
    "zone": "zone:qualification:1",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -2972,6 +3012,7 @@
    "workflow": "qualification",
    "order": 4,
    "zone": "zone:qualification:1",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -2986,6 +3027,7 @@
    "workflow": "qualification",
    "order": 5,
    "zone": "zone:qualification:2",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -3000,6 +3042,7 @@
    "workflow": "qualification",
    "order": 6,
    "zone": "zone:qualification:2",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -3014,6 +3057,7 @@
    "workflow": "qualification",
    "order": 7,
    "zone": "zone:qualification:2",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -3028,6 +3072,7 @@
    "workflow": "qualification",
    "order": 8,
    "zone": "zone:qualification:2",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -3042,6 +3087,7 @@
    "workflow": "qualification",
    "order": 9,
    "zone": "zone:qualification:3",
+   "capability": "CS01",
    "decision": true,
    "governance": false,
    "human": false
@@ -3056,6 +3102,7 @@
    "workflow": "qualification",
    "order": 10,
    "zone": "zone:qualification:3",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -3070,6 +3117,7 @@
    "workflow": "qualification",
    "order": 11,
    "zone": "zone:qualification:3",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -3084,6 +3132,7 @@
    "workflow": "qualification",
    "order": 12,
    "zone": "zone:qualification:3",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -3098,6 +3147,7 @@
    "workflow": "qualification",
    "order": 13,
    "zone": "zone:qualification:3",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -3112,6 +3162,7 @@
    "workflow": "qualification",
    "order": 14,
    "zone": "zone:qualification:4",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -3126,6 +3177,7 @@
    "workflow": "qualification",
    "order": 15,
    "zone": "zone:qualification:4",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -3488,6 +3540,7 @@
    "workflow": "structuration",
    "order": 1,
    "zone": "zone:structuration:1",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -3502,6 +3555,7 @@
    "workflow": "structuration",
    "order": 2,
    "zone": "zone:structuration:1",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -3516,6 +3570,7 @@
    "workflow": "structuration",
    "order": 3,
    "zone": "zone:structuration:1",
+   "capability": "CS02",
    "decision": true,
    "governance": false,
    "human": false
@@ -3530,6 +3585,7 @@
    "workflow": "structuration",
    "order": 4,
    "zone": "zone:structuration:1",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -3544,6 +3600,7 @@
    "workflow": "structuration",
    "order": 5,
    "zone": "zone:structuration:1",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -3558,6 +3615,7 @@
    "workflow": "structuration",
    "order": 6,
    "zone": "zone:structuration:1",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -3572,6 +3630,7 @@
    "workflow": "structuration",
    "order": 7,
    "zone": "zone:structuration:1",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -3586,6 +3645,7 @@
    "workflow": "structuration",
    "order": 8,
    "zone": "zone:structuration:1",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -3600,6 +3660,7 @@
    "workflow": "structuration",
    "order": 9,
    "zone": "zone:structuration:1",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -3614,6 +3675,7 @@
    "workflow": "structuration",
    "order": 10,
    "zone": "zone:structuration:2",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -3628,6 +3690,7 @@
    "workflow": "structuration",
    "order": 11,
    "zone": "zone:structuration:2",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -3642,6 +3705,7 @@
    "workflow": "structuration",
    "order": 12,
    "zone": "zone:structuration:3",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -3656,6 +3720,7 @@
    "workflow": "structuration",
    "order": 13,
    "zone": "zone:structuration:3",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -3670,6 +3735,7 @@
    "workflow": "structuration",
    "order": 14,
    "zone": "zone:structuration:4",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -3684,6 +3750,7 @@
    "workflow": "structuration",
    "order": 15,
    "zone": "zone:structuration:4",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -3698,6 +3765,7 @@
    "workflow": "structuration",
    "order": 16,
    "zone": "zone:structuration:4",
+   "capability": "CS02",
    "decision": true,
    "governance": false,
    "human": false
@@ -3712,6 +3780,7 @@
    "workflow": "structuration",
    "order": 17,
    "zone": "zone:structuration:4",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -3726,6 +3795,7 @@
    "workflow": "structuration",
    "order": 18,
    "zone": "zone:structuration:4",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": true
@@ -3740,6 +3810,7 @@
    "workflow": "structuration",
    "order": 19,
    "zone": "zone:structuration:5",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -3754,6 +3825,7 @@
    "workflow": "structuration",
    "order": 20,
    "zone": "zone:structuration:5",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -3768,6 +3840,7 @@
    "workflow": "structuration",
    "order": 21,
    "zone": "zone:structuration:5",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -4155,6 +4228,7 @@
    "workflow": "validation",
    "order": 1,
    "zone": "zone:validation:1",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -4169,6 +4243,7 @@
    "workflow": "validation",
    "order": 2,
    "zone": "zone:validation:1",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -4183,6 +4258,7 @@
    "workflow": "validation",
    "order": 3,
    "zone": "zone:validation:1",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -4197,6 +4273,7 @@
    "workflow": "validation",
    "order": 4,
    "zone": "zone:validation:1",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -4211,6 +4288,7 @@
    "workflow": "validation",
    "order": 5,
    "zone": "zone:validation:1",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -4225,6 +4303,7 @@
    "workflow": "validation",
    "order": 6,
    "zone": "zone:validation:1",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -4239,6 +4318,7 @@
    "workflow": "validation",
    "order": 7,
    "zone": "zone:validation:2",
+   "capability": "CS02",
    "decision": true,
    "governance": false,
    "human": false
@@ -4253,6 +4333,7 @@
    "workflow": "validation",
    "order": 8,
    "zone": "zone:validation:2",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": true
@@ -4267,6 +4348,7 @@
    "workflow": "validation",
    "order": 9,
    "zone": "zone:validation:2",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": true
@@ -4281,6 +4363,7 @@
    "workflow": "validation",
    "order": 10,
    "zone": "zone:validation:3",
+   "capability": "CS02",
    "decision": true,
    "governance": false,
    "human": false
@@ -4295,6 +4378,7 @@
    "workflow": "validation",
    "order": 11,
    "zone": "zone:validation:3",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": true
@@ -4309,6 +4393,7 @@
    "workflow": "validation",
    "order": 12,
    "zone": "zone:validation:3",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": true
@@ -4323,6 +4408,7 @@
    "workflow": "validation",
    "order": 13,
    "zone": "zone:validation:3",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": true
@@ -4337,6 +4423,7 @@
    "workflow": "validation",
    "order": 14,
    "zone": "zone:validation:4",
+   "capability": "CS02",
    "decision": true,
    "governance": false,
    "human": false
@@ -4351,6 +4438,7 @@
    "workflow": "validation",
    "order": 15,
    "zone": "zone:validation:4",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": true
@@ -4365,6 +4453,7 @@
    "workflow": "validation",
    "order": 16,
    "zone": "zone:validation:4",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -4379,6 +4468,7 @@
    "workflow": "validation",
    "order": 17,
    "zone": "zone:validation:4",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -4393,6 +4483,7 @@
    "workflow": "validation",
    "order": 18,
    "zone": "zone:validation:4",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -4407,6 +4498,7 @@
    "workflow": "validation",
    "order": 19,
    "zone": "zone:validation:4",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -4421,6 +4513,7 @@
    "workflow": "validation",
    "order": 20,
    "zone": "zone:validation:4",
+   "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": false
@@ -4899,6 +4992,7 @@
    "workflow": "memoire",
    "order": 1,
    "zone": "zone:memoire:1",
+   "capability": "CS03",
    "decision": false,
    "governance": false,
    "human": false
@@ -4913,6 +5007,7 @@
    "workflow": "memoire",
    "order": 2,
    "zone": "zone:memoire:1",
+   "capability": "CS03",
    "decision": false,
    "governance": false,
    "human": false
@@ -4927,6 +5022,7 @@
    "workflow": "memoire",
    "order": 3,
    "zone": "zone:memoire:1",
+   "capability": "CS03",
    "decision": false,
    "governance": false,
    "human": false
@@ -4941,6 +5037,7 @@
    "workflow": "memoire",
    "order": 4,
    "zone": "zone:memoire:2",
+   "capability": "CS03",
    "decision": false,
    "governance": false,
    "human": false
@@ -4955,6 +5052,7 @@
    "workflow": "memoire",
    "order": 5,
    "zone": "zone:memoire:2",
+   "capability": "CS03",
    "decision": false,
    "governance": false,
    "human": false
@@ -4969,6 +5067,7 @@
    "workflow": "memoire",
    "order": 6,
    "zone": "zone:memoire:2",
+   "capability": "CS03",
    "decision": false,
    "governance": false,
    "human": false
@@ -4983,6 +5082,7 @@
    "workflow": "memoire",
    "order": 7,
    "zone": "zone:memoire:2",
+   "capability": "CS03",
    "decision": false,
    "governance": false,
    "human": false
@@ -4997,6 +5097,7 @@
    "workflow": "memoire",
    "order": 8,
    "zone": "zone:memoire:2",
+   "capability": "CS03",
    "decision": false,
    "governance": false,
    "human": false
@@ -5011,6 +5112,7 @@
    "workflow": "memoire",
    "order": 9,
    "zone": "zone:memoire:3",
+   "capability": "CS03",
    "decision": false,
    "governance": true,
    "human": false
@@ -5025,6 +5127,7 @@
    "workflow": "memoire",
    "order": 10,
    "zone": "zone:memoire:3",
+   "capability": "CS03",
    "decision": false,
    "governance": true,
    "human": false
@@ -5039,6 +5142,7 @@
    "workflow": "memoire",
    "order": 11,
    "zone": "zone:memoire:4",
+   "capability": "CS03",
    "decision": false,
    "governance": false,
    "human": false
@@ -5053,6 +5157,7 @@
    "workflow": "memoire",
    "order": 12,
    "zone": "zone:memoire:4",
+   "capability": "CS03",
    "decision": false,
    "governance": false,
    "human": false
@@ -5370,6 +5475,7 @@
    "workflow": "recherche",
    "order": 1,
    "zone": "zone:recherche:1",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -5384,6 +5490,7 @@
    "workflow": "recherche",
    "order": 2,
    "zone": "zone:recherche:1",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -5398,6 +5505,7 @@
    "workflow": "recherche",
    "order": 3,
    "zone": "zone:recherche:1",
+   "capability": "CS04",
    "decision": false,
    "governance": true,
    "human": false
@@ -5412,6 +5520,7 @@
    "workflow": "recherche",
    "order": 4,
    "zone": "zone:recherche:2",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -5426,6 +5535,7 @@
    "workflow": "recherche",
    "order": 5,
    "zone": "zone:recherche:2",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -5440,6 +5550,7 @@
    "workflow": "recherche",
    "order": 6,
    "zone": "zone:recherche:3",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -5454,6 +5565,7 @@
    "workflow": "recherche",
    "order": 7,
    "zone": "zone:recherche:3",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -5468,6 +5580,7 @@
    "workflow": "recherche",
    "order": 8,
    "zone": "zone:recherche:3",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -5482,6 +5595,7 @@
    "workflow": "recherche",
    "order": 9,
    "zone": "zone:recherche:3",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -5496,6 +5610,7 @@
    "workflow": "recherche",
    "order": 10,
    "zone": "zone:recherche:4",
+   "capability": "CS04",
    "decision": false,
    "governance": true,
    "human": false
@@ -5510,6 +5625,7 @@
    "workflow": "recherche",
    "order": 11,
    "zone": "zone:recherche:4",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -5524,6 +5640,7 @@
    "workflow": "recherche",
    "order": 12,
    "zone": "zone:recherche:4",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -5854,6 +5971,7 @@
    "workflow": "detection",
    "order": 1,
    "zone": "zone:detection:1",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -5868,6 +5986,7 @@
    "workflow": "detection",
    "order": 2,
    "zone": "zone:detection:1",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -5882,6 +6001,7 @@
    "workflow": "detection",
    "order": 3,
    "zone": "zone:detection:2",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -5896,6 +6016,7 @@
    "workflow": "detection",
    "order": 4,
    "zone": "zone:detection:2",
+   "capability": "CS05",
    "decision": false,
    "governance": true,
    "human": false
@@ -5910,6 +6031,7 @@
    "workflow": "detection",
    "order": 5,
    "zone": "zone:detection:3",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -5924,6 +6046,7 @@
    "workflow": "detection",
    "order": 6,
    "zone": "zone:detection:3",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -5938,6 +6061,7 @@
    "workflow": "detection",
    "order": 7,
    "zone": "zone:detection:3",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -5952,6 +6076,7 @@
    "workflow": "detection",
    "order": 8,
    "zone": "zone:detection:3",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -5966,6 +6091,7 @@
    "workflow": "detection",
    "order": 9,
    "zone": "zone:detection:3",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -5980,6 +6106,7 @@
    "workflow": "detection",
    "order": 10,
    "zone": "zone:detection:4",
+   "capability": "CS05",
    "decision": false,
    "governance": true,
    "human": false
@@ -5994,6 +6121,7 @@
    "workflow": "detection",
    "order": 11,
    "zone": "zone:detection:4",
+   "capability": "CS05",
    "decision": false,
    "governance": true,
    "human": false
@@ -6008,6 +6136,7 @@
    "workflow": "detection",
    "order": 12,
    "zone": "zone:detection:4",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -6356,6 +6485,7 @@
    "workflow": "alertes",
    "order": 1,
    "zone": "zone:alertes:1",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -6370,6 +6500,7 @@
    "workflow": "alertes",
    "order": 2,
    "zone": "zone:alertes:1",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -6384,6 +6515,7 @@
    "workflow": "alertes",
    "order": 3,
    "zone": "zone:alertes:2",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -6398,6 +6530,7 @@
    "workflow": "alertes",
    "order": 4,
    "zone": "zone:alertes:2",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -6412,6 +6545,7 @@
    "workflow": "alertes",
    "order": 5,
    "zone": "zone:alertes:2",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -6426,6 +6560,7 @@
    "workflow": "alertes",
    "order": 6,
    "zone": "zone:alertes:3",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": true
@@ -6440,6 +6575,7 @@
    "workflow": "alertes",
    "order": 7,
    "zone": "zone:alertes:3",
+   "capability": "CS05",
    "decision": true,
    "governance": false,
    "human": false
@@ -6454,6 +6590,7 @@
    "workflow": "alertes",
    "order": 8,
    "zone": "zone:alertes:3",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -6468,6 +6605,7 @@
    "workflow": "alertes",
    "order": 9,
    "zone": "zone:alertes:3",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -6482,6 +6620,7 @@
    "workflow": "alertes",
    "order": 10,
    "zone": "zone:alertes:3",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -6496,6 +6635,7 @@
    "workflow": "alertes",
    "order": 11,
    "zone": "zone:alertes:4",
+   "capability": "CS05",
    "decision": false,
    "governance": true,
    "human": false
@@ -6510,6 +6650,7 @@
    "workflow": "alertes",
    "order": 12,
    "zone": "zone:alertes:4",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -6524,6 +6665,7 @@
    "workflow": "alertes",
    "order": 13,
    "zone": "zone:alertes:4",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -6538,6 +6680,7 @@
    "workflow": "alertes",
    "order": 14,
    "zone": "zone:alertes:4",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -6552,6 +6695,7 @@
    "workflow": "alertes",
    "order": 15,
    "zone": "zone:alertes:5",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -6566,6 +6710,7 @@
    "workflow": "alertes",
    "order": 16,
    "zone": "zone:alertes:5",
+   "capability": "CS05",
    "decision": true,
    "governance": false,
    "human": false
@@ -6580,6 +6725,7 @@
    "workflow": "alertes",
    "order": 17,
    "zone": "zone:alertes:5",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -6594,6 +6740,7 @@
    "workflow": "alertes",
    "order": 18,
    "zone": "zone:alertes:5",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -6608,6 +6755,7 @@
    "workflow": "alertes",
    "order": 19,
    "zone": "zone:alertes:6",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": true
@@ -6622,6 +6770,7 @@
    "workflow": "alertes",
    "order": 20,
    "zone": "zone:alertes:6",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -6636,6 +6785,7 @@
    "workflow": "alertes",
    "order": 21,
    "zone": "zone:alertes:6",
+   "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
@@ -7147,6 +7297,7 @@
    "workflow": "geospatial",
    "order": 1,
    "zone": "zone:geospatial:1",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -7161,6 +7312,7 @@
    "workflow": "geospatial",
    "order": 2,
    "zone": "zone:geospatial:1",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -7175,6 +7327,7 @@
    "workflow": "geospatial",
    "order": 3,
    "zone": "zone:geospatial:1",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -7189,6 +7342,7 @@
    "workflow": "geospatial",
    "order": 4,
    "zone": "zone:geospatial:2",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -7203,6 +7357,7 @@
    "workflow": "geospatial",
    "order": 5,
    "zone": "zone:geospatial:2",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -7217,6 +7372,7 @@
    "workflow": "geospatial",
    "order": 6,
    "zone": "zone:geospatial:2",
+   "capability": "CS04",
    "decision": true,
    "governance": false,
    "human": false
@@ -7231,6 +7387,7 @@
    "workflow": "geospatial",
    "order": 7,
    "zone": "zone:geospatial:2",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -7245,6 +7402,7 @@
    "workflow": "geospatial",
    "order": 8,
    "zone": "zone:geospatial:2",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -7259,6 +7417,7 @@
    "workflow": "geospatial",
    "order": 9,
    "zone": "zone:geospatial:2",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -7273,6 +7432,7 @@
    "workflow": "geospatial",
    "order": 10,
    "zone": "zone:geospatial:3",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -7287,6 +7447,7 @@
    "workflow": "geospatial",
    "order": 11,
    "zone": "zone:geospatial:3",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -7301,6 +7462,7 @@
    "workflow": "geospatial",
    "order": 12,
    "zone": "zone:geospatial:3",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -7315,6 +7477,7 @@
    "workflow": "geospatial",
    "order": 13,
    "zone": "zone:geospatial:3",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -7329,6 +7492,7 @@
    "workflow": "geospatial",
    "order": 14,
    "zone": "zone:geospatial:3",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -7343,6 +7507,7 @@
    "workflow": "geospatial",
    "order": 15,
    "zone": "zone:geospatial:4",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": true
@@ -7357,6 +7522,7 @@
    "workflow": "geospatial",
    "order": 16,
    "zone": "zone:geospatial:4",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -7371,6 +7537,7 @@
    "workflow": "geospatial",
    "order": 17,
    "zone": "zone:geospatial:5",
+   "capability": "CS04",
    "decision": false,
    "governance": true,
    "human": false
@@ -7385,6 +7552,7 @@
    "workflow": "geospatial",
    "order": 18,
    "zone": "zone:geospatial:5",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -7399,6 +7567,7 @@
    "workflow": "geospatial",
    "order": 19,
    "zone": "zone:geospatial:5",
+   "capability": "CS04",
    "decision": false,
    "governance": false,
    "human": false
@@ -7846,6 +8015,7 @@
    "workflow": "production",
    "order": 1,
    "zone": "zone:production:1",
+   "capability": "CS06",
    "decision": false,
    "governance": false,
    "human": false
@@ -7860,6 +8030,7 @@
    "workflow": "production",
    "order": 2,
    "zone": "zone:production:1",
+   "capability": "CS06",
    "decision": false,
    "governance": false,
    "human": false
@@ -7874,6 +8045,7 @@
    "workflow": "production",
    "order": 3,
    "zone": "zone:production:1",
+   "capability": "CS06",
    "decision": false,
    "governance": true,
    "human": false
@@ -7888,6 +8060,7 @@
    "workflow": "production",
    "order": 4,
    "zone": "zone:production:2",
+   "capability": "CS06",
    "decision": false,
    "governance": false,
    "human": false
@@ -7902,6 +8075,7 @@
    "workflow": "production",
    "order": 5,
    "zone": "zone:production:2",
+   "capability": "CS06",
    "decision": false,
    "governance": false,
    "human": false
@@ -7916,6 +8090,7 @@
    "workflow": "production",
    "order": 6,
    "zone": "zone:production:2",
+   "capability": "CS06",
    "decision": false,
    "governance": false,
    "human": false
@@ -7930,6 +8105,7 @@
    "workflow": "production",
    "order": 7,
    "zone": "zone:production:2",
+   "capability": "CS06",
    "decision": false,
    "governance": false,
    "human": false
@@ -7944,6 +8120,7 @@
    "workflow": "production",
    "order": 8,
    "zone": "zone:production:2",
+   "capability": "CS06",
    "decision": false,
    "governance": false,
    "human": false
@@ -7958,6 +8135,7 @@
    "workflow": "production",
    "order": 9,
    "zone": "zone:production:3",
+   "capability": "CS06",
    "decision": false,
    "governance": true,
    "human": false
@@ -7972,6 +8150,7 @@
    "workflow": "production",
    "order": 10,
    "zone": "zone:production:3",
+   "capability": "CS06",
    "decision": false,
    "governance": true,
    "human": false
@@ -7986,6 +8165,7 @@
    "workflow": "production",
    "order": 11,
    "zone": "zone:production:3",
+   "capability": "CS06",
    "decision": false,
    "governance": true,
    "human": false
@@ -8000,6 +8180,7 @@
    "workflow": "production",
    "order": 12,
    "zone": "zone:production:3",
+   "capability": "CS06",
    "decision": false,
    "governance": false,
    "human": false
@@ -8332,6 +8513,7 @@
    "workflow": "brq",
    "order": 1,
    "zone": "zone:brq:1",
+   "capability": "CS06",
    "decision": false,
    "governance": false,
    "human": false
@@ -8346,6 +8528,7 @@
    "workflow": "brq",
    "order": 2,
    "zone": "zone:brq:1",
+   "capability": "CS06",
    "decision": false,
    "governance": false,
    "human": false
@@ -8360,6 +8543,7 @@
    "workflow": "brq",
    "order": 3,
    "zone": "zone:brq:1",
+   "capability": "CS06",
    "decision": false,
    "governance": true,
    "human": false
@@ -8374,6 +8558,7 @@
    "workflow": "brq",
    "order": 4,
    "zone": "zone:brq:2",
+   "capability": "CS06",
    "decision": false,
    "governance": false,
    "human": false
@@ -8388,6 +8573,7 @@
    "workflow": "brq",
    "order": 5,
    "zone": "zone:brq:2",
+   "capability": "CS06",
    "decision": false,
    "governance": false,
    "human": false
@@ -8402,6 +8588,7 @@
    "workflow": "brq",
    "order": 6,
    "zone": "zone:brq:2",
+   "capability": "CS06",
    "decision": false,
    "governance": false,
    "human": false
@@ -8416,6 +8603,7 @@
    "workflow": "brq",
    "order": 7,
    "zone": "zone:brq:2",
+   "capability": "CS06",
    "decision": false,
    "governance": false,
    "human": false
@@ -8430,6 +8618,7 @@
    "workflow": "brq",
    "order": 8,
    "zone": "zone:brq:2",
+   "capability": "CS06",
    "decision": false,
    "governance": false,
    "human": false
@@ -8444,6 +8633,7 @@
    "workflow": "brq",
    "order": 9,
    "zone": "zone:brq:3",
+   "capability": "CS06",
    "decision": false,
    "governance": true,
    "human": false
@@ -8458,6 +8648,7 @@
    "workflow": "brq",
    "order": 10,
    "zone": "zone:brq:3",
+   "capability": "CS06",
    "decision": false,
    "governance": false,
    "human": false
@@ -8472,6 +8663,7 @@
    "workflow": "brq",
    "order": 11,
    "zone": "zone:brq:4",
+   "capability": "CS06",
    "decision": false,
    "governance": true,
    "human": false
@@ -8486,6 +8678,7 @@
    "workflow": "brq",
    "order": 12,
    "zone": "zone:brq:4",
+   "capability": "CS06",
    "decision": false,
    "governance": true,
    "human": false
@@ -8500,6 +8693,7 @@
    "workflow": "brq",
    "order": 13,
    "zone": "zone:brq:4",
+   "capability": "CS06",
    "decision": false,
    "governance": false,
    "human": false
@@ -8838,6 +9032,7 @@
    "workflow": "decision",
    "order": 1,
    "zone": "zone:decision:1",
+   "capability": "CS07",
    "decision": false,
    "governance": false,
    "human": false
@@ -8852,6 +9047,7 @@
    "workflow": "decision",
    "order": 2,
    "zone": "zone:decision:1",
+   "capability": "CS07",
    "decision": false,
    "governance": false,
    "human": false
@@ -8866,6 +9062,7 @@
    "workflow": "decision",
    "order": 3,
    "zone": "zone:decision:1",
+   "capability": "CS07",
    "decision": false,
    "governance": false,
    "human": false
@@ -8880,6 +9077,7 @@
    "workflow": "decision",
    "order": 4,
    "zone": "zone:decision:2",
+   "capability": "CS07",
    "decision": false,
    "governance": false,
    "human": false
@@ -8894,6 +9092,7 @@
    "workflow": "decision",
    "order": 5,
    "zone": "zone:decision:2",
+   "capability": "CS07",
    "decision": false,
    "governance": false,
    "human": false
@@ -8908,6 +9107,7 @@
    "workflow": "decision",
    "order": 6,
    "zone": "zone:decision:3",
+   "capability": "CS07",
    "decision": false,
    "governance": false,
    "human": true
@@ -8922,6 +9122,7 @@
    "workflow": "decision",
    "order": 7,
    "zone": "zone:decision:3",
+   "capability": "CS07",
    "decision": false,
    "governance": false,
    "human": true
@@ -8936,6 +9137,7 @@
    "workflow": "decision",
    "order": 8,
    "zone": "zone:decision:3",
+   "capability": "CS07",
    "decision": false,
    "governance": false,
    "human": true
@@ -8950,6 +9152,7 @@
    "workflow": "decision",
    "order": 9,
    "zone": "zone:decision:4",
+   "capability": "CS07",
    "decision": false,
    "governance": false,
    "human": false
@@ -8964,6 +9167,7 @@
    "workflow": "decision",
    "order": 10,
    "zone": "zone:decision:4",
+   "capability": "CS07",
    "decision": false,
    "governance": false,
    "human": false
@@ -9213,6 +9417,7 @@
    "workflow": "execution",
    "order": 1,
    "zone": "zone:execution:1",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -9227,6 +9432,7 @@
    "workflow": "execution",
    "order": 2,
    "zone": "zone:execution:1",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -9241,6 +9447,7 @@
    "workflow": "execution",
    "order": 3,
    "zone": "zone:execution:1",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -9255,6 +9462,7 @@
    "workflow": "execution",
    "order": 4,
    "zone": "zone:execution:1",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -9269,6 +9477,7 @@
    "workflow": "execution",
    "order": 5,
    "zone": "zone:execution:1",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -9283,6 +9492,7 @@
    "workflow": "execution",
    "order": 6,
    "zone": "zone:execution:1",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -9297,6 +9507,7 @@
    "workflow": "execution",
    "order": 7,
    "zone": "zone:execution:2",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -9311,6 +9522,7 @@
    "workflow": "execution",
    "order": 8,
    "zone": "zone:execution:2",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -9325,6 +9537,7 @@
    "workflow": "execution",
    "order": 9,
    "zone": "zone:execution:2",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -9339,6 +9552,7 @@
    "workflow": "execution",
    "order": 10,
    "zone": "zone:execution:2",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -9353,6 +9567,7 @@
    "workflow": "execution",
    "order": 11,
    "zone": "zone:execution:2",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -9367,6 +9582,7 @@
    "workflow": "execution",
    "order": 12,
    "zone": "zone:execution:3",
+   "capability": "CS08",
    "decision": true,
    "governance": false,
    "human": false
@@ -9381,6 +9597,7 @@
    "workflow": "execution",
    "order": 13,
    "zone": "zone:execution:3",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -9395,6 +9612,7 @@
    "workflow": "execution",
    "order": 14,
    "zone": "zone:execution:3",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -9409,6 +9627,7 @@
    "workflow": "execution",
    "order": 15,
    "zone": "zone:execution:3",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -9423,6 +9642,7 @@
    "workflow": "execution",
    "order": 16,
    "zone": "zone:execution:4",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": true
@@ -9437,6 +9657,7 @@
    "workflow": "execution",
    "order": 17,
    "zone": "zone:execution:4",
+   "capability": "CS08",
    "decision": true,
    "governance": false,
    "human": false
@@ -9451,6 +9672,7 @@
    "workflow": "execution",
    "order": 18,
    "zone": "zone:execution:4",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -9465,6 +9687,7 @@
    "workflow": "execution",
    "order": 19,
    "zone": "zone:execution:4",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -9479,6 +9702,7 @@
    "workflow": "execution",
    "order": 20,
    "zone": "zone:execution:5",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -9493,6 +9717,7 @@
    "workflow": "execution",
    "order": 21,
    "zone": "zone:execution:5",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -9507,6 +9732,7 @@
    "workflow": "execution",
    "order": 22,
    "zone": "zone:execution:5",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -10044,6 +10270,7 @@
    "workflow": "logistique",
    "order": 1,
    "zone": "zone:logistique:1",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -10058,6 +10285,7 @@
    "workflow": "logistique",
    "order": 2,
    "zone": "zone:logistique:1",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -10072,6 +10300,7 @@
    "workflow": "logistique",
    "order": 3,
    "zone": "zone:logistique:2",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -10086,6 +10315,7 @@
    "workflow": "logistique",
    "order": 4,
    "zone": "zone:logistique:2",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -10100,6 +10330,7 @@
    "workflow": "logistique",
    "order": 5,
    "zone": "zone:logistique:2",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -10114,6 +10345,7 @@
    "workflow": "logistique",
    "order": 6,
    "zone": "zone:logistique:2",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -10128,6 +10360,7 @@
    "workflow": "logistique",
    "order": 7,
    "zone": "zone:logistique:3",
+   "capability": "CS08",
    "decision": true,
    "governance": false,
    "human": false
@@ -10142,6 +10375,7 @@
    "workflow": "logistique",
    "order": 8,
    "zone": "zone:logistique:3",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -10156,6 +10390,7 @@
    "workflow": "logistique",
    "order": 9,
    "zone": "zone:logistique:3",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -10170,6 +10405,7 @@
    "workflow": "logistique",
    "order": 10,
    "zone": "zone:logistique:3",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -10184,6 +10420,7 @@
    "workflow": "logistique",
    "order": 11,
    "zone": "zone:logistique:3",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -10198,6 +10435,7 @@
    "workflow": "logistique",
    "order": 12,
    "zone": "zone:logistique:4",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": true
@@ -10212,6 +10450,7 @@
    "workflow": "logistique",
    "order": 13,
    "zone": "zone:logistique:4",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -10226,6 +10465,7 @@
    "workflow": "logistique",
    "order": 14,
    "zone": "zone:logistique:4",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -10240,6 +10480,7 @@
    "workflow": "logistique",
    "order": 15,
    "zone": "zone:logistique:4",
+   "capability": "CS08",
    "decision": true,
    "governance": false,
    "human": false
@@ -10254,6 +10495,7 @@
    "workflow": "logistique",
    "order": 16,
    "zone": "zone:logistique:4",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -10268,6 +10510,7 @@
    "workflow": "logistique",
    "order": 17,
    "zone": "zone:logistique:4",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -10282,6 +10525,7 @@
    "workflow": "logistique",
    "order": 18,
    "zone": "zone:logistique:5",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -10296,6 +10540,7 @@
    "workflow": "logistique",
    "order": 19,
    "zone": "zone:logistique:5",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -10310,6 +10555,7 @@
    "workflow": "logistique",
    "order": 20,
    "zone": "zone:logistique:5",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -10324,6 +10570,7 @@
    "workflow": "logistique",
    "order": 21,
    "zone": "zone:logistique:5",
+   "capability": "CS08",
    "decision": false,
    "governance": false,
    "human": false
@@ -10832,6 +11079,7 @@
    "workflow": "retex",
    "order": 1,
    "zone": "zone:retex:1",
+   "capability": "CS10",
    "decision": false,
    "governance": false,
    "human": false
@@ -10846,6 +11094,7 @@
    "workflow": "retex",
    "order": 2,
    "zone": "zone:retex:1",
+   "capability": "CS10",
    "decision": false,
    "governance": false,
    "human": false
@@ -10860,6 +11109,7 @@
    "workflow": "retex",
    "order": 3,
    "zone": "zone:retex:1",
+   "capability": "CS10",
    "decision": false,
    "governance": false,
    "human": false
@@ -10874,6 +11124,7 @@
    "workflow": "retex",
    "order": 4,
    "zone": "zone:retex:1",
+   "capability": "CS10",
    "decision": false,
    "governance": false,
    "human": false
@@ -10888,6 +11139,7 @@
    "workflow": "retex",
    "order": 5,
    "zone": "zone:retex:2",
+   "capability": "CS10",
    "decision": false,
    "governance": false,
    "human": false
@@ -10902,6 +11154,7 @@
    "workflow": "retex",
    "order": 6,
    "zone": "zone:retex:2",
+   "capability": "CS10",
    "decision": false,
    "governance": false,
    "human": true
@@ -10916,6 +11169,7 @@
    "workflow": "retex",
    "order": 7,
    "zone": "zone:retex:3",
+   "capability": "CS10",
    "decision": false,
    "governance": false,
    "human": false
@@ -10930,6 +11184,7 @@
    "workflow": "retex",
    "order": 8,
    "zone": "zone:retex:3",
+   "capability": "CS10",
    "decision": false,
    "governance": false,
    "human": false
@@ -10944,6 +11199,7 @@
    "workflow": "retex",
    "order": 9,
    "zone": "zone:retex:3",
+   "capability": "CS10",
    "decision": false,
    "governance": false,
    "human": false
@@ -10958,6 +11214,7 @@
    "workflow": "retex",
    "order": 10,
    "zone": "zone:retex:4",
+   "capability": "CS10",
    "decision": false,
    "governance": false,
    "human": false
@@ -10972,6 +11229,7 @@
    "workflow": "retex",
    "order": 11,
    "zone": "zone:retex:4",
+   "capability": "CS10",
    "decision": false,
    "governance": false,
    "human": false
@@ -11255,6 +11513,7 @@
    "workflow": "diffusion",
    "order": 1,
    "zone": "zone:diffusion:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -11269,6 +11528,7 @@
    "workflow": "diffusion",
    "order": 2,
    "zone": "zone:diffusion:1",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -11283,6 +11543,7 @@
    "workflow": "diffusion",
    "order": 3,
    "zone": "zone:diffusion:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -11297,6 +11558,7 @@
    "workflow": "diffusion",
    "order": 4,
    "zone": "zone:diffusion:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -11311,6 +11573,7 @@
    "workflow": "diffusion",
    "order": 5,
    "zone": "zone:diffusion:2",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -11325,6 +11588,7 @@
    "workflow": "diffusion",
    "order": 6,
    "zone": "zone:diffusion:2",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -11339,6 +11603,7 @@
    "workflow": "diffusion",
    "order": 7,
    "zone": "zone:diffusion:2",
+   "capability": "CS09",
    "decision": true,
    "governance": false,
    "human": false
@@ -11353,6 +11618,7 @@
    "workflow": "diffusion",
    "order": 8,
    "zone": "zone:diffusion:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": true
@@ -11367,6 +11633,7 @@
    "workflow": "diffusion",
    "order": 9,
    "zone": "zone:diffusion:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": true
@@ -11381,6 +11648,7 @@
    "workflow": "diffusion",
    "order": 10,
    "zone": "zone:diffusion:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -11395,6 +11663,7 @@
    "workflow": "diffusion",
    "order": 11,
    "zone": "zone:diffusion:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -11409,6 +11678,7 @@
    "workflow": "diffusion",
    "order": 12,
    "zone": "zone:diffusion:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -11423,6 +11693,7 @@
    "workflow": "diffusion",
    "order": 13,
    "zone": "zone:diffusion:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -11437,6 +11708,7 @@
    "workflow": "diffusion",
    "order": 14,
    "zone": "zone:diffusion:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -11451,6 +11723,7 @@
    "workflow": "diffusion",
    "order": 15,
    "zone": "zone:diffusion:4",
+   "capability": "CS09",
    "decision": true,
    "governance": false,
    "human": false
@@ -11465,6 +11738,7 @@
    "workflow": "diffusion",
    "order": 16,
    "zone": "zone:diffusion:4",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -11479,6 +11753,7 @@
    "workflow": "diffusion",
    "order": 17,
    "zone": "zone:diffusion:4",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -11493,6 +11768,7 @@
    "workflow": "diffusion",
    "order": 18,
    "zone": "zone:diffusion:4",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -11507,6 +11783,7 @@
    "workflow": "diffusion",
    "order": 19,
    "zone": "zone:diffusion:4",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -11971,6 +12248,7 @@
    "workflow": "acces",
    "order": 1,
    "zone": "zone:acces:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -11985,6 +12263,7 @@
    "workflow": "acces",
    "order": 2,
    "zone": "zone:acces:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -11999,6 +12278,7 @@
    "workflow": "acces",
    "order": 3,
    "zone": "zone:acces:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12013,6 +12293,7 @@
    "workflow": "acces",
    "order": 4,
    "zone": "zone:acces:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12027,6 +12308,7 @@
    "workflow": "acces",
    "order": 5,
    "zone": "zone:acces:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12041,6 +12323,7 @@
    "workflow": "acces",
    "order": 6,
    "zone": "zone:acces:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12055,6 +12338,7 @@
    "workflow": "acces",
    "order": 7,
    "zone": "zone:acces:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12069,6 +12353,7 @@
    "workflow": "acces",
    "order": 8,
    "zone": "zone:acces:3",
+   "capability": "CS09",
    "decision": true,
    "governance": false,
    "human": false
@@ -12083,6 +12368,7 @@
    "workflow": "acces",
    "order": 9,
    "zone": "zone:acces:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12097,6 +12383,7 @@
    "workflow": "acces",
    "order": 10,
    "zone": "zone:acces:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12111,6 +12398,7 @@
    "workflow": "acces",
    "order": 11,
    "zone": "zone:acces:4",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12125,6 +12413,7 @@
    "workflow": "acces",
    "order": 12,
    "zone": "zone:acces:4",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12139,6 +12428,7 @@
    "workflow": "acces",
    "order": 13,
    "zone": "zone:acces:4",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12427,6 +12717,7 @@
    "workflow": "audit",
    "order": 1,
    "zone": "zone:audit:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12441,6 +12732,7 @@
    "workflow": "audit",
    "order": 2,
    "zone": "zone:audit:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12455,6 +12747,7 @@
    "workflow": "audit",
    "order": 3,
    "zone": "zone:audit:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12469,6 +12762,7 @@
    "workflow": "audit",
    "order": 4,
    "zone": "zone:audit:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12483,6 +12777,7 @@
    "workflow": "audit",
    "order": 5,
    "zone": "zone:audit:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12497,6 +12792,7 @@
    "workflow": "audit",
    "order": 6,
    "zone": "zone:audit:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12511,6 +12807,7 @@
    "workflow": "audit",
    "order": 7,
    "zone": "zone:audit:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12525,6 +12822,7 @@
    "workflow": "audit",
    "order": 8,
    "zone": "zone:audit:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12539,6 +12837,7 @@
    "workflow": "audit",
    "order": 9,
    "zone": "zone:audit:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12553,6 +12852,7 @@
    "workflow": "audit",
    "order": 10,
    "zone": "zone:audit:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12832,6 +13132,7 @@
    "workflow": "incident",
    "order": 1,
    "zone": "zone:incident:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12846,6 +13147,7 @@
    "workflow": "incident",
    "order": 2,
    "zone": "zone:incident:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12860,6 +13162,7 @@
    "workflow": "incident",
    "order": 3,
    "zone": "zone:incident:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12874,6 +13177,7 @@
    "workflow": "incident",
    "order": 4,
    "zone": "zone:incident:1",
+   "capability": "CS09",
    "decision": true,
    "governance": false,
    "human": false
@@ -12888,6 +13192,7 @@
    "workflow": "incident",
    "order": 5,
    "zone": "zone:incident:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12902,6 +13207,7 @@
    "workflow": "incident",
    "order": 6,
    "zone": "zone:incident:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12916,6 +13222,7 @@
    "workflow": "incident",
    "order": 7,
    "zone": "zone:incident:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12930,6 +13237,7 @@
    "workflow": "incident",
    "order": 8,
    "zone": "zone:incident:2",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -12944,6 +13252,7 @@
    "workflow": "incident",
    "order": 9,
    "zone": "zone:incident:2",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -12958,6 +13267,7 @@
    "workflow": "incident",
    "order": 10,
    "zone": "zone:incident:2",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -12972,6 +13282,7 @@
    "workflow": "incident",
    "order": 11,
    "zone": "zone:incident:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -12986,6 +13297,7 @@
    "workflow": "incident",
    "order": 12,
    "zone": "zone:incident:3",
+   "capability": "CS09",
    "decision": true,
    "governance": false,
    "human": false
@@ -13000,6 +13312,7 @@
    "workflow": "incident",
    "order": 13,
    "zone": "zone:incident:3",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -13014,6 +13327,7 @@
    "workflow": "incident",
    "order": 14,
    "zone": "zone:incident:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -13028,6 +13342,7 @@
    "workflow": "incident",
    "order": 15,
    "zone": "zone:incident:4",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -13042,6 +13357,7 @@
    "workflow": "incident",
    "order": 16,
    "zone": "zone:incident:4",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -13056,6 +13372,7 @@
    "workflow": "incident",
    "order": 17,
    "zone": "zone:incident:4",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": true
@@ -13070,6 +13387,7 @@
    "workflow": "incident",
    "order": 18,
    "zone": "zone:incident:4",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -13084,6 +13402,7 @@
    "workflow": "incident",
    "order": 19,
    "zone": "zone:incident:4",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -13098,6 +13417,7 @@
    "workflow": "incident",
    "order": 20,
    "zone": "zone:incident:5",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": true
@@ -13112,6 +13432,7 @@
    "workflow": "incident",
    "order": 21,
    "zone": "zone:incident:5",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -13126,6 +13447,7 @@
    "workflow": "incident",
    "order": 22,
    "zone": "zone:incident:5",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -13638,6 +13960,7 @@
    "workflow": "offline",
    "order": 1,
    "zone": "zone:offline:1",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -13652,6 +13975,7 @@
    "workflow": "offline",
    "order": 2,
    "zone": "zone:offline:1",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -13666,6 +13990,7 @@
    "workflow": "offline",
    "order": 3,
    "zone": "zone:offline:1",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -13680,6 +14005,7 @@
    "workflow": "offline",
    "order": 4,
    "zone": "zone:offline:1",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -13694,6 +14020,7 @@
    "workflow": "offline",
    "order": 5,
    "zone": "zone:offline:1",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -13708,6 +14035,7 @@
    "workflow": "offline",
    "order": 6,
    "zone": "zone:offline:2",
+   "capability": "CS01",
    "decision": true,
    "governance": false,
    "human": false
@@ -13722,6 +14050,7 @@
    "workflow": "offline",
    "order": 7,
    "zone": "zone:offline:2",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -13736,6 +14065,7 @@
    "workflow": "offline",
    "order": 8,
    "zone": "zone:offline:2",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -13750,6 +14080,7 @@
    "workflow": "offline",
    "order": 9,
    "zone": "zone:offline:2",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -13764,6 +14095,7 @@
    "workflow": "offline",
    "order": 10,
    "zone": "zone:offline:2",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -13778,6 +14110,7 @@
    "workflow": "offline",
    "order": 11,
    "zone": "zone:offline:3",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -13792,6 +14125,7 @@
    "workflow": "offline",
    "order": 12,
    "zone": "zone:offline:3",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -13806,6 +14140,7 @@
    "workflow": "offline",
    "order": 13,
    "zone": "zone:offline:3",
+   "capability": "CS01",
    "decision": false,
    "governance": false,
    "human": false
@@ -14105,6 +14440,7 @@
    "workflow": "ia",
    "order": 1,
    "zone": "zone:ia:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14119,6 +14455,7 @@
    "workflow": "ia",
    "order": 2,
    "zone": "zone:ia:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14133,6 +14470,7 @@
    "workflow": "ia",
    "order": 3,
    "zone": "zone:ia:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14147,6 +14485,7 @@
    "workflow": "ia",
    "order": 4,
    "zone": "zone:ia:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14161,6 +14500,7 @@
    "workflow": "ia",
    "order": 5,
    "zone": "zone:ia:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14175,6 +14515,7 @@
    "workflow": "ia",
    "order": 6,
    "zone": "zone:ia:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14189,6 +14530,7 @@
    "workflow": "ia",
    "order": 7,
    "zone": "zone:ia:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": true
@@ -14203,6 +14545,7 @@
    "workflow": "ia",
    "order": 8,
    "zone": "zone:ia:3",
+   "capability": "CS09",
    "decision": true,
    "governance": false,
    "human": false
@@ -14217,6 +14560,7 @@
    "workflow": "ia",
    "order": 9,
    "zone": "zone:ia:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14231,6 +14575,7 @@
    "workflow": "ia",
    "order": 10,
    "zone": "zone:ia:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14245,6 +14590,7 @@
    "workflow": "ia",
    "order": 11,
    "zone": "zone:ia:4",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14502,6 +14848,7 @@
    "workflow": "continuite",
    "order": 1,
    "zone": "zone:continuite:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14516,6 +14863,7 @@
    "workflow": "continuite",
    "order": 2,
    "zone": "zone:continuite:1",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -14530,6 +14878,7 @@
    "workflow": "continuite",
    "order": 3,
    "zone": "zone:continuite:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14544,6 +14893,7 @@
    "workflow": "continuite",
    "order": 4,
    "zone": "zone:continuite:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": true
@@ -14558,6 +14908,7 @@
    "workflow": "continuite",
    "order": 5,
    "zone": "zone:continuite:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14572,6 +14923,7 @@
    "workflow": "continuite",
    "order": 6,
    "zone": "zone:continuite:2",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -14586,6 +14938,7 @@
    "workflow": "continuite",
    "order": 7,
    "zone": "zone:continuite:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14600,6 +14953,7 @@
    "workflow": "continuite",
    "order": 8,
    "zone": "zone:continuite:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": true
@@ -14614,6 +14968,7 @@
    "workflow": "continuite",
    "order": 9,
    "zone": "zone:continuite:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14628,6 +14983,7 @@
    "workflow": "continuite",
    "order": 10,
    "zone": "zone:continuite:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14642,6 +14998,7 @@
    "workflow": "continuite",
    "order": 11,
    "zone": "zone:continuite:3",
+   "capability": "CS09",
    "decision": true,
    "governance": false,
    "human": false
@@ -14656,6 +15013,7 @@
    "workflow": "continuite",
    "order": 12,
    "zone": "zone:continuite:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14670,6 +15028,7 @@
    "workflow": "continuite",
    "order": 13,
    "zone": "zone:continuite:3",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -14684,6 +15043,7 @@
    "workflow": "continuite",
    "order": 14,
    "zone": "zone:continuite:3",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -14698,6 +15058,7 @@
    "workflow": "continuite",
    "order": 15,
    "zone": "zone:continuite:4",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -14712,6 +15073,7 @@
    "workflow": "continuite",
    "order": 16,
    "zone": "zone:continuite:4",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14726,6 +15088,7 @@
    "workflow": "continuite",
    "order": 17,
    "zone": "zone:continuite:4",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14740,6 +15103,7 @@
    "workflow": "continuite",
    "order": 18,
    "zone": "zone:continuite:4",
+   "capability": "CS09",
    "decision": true,
    "governance": false,
    "human": false
@@ -14754,6 +15118,7 @@
    "workflow": "continuite",
    "order": 19,
    "zone": "zone:continuite:4",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": true
@@ -14768,6 +15133,7 @@
    "workflow": "continuite",
    "order": 20,
    "zone": "zone:continuite:4",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14782,6 +15148,7 @@
    "workflow": "continuite",
    "order": 21,
    "zone": "zone:continuite:5",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14796,6 +15163,7 @@
    "workflow": "continuite",
    "order": 22,
    "zone": "zone:continuite:5",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -14810,6 +15178,7 @@
    "workflow": "continuite",
    "order": 23,
    "zone": "zone:continuite:5",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -15337,6 +15706,7 @@
    "workflow": "homologation",
    "order": 1,
    "zone": "zone:homologation:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -15351,6 +15721,7 @@
    "workflow": "homologation",
    "order": 2,
    "zone": "zone:homologation:1",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -15365,6 +15736,7 @@
    "workflow": "homologation",
    "order": 3,
    "zone": "zone:homologation:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -15379,6 +15751,7 @@
    "workflow": "homologation",
    "order": 4,
    "zone": "zone:homologation:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -15393,6 +15766,7 @@
    "workflow": "homologation",
    "order": 5,
    "zone": "zone:homologation:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -15407,6 +15781,7 @@
    "workflow": "homologation",
    "order": 6,
    "zone": "zone:homologation:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -15421,6 +15796,7 @@
    "workflow": "homologation",
    "order": 7,
    "zone": "zone:homologation:2",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -15435,6 +15811,7 @@
    "workflow": "homologation",
    "order": 8,
    "zone": "zone:homologation:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": true
@@ -15449,6 +15826,7 @@
    "workflow": "homologation",
    "order": 9,
    "zone": "zone:homologation:2",
+   "capability": "CS09",
    "decision": true,
    "governance": false,
    "human": false
@@ -15463,6 +15841,7 @@
    "workflow": "homologation",
    "order": 10,
    "zone": "zone:homologation:2",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -15477,6 +15856,7 @@
    "workflow": "homologation",
    "order": 11,
    "zone": "zone:homologation:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -15491,6 +15871,7 @@
    "workflow": "homologation",
    "order": 12,
    "zone": "zone:homologation:2",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -15505,6 +15886,7 @@
    "workflow": "homologation",
    "order": 13,
    "zone": "zone:homologation:3",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -15519,6 +15901,7 @@
    "workflow": "homologation",
    "order": 14,
    "zone": "zone:homologation:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -15533,6 +15916,7 @@
    "workflow": "homologation",
    "order": 15,
    "zone": "zone:homologation:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -15547,6 +15931,7 @@
    "workflow": "homologation",
    "order": 16,
    "zone": "zone:homologation:3",
+   "capability": "CS09",
    "decision": true,
    "governance": false,
    "human": false
@@ -15561,6 +15946,7 @@
    "workflow": "homologation",
    "order": 17,
    "zone": "zone:homologation:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -15575,6 +15961,7 @@
    "workflow": "homologation",
    "order": 18,
    "zone": "zone:homologation:3",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -15589,6 +15976,7 @@
    "workflow": "homologation",
    "order": 19,
    "zone": "zone:homologation:4",
+   "capability": "CS10",
    "decision": false,
    "governance": false,
    "human": false
@@ -15603,6 +15991,7 @@
    "workflow": "homologation",
    "order": 20,
    "zone": "zone:homologation:4",
+   "capability": "CS10",
    "decision": false,
    "governance": false,
    "human": true
@@ -15617,6 +16006,7 @@
    "workflow": "homologation",
    "order": 21,
    "zone": "zone:homologation:4",
+   "capability": "CS10",
    "decision": false,
    "governance": true,
    "human": false
@@ -15631,6 +16021,7 @@
    "workflow": "homologation",
    "order": 22,
    "zone": "zone:homologation:4",
+   "capability": "CS10",
    "decision": false,
    "governance": false,
    "human": false
@@ -16148,6 +16539,7 @@
    "workflow": "habilitations",
    "order": 1,
    "zone": "zone:habilitations:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -16162,6 +16554,7 @@
    "workflow": "habilitations",
    "order": 2,
    "zone": "zone:habilitations:1",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -16176,6 +16569,7 @@
    "workflow": "habilitations",
    "order": 3,
    "zone": "zone:habilitations:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -16190,6 +16584,7 @@
    "workflow": "habilitations",
    "order": 4,
    "zone": "zone:habilitations:1",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -16204,6 +16599,7 @@
    "workflow": "habilitations",
    "order": 5,
    "zone": "zone:habilitations:1",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -16218,6 +16614,7 @@
    "workflow": "habilitations",
    "order": 6,
    "zone": "zone:habilitations:2",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -16232,6 +16629,7 @@
    "workflow": "habilitations",
    "order": 7,
    "zone": "zone:habilitations:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": true
@@ -16246,6 +16644,7 @@
    "workflow": "habilitations",
    "order": 8,
    "zone": "zone:habilitations:2",
+   "capability": "CS09",
    "decision": true,
    "governance": false,
    "human": false
@@ -16260,6 +16659,7 @@
    "workflow": "habilitations",
    "order": 9,
    "zone": "zone:habilitations:2",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -16274,6 +16674,7 @@
    "workflow": "habilitations",
    "order": 10,
    "zone": "zone:habilitations:2",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -16288,6 +16689,7 @@
    "workflow": "habilitations",
    "order": 11,
    "zone": "zone:habilitations:2",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -16302,6 +16704,7 @@
    "workflow": "habilitations",
    "order": 12,
    "zone": "zone:habilitations:3",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -16316,6 +16719,7 @@
    "workflow": "habilitations",
    "order": 13,
    "zone": "zone:habilitations:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -16330,6 +16734,7 @@
    "workflow": "habilitations",
    "order": 14,
    "zone": "zone:habilitations:3",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -16344,6 +16749,7 @@
    "workflow": "habilitations",
    "order": 15,
    "zone": "zone:habilitations:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": true
@@ -16358,6 +16764,7 @@
    "workflow": "habilitations",
    "order": 16,
    "zone": "zone:habilitations:3",
+   "capability": "CS09",
    "decision": true,
    "governance": false,
    "human": false
@@ -16372,6 +16779,7 @@
    "workflow": "habilitations",
    "order": 17,
    "zone": "zone:habilitations:3",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -16386,6 +16794,7 @@
    "workflow": "habilitations",
    "order": 18,
    "zone": "zone:habilitations:3",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -16400,6 +16809,7 @@
    "workflow": "habilitations",
    "order": 19,
    "zone": "zone:habilitations:4",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -16414,6 +16824,7 @@
    "workflow": "habilitations",
    "order": 20,
    "zone": "zone:habilitations:4",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -16428,6 +16839,7 @@
    "workflow": "habilitations",
    "order": 21,
    "zone": "zone:habilitations:4",
+   "capability": "CS09",
    "decision": false,
    "governance": true,
    "human": false
@@ -16442,6 +16854,7 @@
    "workflow": "habilitations",
    "order": 22,
    "zone": "zone:habilitations:4",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -16456,6 +16869,7 @@
    "workflow": "habilitations",
    "order": 23,
    "zone": "zone:habilitations:4",
+   "capability": "CS09",
    "decision": false,
    "governance": false,
    "human": false
@@ -17905,6 +18319,15 @@
    "detail": "Les gains attendus de la plateforme (temps de compréhension d'une situation, délai de parution des produits d'intelligence, délai de détection, corrections évitées) ne sont présentés au ministère qu'en regard d'une mesure de départ établie avec l'institution sur les mêmes indicateurs (les 111 de pilotage et les six de bout en bout). Jusqu'à cette ligne de base, il s'agit d'objectifs et non de résultats ; les pourcentages figurant dans des exemples ou des maquettes sont des illustrations et sont marqués comme telles. Relève de CS10.5.",
    "origine": "analytique",
    "order": 22
+  },
+  {
+   "id": "point:23",
+   "type": "ArchitecturePoint",
+   "label": "Passages entre logigrammes : des flux entre capacités sans passage établi, des passages hors des flux déclarés.",
+   "kind": "À confirmer",
+   "detail": "Un passage d'un logigramme à l'autre n'est retenu que si le texte d'une étape le nomme : la sortie de la collecte à l'étape 12 est « prête pour qualification », celle de la validation à l'étape 16 part vers la mémoire nationale. Établis ainsi, plusieurs flux déclarés entre capacités n'ont encore aucun passage, et quelques passages relevés dans les étapes ne correspondent à aucun flux déclaré : ces derniers touchent tous la mémoire nationale (CS03), que la carte ne fait alimenter que par CS02 et CS08. Le détail, calculé, se lit dans le parcours de chaque capacité de l'explorateur. À confirmer au diagnostic métier : compléter la carte des flux, ou faire nommer leurs passages par les logigrammes.",
+   "origine": "capacites",
+   "order": 23
   },
   {
    "id": "fd:1",
@@ -19979,7 +20402,8 @@
    "to": "CS02",
    "quoi": "Information qualifiée, identifiée et tracée",
    "nature": "produit",
-   "all": false
+   "all": false,
+   "passages": 1
   },
   {
    "type": "DEPENDS_ON",
@@ -19987,7 +20411,8 @@
    "to": "CS03",
    "quoi": "Connaissance structurée et officialisée",
    "nature": "produit",
-   "all": false
+   "all": false,
+   "passages": 1
   },
   {
    "type": "DEPENDS_ON",
@@ -19995,7 +20420,8 @@
    "to": "CS04",
    "quoi": "Fonds interrogeable, situation de référence, informations consolidables",
    "nature": "socle",
-   "all": false
+   "all": false,
+   "passages": 1
   },
   {
    "type": "DEPENDS_ON",
@@ -20003,7 +20429,8 @@
    "to": "CS05",
    "quoi": "Fonds interrogeable, situation de référence, informations consolidables",
    "nature": "socle",
-   "all": false
+   "all": false,
+   "passages": 0
   },
   {
    "type": "DEPENDS_ON",
@@ -20011,7 +20438,8 @@
    "to": "CS06",
    "quoi": "Fonds interrogeable, situation de référence, informations consolidables",
    "nature": "socle",
-   "all": false
+   "all": false,
+   "passages": 0
   },
   {
    "type": "DEPENDS_ON",
@@ -20019,7 +20447,8 @@
    "to": "CS06",
    "quoi": "Situation comprise, chronologie, faits qualifiés, cartes de situation",
    "nature": "produit",
-   "all": false
+   "all": false,
+   "passages": 1
   },
   {
    "type": "DEPENDS_ON",
@@ -20027,7 +20456,8 @@
    "to": "CS07",
    "quoi": "Situation comprise, chronologie, faits qualifiés, cartes de situation",
    "nature": "produit",
-   "all": false
+   "all": false,
+   "passages": 1
   },
   {
    "type": "DEPENDS_ON",
@@ -20035,7 +20465,8 @@
    "to": "CS06",
    "quoi": "Menace ou vulnérabilité qualifiée ; alerte confirmée",
    "nature": "produit",
-   "all": false
+   "all": false,
+   "passages": 2
   },
   {
    "type": "DEPENDS_ON",
@@ -20043,7 +20474,8 @@
    "to": "CS07",
    "quoi": "Menace ou vulnérabilité qualifiée ; alerte confirmée",
    "nature": "produit",
-   "all": false
+   "all": false,
+   "passages": 1
   },
   {
    "type": "DEPENDS_ON",
@@ -20051,7 +20483,8 @@
    "to": "CS07",
    "quoi": "Produits d'intelligence sourcés et validés",
    "nature": "produit",
-   "all": false
+   "all": false,
+   "passages": 0
   },
   {
    "type": "DEPENDS_ON",
@@ -20059,7 +20492,8 @@
    "to": "CS08",
    "quoi": "Décision validée, justifiée et diffusée",
    "nature": "produit",
-   "all": false
+   "all": false,
+   "passages": 1
   },
   {
    "type": "DEPENDS_ON",
@@ -20067,7 +20501,8 @@
    "to": "CS01",
    "quoi": "Orientation : besoin de renseignement à couvrir (decision : étape 8 ; detection : étape 11)",
    "nature": "orientation",
-   "all": false
+   "all": false,
+   "passages": 1
   },
   {
    "type": "DEPENDS_ON",
@@ -20075,7 +20510,8 @@
    "to": "CS01",
    "quoi": "Orientation : besoin de renseignement à couvrir (decision : étape 8 ; detection : étape 11)",
    "nature": "orientation",
-   "all": false
+   "all": false,
+   "passages": 2
   },
   {
    "type": "DEPENDS_ON",
@@ -20083,7 +20519,8 @@
    "to": "CS03",
    "quoi": "Situation opérationnelle mise à jour, comptes rendus d'exécution",
    "nature": "retour",
-   "all": false
+   "all": false,
+   "passages": 0
   },
   {
    "type": "DEPENDS_ON",
@@ -20091,7 +20528,8 @@
    "to": "CS10",
    "quoi": "Résultats, écarts, indicateurs, corrections humaines, incidents, faux positifs",
    "nature": "retour",
-   "all": true
+   "all": true,
+   "passages": 0
   },
   {
    "type": "DEPENDS_ON",
@@ -20099,7 +20537,8 @@
    "to": "CS10",
    "quoi": "Résultats, écarts, indicateurs, corrections humaines, incidents, faux positifs",
    "nature": "retour",
-   "all": true
+   "all": true,
+   "passages": 0
   },
   {
    "type": "DEPENDS_ON",
@@ -20107,7 +20546,8 @@
    "to": "CS10",
    "quoi": "Résultats, écarts, indicateurs, corrections humaines, incidents, faux positifs",
    "nature": "retour",
-   "all": true
+   "all": true,
+   "passages": 0
   },
   {
    "type": "DEPENDS_ON",
@@ -20115,7 +20555,8 @@
    "to": "CS10",
    "quoi": "Résultats, écarts, indicateurs, corrections humaines, incidents, faux positifs",
    "nature": "retour",
-   "all": true
+   "all": true,
+   "passages": 0
   },
   {
    "type": "DEPENDS_ON",
@@ -20123,7 +20564,8 @@
    "to": "CS10",
    "quoi": "Résultats, écarts, indicateurs, corrections humaines, incidents, faux positifs",
    "nature": "retour",
-   "all": true
+   "all": true,
+   "passages": 1
   },
   {
    "type": "DEPENDS_ON",
@@ -20131,7 +20573,8 @@
    "to": "CS10",
    "quoi": "Résultats, écarts, indicateurs, corrections humaines, incidents, faux positifs",
    "nature": "retour",
-   "all": true
+   "all": true,
+   "passages": 0
   },
   {
    "type": "DEPENDS_ON",
@@ -20139,7 +20582,8 @@
    "to": "CS10",
    "quoi": "Résultats, écarts, indicateurs, corrections humaines, incidents, faux positifs",
    "nature": "retour",
-   "all": true
+   "all": true,
+   "passages": 0
   },
   {
    "type": "DEPENDS_ON",
@@ -20147,7 +20591,8 @@
    "to": "CS10",
    "quoi": "Résultats, écarts, indicateurs, corrections humaines, incidents, faux positifs",
    "nature": "retour",
-   "all": true
+   "all": true,
+   "passages": 3
   },
   {
    "type": "DEPENDS_ON",
@@ -20155,7 +20600,8 @@
    "to": "CS10",
    "quoi": "Résultats, écarts, indicateurs, corrections humaines, incidents, faux positifs",
    "nature": "retour",
-   "all": true
+   "all": true,
+   "passages": 2
   },
   {
    "type": "DEPENDS_ON",
@@ -20163,7 +20609,8 @@
    "to": "CS02",
    "quoi": "Référentiels, règles d'analyse, règles de détection, modèles et prompts mis à jour",
    "nature": "retour",
-   "all": false
+   "all": false,
+   "passages": 0
   },
   {
    "type": "DEPENDS_ON",
@@ -20171,7 +20618,8 @@
    "to": "CS05",
    "quoi": "Référentiels, règles d'analyse, règles de détection, modèles et prompts mis à jour",
    "nature": "retour",
-   "all": false
+   "all": false,
+   "passages": 1
   },
   {
    "type": "DEPENDS_ON",
@@ -20179,7 +20627,8 @@
    "to": "CS09",
    "quoi": "Référentiels, règles d'analyse, règles de détection, modèles et prompts mis à jour",
    "nature": "retour",
-   "all": false
+   "all": false,
+   "passages": 1
   },
   {
    "type": "DEPENDS_ON",
@@ -20187,7 +20636,8 @@
    "to": "CS01",
    "quoi": "Habilitations, classification, traçabilité, contrôle de l'IA, traitement des incidents : appliqués à chaque étape",
    "nature": "transverse",
-   "all": true
+   "all": true,
+   "passages": 1
   },
   {
    "type": "DEPENDS_ON",
@@ -20195,7 +20645,8 @@
    "to": "CS02",
    "quoi": "Habilitations, classification, traçabilité, contrôle de l'IA, traitement des incidents : appliqués à chaque étape",
    "nature": "transverse",
-   "all": true
+   "all": true,
+   "passages": 0
   },
   {
    "type": "DEPENDS_ON",
@@ -20203,7 +20654,8 @@
    "to": "CS03",
    "quoi": "Habilitations, classification, traçabilité, contrôle de l'IA, traitement des incidents : appliqués à chaque étape",
    "nature": "transverse",
-   "all": true
+   "all": true,
+   "passages": 0
   },
   {
    "type": "DEPENDS_ON",
@@ -20211,7 +20663,8 @@
    "to": "CS04",
    "quoi": "Habilitations, classification, traçabilité, contrôle de l'IA, traitement des incidents : appliqués à chaque étape",
    "nature": "transverse",
-   "all": true
+   "all": true,
+   "passages": 0
   },
   {
    "type": "DEPENDS_ON",
@@ -20219,7 +20672,8 @@
    "to": "CS05",
    "quoi": "Habilitations, classification, traçabilité, contrôle de l'IA, traitement des incidents : appliqués à chaque étape",
    "nature": "transverse",
-   "all": true
+   "all": true,
+   "passages": 0
   },
   {
    "type": "DEPENDS_ON",
@@ -20227,7 +20681,8 @@
    "to": "CS06",
    "quoi": "Habilitations, classification, traçabilité, contrôle de l'IA, traitement des incidents : appliqués à chaque étape",
    "nature": "transverse",
-   "all": true
+   "all": true,
+   "passages": 0
   },
   {
    "type": "DEPENDS_ON",
@@ -20235,7 +20690,8 @@
    "to": "CS07",
    "quoi": "Habilitations, classification, traçabilité, contrôle de l'IA, traitement des incidents : appliqués à chaque étape",
    "nature": "transverse",
-   "all": true
+   "all": true,
+   "passages": 0
   },
   {
    "type": "DEPENDS_ON",
@@ -20243,7 +20699,8 @@
    "to": "CS08",
    "quoi": "Habilitations, classification, traçabilité, contrôle de l'IA, traitement des incidents : appliqués à chaque étape",
    "nature": "transverse",
-   "all": true
+   "all": true,
+   "passages": 0
   },
   {
    "type": "DEPENDS_ON",
@@ -20251,7 +20708,8 @@
    "to": "CS10",
    "quoi": "Habilitations, classification, traçabilité, contrôle de l'IA, traitement des incidents : appliqués à chaque étape",
    "nature": "transverse",
-   "all": true
+   "all": true,
+   "passages": 2
   },
   {
    "type": "REALIZED_BY",
@@ -38101,6 +38559,486 @@
    "to": "CS10.6"
   },
   {
+   "type": "PASSES_TO",
+   "from": "step:collecte:8B",
+   "to": "step:offline:7B",
+   "nature": "suite",
+   "cite": "Travail hors ligne",
+   "cote": "de",
+   "de": "CS01",
+   "vers": "CS01",
+   "hors": false,
+   "order": 1
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:collecte:12",
+   "to": "step:qualification:1",
+   "nature": "suite",
+   "cite": "Prête pour qualification",
+   "cote": "de",
+   "de": "CS01",
+   "vers": "CS01",
+   "hors": false,
+   "order": 2
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:collecte:12",
+   "to": "step:orientation:12",
+   "nature": "appui",
+   "cite": "Suivi de la collecte",
+   "cote": "vers",
+   "de": "CS01",
+   "vers": "CS01",
+   "hors": false,
+   "order": 3
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:qualification:12",
+   "to": "step:structuration:1",
+   "nature": "suite",
+   "cite": "Prête à être structurée",
+   "cote": "de",
+   "de": "CS01",
+   "vers": "CS02",
+   "hors": false,
+   "order": 4
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:orientation:18",
+   "to": "step:memoire:1",
+   "nature": "suite",
+   "cite": "Clôture et capitalisation du besoin",
+   "cote": "de",
+   "de": "CS01",
+   "vers": "CS03",
+   "hors": true,
+   "order": 5
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:structuration:14",
+   "to": "step:validation:1",
+   "nature": "suite",
+   "cite": "Disponible pour validation finale",
+   "cote": "de",
+   "de": "CS02",
+   "vers": "CS02",
+   "hors": false,
+   "order": 6
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:validation:16",
+   "to": "step:memoire:1",
+   "nature": "suite",
+   "cite": "Intégration dans la mémoire nationale",
+   "cote": "de",
+   "de": "CS02",
+   "vers": "CS03",
+   "hors": false,
+   "order": 7
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:memoire:11",
+   "to": "step:recherche:4",
+   "nature": "appui",
+   "cite": "Recherche, consultation, analyse et réutilisation autorisée",
+   "cote": "de",
+   "de": "CS03",
+   "vers": "CS04",
+   "hors": false,
+   "order": 8
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:memoire:11",
+   "to": "step:orientation:5",
+   "nature": "appui",
+   "cite": "Ce que la mémoire nationale contient déjà",
+   "cote": "vers",
+   "de": "CS03",
+   "vers": "CS01",
+   "hors": true,
+   "order": 9
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:recherche:12",
+   "to": "step:decision:1",
+   "nature": "suite",
+   "cite": "Situation opérationnelle à traiter",
+   "cote": "vers",
+   "de": "CS04",
+   "vers": "CS07",
+   "hors": false,
+   "order": 10
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:geospatial:14",
+   "to": "step:brq:7",
+   "nature": "appui",
+   "cite": "Carte de situation",
+   "cote": "vers",
+   "de": "CS04",
+   "vers": "CS06",
+   "hors": false,
+   "order": 11
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:geospatial:16",
+   "to": "step:diffusion:1",
+   "nature": "suite",
+   "cite": "Diffusion de la carte de situation",
+   "cote": "de",
+   "de": "CS04",
+   "vers": "CS09",
+   "hors": false,
+   "order": 12
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:detection:11",
+   "to": "step:alertes:1",
+   "nature": "suite",
+   "cite": "collecte, alerte, synthèse",
+   "cote": "de",
+   "de": "CS05",
+   "vers": "CS05",
+   "hors": false,
+   "order": 13
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:detection:11",
+   "to": "step:orientation:1",
+   "nature": "suite",
+   "cite": "orientation issue d'une analyse",
+   "cote": "vers",
+   "de": "CS05",
+   "vers": "CS01",
+   "hors": false,
+   "order": 14
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:detection:12",
+   "to": "step:decision:1",
+   "nature": "suite",
+   "cite": "menace, vulnérabilité",
+   "cote": "vers",
+   "de": "CS05",
+   "vers": "CS07",
+   "hors": false,
+   "order": 15
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:alertes:8A",
+   "to": "step:production:1",
+   "nature": "suite",
+   "cite": "événement critique, alerte",
+   "cote": "vers",
+   "de": "CS05",
+   "vers": "CS06",
+   "hors": false,
+   "order": 16
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:alertes:8A",
+   "to": "step:brq:1",
+   "nature": "suite",
+   "cite": "demande hiérarchique, alerte",
+   "cote": "vers",
+   "de": "CS05",
+   "vers": "CS06",
+   "hors": false,
+   "order": 17
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:alertes:8B",
+   "to": "step:collecte:1",
+   "nature": "suite",
+   "cite": "vérification ou collecte complémentaire",
+   "cote": "de",
+   "de": "CS05",
+   "vers": "CS01",
+   "hors": false,
+   "order": 18
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:alertes:17",
+   "to": "step:retex:1",
+   "nature": "suite",
+   "cite": "Retour d'expérience sur l'alerte",
+   "cote": "de",
+   "de": "CS05",
+   "vers": "CS10",
+   "hors": false,
+   "order": 19
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:production:12",
+   "to": "step:diffusion:1",
+   "nature": "suite",
+   "cite": "BRQ, rapport, carte",
+   "cote": "vers",
+   "de": "CS06",
+   "vers": "CS09",
+   "hors": false,
+   "order": 20
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:brq:12",
+   "to": "step:diffusion:1",
+   "nature": "suite",
+   "cite": "Adaptation, diffusion et archivage",
+   "cote": "de",
+   "de": "CS06",
+   "vers": "CS09",
+   "hors": false,
+   "order": 21
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:decision:8",
+   "to": "step:orientation:1",
+   "nature": "suite",
+   "cite": "Demande du commandement",
+   "cote": "vers",
+   "de": "CS07",
+   "vers": "CS01",
+   "hors": false,
+   "order": 22
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:decision:9",
+   "to": "step:diffusion:1",
+   "nature": "suite",
+   "cite": "Diffusion contrôlée",
+   "cote": "de",
+   "de": "CS07",
+   "vers": "CS09",
+   "hors": false,
+   "order": 23
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:decision:10",
+   "to": "step:execution:1",
+   "nature": "suite",
+   "cite": "Décision prête à être exécutée",
+   "cote": "de",
+   "de": "CS07",
+   "vers": "CS08",
+   "hors": false,
+   "order": 24
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:execution:6",
+   "to": "step:logistique:1",
+   "nature": "suite",
+   "cite": "autorisation, logistique et actions préalables",
+   "cote": "de",
+   "de": "CS08",
+   "vers": "CS08",
+   "hors": false,
+   "order": 25
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:execution:17",
+   "to": "step:retex:2",
+   "nature": "appui",
+   "cite": "compte rendu",
+   "cote": "vers",
+   "de": "CS08",
+   "vers": "CS10",
+   "hors": false,
+   "order": 26
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:execution:19",
+   "to": "step:retex:1",
+   "nature": "suite",
+   "cite": "décision exécutée",
+   "cote": "vers",
+   "de": "CS08",
+   "vers": "CS10",
+   "hors": false,
+   "order": 27
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:logistique:17",
+   "to": "step:retex:1",
+   "nature": "suite",
+   "cite": "action logistique",
+   "cote": "vers",
+   "de": "CS08",
+   "vers": "CS10",
+   "hors": false,
+   "order": 28
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:habilitations:12",
+   "to": "step:acces:4",
+   "nature": "appui",
+   "cite": "Vérification des habilitations",
+   "cote": "vers",
+   "de": "CS09",
+   "vers": "CS09",
+   "hors": false,
+   "order": 29
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:habilitations:12",
+   "to": "step:diffusion:5",
+   "nature": "appui",
+   "cite": "Vérification des habilitations",
+   "cote": "vers",
+   "de": "CS09",
+   "vers": "CS09",
+   "hors": false,
+   "order": 30
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:acces:11",
+   "to": "step:incident:1",
+   "nature": "suite",
+   "cite": "Accès anormal détecté",
+   "cote": "vers",
+   "de": "CS09",
+   "vers": "CS09",
+   "hors": false,
+   "order": 31
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:audit:8",
+   "to": "step:incident:8",
+   "nature": "appui",
+   "cite": "À partir du journal d'audit",
+   "cote": "vers",
+   "de": "CS09",
+   "vers": "CS09",
+   "hors": false,
+   "order": 32
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:diffusion:13",
+   "to": "step:incident:1",
+   "nature": "suite",
+   "cite": "anomalie de diffusion",
+   "cote": "vers",
+   "de": "CS09",
+   "vers": "CS09",
+   "hors": false,
+   "order": 33
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:incident:18",
+   "to": "step:retex:1",
+   "nature": "suite",
+   "cite": "Retour d'expérience de sécurité",
+   "cote": "de",
+   "de": "CS09",
+   "vers": "CS10",
+   "hors": false,
+   "order": 34
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:continuite:12C",
+   "to": "step:offline:1",
+   "nature": "suite",
+   "cite": "bascule des unités sur le mode déconnecté",
+   "cote": "de",
+   "de": "CS09",
+   "vers": "CS01",
+   "hors": false,
+   "order": 35
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:continuite:19",
+   "to": "step:retex:1",
+   "nature": "suite",
+   "cite": "Retour d'expérience de continuité",
+   "cote": "de",
+   "de": "CS09",
+   "vers": "CS10",
+   "hors": false,
+   "order": 36
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:homologation:18",
+   "to": "step:memoire:1",
+   "nature": "suite",
+   "cite": "dans la mémoire nationale",
+   "cote": "de",
+   "de": "CS10",
+   "vers": "CS03",
+   "hors": true,
+   "order": 37
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:retex:8",
+   "to": "step:detection:7",
+   "nature": "suite",
+   "cite": "Règles d'analyse, détection et recommandations",
+   "cote": "de",
+   "de": "CS10",
+   "vers": "CS05",
+   "hors": false,
+   "order": 38
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:retex:9",
+   "to": "step:ia:4",
+   "nature": "suite",
+   "cite": "Mise à jour des assistants IA",
+   "cote": "de",
+   "de": "CS10",
+   "vers": "CS09",
+   "hors": false,
+   "order": 39
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:retex:11",
+   "to": "step:memoire:1",
+   "nature": "suite",
+   "cite": "Mémoire nationale enrichie",
+   "cote": "de",
+   "de": "CS10",
+   "vers": "CS03",
+   "hors": true,
+   "order": 40
+  },
+  {
    "type": "MAILLON_OF",
    "from": "maillon:M1",
    "to": "CS01"
@@ -42272,6 +43210,41 @@
    "to": "CS10"
   },
   {
+   "type": "CONCERNS",
+   "from": "point:23",
+   "to": "CS01"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:23",
+   "to": "CS02"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:23",
+   "to": "CS03"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:23",
+   "to": "CS08"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:23",
+   "to": "wf:collecte"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:23",
+   "to": "wf:qualification"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:23",
+   "to": "wf:validation"
+  },
+  {
    "type": "INSTRUCTS",
    "from": "fd:1",
    "to": "point:8"
@@ -42597,6 +43570,11 @@
    "type": "ADDRESSES",
    "from": "ph0:c2",
    "to": "point:22"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c2",
+   "to": "point:23"
   },
   {
    "type": "EXERCISES",

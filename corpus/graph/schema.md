@@ -6,12 +6,13 @@ Le graphe est l'objet unique que l'application explore. Il est **dérivé mécan
 sources  →  mermaid2docx --dump  →  dump/*.json  ┐
 content.js · fiches_content.js · flows_design.js │ →  build_graph.js  →  graph.json  →  app/
 agentique_content.js · analytique_content.js     │
-decisions_content.js · projet_content.js         ┘
+decisions_content.js · projet_content.js         │
+passages_content.js                              ┘
 ```
 
 `graph.json` = `{ meta, nodes[], edges[] }`. Chaque nœud a `id`, `type`, `label` et des propriétés propres à son type ; chaque arête a `type`, `from`, `to` et des propriétés optionnelles. Les identifiants sont stables, lisibles et reprennent la numérotation du corpus (CS01–CS10, 25 workflows, `Cnn` pour les services).
 
-`meta.notes` porte les **réserves du corpus** — ce qu'il faut lire en même temps qu'une valeur pour ne pas la sur-interpréter. La source unique est `corpus/reserves.js` ; les générateurs Word et cet export la lisent, de sorte que le document et l'écran disent la même phrase. Une clé est un **nom de propriété**, un **type de nœud** ou une **clé de `meta`** :
+`meta.notes` porte les **réserves du corpus** — ce qu'il faut lire en même temps qu'une valeur pour ne pas la sur-interpréter. La source unique est `corpus/reserves.js` ; les générateurs Word et cet export la lisent, de sorte que le document et l'écran disent la même phrase. Une clé est un **nom de propriété**, un **type de nœud**, un **type d'arête** ou une **clé de `meta`** :
 
 | Clé | Portée | Ce qu'elle dit |
 |---|---|---|
@@ -21,6 +22,7 @@ decisions_content.js · projet_content.js         ┘
 | `DecisionSheet` | type | pourquoi quatre manques sont **instruits et non écrits** à la place de l'autorité compétente |
 | `dossier` | propriété `Workstream.dossier`, `Gate.dossier` | le détail du dossier de projet : seuils, volumes et ordres de grandeur **à vérifier**, pas des engagements ; composition des instances et titulaires laissés à l'institution |
 | `Programme` · `Workstream` · `Gate` | type | la Phase 0 est une **proposition** à valider par l'institution ; calendrier indicatif ; ce n'est pas la trajectoire (`RoadmapItem`) |
+| `PASSES_TO` | type d'arête | un passage n'est retenu que si le texte d'une étape le nomme : l'absence de passage dit seulement que le texte ne nomme pas l'échange |
 | `emptyTypes` | clé de `meta` | d'où se construisent les couches vides : textes officiels publiés, pas documents transmis à titre privé |
 
 `meta.emptyLayers` accompagne `emptyTypes` : les quatre couches que le ministère seul peut construire (section 6 de la note d'accompagnement), chacune avec les types du graphe qu'elle remplira.
@@ -35,7 +37,7 @@ Une réserve s'ajoute dans `reserves.js` lorsqu'elle existe déjà dans le corpu
 | `SubCapability` | `CS01.1` … | content.js `L2` | `label`, `desc`, `wf` (plage d'étapes lisible), `capability` | 61 |
 | `Workflow` | `wf:<clé>` | dump + content.js `MATRIX` | `key`, `label`, `title`, `subtitle`, `capability`, `acteurs`, `produits`, `donnees`, `controles`, `nSteps`, `nServices`, `nDecisions`, `maillon`, `famille` | 23 |
 | `Phase` | `zone:<clé>:<n>` | dump `zonesAt` | `label`, `at` (étape d'ancrage), `palette`, `order` | 98 |
-| `Step` | `step:<clé>:<num>` | dump `steps` | `num`, `label`, `desc`, `nature`, `order`, `zone`, `decision`, `governance`, `human` | 367 |
+| `Step` | `step:<clé>:<num>` | dump `steps` + content.js `L2`, `MATRIX` | `num`, `label`, `desc`, `nature`, `order`, `zone`, `decision`, `governance`, `human`, `capability` (**calculée** : capacité de la sous-capacité dont la plage comprend l'étape si elle est unique, sinon capacité principale du logigramme) | 367 |
 | `Service` | `svc:<clé>:Cnn` | dump `services` | `ref`, `label`, `bullets[]`, `valeur`, `steps[]` | 343 |
 | `Indicator` | `ind:<clé>:<n>` | dump `indicators` + analytique_data.json | `label`, `at`, `famille` (nature), `sens`, `familleTB`, `maillon` | 117 |
 | `Guarantee` | `gar:<clé>` | fiches_content.js `GARANTIES` | `label` | 7 |
@@ -63,7 +65,7 @@ Types **déclarés mais vides** dans ce dépôt (`meta.emptyTypes`) : `Organizat
 | Type | De → vers | Sens | Propriétés |
 |---|---|---|---|
 | `HAS_SUBCAPABILITY` | Capability → SubCapability | décomposition niveau 1 → 2 | `order` |
-| `DEPENDS_ON` | Capability → Capability | flux entre capacités (`DEPS`) | `quoi`, `nature` (produit / socle / retour / orientation / transverse), `all` |
+| `DEPENDS_ON` | Capability → Capability | flux entre capacités (`DEPS`) | `quoi`, `nature` (produit / socle / retour / orientation / transverse), `all`, `passages` (**calculé** : nombre d'arêtes `PASSES_TO` qui vont de l'une à l'autre ; 0 = aucun passage établi dans le texte des logigrammes) |
 | `GUARANTEES` | Capability → Guarantee | garantie transverse assurée | `text` |
 | `REALIZED_BY` | Capability → Workflow | rattachement principal (`MATRIX.cs`) | `primary` |
 | `REALIZED_BY` | SubCapability → Workflow | plage d'étapes qui réalise la sous-capacité | `spec`, `steps[]` |
@@ -72,6 +74,7 @@ Types **déclarés mais vides** dans ce dépôt (`meta.emptyTypes`) : `Organizat
 | `HAS_STEP` | Workflow → Step | étapes dans l'ordre du source | `order` |
 | `FLOWS_TO` | Step → Step | flux principal ; `decision: true` pour une branche de décision | `label`, `decision` |
 | `LOOPS_TO` | Step → Step | boucle de retour (raccord pointillé) | `label` |
+| `PASSES_TO` | Step → Step | passage d'un logigramme à un autre (`passages_content.js`) : `suite` (la sortie devient l'entrée) ou `appui` (l'étape d'arrivée puise dans ce que l'étape de départ met à disposition) | `nature`, `cite` (citation du texte qui le justifie), `cote` (`de` / `vers` : étape qui porte la citation), `de`, `vers` (capacités des deux étapes), `hors` (vrai : passage entre deux capacités qu'aucun flux déclaré ne relie dans ce sens, hors gouvernance transverse), `order` |
 | `HAS_SERVICE` | Workflow → Service | services habilitants du workflow | |
 | `SUPPORTS` | Service → Step | étape(s) enrichie(s) par le service | |
 | `REALIZES` | Step → SubCapability | étape comprise dans la plage d'une sous-capacité | |
@@ -102,6 +105,7 @@ Types **déclarés mais vides** dans ce dépôt (`meta.emptyTypes`) : `Organizat
 - chaque indicateur d'un dump est présent dans `analytique_data.json` — sinon l'export échoue plutôt que de produire un rattachement vide (`bash build.sh analytique` régénère cet export) ;
 - toute fiche de décision instruit un point d'architecture qui existe et qui est **encore ouvert** (`kind` ≠ « Décision prise ») : une fiche qui instruirait un point tranché fait échouer l'export ;
 - Phase 0 : toute référence d'une composante (point, workflow, sous-capacité, indicateur de bout en bout, livrable) existe ; les mois sont entiers, compris entre 1 et la durée, début ≤ fin ; chaque livrable est produit par au moins une composante et exigé par exactement un jalon ; le détail du dossier est bien formé et rattaché à une composante ou un jalon qui existe ; **aucun montant ni nom de lieu** n'apparaît dans les nœuds de la Phase 0 ni dans le constat ; **chaque point d'architecture encore ouvert est traité par au moins une composante** — un point ouvert que la Phase 0 laisserait de côté fait échouer l'export ;
+- tout passage (`PASSES_TO`) relie deux étapes existantes de deux logigrammes différents, et sa citation figure mot pour mot dans le texte de l'une des deux — sinon l'export échoue. Un passage hors des flux déclarés n'est pas une erreur : il est publié avec `hors: true`, et le point d'architecture « Passages entre logigrammes » doit exister pour en rendre compte (l'export vérifie que ce qu'il affirme reste vrai : ces passages touchent tous CS03) ;
 - les écarts connus du corpus restent visibles tels quels : `point:11` transverse sans capacité, les étapes d'entrée `collecte 1` et `structuration 1` hors plage de sous-capacité. `CS09.6`, longtemps seule sous-capacité sans workflow, est désormais réalisée par `continuite` : **aucune sous-capacité n'est plus sans workflow**.
 
 ## Conventions

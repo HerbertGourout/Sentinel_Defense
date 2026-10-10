@@ -16,6 +16,7 @@
  *   ../archi/analytique/analytique_data.json  rattachement indicateur → famille / maillon (compute_analytique.js)
  *   ../archi/decisions_content.js        fiches de décision
  *   ../archi/projet_content.js           constat et Phase 0 du dossier de projet (sans budget)
+ *   ../archi/passages_content.js         passages d'un logigramme à l'autre, justifiés par le texte des étapes
  *
  * Le schéma (types de nœuds et d'arêtes, conventions d'identifiants) est décrit dans schema.md.
  * Toute référence « <workflow> Cnn » citée dans les textes est résolue contre les dumps ; une référence
@@ -34,6 +35,7 @@ const AG = require(path.join(ROOT, 'archi/agentique/agentique_content.js'));
 const AN = require(path.join(ROOT, 'archi/analytique/analytique_content.js'));
 const DEC = require(path.join(ROOT, 'archi/decisions_content.js'));
 const PJ = require(path.join(ROOT, 'archi/projet_content.js'));
+const PA = require(path.join(ROOT, 'archi/passages_content.js'));
 const RES = require(path.join(ROOT, 'reserves.js'));
 const ANDATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'archi/analytique/analytique_data.json'), 'utf8'));
 
@@ -43,6 +45,8 @@ const OUT = path.join(__dirname, 'graph.json');
 const WF_KEYS = Object.keys(MS.DOCS);
 const dumps = {};
 for (const k of WF_KEYS) dumps[k] = JSON.parse(fs.readFileSync(path.join(ROOT, 'dump', k + '.json'), 'utf8'));
+// passages entre logigrammes : résolus d'emblée, car la capacité de chaque étape en dépend
+const PASS = PA.resoudre(dumps);
 
 // ---------------------------------------------------------------------------
 // Graphe : nœuds et arêtes typés, identifiants stables et lisibles
@@ -167,6 +171,7 @@ for (const k of WF_KEYS) {
     if (zoneIdx[s.num]) current = zoneIdx[s.num];
     node(ID.step(k, s.num), 'Step', {
       num: s.num, label: s.title, desc: s.desc, nature: s.nature, workflow: k, order: i + 1, zone: current,
+      capability: PASS.capaciteEtape(k, s.num),
       decision: decisions.has(s.num), governance: isGov.has(s.num), human: isHuman.has(s.num),
     });
     edge('HAS_STEP', ID.wf(k), ID.step(k, s.num), { order: i + 1 });
@@ -201,6 +206,28 @@ for (const cs of CT.L1) {
     }
     for (const sv of built.byCS[cs.id][sub.id]) edge('ENABLES', ID.svc(sv.k, sv.ref), ID.sub(sub.id));
   }
+}
+
+// ---------------------------------------------------------------------------
+// Passages d'un logigramme à l'autre (passages_content.js) : chacun justifié par une citation du texte
+// d'une étape. Un flux déclaré entre capacités compte les passages qui le réalisent ; un passage entre
+// deux capacités que la carte ne relie pas est publié tel quel, marqué « hors des flux déclarés ».
+// ---------------------------------------------------------------------------
+for (const p of PASS.problems) problems.push(p);
+for (const p of PASS.passages) {
+  edge('PASSES_TO', ID.step(p.from.k, p.from.num), ID.step(p.to.k, p.to.num), {
+    nature: p.nature, cite: p.cite, cote: p.cote, de: p.csDe, vers: p.csVers, hors: p.hors, order: p.n,
+  });
+}
+for (const e of edges) {
+  if (e.type !== 'DEPENDS_ON') continue;
+  e.passages = PASS.passages.filter(p => p.csDe === e.from && p.csVers === e.to).length;
+}
+// le point du registre qui en rend compte ne doit pas dire autre chose que la table
+const PT_PASSAGES = CT.POINTS.findIndex(pt => pt.titre.startsWith('Passages entre logigrammes'));
+if (PT_PASSAGES < 0) { if (PASS.passages.some(x => x.hors)) problems.push("registre : le point « Passages entre logigrammes » est absent alors que la table des passages laisse des écarts"); }
+else for (const p of PASS.passages.filter(x => x.hors)) {
+  if (p.csDe !== 'CS03' && p.csVers !== 'CS03') problems.push(`point ${PT_PASSAGES + 1} : le passage ${p.de} vers ${p.vers} est hors des flux déclarés sans toucher CS03 ; le texte du point est à revoir`);
 }
 
 // ---------------------------------------------------------------------------

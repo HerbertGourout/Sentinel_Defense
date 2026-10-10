@@ -117,6 +117,76 @@ export function capabilityFraming(ix: GraphIndex, csId: string): CapabilityFrami
   };
 }
 
+// ---- passages entre logigrammes, parcours d'une capacité ------------------------------------
+/** Un passage d'un logigramme à un autre (`PASSES_TO`), avec ses deux étapes. */
+export interface Passage { edge: GraphEdge; from: Step; to: Step }
+const passage = (ix: GraphIndex, e: GraphEdge): Passage => ({ edge: e, from: get<Step>(ix, e.from), to: get<Step>(ix, e.to) });
+const parOrdre = (a: Passage, b: Passage) => (a.edge.order ?? 0) - (b.edge.order ?? 0);
+/** Passages qui partent d'une étape vers un autre logigramme. */
+export const passagesFrom = (ix: GraphIndex, stepId: string): Passage[] =>
+  (ix.out.get(stepId) ?? []).filter(e => e.type === 'PASSES_TO').map(e => passage(ix, e)).sort(parOrdre);
+/** Passages qui arrivent à une étape depuis un autre logigramme. */
+export const passagesTo = (ix: GraphIndex, stepId: string): Passage[] =>
+  (ix.inn.get(stepId) ?? []).filter(e => e.type === 'PASSES_TO').map(e => passage(ix, e)).sort(parOrdre);
+
+/**
+ * Le parcours d'une capacité, du début à la fin : les logigrammes qui la portent, ce qui passe de l'un à
+ * l'autre, ce qui entre depuis d'autres capacités et ce qui en sort, vers quelle capacité et quel
+ * logigramme.
+ *
+ * Tout est lu dans le graphe. La capacité d'une étape est calculée à l'export (`Step.capability`) ; un
+ * passage (`PASSES_TO`) n'existe que si le texte d'une étape le nomme. Deux choses restent visibles au
+ * lieu d'être comblées : un logigramme qui se poursuit dans une autre capacité (son propre flux franchit
+ * la frontière, `continuations`), et un flux déclaré entre capacités qu'aucun passage n'établit
+ * (`sansPassage`, arêtes `DEPENDS_ON` dont `passages` vaut 0 ; les flux génériques « toutes » et la
+ * gouvernance transverse en sont exclus, comme du cadre de la capacité).
+ */
+export interface Parcours {
+  capability: Capability;
+  /** logigrammes qui portent au moins une étape de la capacité, dans l'ordre de lecture de ses sous-capacités */
+  lanes: { wf: Workflow; steps: Step[]; total: number; principal: boolean }[];
+  internes: Passage[];
+  entrees: Passage[];
+  sorties: Passage[];
+  continuations: { edge: GraphEdge; from: Step; to: Step; sens: 'entree' | 'sortie' }[];
+  sansPassage: { edge: GraphEdge; autre: Capability; sens: 'entree' | 'sortie' }[];
+}
+
+export function parcoursOf(ix: GraphIndex, csId: string): Parcours {
+  const cs = get<Capability>(ix, csId);
+  const dans = (s: Step) => s.capability === csId;
+  const ordre: Workflow[] = [];
+  const ajoute = (w: Workflow) => { if (!ordre.some(x => x.id === w.id)) ordre.push(w); };
+  for (const s of subCapabilities(ix, csId)) for (const { wf } of workflowsOfSub(ix, s.id)) ajoute(wf);
+  for (const w of ofType<Workflow>(ix, 'Workflow')) ajoute(w);
+  const lanes = ordre
+    .map(wf => { const all = stepsOf(ix, wf.id); return { wf, steps: all.filter(dans), total: all.length, principal: wf.capability === csId }; })
+    .filter(l => l.steps.length > 0);
+  const ici = lanes.flatMap(l => l.steps);
+  const internes: Passage[] = [], entrees: Passage[] = [], sorties: Passage[] = [];
+  const continuations: Parcours['continuations'] = [];
+  for (const s of ici) {
+    for (const p of passagesFrom(ix, s.id)) (dans(p.to) ? internes : sorties).push(p);
+    for (const p of passagesTo(ix, s.id)) if (!dans(p.from)) entrees.push(p);
+    for (const e of ix.out.get(s.id) ?? []) {
+      if (e.type !== 'FLOWS_TO') continue;
+      const t = get<Step>(ix, e.to);
+      if (!dans(t)) continuations.push({ edge: e, from: s, to: t, sens: 'sortie' });
+    }
+    for (const e of ix.inn.get(s.id) ?? []) {
+      if (e.type !== 'FLOWS_TO') continue;
+      const f = get<Step>(ix, e.from);
+      if (!dans(f)) continuations.push({ edge: e, from: f, to: s, sens: 'entree' });
+    }
+  }
+  const nu = (e: GraphEdge) => e.type === 'DEPENDS_ON' && !e.all && e.nature !== 'transverse' && e.passages === 0;
+  const sansPassage: Parcours['sansPassage'] = [
+    ...(ix.inn.get(csId) ?? []).filter(nu).map(e => ({ edge: e, autre: get<Capability>(ix, e.from), sens: 'entree' as const })),
+    ...(ix.out.get(csId) ?? []).filter(nu).map(e => ({ edge: e, autre: get<Capability>(ix, e.to), sens: 'sortie' as const })),
+  ];
+  return { capability: cs, lanes, internes: internes.sort(parOrdre), entrees: entrees.sort(parOrdre), sorties: sorties.sort(parOrdre), continuations, sansPassage };
+}
+
 // ---- garanties transverses -------------------------------------------------------------------
 /**
  * État d'une garantie pour une capacité, tel que le corpus l'écrit — trois cas, lus dans le texte

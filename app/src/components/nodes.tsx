@@ -9,7 +9,7 @@
  */
 import type { CSSProperties } from 'react';
 import { Handle, Position, type Node, type NodeProps } from '@xyflow/react';
-import { concernLabel, etapeLabel, issueLabel, issuesLabel, reachLabel, type ServiceCard } from '../graph/layout';
+import { concernLabel, etapeLabel, issueLabel, issuesLabel, reachLabel, type PortalData, type ServiceCard } from '../graph/layout';
 import { PUCE, TXT, type TxtKind } from '../graph/texte';
 import { C, csPalette, paletteByName, type Palette } from '../theme';
 
@@ -280,6 +280,48 @@ export function StepNodeView({ data, selected }: NodeProps<StepNode>) {
   );
 }
 
+// ---- étape d'un couloir (parcours d'une capacité) ----------------------------------------------
+// Plus sobre que l'étape du flux : le parcours montre l'enchaînement des logigrammes, pas le détail de
+// chaque étape, qui reste à un clic dans l'inspecteur. Une étape qui ouvre une sous-capacité le dit.
+export type StationData = { num: string; label: string; decision: boolean; governance: boolean; human: boolean; ouvre: string; sub: string };
+export type StationNode = Node<StationData, 'station'>;
+export function StationNodeView({ data, selected }: NodeProps<StationNode>) {
+  const pal = data.decision ? C.decision : data.governance ? C.gov : data.human ? C.human : C.core;
+  return (
+    <div style={box(pal, selected, {
+      background: data.decision ? `linear-gradient(160deg, ${pal.fill}, ${pal.band})` : C.surface,
+      ...sides(data.decision || data.governance || data.human ? pal.stroke : C.line),
+      borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: pal.stroke,
+      borderStyle: data.decision ? 'dashed' : 'solid',
+    })}>
+      <Handles />
+      <Badge text={data.decision ? `◆ Décision ${data.num}` : `Étape ${data.num}`} pal={pal} />
+      {data.ouvre && <div style={{ ...txt('mention'), marginTop: 4, color: csPalette(data.sub).stroke, fontWeight: 650 }}>{data.ouvre}</div>}
+      <div style={{ ...txt('titreCarte'), fontWeight: 600, marginTop: data.ouvre ? 3 : 4, color: C.ink }}>{data.label}</div>
+    </div>
+  );
+}
+
+// ---- bord du parcours : ce qui entre depuis une autre capacité, ce qui en sort -----------------
+// Teinte de la capacité d'en face. Un passage hors des flux déclarés prend la teinte de gouvernance ;
+// un flux déclaré sans passage établi reste en tireté neutre : il signale un manque, il ne relie rien.
+export type PortalNode = Node<PortalData & Record<string, unknown>, 'portal'>;
+export function PortalNodeView({ data, selected }: NodeProps<PortalNode>) {
+  const pal = data.hors ? C.gov : data.vide ? { ...C.core, stroke: C.muted2 } : csPalette(data.cs);
+  return (
+    <div style={box(pal, selected, {
+      background: data.vide ? 'transparent' : C.surface, ...sides(data.vide || data.hors ? pal.stroke : C.line),
+      borderStyle: data.vide || data.hors ? 'dashed' : 'solid',
+      borderLeftWidth: 3, borderLeftStyle: data.vide ? 'dashed' : 'solid', borderLeftColor: pal.stroke,
+    })}>
+      <Handles />
+      <div style={{ fontSize: 9, lineHeight: '13px', fontWeight: 750, letterSpacing: .1, textTransform: 'uppercase', color: pal.stroke }}>{data.kicker}</div>
+      <div style={{ ...txt('titreCarte'), fontWeight: 600, marginTop: 3, color: data.vide ? C.muted : C.ink }}>{data.titre}</div>
+      {data.lignes.map(l => <div key={l} style={{ ...txt('mention'), marginTop: 3, color: data.hors ? C.gov.stroke : C.muted }}>{l}</div>)}
+    </div>
+  );
+}
+
 // ---- phase (étiquette de zone, flux) ---------------------------------------------------------
 export type PhaseData = { label: string; palette: string };
 export type PhaseNode = Node<PhaseData, 'phase'>;
@@ -441,4 +483,5 @@ export const NODE_TYPES = {
   capability: CapabilityNodeView, band: BandNodeView, sub: SubNodeView, workflow: WorkflowNodeView,
   service: ServiceNodeView, step: StepNodeView, phase: PhaseNodeView, point: PointNodeView, cell: CellNodeView, effect: EffectNodeView,
   workstream: WorkstreamNodeView, gate: GateNodeView, deliverable: DeliverableNodeView,
+  station: StationNodeView, portal: PortalNodeView,
 };

@@ -5,6 +5,29 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 10 octobre 2026 : passages entre logigrammes et parcours d'une capacité
+
+Demande : montrer comment une capacité fonctionne de bout en bout, comment ses logigrammes s'enchaînent et
+vers quelle capacité, et quel logigramme, part sa sortie.
+
+- **Source** : `passages_content.js`, 40 passages d'un logigramme à l'autre. Règle : un passage n'est retenu
+  que si le texte d'une étape le nomme ; chaque ligne porte une citation que `build_graph.js` vérifie mot
+  pour mot dans l'étape de départ ou d'arrivée. Deux natures : `suite` (la sortie devient l'entrée) et
+  `appui` (l'étape puise dans ce que l'autre met à disposition).
+- **Graphe** : arête `PASSES_TO` ; propriété calculée `Step.capability` ; `DEPENDS_ON.passages` compte les
+  passages qui réalisent chaque flux déclaré ; réserve `PASSES_TO` dans `reserves.js` ; `schema.md` complété.
+- **Constat** : quatre passages sont hors des flux déclarés et touchent tous la mémoire nationale
+  (orientation 18, homologation 18 et retex 11 vers memoire 1 ; memoire 11 vers orientation 5). Cinq flux
+  déclarés n'ont aucun passage établi dans le texte : CS03 vers CS05, CS03 vers CS06, CS06 vers CS07,
+  CS08 vers CS03, CS10 vers CS02. Rien n'est comblé : **point 23** ajouté au registre (« À confirmer »),
+  instruit par la composante 2 de la Phase 0 (diagnostic métier).
+- **Documents** : les dix flux de capacité portent les passages sur chaque carte de logigramme, et leurs
+  nœuds d'entrée et d'effet citent les étapes de passage et les flux sans passage établi. Le registre de
+  l'étape 1 et la note d'accompagnement comptent le point 23. La copie déposée dans `docx/ref/capability/`
+  n'est pas remplacée : elle reste à rafraîchir après relecture. `check` : 0 écart.
+- **Explorateur** : vue « Parcours d'une capacité » (`#/parcours/CS01`) ; l'inspecteur d'une étape cite le
+  texte qui justifie chacun de ses passages.
+
 ## 29 septembre 2026 : une écriture sans tics de rédaction automatique
 
 Demande : retirer des documents tout effet pouvant laisser croire à une rédaction par l'IA, à commencer par

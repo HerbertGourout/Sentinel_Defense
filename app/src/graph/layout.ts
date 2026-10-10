@@ -6,17 +6,19 @@
 import type { ArchitecturePoint, Capability, GraphEdge, GraphIndex, Guarantee, Service, Step, SubCapability, Workflow } from './types';
 import type { Direction } from './viewOptions';
 import { PUCE, textHeight, type TxtKind } from './texte';
+import type { Passage } from './queries';
 import {
-  architecturePoints, capabilities, capabilityFraming, concernCounts, dependencies, flowsOf, gateWindows, guaranteesOf, ofType, programme, reachCounts,
+  architecturePoints, capabilities, capabilityFraming, concernCounts, dependencies, flowsOf, gateWindows, guaranteesOf, ofType, parcoursOf, programme, reachCounts,
   servicesOfStep, servicesOfSub, sheetOf, stepsOf, subCapabilities, workflowsOf, workflowsOfSub,
 } from './queries';
 
 export type LayoutKind = 'capability' | 'sub' | 'workflow' | 'service' | 'step' | 'phase' | 'band' | 'point' | 'cell' | 'effect'
-  | 'workstream' | 'gate' | 'deliverable';
+  | 'workstream' | 'gate' | 'deliverable' | 'station' | 'portal';
 export interface LNode { id: string; kind: LayoutKind; x: number; y: number; w: number; h: number; data: Record<string, unknown> }
 export interface LEdge {
   id: string; from: string; to: string; label?: string;
-  style: 'produit' | 'socle' | 'retour' | 'orientation' | 'transverse' | 'flow' | 'branch' | 'loop' | 'link';
+  style: 'produit' | 'socle' | 'retour' | 'orientation' | 'transverse' | 'flow' | 'branch' | 'loop' | 'link'
+    | 'passage' | 'appui' | 'ecart' | 'poursuite';
   orientation: 'h' | 'v';
 }
 /**
@@ -374,6 +376,185 @@ export function workflowLayout(ix: GraphIndex, wfId: string): Layout {
 }
 
 // ---------------------------------------------------------------------------------------------
+// Vue 3 bis — parcours d'une capacité : ses logigrammes côte à côte, ce qui passe de l'un à l'autre,
+// ce qui entre depuis d'autres capacités et ce qui en sort
+// ---------------------------------------------------------------------------------------------
+/**
+ * Une capacité possède plusieurs logigrammes ; aucune autre vue ne montre comment ils s'enchaînent. Ici,
+ * un couloir par logigramme, dans l'ordre de lecture des sous-capacités, avec les seules étapes qui
+ * relèvent de la capacité. Une étape qui ouvre une sous-capacité en porte l'identifiant et l'intitulé.
+ *
+ * Les passages (`PASSES_TO`) relient les couloirs. Le rang vertical d'une étape tient compte de son
+ * couloir **et** des passages qui l'alimentent : quand la collecte passe à la qualification à son
+ * étape 12, la qualification commence sous cette étape. Un cycle entre couloirs ne bloque rien : le
+ * passage qui le fermerait est dessiné sans contraindre les rangs.
+ *
+ * En haut, ce qui entre depuis une autre capacité (l'étape et le logigramme d'origine) ; en bas, ce qui
+ * sort, vers quelle capacité et quel logigramme. Y figurent aussi, sans rien combler : les flux déclarés
+ * qu'aucun passage n'établit, et les logigrammes qui se poursuivent dans une autre capacité.
+ */
+const LANE_W = 280, LANE_GAP = 70, LANE_HEAD_H = 64, ROW_GAP = 16, STATION_H = 58, PORTAL_W = 280, BAND_GAP = 70;
+
+/** Ce que dit une carte de bord de parcours : l'écran et l'export lisent les mêmes lignes. */
+export interface PortalData { kicker: string; titre: string; lignes: string[]; cs: string; vide: boolean; hors: boolean; sortie: boolean }
+
+/** Hauteur d'une carte de bord : sa ligne d'en-tête, son titre et ses lignes, en entier. */
+const portalHeight = (d: PortalData): number => {
+  const w = PORTAL_W - PAD_H;
+  return Math.max(STATION_H, PAD_V + 13 + 3 + textHeight(d.titre, w, 'titreCarte')
+    + d.lignes.reduce((h, l) => h + 3 + textHeight(l, w, 'mention'), 0) + 4);
+};
+/** Ligne d'une étape qui ouvre une sous-capacité : « CS01.7 · Conduire la recherche… ». */
+export const stationOuvre = (sub: SubCapability): string => `${sub.id} · ${sub.label}`;
+const stationHeight = (s: Step, sub?: SubCapability): number => {
+  const w = LANE_W - PAD_H;
+  return Math.max(STATION_H, PAD_V + BADGE_H + 4 + (sub ? textHeight(stationOuvre(sub), w, 'mention') + 3 : 0)
+    + textHeight(s.label, w, 'titreCarte') + 4);
+};
+
+/** Une étape d'un autre logigramme, nommée comme les renvois du corpus : « Qualification, étape 12 ». */
+export const etapeAilleurs = (ix: GraphIndex, s: Step): string =>
+  `${(ix.byId.get(`wf:${s.workflow}`) as Workflow | undefined)?.label ?? s.workflow}, étape ${s.num}`;
+const citation = (p: Passage): string => (p.edge.cite ? `« ${p.edge.cite} »` : '');
+
+export function parcoursLayout(ix: GraphIndex, csId: string): Layout {
+  const P = parcoursOf(ix, csId);
+  const nodes: LNode[] = [];
+  const edges: LEdge[] = [];
+
+  // 1. rangs : l'ordre du couloir, puis les passages internes qui alimentent une étape
+  const ordre = P.lanes.flatMap(l => l.steps.map(s => s.id));
+  const precLane = new Map<string, string>();
+  for (const l of P.lanes) l.steps.forEach((s, i) => { if (i > 0) precLane.set(s.id, l.steps[i - 1].id); });
+  const preds = new Map<string, string[]>(ordre.map(id => [id, precLane.has(id) ? [precLane.get(id)!] : []]));
+  for (const p of P.internes) preds.get(p.to.id)?.push(p.from.id);
+  const rang = new Map<string, number>();
+  const reste = new Set(ordre);
+  while (reste.size) {
+    const prets = [...reste].filter(id => preds.get(id)!.every(x => rang.has(x)));
+    // cycle entre couloirs : on libère l'étape dont le couloir est prêt, le passage restant ne contraint pas
+    const choix = prets[0] ?? [...reste].find(id => !precLane.has(id) || rang.has(precLane.get(id)!)) ?? [...reste][0];
+    rang.set(choix, Math.max(0, ...preds.get(choix)!.filter(x => rang.has(x)).map(x => rang.get(x)! + 1)));
+    reste.delete(choix);
+  }
+
+  // 2. sous-capacité ouverte par une étape : la première de la capacité qu'elle réalise, quand elle change
+  const subDe = (s: Step): SubCapability | undefined => (ix.out.get(s.id) ?? [])
+    .filter(e => e.type === 'REALIZES').map(e => ix.byId.get(e.to) as SubCapability | undefined).find(x => x?.capability === csId);
+  const ouvre = new Map<string, SubCapability>();
+  for (const l of P.lanes) {
+    let avant = '';
+    for (const s of l.steps) {
+      const sub = subDe(s);
+      if (sub && sub.id !== avant) ouvre.set(s.id, sub);
+      if (sub) avant = sub.id;
+    }
+  }
+
+  // 3. hauteur de chaque rang : celle de sa plus haute étape ; l'en-tête d'un couloir se loge au-dessus
+  // de sa première étape, la place lui est réservée dans le rang
+  const steps = new Map(P.lanes.flatMap(l => l.steps).map(s => [s.id, s]));
+  const nRangs = Math.max(0, ...[...rang.values()].map(r => r + 1));
+  const hRang = Array.from({ length: nRangs }, () => STATION_H);
+  for (const [id, r] of rang) hRang[r] = Math.max(hRang[r], stationHeight(steps.get(id)!, ouvre.get(id)));
+  const premiers = new Set(P.lanes.map(l => rang.get(l.steps[0].id)!));
+  const yRang: number[] = [];
+  hRang.reduce((y, h, r) => {
+    const yy = y + (premiers.has(r) && r > 0 ? LANE_HEAD_H + ROW_GAP : 0);
+    yRang[r] = yy;
+    return yy + h + ROW_GAP;
+  }, 0);
+  const basY = nRangs ? yRang[nRangs - 1] + hRang[nRangs - 1] : 0;
+
+  // 4. couloirs : en-tête, étapes, flux propre du logigramme entre étapes de la capacité
+  P.lanes.forEach((l, li) => {
+    const x = li * (LANE_W + LANE_GAP);
+    const y0 = yRang[rang.get(l.steps[0].id)!];
+    nodes.push({
+      id: l.wf.id, kind: 'workflow', x, y: y0 - LANE_HEAD_H - ROW_GAP, w: LANE_W, h: LANE_HEAD_H,
+      data: {
+        label: l.wf.label, key: l.wf.key, nSteps: l.wf.nSteps, nServices: l.wf.nServices, external: !l.principal,
+        spec: l.steps.length === l.total ? `${l.total} étapes, toutes dans ${csId}` : `${l.steps.length} étapes sur ${l.total} dans ${csId}`,
+        controles: [],
+      },
+    });
+    for (const s of l.steps) {
+      const r = rang.get(s.id)!, sub = ouvre.get(s.id);
+      nodes.push({
+        id: s.id, kind: 'station', x, y: yRang[r], w: LANE_W, h: hRang[r],
+        data: {
+          num: s.num, label: s.label, decision: s.decision, governance: s.governance, human: s.human,
+          ouvre: sub ? stationOuvre(sub) : '', sub: sub?.id ?? '',
+        },
+      });
+    }
+    const ids = new Set(l.steps.map(s => s.id));
+    const { flow, loops } = flowsOf(ix, l.wf.id);
+    for (const e of flow) if (ids.has(e.from) && ids.has(e.to)) {
+      edges.push({ id: `${e.from}>${e.to}`, from: e.from, to: e.to, label: e.label || undefined, style: e.decision ? 'branch' : 'flow', orientation: 'v' });
+    }
+    for (const e of loops) if (ids.has(e.from) && ids.has(e.to)) {
+      edges.push({ id: `loop:${e.from}>${e.to}`, from: e.from, to: e.to, label: e.label || undefined, style: 'loop', orientation: 'v' });
+    }
+  });
+  const styleDe = (p: Passage): LEdge['style'] => (p.edge.hors ? 'ecart' : p.edge.nature === 'appui' ? 'appui' : 'passage');
+  const relier = (p: Passage) => edges.push({ id: `pass:${p.from.id}>${p.to.id}`, from: p.from.id, to: p.to.id, style: styleDe(p), orientation: 'v' });
+  P.internes.forEach(relier);
+
+  // 5. bords : ce qui entre (en haut) et ce qui sort (en bas), une carte par étape d'un autre logigramme
+  type Bord = { d: PortalData; lane: number };
+  const bords: Record<'entree' | 'sortie', Map<string, Bord>> = { entree: new Map(), sortie: new Map() };
+  const laneDe = (stepId: string) => P.lanes.findIndex(l => l.steps.some(s => s.id === stepId));
+  const nomCs = (id: string) => `${id} · ${ix.byId.get(id)?.label ?? ''}`;
+  const bord = (sens: 'entree' | 'sortie', id: string, lane: number, faire: () => PortalData, ligne: string, hors = false) => {
+    const b = bords[sens].get(id) ?? { d: faire(), lane };
+    if (ligne && !b.d.lignes.includes(ligne)) b.d.lignes.push(ligne);
+    b.d.hors = b.d.hors || hors;
+    b.lane = Math.min(b.lane, lane);
+    bords[sens].set(id, b);
+  };
+  const portail = (s: Step, sortie: boolean, kicker: string): PortalData =>
+    ({ kicker, titre: `${etapeAilleurs(ix, s)} : ${s.label}`, lignes: [], cs: s.capability, vide: false, hors: false, sortie });
+  for (const p of P.entrees) {
+    bord('entree', p.from.id, laneDe(p.to.id), () => portail(p.from, false, `Depuis ${nomCs(p.from.capability)}`), citation(p), !!p.edge.hors);
+    relier(p);
+  }
+  for (const p of P.sorties) {
+    bord('sortie', p.to.id, laneDe(p.from.id), () => portail(p.to, true, `Vers ${nomCs(p.to.capability)}`), citation(p), !!p.edge.hors);
+    relier(p);
+  }
+  for (const c of P.continuations) {
+    const entre = c.sens === 'entree', ext = entre ? c.from : c.to;
+    bord(c.sens, ext.id, laneDe(entre ? c.to.id : c.from.id), () => portail(ext, !entre, `${entre ? 'Depuis' : 'Vers'} ${nomCs(ext.capability)}`),
+      entre ? 'Le logigramme arrive de cette capacité' : 'Le logigramme se poursuit dans cette capacité');
+    edges.push({ id: `cont:${c.from.id}>${c.to.id}`, from: c.from.id, to: c.to.id, label: c.edge.label || undefined, style: 'poursuite', orientation: 'v' });
+  }
+  for (const g of P.sansPassage) {
+    const id = bords[g.sens].has(g.autre.id) ? `${g.autre.id}:${g.sens}` : g.autre.id;
+    bord(g.sens, id, P.lanes.length, () => ({
+      kicker: `Flux déclaré ${g.sens === 'entree' ? 'depuis' : 'vers'} ${g.autre.id}`, titre: String(g.edge.quoi ?? ''),
+      lignes: ['Aucun passage établi dans le texte des logigrammes'], cs: g.autre.id, vide: true, hors: false, sortie: g.sens === 'sortie',
+    }), '');
+  }
+
+  // 6. placement des bords : au-dessus ou au-dessous de leur couloir, à la première place libre
+  const placer = (m: Map<string, Bord>, haut: boolean) => {
+    const pris = new Set<number>();
+    const yTop = Math.min(0, ...nodes.map(n => n.y));
+    for (const [id, b] of [...m.entries()].sort((a, c) => a[1].lane - c[1].lane)) {
+      let k = Math.max(0, b.lane);
+      while (pris.has(k)) k++;
+      pris.add(k);
+      const h = portalHeight(b.d);
+      nodes.push({ id, kind: 'portal', x: k * (LANE_W + LANE_GAP), y: haut ? yTop - BAND_GAP - h : basY + BAND_GAP, w: PORTAL_W, h, data: { ...b.d } });
+    }
+  };
+  placer(bords.entree, true);
+  placer(bords.sortie, false);
+  return { nodes, edges, direction: 'TB' };
+}
+
+// ---------------------------------------------------------------------------------------------
 // Vue 4 — garanties transverses : la matrice dix capacités × sept garanties
 // ---------------------------------------------------------------------------------------------
 const G_ROW_W = 230, G_COL_W = 218, G_H = 104, G_GAP = 10, G_HEAD_H = 52;
@@ -446,7 +627,7 @@ const NATURE_PALETTE: Record<string, string> = {
 /**
  * Le registre, lu comme une vue et non comme une note de bas de page.
  *
- * Les 22 points sont groupés par nature (arbitrage, hypothèse, décision prise, manque, à confirmer) et
+ * Les points sont groupés par nature (arbitrage, hypothèse, décision prise, manque, à confirmer) et
  * chaque carte annonce **ce que le point concerne**, en dénombrant les arêtes `CONCERNS` du graphe. Ce
  * sont des comptages, jamais des scores : le corpus ne porte aucune criticité et l'écran n'en invente
  * pas. Un point étendu n'est pas un point grave — la carte dit l'étendue, le lecteur juge la gravité.

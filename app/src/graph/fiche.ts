@@ -11,8 +11,8 @@
  *
  * La liste « Relations dans le graphe » reste l'inventaire exhaustif ; la fiche en est la lecture.
  */
-import { issuesLabel } from './layout';
-import { feedersOf, indicatorsOf, producersOf, requiredBy, servicesOfStep, stepsOf, stepsOfService, workflowsOfSub } from './queries';
+import { etapeAilleurs, issuesLabel } from './layout';
+import { feedersOf, indicatorsOf, passagesFrom, passagesTo, producersOf, requiredBy, servicesOfStep, stepsOf, stepsOfService, workflowsOfSub, type Passage } from './queries';
 import type {
   ArchitecturePoint, Capability, Deliverable, E2EIndicator, Gate, GraphEdge, GraphIndex, GraphNode, Indicator, Phase, Service, Step,
   SubCapability, Workflow, Workstream,
@@ -85,6 +85,22 @@ function issuesOf(ix: GraphIndex, stepId: string): { label: string; to: string }
   return out(ix, stepId, 'FLOWS_TO').map(e => ({ label: e.label ?? '', to: node<Step>(ix, e.to)?.num ?? e.to }));
 }
 
+/**
+ * Un passage vers ou depuis un autre logigramme : l'étape d'en face, sa capacité, et la citation du texte
+ * d'étape qui le justifie. « hors des flux déclarés » reprend la propriété calculée à l'export.
+ */
+function passageItem(ix: GraphIndex, p: Passage, sens: 'vers' | 'depuis'): FicheItem {
+  const autre = sens === 'vers' ? p.to : p.from;
+  const porte = p.edge.cote === 'de' ? p.from : p.to;
+  return {
+    id: autre.id,
+    badge: [p.edge.nature === 'appui' ? 'Appui' : 'Suite', autre.capability, p.edge.hors ? 'hors des flux déclarés' : ''].filter(Boolean).join(' · '),
+    titre: `${etapeAilleurs(ix, autre)} : ${autre.label}`,
+    texte: autre.desc,
+    note: p.edge.cite ? `Établi par le texte de ${etapeAilleurs(ix, porte)} : « ${p.edge.cite} »` : undefined,
+  };
+}
+
 function stepFiche(ix: GraphIndex, s: Step): FicheSection[] {
   const wf = node<Workflow>(ix, `wf:${s.workflow}`);
   const phase = s.zone ? node<Phase>(ix, s.zone) : undefined;
@@ -107,6 +123,8 @@ function stepFiche(ix: GraphIndex, s: Step): FicheSection[] {
       suivantes.map(({ e, n }) => stepItem(n!, e.label ? `${e.label} → ${n!.num}` : `Étape ${n!.num}`))),
     ...section('Boucle de retour', boucles.map(({ e, n }) => stepItem(n!, e.label ? `${e.label} → ${n!.num}` : `↺ ${n!.num}`))),
     ...section('Étape précédente', precedentes.map(p => stepItem(p))),
+    ...section('Passe à un autre logigramme', passagesFrom(ix, s.id).map(p => passageItem(ix, p, 'vers'))),
+    ...section("Reçoit d'un autre logigramme", passagesTo(ix, s.id).map(p => passageItem(ix, p, 'depuis'))),
     ...section('Sous-capacité réalisée', subs.map(x => subItem(x))),
     ...section('Indicateurs mesurés à cette étape', indicatorsAtStep(ix, s).map(indItem)),
   ];
