@@ -34,6 +34,7 @@ const PASSAGES = [
   // CS01 : orienter, acquérir, protéger
   { de: 'collecte 8B', vers: 'offline 7B', nature: 'suite', cite: "Travail hors ligne" },
   { de: 'collecte 12', vers: 'qualification 1', nature: 'suite', cite: "Prête pour qualification" },
+  { de: 'collecte 5', vers: 'alertes 1', nature: 'suite', cite: "compte rendu immédiat qui déclenche l'alerte" },
   { de: 'collecte 12', vers: 'orientation 12', nature: 'appui', cite: "Suivi de la collecte" },
   { de: 'qualification 12', vers: 'structuration 1', nature: 'suite', cite: "Prête à être structurée" },
   { de: 'orientation 18', vers: 'memoire 1', nature: 'suite', cite: "Clôture et capitalisation du besoin" },
@@ -55,10 +56,12 @@ const PASSAGES = [
   { de: 'detection 11', vers: 'alertes 1', nature: 'suite', cite: "collecte, alerte, synthèse" },
   { de: 'detection 11', vers: 'orientation 1', nature: 'suite', cite: "orientation issue d'une analyse" },
   { de: 'detection 12', vers: 'decision 1', nature: 'suite', cite: "menace, vulnérabilité" },
-  { de: 'alertes 8A', vers: 'production 1', nature: 'suite', cite: "événement critique, alerte" },
-  { de: 'alertes 8A', vers: 'brq 1', nature: 'suite', cite: "demande hiérarchique, alerte" },
-  { de: 'alertes 8B', vers: 'collecte 1', nature: 'suite', cite: "vérification ou collecte complémentaire" },
-  { de: 'alertes 17', vers: 'retex 1', nature: 'suite', cite: "Retour d'expérience sur l'alerte" },
+  { de: 'alertes 10A', vers: 'production 1', nature: 'suite', cite: "événement critique, alerte" },
+  { de: 'alertes 10A', vers: 'brq 1', nature: 'suite', cite: "demande hiérarchique, alerte" },
+  { de: 'alertes 3A', vers: 'decision 1', nature: 'suite', cite: "alerte immédiate" },
+  { de: 'alertes 10A', vers: 'orientation 1', nature: 'suite', cite: "incident ou alerte confirmée" },
+  { de: 'alertes 10B', vers: 'collecte 1', nature: 'suite', cite: "vérification ou collecte complémentaire" },
+  { de: 'alertes 19', vers: 'retex 1', nature: 'suite', cite: "Retour d'expérience sur l'alerte" },
 
   // CS06 : produire le renseignement
   { de: 'production 12', vers: 'diffusion 1', nature: 'suite', cite: "BRQ, rapport, carte" },

@@ -2,8 +2,9 @@
 /**
  * SENTINEL DEFENSE — Fiches de décision.
  *
- * Quatre points du registre restent ouverts et **ne peuvent pas être fermés par ce dépôt** : le corpus
- * porte lui-même, pour trois d'entre eux, la mention « à instruire avec l'autorité de sécurité ». Écrire
+ * Cinq points du registre restent ouverts et **ne peuvent pas être fermés par ce dépôt** : le corpus
+ * porte lui-même, pour trois d'entre eux, la mention « à instruire avec l'autorité de sécurité » ; le
+ * cinquième (alerte réflexe) relève du commandement. Écrire
  * un logigramme à la place de l'autorité compétente exposerait le dossier à être approuvé sans examen, ou
  * jugé hors périmètre.
  *
@@ -87,6 +88,24 @@ const DECISIONS = [
     ],
     eclairage: "Le corpus sait déjà **constater** une fuite après coup (incident C10 énumère explicitement exports, impressions et téléchargements dans le périmètre exposé) mais aucun service ne l'empêche. L'option B entre en contradiction avec deux capacités existantes ; l'option C n'en contredit aucune.",
     effets: "Options B et C : extension de CS09.2 et révision du logigramme diffusion ; option B : réexamen de la compatibilité avec CS01.3 (mode déconnecté).",
+  },
+  {
+    n: 5, point: 24, cs: 'CS05.5',
+    titre: "Alerte réflexe : qui fixe le seuil du danger immédiat, le délai du compte rendu et l'autorité à prévenir ?",
+    question: "Lorsqu'une unité constate un incident, qu'est-ce qui constitue un danger immédiat justifiant de prévenir le commandement avant toute qualification, dans quel délai le compte rendu doit-il partir, et quelle autorité de permanence le reçoit en premier ?",
+    couvert: "Le circuit de l'information est décrit de bout en bout : contrôle de l'urgence et compte rendu immédiat par l'unité (collecte, étape 5 ; collecte C04) ; décision de danger immédiat et notification du commandement sans attendre la qualification, avec message minimal, accusé de réception et trace de qui a été informé (alertes, étapes 2 et 3A ; alertes C22) ; poursuite de la qualification, de la gravité et de la confiance en parallèle (alertes C02) ; entrée en aide à la décision (decision C01) ; besoin de renseignement urgent sans mise en concurrence (orientation C23) ; mesure du délai entre le signal et la notification réflexe (indicateur de la gestion des alertes).",
+    nonCouvert: "Les critères du danger immédiat, le délai maximal du compte rendu, la désignation de l'autorité de permanence et l'ordre des personnes à prévenir, la conduite à tenir par l'unité sur place, et les règles qui encadrent la réaction elle-même.",
+    competent: "Commandement, pour la définition du danger immédiat, de l'autorité de permanence et de la chaîne à prévenir ; autorité de sécurité, pour la diffusion d'un compte rendu qui n'a pas encore été qualifié.",
+    options: [
+      { titre: "A : Critères et délais fixés par la doctrine, appliqués par la plateforme",
+        consequences: "La décision de danger immédiat (alertes, étape 2) s'appuie sur une liste fixée par l'institution et paramétrée dans l'alerte réflexe (alertes C22). Réaction homogène d'une unité à l'autre ; la liste doit être tenue à jour et couvrir les cas imprévus." },
+      { titre: "B : Critères indicatifs proposés par la plateforme, l'appréciation reste à l'unité",
+        consequences: "La plateforme signale les situations qui ressemblent à un danger immédiat ; l'unité ou la permanence décide. Plus souple, au prix d'une réaction qui dépend de l'appréciation de chacun." },
+      { titre: "C : Appréciation entièrement laissée à l'unité qui constate",
+        consequences: "Aucun paramétrage : la décision 2 est humaine de bout en bout. Le circuit reste décrit, mais ni le délai ni l'homogénéité de la réaction ne peuvent être mesurés contre une règle." },
+    ],
+    eclairage: "Le corpus établit que la voie réflexe ne retarde rien : la notification de l'étape 3A précède la qualification, qui se poursuit. Il établit aussi qu'un compte rendu non qualifié circule alors avant tout contrôle de confiance : le risque de fausse alerte est accepté au profit du délai, et la mesure des faux positifs (alertes, étape 10C) s'applique aussi à cette voie.",
+    effets: "Aucune option ne modifie la carte des capacités. Les options A et B demandent de paramétrer l'alerte réflexe (alertes C22) ; l'option C laisse la décision 2 entièrement humaine.",
   },
 ];
 

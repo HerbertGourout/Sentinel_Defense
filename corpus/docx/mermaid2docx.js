@@ -427,7 +427,14 @@ const senLinkLabel = (sid) => (senLinks[sid] || []).filter(x => stepOf[x]).map(s
 const stepLabel = (id) => { const s = stepOf[id]; const k = G.nodes[id].cls === 'decision' ? cfg.decisionWord : cfg.stepWord; return s.num ? `${k} ${s.num} · ${s.title}` : `${k} · ${s.title}`; };
 const senSeq = {};
 let senN = 0;
-const senCode = (id) => { if (!senSeq[id]) senSeq[id] = cfg.cardRefPrefix + String(++senN).padStart(2, '0'); return senSeq[id]; };
+// `senFixed` (config, facultatif) : { nœud: numéro } — un service ajouté après coup garde un numéro fixe
+// (le suivant du dernier) au lieu de prendre celui de sa position, qui décalerait les références Cnn
+// déjà citées ailleurs dans le corpus. Les services sans numéro fixe sont numérotés comme avant.
+const senFixed = cfg.senFixed || {};
+const senCode = (id) => {
+  if (!senSeq[id]) senSeq[id] = cfg.cardRefPrefix + String(senFixed[id] || ++senN).padStart(2, '0');
+  return senSeq[id];
+};
 
 const rows = [colHeaderRow()];
 let lastEmitted = null;

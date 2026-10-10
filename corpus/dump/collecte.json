@@ -244,7 +244,7 @@
    "num": "5",
    "title": "Contrôle local initial",
    "nature": "Contrôle humain",
-   "desc": "Vérification de la complétude, de l'urgence et de la destination"
+   "desc": "Vérification de la complétude, de l'urgence et de la destination ; un danger immédiat fait l'objet d'un compte rendu immédiat qui déclenche l'alerte"
   },
   {
    "num": "6",

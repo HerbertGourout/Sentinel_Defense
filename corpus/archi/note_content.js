@@ -40,7 +40,7 @@ const DEMANDE = [
 
 const DEMANDES = [
   { titre: "Trancher les questions instruites",
-    detail: "Quatre points du registre ne peuvent pas être fermés par ce dossier : ils relèvent de la doctrine de sécurité. Chacun fait l'objet d'une fiche qui établit ce que le corpus couvre, ce qu'il ne couvre pas, les options et leurs conséquences. Aucune option n'est recommandée." },
+    detail: "Cinq points du registre ne peuvent pas être fermés par ce dossier : quatre relèvent de la doctrine de sécurité, le cinquième (alerte réflexe) de la conduite des opérations. Chacun fait l'objet d'une fiche qui établit ce que le corpus couvre, ce qu'il ne couvre pas, les options et leurs conséquences. Aucune option n'est recommandée." },
   { titre: "Confirmer ou infirmer les hypothèses et les rattachements",
     detail: "Les points marqués « À confirmer » portent sur des informations que les processus ne permettent pas d'établir : dénominations institutionnelles des acteurs, bénéficiaires extérieurs, échanges en coalition. Les points marqués « Arbitrage » portent sur des choix de découpage défendables dans les deux sens, pour lesquels ce dossier a retenu une option en la documentant." },
   { titre: "Établir les lignes de base",

@@ -11,17 +11,17 @@
    "SubCapability": 61,
    "Workflow": 25,
    "Phase": 106,
-   "Step": 412,
-   "Service": 388,
-   "Indicator": 129,
+   "Step": 416,
+   "Service": 390,
+   "Indicator": 130,
    "Maillon": 10,
    "DashboardFamily": 7,
    "Dashboard": 23,
    "E2EIndicator": 6,
    "AgentTeam": 11,
    "PlatformLayer": 11,
-   "ArchitecturePoint": 23,
-   "DecisionSheet": 4,
+   "ArchitecturePoint": 24,
+   "DecisionSheet": 5,
    "Programme": 1,
    "Deliverable": 14,
    "Workstream": 9,
@@ -30,38 +30,38 @@
   "edgeTypes": {
    "GUARANTEES": 70,
    "HAS_SUBCAPABILITY": 61,
-   "DEPENDS_ON": 35,
+   "DEPENDS_ON": 36,
    "REALIZED_BY": 107,
    "CONTRIBUTES_TO": 43,
-   "ON_MAILLON": 175,
-   "IN_FAMILY": 176,
+   "ON_MAILLON": 176,
+   "IN_FAMILY": 177,
    "HAS_PHASE": 106,
-   "HAS_STEP": 412,
-   "FLOWS_TO": 416,
+   "HAS_STEP": 416,
+   "FLOWS_TO": 422,
    "LOOPS_TO": 18,
-   "HAS_SERVICE": 388,
-   "SUPPORTS": 389,
-   "MEASURES": 129,
-   "REALIZES": 419,
-   "ENABLES": 397,
-   "PASSES_TO": 40,
+   "HAS_SERVICE": 390,
+   "SUPPORTS": 391,
+   "MEASURES": 130,
+   "REALIZES": 422,
+   "ENABLES": 398,
+   "PASSES_TO": 43,
    "MAILLON_OF": 16,
    "BUILT_ON": 12,
    "GROUNDED_ON": 641,
    "SPANS": 12,
    "RESPONSIBLE_FOR": 10,
-   "CONCERNS": 156,
-   "INSTRUCTS": 4,
+   "CONCERNS": 176,
+   "INSTRUCTS": 5,
    "HAS_WORKSTREAM": 9,
-   "ADDRESSES": 25,
+   "ADDRESSES": 26,
    "PRODUCES": 15,
    "EXERCISES": 23,
    "BASELINES": 6,
    "HAS_GATE": 5,
    "REQUIRES": 15
   },
-  "nodes": 1262,
-  "edges": 4330,
+  "nodes": 1271,
+  "edges": 4377,
   "emptyTypes": [
    "OrganizationUnit",
    "DataAsset",
@@ -100,7 +100,7 @@
    "maturite": "Échelle commune aux dix capacités. Le corpus de logigrammes et de services habilitants décrit la cible de niveau 4 (surlignée) ; le niveau 5 suppose la levée des points ouverts de la rubrique .9. Le niveau de départ de l'institution n'est pas établi par le corpus : cette échelle est une proposition, à calibrer avec elle.",
    "Capability": "Lecture des types : Cœur de mission : produit directement un effet opérationnel. Habilitante : conditionne la durée et la profondeur de toutes les autres. Transverse : s'applique à chaque étape de chaque capacité. Les notions « partage et continuité opérationnelle » et « disponibilité et résilience » sont portées en sous-capacités (CS01.3, CS09.2, CS09.6) et non en capacités de niveau 1.",
    "Indicator": "Les cibles sont à fixer par l'institution : elles relèvent de la doctrine, non de l'outil.",
-   "DecisionSheet": "Écrire un processus à la place de l'autorité compétente exposerait ce dossier à deux issues également mauvaises : être approuvé sans examen, ou être jugé hors périmètre. Ces quatre questions sont posées pour être tranchées ailleurs.",
+   "DecisionSheet": "Écrire un processus à la place de l'autorité compétente exposerait ce dossier à deux issues également mauvaises : être approuvé sans examen, ou être jugé hors périmètre. Ces questions sont posées pour être tranchées ailleurs.",
    "Programme": "Proposition du cabinet HIDIYA, à valider par l'institution. La Phase 0 prépare la trajectoire, elle ne la fixe pas : la trajectoire se construit au ministère (couche vide « RoadmapItem »). Le budget de la proposition n'est pas repris ici.",
    "Workstream": "Calendrier indicatif : les composantes se chevauchent. Le rattachement aux points d'architecture, aux logigrammes et aux indicateurs dit ce que la composante instruit ou met à l'épreuve : pas ce qu'elle livre.",
    "Gate": "Le mois d'un jalon n'est pas fixé : il se déduit de la fin de la dernière composante qui produit ce que le jalon exige. Le franchissement d'un jalon est prononcé par l'institution.",
@@ -747,7 +747,7 @@
    "conditions": [
     "La détection ne vaut que par la fraîcheur des données (detection, étape 4) : elle dépend directement des délais de CS01 et CS02.",
     "Les seuils de détection et les délais cibles par niveau de gravité sont des paramètres de doctrine non fixés dans le corpus.",
-    "La frontière entre détection et coordination (alertes, étapes 9 à 16) reste un arbitrage ouvert (point 2)."
+    "La frontière entre détection et coordination (alertes, étapes 11 à 18) reste un arbitrage ouvert (point 2)."
    ],
    "hypothese": "Le logigramme de gestion des alertes est rattaché en totalité à CS05 ; ses étapes de notification, d'affectation et d'escalade contribuent à CS08 sans y être transférées.",
    "maturite": [
@@ -850,7 +850,7 @@
    "type": "SubCapability",
    "label": "Qualifier et confirmer une alerte sous contrôle humain",
    "desc": "Constituer le dossier d'alerte, qualifier nature, gravité et confiance, confirmer ou écarter par un humain, mesurer les faux positifs.",
-   "wf": "alertes : étapes 1 à 8C",
+   "wf": "alertes : étapes 1 à 10C",
    "capability": "CS05"
   },
   {
@@ -858,7 +858,7 @@
    "type": "SubCapability",
    "label": "Notifier, suivre, escalader et clôturer une alerte",
    "desc": "Cibler les destinataires habilités, notifier selon l'urgence, obtenir l'accusé, affecter un responsable, suivre les délais, escalader et clôturer.",
-   "wf": "alertes : étapes 9 à 18",
+   "wf": "alertes : étapes 11 à 20",
    "capability": "CS05"
   },
   {
@@ -1441,7 +1441,7 @@
    "conditions": [
     "CS10 ne mesure que ce qui est instrumenté : les 129 indicateurs de pilotage n'ont pas de cible ; leur fixation est un préalable.",
     "La boucle d'amélioration continue (retex, 11 vers 7) suppose une gouvernance des référentiels (propriétaires, fréquence de révision) qui n'est pas décrite.",
-    "Les retours d'expérience intégrés aux autres logigrammes (alertes 17, incident 18, logistique 16, orientation 18) doivent effectivement alimenter le logigramme RETEX ; le mécanisme de consolidation est À confirmer avec les parties prenantes."
+    "Les retours d'expérience intégrés aux autres logigrammes (alertes 19, incident 18, logistique 16, orientation 18) doivent effectivement alimenter le logigramme RETEX ; le mécanisme de consolidation est À confirmer avec les parties prenantes."
    ],
    "hypothese": "",
    "maturite": [
@@ -1544,7 +1544,7 @@
    "type": "SubCapability",
    "label": "Mesurer la performance, les faux positifs et les récurrences",
    "desc": "Exploiter les indicateurs de pilotage et les retours d'expérience intégrés aux logigrammes : délais, qualité, faux positifs, incidents récurrents, pannes répétées.",
-   "wf": "indicateurs des 25 logigrammes ; alertes : étape 17 ; incident : étape 18 ; logistique : étape 16 ; orientation : étape 18 ; continuite : étape 19",
+   "wf": "indicateurs des 25 logigrammes ; alertes : étape 19 ; incident : étape 18 ; logistique : étape 16 ; orientation : étape 18 ; continuite : étape 19",
    "capability": "CS10"
   },
   {
@@ -1568,10 +1568,10 @@
    "donnees": "Besoins et intentions du commandement ; ordres de recherche ; réponses collectées.",
    "controles": "Gouvernance : étape 5 (périmètre autorisé du demandeur). Humain : étapes 6 (arbitrage) et 17 (restitution). Décisions 7 et 15. Boucles 8C vers 2, 16B vers 9.",
    "note": "Rattachement à CS01 validé ; alternative CS07 écartée.",
-   "nSteps": 22,
-   "nServices": 22,
+   "nSteps": 23,
+   "nServices": 23,
    "nDecisions": 2,
-   "nBranches": 5,
+   "nBranches": 6,
    "maillon": "M1",
    "famille": "F1"
   },
@@ -1625,7 +1625,7 @@
    "type": "Step",
    "num": "1",
    "label": "Expression d'un besoin de renseignement",
-   "desc": "Demande du commandement, préparation d'opération, zone d'incertitude ou orientation issue d'une analyse",
+   "desc": "Demande du commandement, préparation d'opération, zone d'incertitude, orientation issue d'une analyse, incident ou alerte confirmée",
    "nature": "Étape métier",
    "workflow": "orientation",
    "order": 1,
@@ -1771,6 +1771,21 @@
    "human": false
   },
   {
+   "id": "step:orientation:8D",
+   "type": "Step",
+   "num": "8D",
+   "label": "Plan de recherche d'urgence",
+   "desc": "Questions prioritaires attribuées sans mise en concurrence avec les besoins en cours ; l'arbitrage est régularisé ensuite",
+   "nature": "Étape métier",
+   "workflow": "orientation",
+   "order": 11,
+   "zone": "zone:orientation:2",
+   "capability": "CS01",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
    "id": "step:orientation:9",
    "type": "Step",
    "num": "9",
@@ -1778,7 +1793,7 @@
    "desc": "Unités de terrain, services spécialisés, capteurs techniques ou sources ouvertes",
    "nature": "Étape métier",
    "workflow": "orientation",
-   "order": 11,
+   "order": 12,
    "zone": "zone:orientation:3",
    "capability": "CS01",
    "decision": false,
@@ -1793,7 +1808,7 @@
    "desc": "Question à couvrir, échéance, priorité, format attendu et restrictions de diffusion",
    "nature": "Étape métier",
    "workflow": "orientation",
-   "order": 12,
+   "order": 13,
    "zone": "zone:orientation:3",
    "capability": "CS01",
    "decision": false,
@@ -1808,7 +1823,7 @@
    "desc": "Confirmation par l'unité ou le service de la faisabilité et de l'échéance",
    "nature": "Étape métier",
    "workflow": "orientation",
-   "order": 13,
+   "order": 14,
    "zone": "zone:orientation:3",
    "capability": "CS01",
    "decision": false,
@@ -1823,7 +1838,7 @@
    "desc": "Questions couvertes, questions en attente, difficultés et délais consommés",
    "nature": "Étape métier",
    "workflow": "orientation",
-   "order": 14,
+   "order": 15,
    "zone": "zone:orientation:3",
    "capability": "CS01",
    "decision": false,
@@ -1838,7 +1853,7 @@
    "desc": "Chaque information reçue est rattachée à la question de recherche qu'elle couvre",
    "nature": "Étape métier",
    "workflow": "orientation",
-   "order": 15,
+   "order": 16,
    "zone": "zone:orientation:4",
    "capability": "CS01",
    "decision": false,
@@ -1853,7 +1868,7 @@
    "desc": "Questions répondues, réponses partielles, lacunes persistantes et niveau de confiance",
    "nature": "Étape métier",
    "workflow": "orientation",
-   "order": 16,
+   "order": 17,
    "zone": "zone:orientation:4",
    "capability": "CS01",
    "decision": false,
@@ -1868,7 +1883,7 @@
    "desc": "",
    "nature": "Décision",
    "workflow": "orientation",
-   "order": 17,
+   "order": 18,
    "zone": "zone:orientation:4",
    "capability": "CS01",
    "decision": true,
@@ -1883,7 +1898,7 @@
    "desc": "Assemblage des éléments collectés, avec sources, limites et incertitudes",
    "nature": "Étape métier",
    "workflow": "orientation",
-   "order": 18,
+   "order": 19,
    "zone": "zone:orientation:4",
    "capability": "CS01",
    "decision": false,
@@ -1898,7 +1913,7 @@
    "desc": "Questions non couvertes : nouveaux capteurs, délai prolongé ou reformulation du besoin",
    "nature": "Étape métier",
    "workflow": "orientation",
-   "order": 19,
+   "order": 20,
    "zone": "zone:orientation:4",
    "capability": "CS01",
    "decision": false,
@@ -1913,7 +1928,7 @@
    "desc": "Contrôle de pertinence et de forme avant remise à l'autorité demandeuse",
    "nature": "Contrôle humain",
    "workflow": "orientation",
-   "order": 20,
+   "order": 21,
    "zone": "zone:orientation:5",
    "capability": "CS01",
    "decision": false,
@@ -1928,7 +1943,7 @@
    "desc": "Besoin, plan, réponses et enseignements conservés pour les demandes futures",
    "nature": "Étape métier",
    "workflow": "orientation",
-   "order": 21,
+   "order": 22,
    "zone": "zone:orientation:5",
    "capability": "CS01",
    "decision": false,
@@ -1943,7 +1958,7 @@
    "desc": "Du besoin exprimé à la réponse restituée, avec traçabilité de la recherche engagée",
    "nature": "Étape métier",
    "workflow": "orientation",
-   "order": 22,
+   "order": 23,
    "zone": "zone:orientation:5",
    "capability": "CS01",
    "decision": false,
@@ -2335,6 +2350,23 @@
    ]
   },
   {
+   "id": "svc:orientation:C23",
+   "type": "Service",
+   "ref": "C23",
+   "label": "Recherche d'urgence",
+   "bullets": [
+    "Questions prioritaires isolées",
+    "Attribution immédiate aux capteurs disponibles",
+    "Besoins en cours informés du report",
+    "Arbitrage régularisé et tracé"
+   ],
+   "valeur": "La recherche démarre sans attendre l'arbitrage, et la priorité accordée reste justifiée",
+   "workflow": "orientation",
+   "steps": [
+    "8D"
+   ]
+  },
+  {
    "id": "ind:orientation:1",
    "type": "Indicator",
    "label": "Délai besoin → restitution",
@@ -2510,7 +2542,7 @@
    "type": "Step",
    "num": "5",
    "label": "Contrôle local initial",
-   "desc": "Vérification de la complétude, de l'urgence et de la destination",
+   "desc": "Vérification de la complétude, de l'urgence et de la destination ; un danger immédiat fait l'objet d'un compte rendu immédiat qui déclenche l'alerte",
    "nature": "Contrôle humain",
    "workflow": "collecte",
    "order": 5,
@@ -6407,24 +6439,24 @@
    "key": "alertes",
    "label": "Gestion des alertes",
    "title": "Logigramme de gestion des alertes",
-   "subtitle": "Du signal déclencheur à la clôture tracée : qualification, gravité, confiance, confirmation humaine, notification ciblée, suivi des délais, escalade et mesure des faux positifs.",
+   "subtitle": "Du signal déclencheur à la clôture tracée : voie réflexe en cas de danger immédiat, qualification, gravité, confiance, confirmation humaine, notification ciblée, suivi des délais, escalade et mesure des faux positifs.",
    "capability": "CS05",
    "acteurs": "Analyste ; officier de permanence ; autorité de veille ; responsable de traitement ; destinataires habilités.",
    "produits": "Alerte confirmée et numérotée ; notification ; accusé ; clôture ; retour d'expérience.",
    "donnees": "Signal et dossier d'alerte ; destinataires et habilitations.",
-   "controles": "Humain : étapes 6 et 16. Gouvernance : étape 9. Décisions 7 et 14. Boucle 8B vers 3.",
-   "note": "À confirmer : les étapes 9 à 16 (notification, affectation, suivi, escalade) relèvent-elles de CS05 ou de CS08 ?",
-   "nSteps": 21,
-   "nServices": 21,
-   "nDecisions": 2,
-   "nBranches": 5,
+   "controles": "Humain : étapes 3A, 8 et 18. Gouvernance : étape 11. Décisions 2, 9 et 16. Boucle 10B vers 5.",
+   "note": "À confirmer : les étapes 11 à 18 (notification, affectation, suivi, escalade) relèvent-elles de CS05 ou de CS08 ?",
+   "nSteps": 24,
+   "nServices": 22,
+   "nDecisions": 3,
+   "nBranches": 7,
    "maillon": "M5",
    "famille": "F1"
   },
   {
    "id": "zone:alertes:1",
    "type": "Phase",
-   "label": "Zone 1 · Détection et constitution du dossier : étapes 1 et 2",
+   "label": "Zone 1 · Détection, danger immédiat et dossier : étapes 1 à 4",
    "at": "1",
    "palette": "business",
    "workflow": "alertes",
@@ -6433,8 +6465,8 @@
   {
    "id": "zone:alertes:2",
    "type": "Phase",
-   "label": "Zone 2 · Qualification, gravité et confiance : étapes 3 à 5",
-   "at": "3",
+   "label": "Zone 2 · Qualification, gravité et confiance : étapes 5 à 7",
+   "at": "5",
    "palette": "business",
    "workflow": "alertes",
    "order": 2
@@ -6442,8 +6474,8 @@
   {
    "id": "zone:alertes:3",
    "type": "Phase",
-   "label": "Zone 3 · Confirmation humaine et suite à donner : étapes 6 à 8",
-   "at": "6",
+   "label": "Zone 3 · Confirmation humaine et suite à donner : étapes 8 à 10",
+   "at": "8",
    "palette": "decision",
    "workflow": "alertes",
    "order": 3
@@ -6451,8 +6483,8 @@
   {
    "id": "zone:alertes:4",
    "type": "Phase",
-   "label": "Zone 4 · Notification ciblée et prise en compte : étapes 9 à 12",
-   "at": "9",
+   "label": "Zone 4 · Notification ciblée et prise en compte : étapes 11 à 14",
+   "at": "11",
    "palette": "governance",
    "workflow": "alertes",
    "order": 4
@@ -6460,8 +6492,8 @@
   {
    "id": "zone:alertes:5",
    "type": "Phase",
-   "label": "Zone 5 · Suivi, délais et escalade : étapes 13 à 15",
-   "at": "13",
+   "label": "Zone 5 · Suivi, délais et escalade : étapes 15 à 17",
+   "at": "15",
    "palette": "business",
    "workflow": "alertes",
    "order": 5
@@ -6469,8 +6501,8 @@
   {
    "id": "zone:alertes:6",
    "type": "Phase",
-   "label": "Zone 6 · Clôture, retour d'expérience et preuve : étapes 16 à 18",
-   "at": "16",
+   "label": "Zone 6 · Clôture, retour d'expérience et preuve : étapes 18 à 20",
+   "at": "18",
    "palette": "human",
    "workflow": "alertes",
    "order": 6
@@ -6494,27 +6526,42 @@
    "id": "step:alertes:2",
    "type": "Step",
    "num": "2",
-   "label": "Constitution du dossier d'alerte",
-   "desc": "Faits, sources, localisation, unités concernées et historique proche",
-   "nature": "Étape métier",
+   "label": "Danger immédiat ?",
+   "desc": "",
+   "nature": "Décision",
    "workflow": "alertes",
    "order": 2,
    "zone": "zone:alertes:1",
    "capability": "CS05",
-   "decision": false,
+   "decision": true,
    "governance": false,
    "human": false
   },
   {
-   "id": "step:alertes:3",
+   "id": "step:alertes:3A",
    "type": "Step",
-   "num": "3",
-   "label": "Qualification de la nature de l'alerte",
-   "desc": "Sécurité, logistique, sanitaire, technique, informationnelle ou opérationnelle",
-   "nature": "Étape métier",
+   "num": "3A",
+   "label": "Notification immédiate du commandement",
+   "desc": "Compte rendu immédiat à l'autorité de permanence, sans attendre la qualification ; la qualification de l'alerte se poursuit en parallèle",
+   "nature": "Contrôle humain",
    "workflow": "alertes",
    "order": 3,
-   "zone": "zone:alertes:2",
+   "zone": "zone:alertes:1",
+   "capability": "CS05",
+   "decision": false,
+   "governance": false,
+   "human": true
+  },
+  {
+   "id": "step:alertes:3B",
+   "type": "Step",
+   "num": "3B",
+   "label": "Qualification sans urgence",
+   "desc": "Aucun danger immédiat : l'alerte suit le circuit de qualification",
+   "nature": "Étape métier",
+   "workflow": "alertes",
+   "order": 4,
+   "zone": "zone:alertes:1",
    "capability": "CS05",
    "decision": false,
    "governance": false,
@@ -6524,12 +6571,12 @@
    "id": "step:alertes:4",
    "type": "Step",
    "num": "4",
-   "label": "Évaluation de la gravité",
-   "desc": "Impact potentiel, population exposée, moyens menacés et cinétique",
+   "label": "Constitution du dossier d'alerte",
+   "desc": "Faits, sources, localisation, unités concernées et historique proche",
    "nature": "Étape métier",
    "workflow": "alertes",
-   "order": 4,
-   "zone": "zone:alertes:2",
+   "order": 5,
+   "zone": "zone:alertes:1",
    "capability": "CS05",
    "decision": false,
    "governance": false,
@@ -6539,11 +6586,11 @@
    "id": "step:alertes:5",
    "type": "Step",
    "num": "5",
-   "label": "Évaluation du niveau de confiance",
-   "desc": "Fiabilité des sources, convergence des indices et contradictions éventuelles",
+   "label": "Qualification de la nature de l'alerte",
+   "desc": "Sécurité, logistique, sanitaire, technique, informationnelle ou opérationnelle",
    "nature": "Étape métier",
    "workflow": "alertes",
-   "order": 5,
+   "order": 6,
    "zone": "zone:alertes:2",
    "capability": "CS05",
    "decision": false,
@@ -6554,11 +6601,41 @@
    "id": "step:alertes:6",
    "type": "Step",
    "num": "6",
+   "label": "Évaluation de la gravité",
+   "desc": "Impact potentiel, population exposée, moyens menacés et cinétique",
+   "nature": "Étape métier",
+   "workflow": "alertes",
+   "order": 7,
+   "zone": "zone:alertes:2",
+   "capability": "CS05",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:alertes:7",
+   "type": "Step",
+   "num": "7",
+   "label": "Évaluation du niveau de confiance",
+   "desc": "Fiabilité des sources, convergence des indices et contradictions éventuelles",
+   "nature": "Étape métier",
+   "workflow": "alertes",
+   "order": 8,
+   "zone": "zone:alertes:2",
+   "capability": "CS05",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:alertes:8",
+   "type": "Step",
+   "num": "8",
    "label": "Validation humaine de l'alerte",
    "desc": "Contrôle par l'analyste, l'officier de permanence ou l'autorité de veille",
    "nature": "Contrôle humain",
    "workflow": "alertes",
-   "order": 6,
+   "order": 9,
    "zone": "zone:alertes:3",
    "capability": "CS05",
    "decision": false,
@@ -6566,14 +6643,14 @@
    "human": true
   },
   {
-   "id": "step:alertes:7",
+   "id": "step:alertes:9",
    "type": "Step",
-   "num": "7",
+   "num": "9",
    "label": "Suite à donner ?",
    "desc": "",
    "nature": "Décision",
    "workflow": "alertes",
-   "order": 7,
+   "order": 10,
    "zone": "zone:alertes:3",
    "capability": "CS05",
    "decision": true,
@@ -6581,14 +6658,14 @@
    "human": false
   },
   {
-   "id": "step:alertes:8A",
+   "id": "step:alertes:10A",
    "type": "Step",
-   "num": "8A",
+   "num": "10A",
    "label": "Alerte confirmée",
    "desc": "Le signal est retenu et déclenche une prise en charge",
    "nature": "Étape métier",
    "workflow": "alertes",
-   "order": 8,
+   "order": 11,
    "zone": "zone:alertes:3",
    "capability": "CS05",
    "decision": false,
@@ -6596,14 +6673,14 @@
    "human": false
   },
   {
-   "id": "step:alertes:8B",
+   "id": "step:alertes:10B",
    "type": "Step",
-   "num": "8B",
+   "num": "10B",
    "label": "Complément d'information requis",
    "desc": "Éléments insuffisants pour trancher : vérification ou collecte complémentaire",
    "nature": "Étape métier",
    "workflow": "alertes",
-   "order": 9,
+   "order": 12,
    "zone": "zone:alertes:3",
    "capability": "CS05",
    "decision": false,
@@ -6611,45 +6688,15 @@
    "human": false
   },
   {
-   "id": "step:alertes:8C",
+   "id": "step:alertes:10C",
    "type": "Step",
-   "num": "8C",
+   "num": "10C",
    "label": "Clôture pour fausse alerte",
    "desc": "Signal non confirmé, enregistré pour la mesure des faux positifs",
    "nature": "Étape métier",
    "workflow": "alertes",
-   "order": 10,
+   "order": 13,
    "zone": "zone:alertes:3",
-   "capability": "CS05",
-   "decision": false,
-   "governance": false,
-   "human": false
-  },
-  {
-   "id": "step:alertes:9",
-   "type": "Step",
-   "num": "9",
-   "label": "Détermination des destinataires",
-   "desc": "Habilitation, besoin d'en connaître, zone de compétence et niveau hiérarchique",
-   "nature": "Gouvernance / sécurité",
-   "workflow": "alertes",
-   "order": 11,
-   "zone": "zone:alertes:4",
-   "capability": "CS05",
-   "decision": false,
-   "governance": true,
-   "human": false
-  },
-  {
-   "id": "step:alertes:10",
-   "type": "Step",
-   "num": "10",
-   "label": "Notification ciblée",
-   "desc": "Canal adapté au degré d'urgence, version conforme à l'habilitation du destinataire",
-   "nature": "Étape métier",
-   "workflow": "alertes",
-   "order": 12,
-   "zone": "zone:alertes:4",
    "capability": "CS05",
    "decision": false,
    "governance": false,
@@ -6659,26 +6706,26 @@
    "id": "step:alertes:11",
    "type": "Step",
    "num": "11",
-   "label": "Accusé de réception",
-   "desc": "Confirmation de réception et de prise en compte par le destinataire",
-   "nature": "Étape métier",
+   "label": "Détermination des destinataires",
+   "desc": "Habilitation, besoin d'en connaître, zone de compétence et niveau hiérarchique",
+   "nature": "Gouvernance / sécurité",
    "workflow": "alertes",
-   "order": 13,
+   "order": 14,
    "zone": "zone:alertes:4",
    "capability": "CS05",
    "decision": false,
-   "governance": false,
+   "governance": true,
    "human": false
   },
   {
    "id": "step:alertes:12",
    "type": "Step",
    "num": "12",
-   "label": "Affectation d'un responsable de traitement",
-   "desc": "Unité, cellule ou agent chargé de la réponse et de son suivi",
+   "label": "Notification ciblée",
+   "desc": "Canal adapté au degré d'urgence, version conforme à l'habilitation du destinataire",
    "nature": "Étape métier",
    "workflow": "alertes",
-   "order": 14,
+   "order": 15,
    "zone": "zone:alertes:4",
    "capability": "CS05",
    "decision": false,
@@ -6689,12 +6736,12 @@
    "id": "step:alertes:13",
    "type": "Step",
    "num": "13",
-   "label": "Suivi du traitement",
-   "desc": "Actions engagées, avancement, difficultés et délais consommés",
+   "label": "Accusé de réception",
+   "desc": "Confirmation de réception et de prise en compte par le destinataire",
    "nature": "Étape métier",
    "workflow": "alertes",
-   "order": 15,
-   "zone": "zone:alertes:5",
+   "order": 16,
+   "zone": "zone:alertes:4",
    "capability": "CS05",
    "decision": false,
    "governance": false,
@@ -6704,38 +6751,23 @@
    "id": "step:alertes:14",
    "type": "Step",
    "num": "14",
-   "label": "Délai de traitement respecté ?",
-   "desc": "",
-   "nature": "Décision",
-   "workflow": "alertes",
-   "order": 16,
-   "zone": "zone:alertes:5",
-   "capability": "CS05",
-   "decision": true,
-   "governance": false,
-   "human": false
-  },
-  {
-   "id": "step:alertes:15A",
-   "type": "Step",
-   "num": "15A",
-   "label": "Poursuite du traitement",
-   "desc": "La prise en charge se déroule selon les délais attendus",
+   "label": "Affectation d'un responsable de traitement",
+   "desc": "Unité, cellule ou agent chargé de la réponse et de son suivi",
    "nature": "Étape métier",
    "workflow": "alertes",
    "order": 17,
-   "zone": "zone:alertes:5",
+   "zone": "zone:alertes:4",
    "capability": "CS05",
    "decision": false,
    "governance": false,
    "human": false
   },
   {
-   "id": "step:alertes:15B",
+   "id": "step:alertes:15",
    "type": "Step",
-   "num": "15B",
-   "label": "Escalade hiérarchique",
-   "desc": "Dépassement de délai, blocage ou aggravation de la situation",
+   "num": "15",
+   "label": "Suivi du traitement",
+   "desc": "Actions engagées, avancement, difficultés et délais consommés",
    "nature": "Étape métier",
    "workflow": "alertes",
    "order": 18,
@@ -6749,27 +6781,42 @@
    "id": "step:alertes:16",
    "type": "Step",
    "num": "16",
-   "label": "Clôture de l'alerte",
-   "desc": "Validation du traitement par l'autorité compétente et enregistrement du statut final",
-   "nature": "Contrôle humain",
+   "label": "Délai de traitement respecté ?",
+   "desc": "",
+   "nature": "Décision",
    "workflow": "alertes",
    "order": 19,
-   "zone": "zone:alertes:6",
+   "zone": "zone:alertes:5",
    "capability": "CS05",
-   "decision": false,
+   "decision": true,
    "governance": false,
-   "human": true
+   "human": false
   },
   {
-   "id": "step:alertes:17",
+   "id": "step:alertes:17A",
    "type": "Step",
-   "num": "17",
-   "label": "Retour d'expérience sur l'alerte",
-   "desc": "Délai de détection, pertinence du signal, qualité du traitement et faux positifs",
+   "num": "17A",
+   "label": "Poursuite du traitement",
+   "desc": "La prise en charge se déroule selon les délais attendus",
    "nature": "Étape métier",
    "workflow": "alertes",
    "order": 20,
-   "zone": "zone:alertes:6",
+   "zone": "zone:alertes:5",
+   "capability": "CS05",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:alertes:17B",
+   "type": "Step",
+   "num": "17B",
+   "label": "Escalade hiérarchique",
+   "desc": "Dépassement de délai, blocage ou aggravation de la situation",
+   "nature": "Étape métier",
+   "workflow": "alertes",
+   "order": 21,
+   "zone": "zone:alertes:5",
    "capability": "CS05",
    "decision": false,
    "governance": false,
@@ -6779,11 +6826,41 @@
    "id": "step:alertes:18",
    "type": "Step",
    "num": "18",
+   "label": "Clôture de l'alerte",
+   "desc": "Validation du traitement par l'autorité compétente et enregistrement du statut final",
+   "nature": "Contrôle humain",
+   "workflow": "alertes",
+   "order": 22,
+   "zone": "zone:alertes:6",
+   "capability": "CS05",
+   "decision": false,
+   "governance": false,
+   "human": true
+  },
+  {
+   "id": "step:alertes:19",
+   "type": "Step",
+   "num": "19",
+   "label": "Retour d'expérience sur l'alerte",
+   "desc": "Délai de détection, pertinence du signal, qualité du traitement et faux positifs",
+   "nature": "Étape métier",
+   "workflow": "alertes",
+   "order": 23,
+   "zone": "zone:alertes:6",
+   "capability": "CS05",
+   "decision": false,
+   "governance": false,
+   "human": false
+  },
+  {
+   "id": "step:alertes:20",
+   "type": "Step",
+   "num": "20",
    "label": "Chaîne d'alerte maîtrisée",
    "desc": "Du signal à la clôture, avec responsables, délais et preuves conservés",
    "nature": "Étape métier",
    "workflow": "alertes",
-   "order": 21,
+   "order": 24,
    "zone": "zone:alertes:6",
    "capability": "CS05",
    "decision": false,
@@ -6822,7 +6899,7 @@
    "valeur": "L'analyste dispose immédiatement du contexte au lieu de le reconstituer",
    "workflow": "alertes",
    "steps": [
-    "2"
+    "4"
    ]
   },
   {
@@ -6839,7 +6916,7 @@
    "valeur": "Orientation plus rapide vers la bonne chaîne de traitement",
    "workflow": "alertes",
    "steps": [
-    "3"
+    "5"
    ]
   },
   {
@@ -6857,7 +6934,7 @@
    "valeur": "Gravité appréciée selon les mêmes critères d'une unité à l'autre",
    "workflow": "alertes",
    "steps": [
-    "4"
+    "6"
    ]
   },
   {
@@ -6874,7 +6951,7 @@
    "valeur": "La décision distingue le fait établi de l'indice isolé",
    "workflow": "alertes",
    "steps": [
-    "5"
+    "7"
    ]
   },
   {
@@ -6891,7 +6968,7 @@
    "valeur": "La confirmation reste humaine, mais documentée et rapide",
    "workflow": "alertes",
    "steps": [
-    "6"
+    "8"
    ]
   },
   {
@@ -6908,7 +6985,7 @@
    "valeur": "Les alertes ne sont ni écartées ni déclenchées sur appréciation isolée",
    "workflow": "alertes",
    "steps": [
-    "7"
+    "9"
    ]
   },
   {
@@ -6925,7 +7002,7 @@
    "valeur": "Chaque alerte confirmée devient un objet suivi et non un message",
    "workflow": "alertes",
    "steps": [
-    "8A"
+    "10A"
    ]
   },
   {
@@ -6942,7 +7019,7 @@
    "valeur": "Le doute déclenche une vérification au lieu d'un abandon silencieux",
    "workflow": "alertes",
    "steps": [
-    "8B"
+    "10B"
    ]
   },
   {
@@ -6959,7 +7036,7 @@
    "valeur": "Les faux positifs sont mesurés au lieu d'être simplement effacés",
    "workflow": "alertes",
    "steps": [
-    "8C"
+    "10C"
    ]
   },
   {
@@ -6977,7 +7054,7 @@
    "valeur": "L'alerte atteint ceux qui doivent agir, et personne d'autre",
    "workflow": "alertes",
    "steps": [
-    "9"
+    "11"
    ]
   },
   {
@@ -6995,7 +7072,7 @@
    "valeur": "Une alerte urgente ne se perd pas dans un canal inadapté",
    "workflow": "alertes",
    "steps": [
-    "10"
+    "12"
    ]
   },
   {
@@ -7012,7 +7089,7 @@
    "valeur": "Fin de l'incertitude sur la réception réelle d'une alerte critique",
    "workflow": "alertes",
    "steps": [
-    "11"
+    "13"
    ]
   },
   {
@@ -7029,7 +7106,7 @@
    "valeur": "Aucune alerte confirmée ne reste sans propriétaire identifié",
    "workflow": "alertes",
    "steps": [
-    "12"
+    "14"
    ]
   },
   {
@@ -7047,7 +7124,7 @@
    "valeur": "Le commandement voit l'ensemble des alertes en cours, y compris celles des autres échelons",
    "workflow": "alertes",
    "steps": [
-    "13"
+    "15"
    ]
   },
   {
@@ -7064,7 +7141,7 @@
    "valeur": "Les dépassements sont détectés avant d'être constatés trop tard",
    "workflow": "alertes",
    "steps": [
-    "14"
+    "16"
    ]
   },
   {
@@ -7081,7 +7158,7 @@
    "valeur": "Suivi continu sans surcharge administrative pour le responsable",
    "workflow": "alertes",
    "steps": [
-    "15A"
+    "17A"
    ]
   },
   {
@@ -7099,7 +7176,7 @@
    "valeur": "Les alertes bloquées remontent au bon niveau avec leur contexte, sans perte de temps",
    "workflow": "alertes",
    "steps": [
-    "15B"
+    "17B"
    ]
   },
   {
@@ -7117,7 +7194,7 @@
    "valeur": "Preuve complète que l'alerte a été traitée et contrôlée",
    "workflow": "alertes",
    "steps": [
-    "16"
+    "18"
    ]
   },
   {
@@ -7135,7 +7212,7 @@
    "valeur": "La chaîne d'alerte se règle sur ses résultats réels",
    "workflow": "alertes",
    "steps": [
-    "17"
+    "19"
    ]
   },
   {
@@ -7153,14 +7230,31 @@
    "valeur": "Toute alerte peut être reconstituée de son déclenchement à sa clôture",
    "workflow": "alertes",
    "steps": [
-    "18"
+    "20"
+   ]
+  },
+  {
+   "id": "svc:alertes:C22",
+   "type": "Service",
+   "ref": "C22",
+   "label": "Alerte réflexe",
+   "bullets": [
+    "Canal prioritaire vers l'autorité de permanence",
+    "Message minimal : quoi, où, quand, qui signale",
+    "Accusé de réception exigé",
+    "Trace de qui a été informé et quand"
+   ],
+   "valeur": "Le commandement est informé en quelques minutes ; la qualification complète suit sans le retarder",
+   "workflow": "alertes",
+   "steps": [
+    "3A"
    ]
   },
   {
    "id": "ind:alertes:1",
    "type": "Indicator",
    "label": "Délai signal → confirmation",
-   "at": "Étape 1 → étape 8A",
+   "at": "Étape 1 → étape 10A",
    "famille": "Délai",
    "sens": "À réduire",
    "workflow": "alertes",
@@ -7170,9 +7264,9 @@
   {
    "id": "ind:alertes:2",
    "type": "Indicator",
-   "label": "Taux de faux positifs",
-   "at": "Étape 8C · décision 7",
-   "famille": "Qualité",
+   "label": "Délai signal → notification réflexe",
+   "at": "Étape 1 → étape 3A",
+   "famille": "Délai",
    "sens": "À réduire",
    "workflow": "alertes",
    "familleTB": "F1",
@@ -7181,9 +7275,9 @@
   {
    "id": "ind:alertes:3",
    "type": "Indicator",
-   "label": "Délai notification → accusé de réception",
-   "at": "Étape 10 → étape 11",
-   "famille": "Délai",
+   "label": "Taux de faux positifs",
+   "at": "Étape 10C · décision 9",
+   "famille": "Qualité",
    "sens": "À réduire",
    "workflow": "alertes",
    "familleTB": "F1",
@@ -7192,9 +7286,9 @@
   {
    "id": "ind:alertes:4",
    "type": "Indicator",
-   "label": "Taux d'accusés non reçus",
-   "at": "Étape 11",
-   "famille": "Qualité",
+   "label": "Délai notification → accusé de réception",
+   "at": "Étape 12 → étape 13",
+   "famille": "Délai",
    "sens": "À réduire",
    "workflow": "alertes",
    "familleTB": "F1",
@@ -7203,9 +7297,9 @@
   {
    "id": "ind:alertes:5",
    "type": "Indicator",
-   "label": "Taux d'escalade hiérarchique",
-   "at": "Étape 15B · décision 14",
-   "famille": "Décision",
+   "label": "Taux d'accusés non reçus",
+   "at": "Étape 13",
+   "famille": "Qualité",
    "sens": "À réduire",
    "workflow": "alertes",
    "familleTB": "F1",
@@ -7214,8 +7308,19 @@
   {
    "id": "ind:alertes:6",
    "type": "Indicator",
+   "label": "Taux d'escalade hiérarchique",
+   "at": "Étape 17B · décision 16",
+   "famille": "Décision",
+   "sens": "À réduire",
+   "workflow": "alertes",
+   "familleTB": "F1",
+   "maillon": "M5"
+  },
+  {
+   "id": "ind:alertes:7",
+   "type": "Indicator",
    "label": "Délai de clôture d'une alerte",
-   "at": "Étape 8A → étape 16",
+   "at": "Étape 10A → étape 18",
    "famille": "Délai",
    "sens": "À réduire",
    "workflow": "alertes",
@@ -9027,7 +9132,7 @@
    "type": "Step",
    "num": "1",
    "label": "Situation opérationnelle à traiter",
-   "desc": "Incident, crise, menace, vulnérabilité, besoin logistique ou situation complexe",
+   "desc": "Incident, crise, menace, vulnérabilité, besoin logistique, situation complexe ou alerte immédiate",
    "nature": "Étape métier",
    "workflow": "decision",
    "order": 1,
@@ -17383,7 +17488,7 @@
    "cs": "CS05",
    "sub": "detection, alertes",
    "order": 5,
-   "indicateurs": 11
+   "indicateurs": 12
   },
   {
    "id": "maillon:M6",
@@ -17445,9 +17550,9 @@
    "maillons": "M1, M4, M5 : vue du commandement",
    "produits": "Carte de situation et vues par habilitation (geospatial C10, C16, C17, C19) · situation consolidée (recherche C12) · supervision consolidée des alertes (alertes C15) · situation mise à jour par l'exécution (execution C21) · tableau de couverture du plan de recherche (orientation C14)",
    "manques": "Sources silencieuses (indicateur de bout en bout 5).",
-   "indicateurs": 11,
+   "indicateurs": 12,
    "parNature": {
-    "Délai": 5,
+    "Délai": 6,
     "Qualité": 4,
     "Charge": 1,
     "Décision": 1
@@ -17753,7 +17858,7 @@
    "label": "Attente humaine (validations en cours)",
    "famille": "transverse",
    "maillon": "tous",
-   "corpus": "Étapes humaines des 25 logigrammes : validation ét. 8A, 8B, 9, 11A, 11B, 12 · alertes ét. 6, 16 · decision ét. 6, 7, 8 · execution ét. 14 · diffusion ét. 8A, 8B · incident ét. 14, 17 · retex ét. 6 · geospatial ét. 13 · collecte ét. 5 · logistique ét. 9 · ia ét. 7 · structuration ét. 11B · continuite ét. 4, 8, 17A · indicateurs validation (délai d'attente en revue d'expert, recours à l'expertise), structuration (charge de correction humaine), brq (charge de relecture), ia (temps d'analyse humaine)",
+   "corpus": "Étapes humaines des 25 logigrammes : validation ét. 8A, 8B, 9, 11A, 11B, 12 · alertes ét. 3A, 8, 18 · decision ét. 6, 7, 8 · execution ét. 14 · diffusion ét. 8A, 8B · incident ét. 14, 17 · retex ét. 6 · geospatial ét. 13 · collecte ét. 5 · logistique ét. 9 · ia ét. 7 · structuration ét. 11B · continuite ét. 4, 8, 17A · indicateurs validation (délai d'attente en revue d'expert, recours à l'expertise), structuration (charge de correction humaine), brq (charge de relecture), ia (temps d'analyse humaine)",
    "statut": "partiel",
    "note": "Indicateur 2 : temps plateforme contre temps d'attente humaine. Le tableau le plus stratégique pour l'organisation : il montre les ralentissements qui tiennent à l'institution plutôt qu'à la machine, et où l'attente est une garantie voulue.",
    "order": 18
@@ -17955,7 +18060,7 @@
    "pal": "team",
    "perimetre": "CS05.1 à CS05.6 - detection, alertes.",
    "agents": "Correlation : detection C08 · Trend : detection C05 · Anomaly Detection : detection C07 · Threat Assessment : detection C10 · Vulnerability : detection C01, C12 · Hypothesis : detection C09 · Early Warning : detection C12, alertes C01–C02 · Alert Production : alertes C02–C08, C11–C19",
-   "ecart": "La gestion des alertes appartient entièrement à CS05 (arbitrage 2 du registre) : l'agent de production et de suivi des alertes relève de T5, et non de l'équipe de production. Confirmation et clôture (alertes, étapes 6 et 16) restent humaines."
+   "ecart": "La gestion des alertes appartient entièrement à CS05 (arbitrage 2 du registre) : l'agent de production et de suivi des alertes relève de T5, et non de l'équipe de production. Confirmation et clôture (alertes, étapes 8 et 18) restent humaines."
   },
   {
    "id": "team:T6",
@@ -18136,7 +18241,7 @@
    "type": "ArchitecturePoint",
    "label": "Gestion des alertes : frontière entre détection (CS05) et coordination (CS08).",
    "kind": "Arbitrage",
-   "detail": "Les étapes 1 à 8 qualifient et confirment : détection. Les étapes 9 à 16 notifient, affectent, suivent et escaladent : coordination. Le rattachement principal à CS05 est retenu par cohérence de lecture ; l'alternative consiste à scinder la sous-capacité CS05.6 vers CS08.",
+   "detail": "Les étapes 1 à 10 qualifient et confirment : détection ; en cas de danger immédiat, la voie réflexe (étape 3A) informe le commandement dès le signal. Les étapes 11 à 18 notifient, affectent, suivent et escaladent : coordination. Le rattachement principal à CS05 est retenu par cohérence de lecture ; l'alternative consiste à scinder la sous-capacité CS05.6 vers CS08.",
    "origine": "capacites",
    "order": 2
   },
@@ -18330,6 +18435,15 @@
    "order": 23
   },
   {
+   "id": "point:24",
+   "type": "ArchitecturePoint",
+   "label": "Alerte réflexe : seuil du danger immédiat, délai du compte rendu et autorité de permanence à fixer par l'institution.",
+   "kind": "Manque",
+   "detail": "La voie réflexe décrit le circuit de l'information lorsqu'une unité constate un danger sur le terrain : compte rendu immédiat (collecte, étape 5), notification du commandement sans attendre la qualification (alertes, étapes 2 et 3A), entrée en aide à la décision (decision, étape 1), besoin de renseignement urgent (orientation, étape 8D). Elle ne fixe ni ce qui constitue un danger immédiat, ni le délai du compte rendu, ni l'autorité de permanence et l'ordre des personnes à prévenir : ces éléments relèvent de la doctrine de l'institution et sont à instruire avec le commandement.",
+   "origine": "capacites",
+   "order": 24
+  },
+  {
    "id": "fd:1",
    "type": "DecisionSheet",
    "label": "Sécurisation des données, des échanges et des secrets : sous-capacité diffuse, logigramme, ou niveau 4 ?",
@@ -18440,6 +18554,34 @@
    "point": 19,
    "cs": "CS09.2",
    "order": 4
+  },
+  {
+   "id": "fd:5",
+   "type": "DecisionSheet",
+   "label": "Alerte réflexe : qui fixe le seuil du danger immédiat, le délai du compte rendu et l'autorité à prévenir ?",
+   "question": "Lorsqu'une unité constate un incident, qu'est-ce qui constitue un danger immédiat justifiant de prévenir le commandement avant toute qualification, dans quel délai le compte rendu doit-il partir, et quelle autorité de permanence le reçoit en premier ?",
+   "couvert": "Le circuit de l'information est décrit de bout en bout : contrôle de l'urgence et compte rendu immédiat par l'unité (collecte, étape 5 ; collecte C04) ; décision de danger immédiat et notification du commandement sans attendre la qualification, avec message minimal, accusé de réception et trace de qui a été informé (alertes, étapes 2 et 3A ; alertes C22) ; poursuite de la qualification, de la gravité et de la confiance en parallèle (alertes C02) ; entrée en aide à la décision (decision C01) ; besoin de renseignement urgent sans mise en concurrence (orientation C23) ; mesure du délai entre le signal et la notification réflexe (indicateur de la gestion des alertes).",
+   "nonCouvert": "Les critères du danger immédiat, le délai maximal du compte rendu, la désignation de l'autorité de permanence et l'ordre des personnes à prévenir, la conduite à tenir par l'unité sur place, et les règles qui encadrent la réaction elle-même.",
+   "competent": "Commandement, pour la définition du danger immédiat, de l'autorité de permanence et de la chaîne à prévenir ; autorité de sécurité, pour la diffusion d'un compte rendu qui n'a pas encore été qualifié.",
+   "options": [
+    {
+     "titre": "A : Critères et délais fixés par la doctrine, appliqués par la plateforme",
+     "consequences": "La décision de danger immédiat (alertes, étape 2) s'appuie sur une liste fixée par l'institution et paramétrée dans l'alerte réflexe (alertes C22). Réaction homogène d'une unité à l'autre ; la liste doit être tenue à jour et couvrir les cas imprévus."
+    },
+    {
+     "titre": "B : Critères indicatifs proposés par la plateforme, l'appréciation reste à l'unité",
+     "consequences": "La plateforme signale les situations qui ressemblent à un danger immédiat ; l'unité ou la permanence décide. Plus souple, au prix d'une réaction qui dépend de l'appréciation de chacun."
+    },
+    {
+     "titre": "C : Appréciation entièrement laissée à l'unité qui constate",
+     "consequences": "Aucun paramétrage : la décision 2 est humaine de bout en bout. Le circuit reste décrit, mais ni le délai ni l'homogénéité de la réaction ne peuvent être mesurés contre une règle."
+    }
+   ],
+   "eclairage": "Le corpus établit que la voie réflexe ne retarde rien : la notification de l'étape 3A précède la qualification, qui se poursuit. Il établit aussi qu'un compte rendu non qualifié circule alors avant tout contrôle de confiance : le risque de fausse alerte est accepté au profit du délai, et la mesure des faux positifs (alertes, étape 10C) s'applique aussi à cette voie.",
+   "effets": "Aucune option ne modifie la carte des capacités. Les options A et B demandent de paramétrer l'alerte réflexe (alertes C22) ; l'option C laisse la décision 2 entièrement humaine.",
+   "point": 24,
+   "cs": "CS05.5",
+   "order": 5
   },
   {
    "id": "ph0:programme",
@@ -19932,7 +20074,7 @@
    "type": "GUARANTEES",
    "from": "CS05",
    "to": "gar:confidentialite",
-   "text": "Ciblage des destinataires par habilitation, besoin d'en connaître, zone de compétence et niveau hiérarchique (alertes, étape 9) ; version de notification conforme à l'habilitation (étape 10)."
+   "text": "Ciblage des destinataires par habilitation, besoin d'en connaître, zone de compétence et niveau hiérarchique (alertes, étape 11) ; version de notification conforme à l'habilitation (étape 12)."
   },
   {
    "type": "GUARANTEES",
@@ -19950,7 +20092,7 @@
    "type": "GUARANTEES",
    "from": "CS05",
    "to": "gar:auditabilite",
-   "text": "Numéro d'alerte unique, horodatage et autorité confirmante (alertes, étape 8A) ; accusés de réception tracés (étape 11) ; clôture officielle et historisée (étape 16) ; hypothèses explicables (detection, service C09)."
+   "text": "Numéro d'alerte unique, horodatage et autorité confirmante (alertes, étape 10A) ; accusés de réception tracés (étape 13) ; clôture officielle et historisée (étape 18) ; hypothèses explicables (detection, service C09)."
   },
   {
    "type": "GUARANTEES",
@@ -19962,7 +20104,7 @@
    "type": "GUARANTEES",
    "from": "CS05",
    "to": "gar:controle_humain",
-   "text": "Validation humaine et orientation (detection, étape 11) ; validation humaine de l'alerte et clôture (alertes, étapes 6 et 16) ; décision de suite à donner à trois issues (alertes, décision 7)."
+   "text": "Validation humaine et orientation (detection, étape 11) ; notification immédiate du commandement en cas de danger immédiat (alertes, étape 3A) ; validation humaine de l'alerte et clôture (alertes, étapes 8 et 18) ; décision de suite à donner à trois issues (alertes, décision 9)."
   },
   {
    "type": "HAS_SUBCAPABILITY",
@@ -20407,6 +20549,15 @@
   },
   {
    "type": "DEPENDS_ON",
+   "from": "CS01",
+   "to": "CS05",
+   "quoi": "Danger immédiat signalé par une unité : compte rendu immédiat qui déclenche l'alerte",
+   "nature": "produit",
+   "all": false,
+   "passages": 1
+  },
+  {
+   "type": "DEPENDS_ON",
    "from": "CS02",
    "to": "CS03",
    "quoi": "Connaissance structurée et officialisée",
@@ -20475,7 +20626,7 @@
    "quoi": "Menace ou vulnérabilité qualifiée ; alerte confirmée",
    "nature": "produit",
    "all": false,
-   "passages": 1
+   "passages": 2
   },
   {
    "type": "DEPENDS_ON",
@@ -20511,7 +20662,7 @@
    "quoi": "Orientation : besoin de renseignement à couvrir (decision : étape 8 ; detection : étape 11)",
    "nature": "orientation",
    "all": false,
-   "passages": 2
+   "passages": 3
   },
   {
    "type": "DEPENDS_ON",
@@ -20835,74 +20986,80 @@
   {
    "type": "HAS_STEP",
    "from": "wf:orientation",
-   "to": "step:orientation:9",
+   "to": "step:orientation:8D",
    "order": 11
   },
   {
    "type": "HAS_STEP",
    "from": "wf:orientation",
-   "to": "step:orientation:10",
+   "to": "step:orientation:9",
    "order": 12
   },
   {
    "type": "HAS_STEP",
    "from": "wf:orientation",
-   "to": "step:orientation:11",
+   "to": "step:orientation:10",
    "order": 13
   },
   {
    "type": "HAS_STEP",
    "from": "wf:orientation",
-   "to": "step:orientation:12",
+   "to": "step:orientation:11",
    "order": 14
   },
   {
    "type": "HAS_STEP",
    "from": "wf:orientation",
-   "to": "step:orientation:13",
+   "to": "step:orientation:12",
    "order": 15
   },
   {
    "type": "HAS_STEP",
    "from": "wf:orientation",
-   "to": "step:orientation:14",
+   "to": "step:orientation:13",
    "order": 16
   },
   {
    "type": "HAS_STEP",
    "from": "wf:orientation",
-   "to": "step:orientation:15",
+   "to": "step:orientation:14",
    "order": 17
   },
   {
    "type": "HAS_STEP",
    "from": "wf:orientation",
-   "to": "step:orientation:16A",
+   "to": "step:orientation:15",
    "order": 18
   },
   {
    "type": "HAS_STEP",
    "from": "wf:orientation",
-   "to": "step:orientation:16B",
+   "to": "step:orientation:16A",
    "order": 19
   },
   {
    "type": "HAS_STEP",
    "from": "wf:orientation",
-   "to": "step:orientation:17",
+   "to": "step:orientation:16B",
    "order": 20
   },
   {
    "type": "HAS_STEP",
    "from": "wf:orientation",
-   "to": "step:orientation:18",
+   "to": "step:orientation:17",
    "order": 21
   },
   {
    "type": "HAS_STEP",
    "from": "wf:orientation",
-   "to": "step:orientation:19",
+   "to": "step:orientation:18",
    "order": 22
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:orientation",
+   "to": "step:orientation:19",
+   "order": 23
   },
   {
    "type": "FLOWS_TO",
@@ -20966,6 +21123,20 @@
    "to": "step:orientation:8C",
    "label": "Non recevable",
    "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:orientation:7",
+   "to": "step:orientation:8D",
+   "label": "Besoin urgent",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:orientation:8D",
+   "to": "step:orientation:9",
+   "label": "",
+   "decision": false
   },
   {
    "type": "FLOWS_TO",
@@ -21282,6 +21453,16 @@
    "type": "SUPPORTS",
    "from": "svc:orientation:C22",
    "to": "step:orientation:19"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:orientation",
+   "to": "svc:orientation:C23"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:orientation:C23",
+   "to": "step:orientation:8D"
   },
   {
    "type": "MEASURES",
@@ -24704,97 +24885,97 @@
   {
    "type": "HAS_STEP",
    "from": "wf:alertes",
-   "to": "step:alertes:3",
+   "to": "step:alertes:3A",
    "order": 3
   },
   {
    "type": "HAS_STEP",
    "from": "wf:alertes",
-   "to": "step:alertes:4",
+   "to": "step:alertes:3B",
    "order": 4
   },
   {
    "type": "HAS_STEP",
    "from": "wf:alertes",
-   "to": "step:alertes:5",
+   "to": "step:alertes:4",
    "order": 5
   },
   {
    "type": "HAS_STEP",
    "from": "wf:alertes",
-   "to": "step:alertes:6",
+   "to": "step:alertes:5",
    "order": 6
   },
   {
    "type": "HAS_STEP",
    "from": "wf:alertes",
-   "to": "step:alertes:7",
+   "to": "step:alertes:6",
    "order": 7
   },
   {
    "type": "HAS_STEP",
    "from": "wf:alertes",
-   "to": "step:alertes:8A",
+   "to": "step:alertes:7",
    "order": 8
   },
   {
    "type": "HAS_STEP",
    "from": "wf:alertes",
-   "to": "step:alertes:8B",
+   "to": "step:alertes:8",
    "order": 9
   },
   {
    "type": "HAS_STEP",
    "from": "wf:alertes",
-   "to": "step:alertes:8C",
+   "to": "step:alertes:9",
    "order": 10
   },
   {
    "type": "HAS_STEP",
    "from": "wf:alertes",
-   "to": "step:alertes:9",
+   "to": "step:alertes:10A",
    "order": 11
   },
   {
    "type": "HAS_STEP",
    "from": "wf:alertes",
-   "to": "step:alertes:10",
+   "to": "step:alertes:10B",
    "order": 12
   },
   {
    "type": "HAS_STEP",
    "from": "wf:alertes",
-   "to": "step:alertes:11",
+   "to": "step:alertes:10C",
    "order": 13
   },
   {
    "type": "HAS_STEP",
    "from": "wf:alertes",
-   "to": "step:alertes:12",
+   "to": "step:alertes:11",
    "order": 14
   },
   {
    "type": "HAS_STEP",
    "from": "wf:alertes",
-   "to": "step:alertes:13",
+   "to": "step:alertes:12",
    "order": 15
   },
   {
    "type": "HAS_STEP",
    "from": "wf:alertes",
-   "to": "step:alertes:14",
+   "to": "step:alertes:13",
    "order": 16
   },
   {
    "type": "HAS_STEP",
    "from": "wf:alertes",
-   "to": "step:alertes:15A",
+   "to": "step:alertes:14",
    "order": 17
   },
   {
    "type": "HAS_STEP",
    "from": "wf:alertes",
-   "to": "step:alertes:15B",
+   "to": "step:alertes:15",
    "order": 18
   },
   {
@@ -24806,14 +24987,32 @@
   {
    "type": "HAS_STEP",
    "from": "wf:alertes",
-   "to": "step:alertes:17",
+   "to": "step:alertes:17A",
    "order": 20
   },
   {
    "type": "HAS_STEP",
    "from": "wf:alertes",
-   "to": "step:alertes:18",
+   "to": "step:alertes:17B",
    "order": 21
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:alertes",
+   "to": "step:alertes:18",
+   "order": 22
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:alertes",
+   "to": "step:alertes:19",
+   "order": 23
+  },
+  {
+   "type": "HAS_STEP",
+   "from": "wf:alertes",
+   "to": "step:alertes:20",
+   "order": 24
   },
   {
    "type": "FLOWS_TO",
@@ -24825,13 +25024,27 @@
   {
    "type": "FLOWS_TO",
    "from": "step:alertes:2",
-   "to": "step:alertes:3",
+   "to": "step:alertes:3A",
+   "label": "Oui",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:alertes:2",
+   "to": "step:alertes:3B",
+   "label": "Non",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:alertes:3A",
+   "to": "step:alertes:4",
    "label": "",
    "decision": false
   },
   {
    "type": "FLOWS_TO",
-   "from": "step:alertes:3",
+   "from": "step:alertes:3B",
    "to": "step:alertes:4",
    "label": "",
    "decision": false
@@ -24860,27 +25073,13 @@
   {
    "type": "FLOWS_TO",
    "from": "step:alertes:7",
-   "to": "step:alertes:8A",
-   "label": "Alerte confirmée",
-   "decision": true
+   "to": "step:alertes:8",
+   "label": "",
+   "decision": false
   },
   {
    "type": "FLOWS_TO",
-   "from": "step:alertes:7",
-   "to": "step:alertes:8B",
-   "label": "Vérification requise",
-   "decision": true
-  },
-  {
-   "type": "FLOWS_TO",
-   "from": "step:alertes:7",
-   "to": "step:alertes:8C",
-   "label": "Fausse alerte",
-   "decision": true
-  },
-  {
-   "type": "FLOWS_TO",
-   "from": "step:alertes:8A",
+   "from": "step:alertes:8",
    "to": "step:alertes:9",
    "label": "",
    "decision": false
@@ -24888,13 +25087,27 @@
   {
    "type": "FLOWS_TO",
    "from": "step:alertes:9",
-   "to": "step:alertes:10",
-   "label": "",
-   "decision": false
+   "to": "step:alertes:10A",
+   "label": "Alerte confirmée",
+   "decision": true
   },
   {
    "type": "FLOWS_TO",
-   "from": "step:alertes:10",
+   "from": "step:alertes:9",
+   "to": "step:alertes:10B",
+   "label": "Vérification requise",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:alertes:9",
+   "to": "step:alertes:10C",
+   "label": "Fausse alerte",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:alertes:10A",
    "to": "step:alertes:11",
    "label": "",
    "decision": false
@@ -24923,27 +25136,13 @@
   {
    "type": "FLOWS_TO",
    "from": "step:alertes:14",
-   "to": "step:alertes:15A",
-   "label": "Oui",
-   "decision": true
-  },
-  {
-   "type": "FLOWS_TO",
-   "from": "step:alertes:14",
-   "to": "step:alertes:15B",
-   "label": "Non",
-   "decision": true
-  },
-  {
-   "type": "FLOWS_TO",
-   "from": "step:alertes:15A",
-   "to": "step:alertes:16",
+   "to": "step:alertes:15",
    "label": "",
    "decision": false
   },
   {
    "type": "FLOWS_TO",
-   "from": "step:alertes:15B",
+   "from": "step:alertes:15",
    "to": "step:alertes:16",
    "label": "",
    "decision": false
@@ -24951,21 +25150,49 @@
   {
    "type": "FLOWS_TO",
    "from": "step:alertes:16",
-   "to": "step:alertes:17",
-   "label": "",
-   "decision": false
+   "to": "step:alertes:17A",
+   "label": "Oui",
+   "decision": true
   },
   {
    "type": "FLOWS_TO",
-   "from": "step:alertes:17",
+   "from": "step:alertes:16",
+   "to": "step:alertes:17B",
+   "label": "Non",
+   "decision": true
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:alertes:17A",
    "to": "step:alertes:18",
    "label": "",
    "decision": false
   },
   {
+   "type": "FLOWS_TO",
+   "from": "step:alertes:17B",
+   "to": "step:alertes:18",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:alertes:18",
+   "to": "step:alertes:19",
+   "label": "",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:alertes:19",
+   "to": "step:alertes:20",
+   "label": "",
+   "decision": false
+  },
+  {
    "type": "LOOPS_TO",
-   "from": "step:alertes:8B",
-   "to": "step:alertes:3",
+   "from": "step:alertes:10B",
+   "to": "step:alertes:5",
    "label": "Nouvelle vérification"
   },
   {
@@ -24986,7 +25213,7 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C02",
-   "to": "step:alertes:2"
+   "to": "step:alertes:4"
   },
   {
    "type": "HAS_SERVICE",
@@ -24996,7 +25223,7 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C03",
-   "to": "step:alertes:3"
+   "to": "step:alertes:5"
   },
   {
    "type": "HAS_SERVICE",
@@ -25006,7 +25233,7 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C04",
-   "to": "step:alertes:4"
+   "to": "step:alertes:6"
   },
   {
    "type": "HAS_SERVICE",
@@ -25016,7 +25243,7 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C05",
-   "to": "step:alertes:5"
+   "to": "step:alertes:7"
   },
   {
    "type": "HAS_SERVICE",
@@ -25026,7 +25253,7 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C06",
-   "to": "step:alertes:6"
+   "to": "step:alertes:8"
   },
   {
    "type": "HAS_SERVICE",
@@ -25036,7 +25263,7 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C07",
-   "to": "step:alertes:7"
+   "to": "step:alertes:9"
   },
   {
    "type": "HAS_SERVICE",
@@ -25046,7 +25273,7 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C08",
-   "to": "step:alertes:8A"
+   "to": "step:alertes:10A"
   },
   {
    "type": "HAS_SERVICE",
@@ -25056,7 +25283,7 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C09",
-   "to": "step:alertes:8B"
+   "to": "step:alertes:10B"
   },
   {
    "type": "HAS_SERVICE",
@@ -25066,7 +25293,7 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C10",
-   "to": "step:alertes:8C"
+   "to": "step:alertes:10C"
   },
   {
    "type": "HAS_SERVICE",
@@ -25076,7 +25303,7 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C11",
-   "to": "step:alertes:9"
+   "to": "step:alertes:11"
   },
   {
    "type": "HAS_SERVICE",
@@ -25086,7 +25313,7 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C12",
-   "to": "step:alertes:10"
+   "to": "step:alertes:12"
   },
   {
    "type": "HAS_SERVICE",
@@ -25096,7 +25323,7 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C13",
-   "to": "step:alertes:11"
+   "to": "step:alertes:13"
   },
   {
    "type": "HAS_SERVICE",
@@ -25106,7 +25333,7 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C14",
-   "to": "step:alertes:12"
+   "to": "step:alertes:14"
   },
   {
    "type": "HAS_SERVICE",
@@ -25116,7 +25343,7 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C15",
-   "to": "step:alertes:13"
+   "to": "step:alertes:15"
   },
   {
    "type": "HAS_SERVICE",
@@ -25126,7 +25353,7 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C16",
-   "to": "step:alertes:14"
+   "to": "step:alertes:16"
   },
   {
    "type": "HAS_SERVICE",
@@ -25136,7 +25363,7 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C17",
-   "to": "step:alertes:15A"
+   "to": "step:alertes:17A"
   },
   {
    "type": "HAS_SERVICE",
@@ -25146,7 +25373,7 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C18",
-   "to": "step:alertes:15B"
+   "to": "step:alertes:17B"
   },
   {
    "type": "HAS_SERVICE",
@@ -25156,7 +25383,7 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C19",
-   "to": "step:alertes:16"
+   "to": "step:alertes:18"
   },
   {
    "type": "HAS_SERVICE",
@@ -25166,7 +25393,7 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C20",
-   "to": "step:alertes:17"
+   "to": "step:alertes:19"
   },
   {
    "type": "HAS_SERVICE",
@@ -25176,13 +25403,23 @@
   {
    "type": "SUPPORTS",
    "from": "svc:alertes:C21",
-   "to": "step:alertes:18"
+   "to": "step:alertes:20"
+  },
+  {
+   "type": "HAS_SERVICE",
+   "from": "wf:alertes",
+   "to": "svc:alertes:C22"
+  },
+  {
+   "type": "SUPPORTS",
+   "from": "svc:alertes:C22",
+   "to": "step:alertes:3A"
   },
   {
    "type": "MEASURES",
    "from": "ind:alertes:1",
    "to": "wf:alertes",
-   "at": "Étape 1 → étape 8A"
+   "at": "Étape 1 → étape 10A"
   },
   {
    "type": "IN_FAMILY",
@@ -25198,7 +25435,7 @@
    "type": "MEASURES",
    "from": "ind:alertes:2",
    "to": "wf:alertes",
-   "at": "Étape 8C · décision 7"
+   "at": "Étape 1 → étape 3A"
   },
   {
    "type": "IN_FAMILY",
@@ -25214,7 +25451,7 @@
    "type": "MEASURES",
    "from": "ind:alertes:3",
    "to": "wf:alertes",
-   "at": "Étape 10 → étape 11"
+   "at": "Étape 10C · décision 9"
   },
   {
    "type": "IN_FAMILY",
@@ -25230,7 +25467,7 @@
    "type": "MEASURES",
    "from": "ind:alertes:4",
    "to": "wf:alertes",
-   "at": "Étape 11"
+   "at": "Étape 12 → étape 13"
   },
   {
    "type": "IN_FAMILY",
@@ -25246,7 +25483,7 @@
    "type": "MEASURES",
    "from": "ind:alertes:5",
    "to": "wf:alertes",
-   "at": "Étape 15B · décision 14"
+   "at": "Étape 13"
   },
   {
    "type": "IN_FAMILY",
@@ -25262,7 +25499,7 @@
    "type": "MEASURES",
    "from": "ind:alertes:6",
    "to": "wf:alertes",
-   "at": "Étape 8A → étape 16"
+   "at": "Étape 17B · décision 16"
   },
   {
    "type": "IN_FAMILY",
@@ -25272,6 +25509,22 @@
   {
    "type": "ON_MAILLON",
    "from": "ind:alertes:6",
+   "to": "maillon:M5"
+  },
+  {
+   "type": "MEASURES",
+   "from": "ind:alertes:7",
+   "to": "wf:alertes",
+   "at": "Étape 10A → étape 18"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "ind:alertes:7",
+   "to": "fam:F1"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "ind:alertes:7",
    "to": "maillon:M5"
   },
   {
@@ -35359,18 +35612,21 @@
    "type": "REALIZED_BY",
    "from": "CS05.5",
    "to": "wf:alertes",
-   "spec": "étapes 1 à 8C",
+   "spec": "étapes 1 à 10C",
    "steps": [
     "1",
     "2",
-    "3",
+    "3A",
+    "3B",
     "4",
     "5",
     "6",
     "7",
-    "8A",
-    "8B",
-    "8C"
+    "8",
+    "9",
+    "10A",
+    "10B",
+    "10C"
    ]
   },
   {
@@ -35385,7 +35641,12 @@
   },
   {
    "type": "REALIZES",
-   "from": "step:alertes:3",
+   "from": "step:alertes:3A",
+   "to": "CS05.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:alertes:3B",
    "to": "CS05.5"
   },
   {
@@ -35410,17 +35671,27 @@
   },
   {
    "type": "REALIZES",
-   "from": "step:alertes:8A",
+   "from": "step:alertes:8",
    "to": "CS05.5"
   },
   {
    "type": "REALIZES",
-   "from": "step:alertes:8B",
+   "from": "step:alertes:9",
    "to": "CS05.5"
   },
   {
    "type": "REALIZES",
-   "from": "step:alertes:8C",
+   "from": "step:alertes:10A",
+   "to": "CS05.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:alertes:10B",
+   "to": "CS05.5"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:alertes:10C",
    "to": "CS05.5"
   },
   {
@@ -35474,33 +35745,28 @@
    "to": "CS05.5"
   },
   {
+   "type": "ENABLES",
+   "from": "svc:alertes:C22",
+   "to": "CS05.5"
+  },
+  {
    "type": "REALIZED_BY",
    "from": "CS05.6",
    "to": "wf:alertes",
-   "spec": "étapes 9 à 18",
+   "spec": "étapes 11 à 20",
    "steps": [
-    "9",
-    "10",
     "11",
     "12",
     "13",
     "14",
-    "15A",
-    "15B",
+    "15",
     "16",
-    "17",
-    "18"
+    "17A",
+    "17B",
+    "18",
+    "19",
+    "20"
    ]
-  },
-  {
-   "type": "REALIZES",
-   "from": "step:alertes:9",
-   "to": "CS05.6"
-  },
-  {
-   "type": "REALIZES",
-   "from": "step:alertes:10",
-   "to": "CS05.6"
   },
   {
    "type": "REALIZES",
@@ -35524,12 +35790,7 @@
   },
   {
    "type": "REALIZES",
-   "from": "step:alertes:15A",
-   "to": "CS05.6"
-  },
-  {
-   "type": "REALIZES",
-   "from": "step:alertes:15B",
+   "from": "step:alertes:15",
    "to": "CS05.6"
   },
   {
@@ -35539,12 +35800,27 @@
   },
   {
    "type": "REALIZES",
-   "from": "step:alertes:17",
+   "from": "step:alertes:17A",
+   "to": "CS05.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:alertes:17B",
    "to": "CS05.6"
   },
   {
    "type": "REALIZES",
    "from": "step:alertes:18",
+   "to": "CS05.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:alertes:19",
+   "to": "CS05.6"
+  },
+  {
+   "type": "REALIZES",
+   "from": "step:alertes:20",
    "to": "CS05.6"
   },
   {
@@ -38437,14 +38713,14 @@
    "type": "REALIZED_BY",
    "from": "CS10.5",
    "to": "wf:alertes",
-   "spec": "étape 17",
+   "spec": "étape 19",
    "steps": [
-    "17"
+    "19"
    ]
   },
   {
    "type": "REALIZES",
-   "from": "step:alertes:17",
+   "from": "step:alertes:19",
    "to": "CS10.5"
   },
   {
@@ -38584,6 +38860,18 @@
   },
   {
    "type": "PASSES_TO",
+   "from": "step:collecte:5",
+   "to": "step:alertes:1",
+   "nature": "suite",
+   "cite": "compte rendu immédiat qui déclenche l'alerte",
+   "cote": "de",
+   "de": "CS01",
+   "vers": "CS05",
+   "hors": false,
+   "order": 3
+  },
+  {
+   "type": "PASSES_TO",
    "from": "step:collecte:12",
    "to": "step:orientation:12",
    "nature": "appui",
@@ -38592,7 +38880,7 @@
    "de": "CS01",
    "vers": "CS01",
    "hors": false,
-   "order": 3
+   "order": 4
   },
   {
    "type": "PASSES_TO",
@@ -38604,7 +38892,7 @@
    "de": "CS01",
    "vers": "CS02",
    "hors": false,
-   "order": 4
+   "order": 5
   },
   {
    "type": "PASSES_TO",
@@ -38616,7 +38904,7 @@
    "de": "CS01",
    "vers": "CS03",
    "hors": true,
-   "order": 5
+   "order": 6
   },
   {
    "type": "PASSES_TO",
@@ -38628,7 +38916,7 @@
    "de": "CS02",
    "vers": "CS02",
    "hors": false,
-   "order": 6
+   "order": 7
   },
   {
    "type": "PASSES_TO",
@@ -38640,7 +38928,7 @@
    "de": "CS02",
    "vers": "CS03",
    "hors": false,
-   "order": 7
+   "order": 8
   },
   {
    "type": "PASSES_TO",
@@ -38652,7 +38940,7 @@
    "de": "CS03",
    "vers": "CS04",
    "hors": false,
-   "order": 8
+   "order": 9
   },
   {
    "type": "PASSES_TO",
@@ -38664,7 +38952,7 @@
    "de": "CS03",
    "vers": "CS01",
    "hors": true,
-   "order": 9
+   "order": 10
   },
   {
    "type": "PASSES_TO",
@@ -38676,7 +38964,7 @@
    "de": "CS04",
    "vers": "CS07",
    "hors": false,
-   "order": 10
+   "order": 11
   },
   {
    "type": "PASSES_TO",
@@ -38688,7 +38976,7 @@
    "de": "CS04",
    "vers": "CS06",
    "hors": false,
-   "order": 11
+   "order": 12
   },
   {
    "type": "PASSES_TO",
@@ -38700,7 +38988,7 @@
    "de": "CS04",
    "vers": "CS09",
    "hors": false,
-   "order": 12
+   "order": 13
   },
   {
    "type": "PASSES_TO",
@@ -38712,7 +39000,7 @@
    "de": "CS05",
    "vers": "CS05",
    "hors": false,
-   "order": 13
+   "order": 14
   },
   {
    "type": "PASSES_TO",
@@ -38724,7 +39012,7 @@
    "de": "CS05",
    "vers": "CS01",
    "hors": false,
-   "order": 14
+   "order": 15
   },
   {
    "type": "PASSES_TO",
@@ -38736,26 +39024,14 @@
    "de": "CS05",
    "vers": "CS07",
    "hors": false,
-   "order": 15
-  },
-  {
-   "type": "PASSES_TO",
-   "from": "step:alertes:8A",
-   "to": "step:production:1",
-   "nature": "suite",
-   "cite": "événement critique, alerte",
-   "cote": "vers",
-   "de": "CS05",
-   "vers": "CS06",
-   "hors": false,
    "order": 16
   },
   {
    "type": "PASSES_TO",
-   "from": "step:alertes:8A",
-   "to": "step:brq:1",
+   "from": "step:alertes:10A",
+   "to": "step:production:1",
    "nature": "suite",
-   "cite": "demande hiérarchique, alerte",
+   "cite": "événement critique, alerte",
    "cote": "vers",
    "de": "CS05",
    "vers": "CS06",
@@ -38764,7 +39040,43 @@
   },
   {
    "type": "PASSES_TO",
-   "from": "step:alertes:8B",
+   "from": "step:alertes:10A",
+   "to": "step:brq:1",
+   "nature": "suite",
+   "cite": "demande hiérarchique, alerte",
+   "cote": "vers",
+   "de": "CS05",
+   "vers": "CS06",
+   "hors": false,
+   "order": 18
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:alertes:3A",
+   "to": "step:decision:1",
+   "nature": "suite",
+   "cite": "alerte immédiate",
+   "cote": "vers",
+   "de": "CS05",
+   "vers": "CS07",
+   "hors": false,
+   "order": 19
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:alertes:10A",
+   "to": "step:orientation:1",
+   "nature": "suite",
+   "cite": "incident ou alerte confirmée",
+   "cote": "vers",
+   "de": "CS05",
+   "vers": "CS01",
+   "hors": false,
+   "order": 20
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:alertes:10B",
    "to": "step:collecte:1",
    "nature": "suite",
    "cite": "vérification ou collecte complémentaire",
@@ -38772,11 +39084,11 @@
    "de": "CS05",
    "vers": "CS01",
    "hors": false,
-   "order": 18
+   "order": 21
   },
   {
    "type": "PASSES_TO",
-   "from": "step:alertes:17",
+   "from": "step:alertes:19",
    "to": "step:retex:1",
    "nature": "suite",
    "cite": "Retour d'expérience sur l'alerte",
@@ -38784,7 +39096,7 @@
    "de": "CS05",
    "vers": "CS10",
    "hors": false,
-   "order": 19
+   "order": 22
   },
   {
    "type": "PASSES_TO",
@@ -38796,7 +39108,7 @@
    "de": "CS06",
    "vers": "CS09",
    "hors": false,
-   "order": 20
+   "order": 23
   },
   {
    "type": "PASSES_TO",
@@ -38808,7 +39120,7 @@
    "de": "CS06",
    "vers": "CS09",
    "hors": false,
-   "order": 21
+   "order": 24
   },
   {
    "type": "PASSES_TO",
@@ -38820,7 +39132,7 @@
    "de": "CS07",
    "vers": "CS01",
    "hors": false,
-   "order": 22
+   "order": 25
   },
   {
    "type": "PASSES_TO",
@@ -38832,7 +39144,7 @@
    "de": "CS07",
    "vers": "CS09",
    "hors": false,
-   "order": 23
+   "order": 26
   },
   {
    "type": "PASSES_TO",
@@ -38844,7 +39156,7 @@
    "de": "CS07",
    "vers": "CS08",
    "hors": false,
-   "order": 24
+   "order": 27
   },
   {
    "type": "PASSES_TO",
@@ -38856,7 +39168,7 @@
    "de": "CS08",
    "vers": "CS08",
    "hors": false,
-   "order": 25
+   "order": 28
   },
   {
    "type": "PASSES_TO",
@@ -38868,7 +39180,7 @@
    "de": "CS08",
    "vers": "CS10",
    "hors": false,
-   "order": 26
+   "order": 29
   },
   {
    "type": "PASSES_TO",
@@ -38880,7 +39192,7 @@
    "de": "CS08",
    "vers": "CS10",
    "hors": false,
-   "order": 27
+   "order": 30
   },
   {
    "type": "PASSES_TO",
@@ -38892,7 +39204,7 @@
    "de": "CS08",
    "vers": "CS10",
    "hors": false,
-   "order": 28
+   "order": 31
   },
   {
    "type": "PASSES_TO",
@@ -38904,7 +39216,7 @@
    "de": "CS09",
    "vers": "CS09",
    "hors": false,
-   "order": 29
+   "order": 32
   },
   {
    "type": "PASSES_TO",
@@ -38916,7 +39228,7 @@
    "de": "CS09",
    "vers": "CS09",
    "hors": false,
-   "order": 30
+   "order": 33
   },
   {
    "type": "PASSES_TO",
@@ -38928,7 +39240,7 @@
    "de": "CS09",
    "vers": "CS09",
    "hors": false,
-   "order": 31
+   "order": 34
   },
   {
    "type": "PASSES_TO",
@@ -38940,7 +39252,7 @@
    "de": "CS09",
    "vers": "CS09",
    "hors": false,
-   "order": 32
+   "order": 35
   },
   {
    "type": "PASSES_TO",
@@ -38952,7 +39264,7 @@
    "de": "CS09",
    "vers": "CS09",
    "hors": false,
-   "order": 33
+   "order": 36
   },
   {
    "type": "PASSES_TO",
@@ -38964,7 +39276,7 @@
    "de": "CS09",
    "vers": "CS10",
    "hors": false,
-   "order": 34
+   "order": 37
   },
   {
    "type": "PASSES_TO",
@@ -38976,7 +39288,7 @@
    "de": "CS09",
    "vers": "CS01",
    "hors": false,
-   "order": 35
+   "order": 38
   },
   {
    "type": "PASSES_TO",
@@ -38988,7 +39300,7 @@
    "de": "CS09",
    "vers": "CS10",
    "hors": false,
-   "order": 36
+   "order": 39
   },
   {
    "type": "PASSES_TO",
@@ -39000,7 +39312,7 @@
    "de": "CS10",
    "vers": "CS03",
    "hors": true,
-   "order": 37
+   "order": 40
   },
   {
    "type": "PASSES_TO",
@@ -39012,7 +39324,7 @@
    "de": "CS10",
    "vers": "CS05",
    "hors": false,
-   "order": 38
+   "order": 41
   },
   {
    "type": "PASSES_TO",
@@ -39024,7 +39336,7 @@
    "de": "CS10",
    "vers": "CS09",
    "hors": false,
-   "order": 39
+   "order": 42
   },
   {
    "type": "PASSES_TO",
@@ -39036,7 +39348,7 @@
    "de": "CS10",
    "vers": "CS03",
    "hors": true,
-   "order": 40
+   "order": 43
   },
   {
    "type": "MAILLON_OF",
@@ -43245,6 +43557,46 @@
    "to": "wf:validation"
   },
   {
+   "type": "CONCERNS",
+   "from": "point:24",
+   "to": "CS01"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:24",
+   "to": "CS05"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:24",
+   "to": "CS07"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:24",
+   "to": "wf:orientation"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:24",
+   "to": "wf:collecte"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:24",
+   "to": "wf:qualification"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:24",
+   "to": "wf:alertes"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:24",
+   "to": "wf:decision"
+  },
+  {
    "type": "INSTRUCTS",
    "from": "fd:1",
    "to": "point:8"
@@ -43525,6 +43877,71 @@
    "to": "svc:incident:C10"
   },
   {
+   "type": "INSTRUCTS",
+   "from": "fd:5",
+   "to": "point:24"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "fd:5",
+   "to": "CS05.5"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "fd:5",
+   "to": "wf:orientation"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "fd:5",
+   "to": "wf:collecte"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "fd:5",
+   "to": "wf:qualification"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "fd:5",
+   "to": "wf:alertes"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "fd:5",
+   "to": "wf:decision"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "fd:5",
+   "to": "wf:incident"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "fd:5",
+   "to": "svc:collecte:C04"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "fd:5",
+   "to": "svc:alertes:C22"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "fd:5",
+   "to": "svc:alertes:C02"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "fd:5",
+   "to": "svc:decision:C01"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "fd:5",
+   "to": "svc:orientation:C23"
+  },
+  {
    "type": "HAS_WORKSTREAM",
    "from": "ph0:programme",
    "to": "ph0:c1",
@@ -43575,6 +43992,11 @@
    "type": "ADDRESSES",
    "from": "ph0:c2",
    "to": "point:23"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c2",
+   "to": "point:24"
   },
   {
    "type": "EXERCISES",

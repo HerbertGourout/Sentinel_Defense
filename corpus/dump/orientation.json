@@ -1,10 +1,10 @@
 {
  "title": "Logigramme d'orientation et de plan de recherche",
  "subtitle": "Du besoin de renseignement exprimé à la réponse restituée : décomposition en questions, confrontation au fonds existant, plan de recherche, attribution aux capteurs, suivi de la collecte et mesure de la satisfaction du besoin.",
- "nSteps": 22,
- "nSen": 22,
+ "nSteps": 23,
+ "nSen": 23,
  "nDec": 2,
- "nBranches": 5,
+ "nBranches": 6,
  "zones": [
   "Zone 1 · Expression et analyse du besoin : étapes 1 à 4",
   "Zone 2 · Lacunes, arbitrage et suite à donner : étapes 5 à 8",
@@ -330,6 +330,20 @@
    "steps": [
     "19"
    ]
+  },
+  {
+   "ref": "C23",
+   "title": "Recherche d'urgence",
+   "bullets": [
+    "Questions prioritaires isolées",
+    "Attribution immédiate aux capteurs disponibles",
+    "Besoins en cours informés du report",
+    "Arbitrage régularisé et tracé"
+   ],
+   "valeur": "La recherche démarre sans attendre l'arbitrage, et la priorité accordée reste justifiée",
+   "steps": [
+    "8D"
+   ]
   }
  ],
  "indicators": [
@@ -369,7 +383,7 @@
    "num": "1",
    "title": "Expression d'un besoin de renseignement",
    "nature": "Étape métier",
-   "desc": "Demande du commandement, préparation d'opération, zone d'incertitude ou orientation issue d'une analyse"
+   "desc": "Demande du commandement, préparation d'opération, zone d'incertitude, orientation issue d'une analyse, incident ou alerte confirmée"
   },
   {
    "num": "2",
@@ -424,6 +438,12 @@
    "title": "Demande non recevable",
    "nature": "Étape métier",
    "desc": "Hors périmètre, hors habilitation ou formulation à préciser"
+  },
+  {
+   "num": "8D",
+   "title": "Plan de recherche d'urgence",
+   "nature": "Étape métier",
+   "desc": "Questions prioritaires attribuées sans mise en concurrence avec les besoins en cours ; l'arbitrage est régularisé ensuite"
   },
   {
    "num": "9",
@@ -532,7 +552,8 @@
    "issues": [
     "Plan de recherche",
     "Réponse immédiate",
-    "Non recevable"
+    "Non recevable",
+    "Besoin urgent"
    ],
    "branches": [
     {
@@ -546,6 +567,10 @@
     {
      "label": "Non recevable",
      "to": "8C"
+    },
+    {
+     "label": "Besoin urgent",
+     "to": "8D"
     }
    ]
   },
@@ -613,6 +638,16 @@
    "from": "7",
    "to": "8C",
    "label": "Non recevable"
+  },
+  {
+   "from": "7",
+   "to": "8D",
+   "label": "Besoin urgent"
+  },
+  {
+   "from": "8D",
+   "to": "9",
+   "label": ""
   },
   {
    "from": "8A",

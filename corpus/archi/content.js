@@ -126,8 +126,8 @@ const L2 = {
     { id: 'CS05.2', nom: "Analyser dans le temps et dans l'espace", desc: "Lire les évolutions temporelles et les répartitions géographiques des signaux.", wf: "detection : étapes 5 et 6" },
     { id: 'CS05.3', nom: "Détecter anomalies, récurrences et corrélations multi-source", desc: "Faire apparaître ce qui sort de la référence et rapprocher des faits dispersés.", wf: "detection : étapes 7 et 8" },
     { id: 'CS05.4', nom: "Construire des hypothèses et évaluer la criticité", desc: "Formuler des hypothèses explicables, évaluer la criticité, faire valider et orienter la suite : surveillance, investigation, collecte, alerte.", wf: "detection : étapes 9 à 12" },
-    { id: 'CS05.5', nom: "Qualifier et confirmer une alerte sous contrôle humain", desc: "Constituer le dossier d'alerte, qualifier nature, gravité et confiance, confirmer ou écarter par un humain, mesurer les faux positifs.", wf: "alertes : étapes 1 à 8C" },
-    { id: 'CS05.6', nom: "Notifier, suivre, escalader et clôturer une alerte", desc: "Cibler les destinataires habilités, notifier selon l'urgence, obtenir l'accusé, affecter un responsable, suivre les délais, escalader et clôturer.", wf: "alertes : étapes 9 à 18" },
+    { id: 'CS05.5', nom: "Qualifier et confirmer une alerte sous contrôle humain", desc: "Constituer le dossier d'alerte, qualifier nature, gravité et confiance, confirmer ou écarter par un humain, mesurer les faux positifs.", wf: "alertes : étapes 1 à 10C" },
+    { id: 'CS05.6', nom: "Notifier, suivre, escalader et clôturer une alerte", desc: "Cibler les destinataires habilités, notifier selon l'urgence, obtenir l'accusé, affecter un responsable, suivre les délais, escalader et clôturer.", wf: "alertes : étapes 11 à 20" },
   ],
   CS06: [
     { id: 'CS06.1', nom: "Déclencher et cadrer une production institutionnelle", desc: "Déclencher sur échéance, événement ou demande ; sélectionner le produit dans le catalogue institutionnel ; définir période, zone, unités et destinataires.", wf: "production : étapes 1 à 3 ; brq : étapes 1 à 3" },
@@ -167,7 +167,7 @@ const L2 = {
     { id: 'CS10.2', nom: "Analyser les causes et identifier les améliorations", desc: "Comprendre succès, difficultés et causes profondes ; identifier les évolutions d'organisation, de procédure, de référentiel et de connaissance.", wf: "retex : étapes 4 et 5" },
     { id: 'CS10.3', nom: "Valider institutionnellement toute évolution", desc: "Soumettre chaque évolution aux experts, états-majors et autorités : aucune modification du système n'échappe au contrôle humain.", wf: "retex : étape 6" },
     { id: 'CS10.4', nom: "Faire évoluer référentiels, règles d'analyse et assistants IA", desc: "Mettre à jour doctrine, règles métier, bases de connaissance, règles de détection, prompts et jeux d'évaluation ; réévaluer les agents en service et décider de leur maintien, de leur évolution ou de leur retrait.", wf: "retex : étapes 7 à 9 ; homologation : étapes 16 à 19" },
-    { id: 'CS10.5', nom: "Mesurer la performance, les faux positifs et les récurrences", desc: "Exploiter les indicateurs de pilotage et les retours d'expérience intégrés aux logigrammes : délais, qualité, faux positifs, incidents récurrents, pannes répétées.", wf: "indicateurs des 25 logigrammes ; alertes : étape 17 ; incident : étape 18 ; logistique : étape 16 ; orientation : étape 18 ; continuite : étape 19" },
+    { id: 'CS10.5', nom: "Mesurer la performance, les faux positifs et les récurrences", desc: "Exploiter les indicateurs de pilotage et les retours d'expérience intégrés aux logigrammes : délais, qualité, faux positifs, incidents récurrents, pannes répétées.", wf: "indicateurs des 25 logigrammes ; alertes : étape 19 ; incident : étape 18 ; logistique : étape 16 ; orientation : étape 18 ; continuite : étape 19" },
     { id: 'CS10.6', nom: "Diffuser les enseignements et enrichir la mémoire", desc: "Diffuser doctrine, formation et bonnes pratiques ; verser les enseignements à la mémoire nationale.", wf: "retex : étapes 10 et 11" },
   ],
 };
@@ -222,8 +222,8 @@ const MATRIX = [
     acteurs: "Analyste ; officier de permanence ; autorité de veille ; responsable de traitement ; destinataires habilités.",
     produits: "Alerte confirmée et numérotée ; notification ; accusé ; clôture ; retour d'expérience.",
     donnees: "Signal et dossier d'alerte ; destinataires et habilitations.",
-    controles: "Humain : étapes 6 et 16. Gouvernance : étape 9. Décisions 7 et 14. Boucle 8B vers 3.",
-    note: "À confirmer : les étapes 9 à 16 (notification, affectation, suivi, escalade) relèvent-elles de CS05 ou de CS08 ?" },
+    controles: "Humain : étapes 3A, 8 et 18. Gouvernance : étape 11. Décisions 2, 9 et 16. Boucle 10B vers 5.",
+    note: "À confirmer : les étapes 11 à 18 (notification, affectation, suivi, escalade) relèvent-elles de CS05 ou de CS08 ?" },
   { wf: 'geospatial', titre: "Analyse géospatiale et situation territoriale", cs: 'CS04', sous: 'CS04.1 · CS04.4 · CS04.6', contrib: 'CS05 · CS06 · CS09',
     acteurs: "Analyste ; commandement ; unités engagées.",
     produits: "Carte de situation datée et versionnée ; zones sensibles ; corridors ; évolutions entre périodes.",
@@ -319,6 +319,7 @@ const MATRIX = [
 // ---------------------------------------------------------------------------
 const DEPS = [
   { de: 'CS01', vers: 'CS02', quoi: "Information qualifiée, identifiée et tracée", nature: 'produit' },
+  { de: 'CS01', vers: 'CS05', quoi: "Danger immédiat signalé par une unité : compte rendu immédiat qui déclenche l'alerte", nature: 'produit' },
   { de: 'CS02', vers: 'CS03', quoi: "Connaissance structurée et officialisée", nature: 'produit' },
   { de: 'CS03', vers: 'CS04 · CS05 · CS06', quoi: "Fonds interrogeable, situation de référence, informations consolidables", nature: 'socle' },
   { de: 'CS04', vers: 'CS06 · CS07', quoi: "Situation comprise, chronologie, faits qualifiés, cartes de situation", nature: 'produit' },
@@ -339,7 +340,7 @@ const POINTS = [
   { kind: 'Arbitrage', titre: "Production et BRQ : deux logigrammes ou un logigramme et un gabarit ?",
     detail: "Le BRQ est une variante détaillée de la production, avec les mêmes verrous de gouvernance (3, 9, 11, 12 contre 3, 9, 10, 11). Les deux se rattachent à CS06 sur les mêmes sous-capacités. Maintenir deux logigrammes est défendable si le BRQ a un circuit de validation propre ; sinon, un gabarit de produit dans le catalogue institutionnel suffit." },
   { kind: 'Arbitrage', titre: "Gestion des alertes : frontière entre détection (CS05) et coordination (CS08).",
-    detail: "Les étapes 1 à 8 qualifient et confirment : détection. Les étapes 9 à 16 notifient, affectent, suivent et escaladent : coordination. Le rattachement principal à CS05 est retenu par cohérence de lecture ; l'alternative consiste à scinder la sous-capacité CS05.6 vers CS08." },
+    detail: "Les étapes 1 à 10 qualifient et confirment : détection ; en cas de danger immédiat, la voie réflexe (étape 3A) informe le commandement dès le signal. Les étapes 11 à 18 notifient, affectent, suivent et escaladent : coordination. Le rattachement principal à CS05 est retenu par cohérence de lecture ; l'alternative consiste à scinder la sous-capacité CS05.6 vers CS08." },
   { kind: 'Arbitrage', titre: "Logistique : la disponibilité des moyens relève-t-elle de l'exécution ?",
     detail: "La carte ne comporte pas de capacité « soutenir ». La logistique est rattachée à CS08.2 au motif que l'exécution dépend des moyens. Si l'institution considère le soutien comme une capacité à part entière, il faudrait soit l'ajouter, en dépassant dix, soit l'absorber explicitement dans le libellé de CS08." },
   { kind: 'Arbitrage', titre: "Assistance IA : rattachement dual.",
@@ -387,6 +388,8 @@ const POINTS = [
     detail: "Les gains attendus de la plateforme (temps de compréhension d'une situation, délai de parution des produits d'intelligence, délai de détection, corrections évitées) ne sont présentés au ministère qu'en regard d'une mesure de départ établie avec l'institution sur les mêmes indicateurs (les 111 de pilotage et les six de bout en bout). Jusqu'à cette ligne de base, il s'agit d'objectifs et non de résultats ; les pourcentages figurant dans des exemples ou des maquettes sont des illustrations et sont marqués comme telles. Relève de CS10.5." },
   { kind: 'À confirmer', titre: "Passages entre logigrammes : des flux entre capacités sans passage établi, des passages hors des flux déclarés.",
     detail: "Un passage d'un logigramme à l'autre n'est retenu que si le texte d'une étape le nomme : la sortie de la collecte à l'étape 12 est « prête pour qualification », celle de la validation à l'étape 16 part vers la mémoire nationale. Établis ainsi, plusieurs flux déclarés entre capacités n'ont encore aucun passage, et quelques passages relevés dans les étapes ne correspondent à aucun flux déclaré : ces derniers touchent tous la mémoire nationale (CS03), que la carte ne fait alimenter que par CS02 et CS08. Le détail, calculé, se lit dans le parcours de chaque capacité de l'explorateur. À confirmer au diagnostic métier : compléter la carte des flux, ou faire nommer leurs passages par les logigrammes." },
+  { kind: 'Manque', titre: "Alerte réflexe : seuil du danger immédiat, délai du compte rendu et autorité de permanence à fixer par l'institution.",
+    detail: "La voie réflexe décrit le circuit de l'information lorsqu'une unité constate un danger sur le terrain : compte rendu immédiat (collecte, étape 5), notification du commandement sans attendre la qualification (alertes, étapes 2 et 3A), entrée en aide à la décision (decision, étape 1), besoin de renseignement urgent (orientation, étape 8D). Elle ne fixe ni ce qui constitue un danger immédiat, ni le délai du compte rendu, ni l'autorité de permanence et l'ordre des personnes à prévenir : ces éléments relèvent de la doctrine de l'institution et sont à instruire avec le commandement." },
 ];
 
 module.exports = { ACONF, SYNTHESE, L1, L2, MATRIX, DEPS, POINTS };

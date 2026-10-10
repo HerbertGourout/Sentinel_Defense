@@ -1,77 +1,86 @@
 {
   "title": "Logigramme de gestion des alertes",
-  "subtitle": "Du signal déclencheur à la clôture tracée : qualification, gravité, confiance, confirmation humaine, notification ciblée, suivi des délais, escalade et mesure des faux positifs.",
+  "subtitle": "Du signal déclencheur à la clôture tracée : voie réflexe en cas de danger immédiat, qualification, gravité, confiance, confirmation humaine, notification ciblée, suivi des délais, escalade et mesure des faux positifs.",
   "version": "v1.0",
   "classification": "DIFFUSION RESTREINTE",
-  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus. Les étapes 6 et 16 relèvent du contrôle humain : aucune alerte n'est confirmée ni clôturée automatiquement. L'étape 9 applique les règles d'habilitation et de besoin d'en connaître.",
+  "legendNote": "Les références Capacité C01, C02… identifient chaque capacité SENTINEL DEFENSE et permettent d'y renvoyer depuis les autres documents du corpus ; la capacité C22, ajoutée avec la voie réflexe, garde son numéro pour ne pas décaler les références existantes. En cas de danger immédiat, l'étape 3A informe le commandement sans attendre la qualification. Les étapes 8 et 18 relèvent du contrôle humain : aucune alerte n'est confirmée ni clôturée automatiquement. L'étape 11 applique les règles d'habilitation et de besoin d'en connaître.",
   "zones": [
     {
       "at": "A",
-      "label": "Zone 1 · Détection et constitution du dossier : étapes 1 et 2",
+      "label": "Zone 1 · Détection, danger immédiat et dossier : étapes 1 à 4",
       "palette": "business"
     },
     {
       "at": "C",
-      "label": "Zone 2 · Qualification, gravité et confiance : étapes 3 à 5",
+      "label": "Zone 2 · Qualification, gravité et confiance : étapes 5 à 7",
       "palette": "business"
     },
     {
       "at": "F",
-      "label": "Zone 3 · Confirmation humaine et suite à donner : étapes 6 à 8",
+      "label": "Zone 3 · Confirmation humaine et suite à donner : étapes 8 à 10",
       "palette": "decision"
     },
     {
       "at": "K",
-      "label": "Zone 4 · Notification ciblée et prise en compte : étapes 9 à 12",
+      "label": "Zone 4 · Notification ciblée et prise en compte : étapes 11 à 14",
       "palette": "governance"
     },
     {
       "at": "O",
-      "label": "Zone 5 · Suivi, délais et escalade : étapes 13 à 15",
+      "label": "Zone 5 · Suivi, délais et escalade : étapes 15 à 17",
       "palette": "business"
     },
     {
       "at": "S",
-      "label": "Zone 6 · Clôture, retour d'expérience et preuve : étapes 16 à 18",
+      "label": "Zone 6 · Clôture, retour d'expérience et preuve : étapes 18 à 20",
       "palette": "human"
     }
   ],
   "indicators": [
     {
       "label": "Délai signal → confirmation",
-      "at": "Étape 1 → étape 8A",
+      "at": "Étape 1 → étape 10A",
+      "sens": "down",
+      "famille": "Délai"
+    },
+    {
+      "label": "Délai signal → notification réflexe",
+      "at": "Étape 1 → étape 3A",
       "sens": "down",
       "famille": "Délai"
     },
     {
       "label": "Taux de faux positifs",
-      "at": "Étape 8C · décision 7",
+      "at": "Étape 10C · décision 9",
       "sens": "down",
       "famille": "Qualité"
     },
     {
       "label": "Délai notification → accusé de réception",
-      "at": "Étape 10 → étape 11",
+      "at": "Étape 12 → étape 13",
       "sens": "down",
       "famille": "Délai"
     },
     {
       "label": "Taux d'accusés non reçus",
-      "at": "Étape 11",
+      "at": "Étape 13",
       "sens": "down",
       "famille": "Qualité"
     },
     {
       "label": "Taux d'escalade hiérarchique",
-      "at": "Étape 15B · décision 14",
+      "at": "Étape 17B · décision 16",
       "sens": "down",
       "famille": "Décision"
     },
     {
       "label": "Délai de clôture d'une alerte",
-      "at": "Étape 8A → étape 16",
+      "at": "Étape 10A → étape 18",
       "sens": "down",
       "famille": "Délai"
     }
-  ]
+  ],
+  "senFixed": {
+    "SV": 22
+  }
 }

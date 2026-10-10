@@ -62,5 +62,8 @@
       "sens": "down",
       "famille": "Qualité"
     }
-  ]
+  ],
+  "senFixed": {
+    "SW": 23
+  }
 }

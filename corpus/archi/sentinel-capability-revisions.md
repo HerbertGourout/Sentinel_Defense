@@ -5,6 +5,37 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 10 octobre 2026 : voie réflexe de l'incident terrain
+
+Demande : qu'un incident constaté par une unité (une intrusion, par exemple) soit traité sans attendre
+l'expression d'un besoin de renseignement, le commandement n'étant pas encore informé.
+
+- **Principe** : l'incident n'entre pas par l'orientation. Il entre par la collecte ; l'alerte prévient le
+  commandement sans attendre la qualification ; l'orientation n'intervient qu'ensuite, s'il faut comprendre.
+  Le corpus décrit le circuit de l'information, pas la réaction elle-même.
+- **Collecte**, étape 5 : un danger immédiat fait l'objet d'un compte rendu immédiat qui déclenche l'alerte
+  (texte précisé, numérotation inchangée).
+- **Gestion des alertes** : décision 2 « Danger immédiat ? », étape 3A « Notification immédiate du
+  commandement » (contrôle humain, service C22 « Alerte réflexe »), étape 3B « Qualification sans urgence ».
+  Les étapes 2 à 18 deviennent 4 à 20 ; plages de CS05.5, CS05.6 et CS10.5, contrôles de la matrice, point 2,
+  fiches, modèle agentique, architecture analytique et passages mis à jour. Indicateur ajouté : « Délai
+  signal → notification réflexe ».
+- **Orientation**, étape 1 : « incident ou alerte confirmée » parmi les déclencheurs ; décision 7 : quatrième
+  issue « Besoin urgent », étape 8D « Plan de recherche d'urgence » (service C23 « Recherche d'urgence »).
+- **Aide à la décision**, étape 1 : « alerte immédiate » parmi les situations à traiter.
+- **Numérotation des services** : `mermaid2docx.js` accepte `senFixed` dans la configuration ; C22 et C23
+  gardent leur numéro sans décaler les références existantes. Option inutilisée par les 23 autres
+  logigrammes ; le contrôle confirme que la modification du générateur ne change aucun autre document.
+- **Carte** : flux déclaré CS01 vers CS05 (« Danger immédiat signalé par une unité »), établi par le passage
+  collecte 5 vers alertes 1. Trois passages ajoutés : collecte 5 vers alertes 1, alertes 3A vers decision 1,
+  alertes 10A vers orientation 1.
+- **Doctrine** : point 24 (« Manque ») et fiche de décision 5 ; seuil du danger immédiat, délai du compte
+  rendu et autorité de permanence restent à fixer par le commandement. Instruit par la composante 2 de la
+  Phase 0.
+- **Références** : les documents de collecte, gestion des alertes, orientation et aide à la décision sont
+  renouvelés dans `docx/ref/` et restent à relire par l'institution. La référence de collecte modifiée
+  localement le 4 octobre est conservée dans `docx/out/`. `check` : 0 écart, 25 références sur 25.
+
 ## 10 octobre 2026 : passages entre logigrammes et parcours d'une capacité
 
 Demande : montrer comment une capacité fonctionne de bout en bout, comment ses logigrammes s'enchaînent et

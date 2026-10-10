@@ -1,7 +1,7 @@
 {
- "total": 129,
+ "total": 130,
  "parFamille": {
-  "F1": 11,
+  "F1": 12,
   "F4": 30,
   "F2": 24,
   "F3": 16,
@@ -14,7 +14,7 @@
   "M2": 4,
   "M3": 16,
   "M4": 10,
-  "M5": 11,
+  "M5": 12,
   "M6": 9,
   "M7": 4,
   "M8": 12,
@@ -23,7 +23,7 @@
  },
  "parFamilleNature": {
   "F1": {
-   "Délai": 5,
+   "Délai": 6,
    "Qualité": 4,
    "Charge": 1,
    "Décision": 1
@@ -84,7 +84,7 @@
   },
   "M5": {
    "detection": 5,
-   "alertes": 6
+   "alertes": 7
   },
   "M6": {
    "production": 5,
@@ -558,7 +558,18 @@
    "cs": "CS05",
    "famille": "Délai",
    "label": "Délai signal → confirmation",
-   "at": "Étape 1 → étape 8A",
+   "at": "Étape 1 → étape 10A",
+   "sens": "À réduire",
+   "familleTB": "F1",
+   "maillon": "M5"
+  },
+  {
+   "k": "alertes",
+   "doc": "Gestion des alertes",
+   "cs": "CS05",
+   "famille": "Délai",
+   "label": "Délai signal → notification réflexe",
+   "at": "Étape 1 → étape 3A",
    "sens": "À réduire",
    "familleTB": "F1",
    "maillon": "M5"
@@ -569,7 +580,7 @@
    "cs": "CS05",
    "famille": "Qualité",
    "label": "Taux de faux positifs",
-   "at": "Étape 8C · décision 7",
+   "at": "Étape 10C · décision 9",
    "sens": "À réduire",
    "familleTB": "F1",
    "maillon": "M5"
@@ -580,7 +591,7 @@
    "cs": "CS05",
    "famille": "Délai",
    "label": "Délai notification → accusé de réception",
-   "at": "Étape 10 → étape 11",
+   "at": "Étape 12 → étape 13",
    "sens": "À réduire",
    "familleTB": "F1",
    "maillon": "M5"
@@ -591,7 +602,7 @@
    "cs": "CS05",
    "famille": "Qualité",
    "label": "Taux d'accusés non reçus",
-   "at": "Étape 11",
+   "at": "Étape 13",
    "sens": "À réduire",
    "familleTB": "F1",
    "maillon": "M5"
@@ -602,7 +613,7 @@
    "cs": "CS05",
    "famille": "Décision",
    "label": "Taux d'escalade hiérarchique",
-   "at": "Étape 15B · décision 14",
+   "at": "Étape 17B · décision 16",
    "sens": "À réduire",
    "familleTB": "F1",
    "maillon": "M5"
@@ -613,7 +624,7 @@
    "cs": "CS05",
    "famille": "Délai",
    "label": "Délai de clôture d'une alerte",
-   "at": "Étape 8A → étape 16",
+   "at": "Étape 10A → étape 18",
    "sens": "À réduire",
    "familleTB": "F1",
    "maillon": "M5"
