@@ -37,6 +37,8 @@ export interface Phase extends Base<'Phase'> { at: string; palette: string; work
 export interface Step extends Base<'Step'> {
   num: string; desc: string; nature: string; workflow: string; order: number; zone: string;
   decision: boolean; governance: boolean; human: boolean;
+  /** capacité de l'étape, calculée à l'export : plage de sous-capacité unique, sinon capacité principale du logigramme */
+  capability: string;
 }
 export interface Service extends Base<'Service'> { ref: string; bullets: string[]; valeur: string; workflow: string; steps: string[] }
 export interface Indicator extends Base<'Indicator'> { at: string; famille: string; sens: Sens; workflow: string; familleTB: string; maillon: string }
@@ -88,7 +90,7 @@ export type NodeType = GraphNode['type'];
 
 export type EdgeType =
   | 'HAS_SUBCAPABILITY' | 'DEPENDS_ON' | 'GUARANTEES' | 'REALIZED_BY' | 'CONTRIBUTES_TO'
-  | 'HAS_PHASE' | 'HAS_STEP' | 'FLOWS_TO' | 'LOOPS_TO' | 'HAS_SERVICE' | 'SUPPORTS' | 'REALIZES' | 'ENABLES'
+  | 'HAS_PHASE' | 'HAS_STEP' | 'FLOWS_TO' | 'LOOPS_TO' | 'PASSES_TO' | 'HAS_SERVICE' | 'SUPPORTS' | 'REALIZES' | 'ENABLES'
   | 'MEASURES' | 'IN_FAMILY' | 'ON_MAILLON' | 'MAILLON_OF' | 'BUILT_ON' | 'SPANS' | 'GROUNDED_ON'
   | 'RESPONSIBLE_FOR' | 'CONCERNS' | 'INSTRUCTS'
   | 'HAS_WORKSTREAM' | 'HAS_GATE' | 'PRODUCES' | 'REQUIRES' | 'ADDRESSES' | 'EXERCISES' | 'BASELINES';
@@ -100,6 +102,10 @@ export interface GraphEdge {
   // propriétés optionnelles selon le type d'arête (schema.md)
   order?: number; quoi?: string; nature?: string; all?: boolean; text?: string; primary?: boolean;
   spec?: string; steps?: string[]; label?: string; decision?: boolean; at?: string; detail?: boolean; role?: string;
+  /** PASSES_TO : citation du texte d'étape qui justifie le passage, étape qui la porte, capacités des deux bouts, écart aux flux déclarés */
+  cite?: string; cote?: 'de' | 'vers'; de?: string; vers?: string; hors?: boolean;
+  /** DEPENDS_ON : nombre de passages entre logigrammes qui réalisent ce flux (0 = aucun établi dans le texte) */
+  passages?: number;
 }
 
 export interface GraphMeta {

@@ -55,6 +55,8 @@ export function CommandRail(p: CommandRailProps) {
   // l'accueil ne porte pas de schéma : afficher ses commandes d'affichage et de lecture n'aurait rien à piloter
   const schema = p.state.view !== 'home' && p.state.view !== 'compare';
   const [premiere, seconde] = capabilities(GRAPH);
+  // capacité courante : celle du focus ou du parcours ; à défaut la première, pour que le lien mène quelque part
+  const csCourante = p.state.view === 'focus' || p.state.view === 'parcours' ? p.state.cs : premiere?.id ?? '';
 
   return (
     <div className="sd-rail" role="toolbar" aria-label="Commandes">
@@ -66,11 +68,15 @@ export function CommandRail(p: CommandRailProps) {
         <Lien nav={p.nav} to={{ view: 'garanties' }} titre="Les sept garanties transverses confrontées aux dix capacités">Garanties</Lien>
         <Lien nav={p.nav} to={{ view: 'registre' }} titre="Les points d'architecture : ce que le corpus ne tranche pas">Registre</Lien>
         <Lien nav={p.nav} to={{ view: 'phase0' }} titre="Phase 0, préfiguration et expérimentation : composantes, jalons, livrables">Phase 0</Lien>
+        {csCourante && (
+          <Lien nav={p.nav} to={{ view: 'parcours', cs: csCourante }} titre="Parcours d'une capacité : ses logigrammes, ce qui passe de l'un à l'autre, ce qui entre et ce qui sort">Parcours</Lien>
+        )}
         {premiere && seconde && (
           <Lien nav={p.nav} to={{ view: 'compare', cs: premiere.id, cs2: seconde.id }} titre="Comparer deux capacités côte à côte">Comparer</Lien>
         )}
-        <select value={p.state.view === 'focus' ? p.state.cs : ''} aria-label="Focus capacité"
-          onChange={(e: ChangeEvent<HTMLSelectElement>) => e.target.value && p.nav({ view: 'focus', cs: e.target.value })}>
+        {/* dans un parcours, choisir une capacité ouvre son parcours ; ailleurs, son focus */}
+        <select value={p.state.view === 'focus' || p.state.view === 'parcours' ? p.state.cs : ''} aria-label="Capacité"
+          onChange={(e: ChangeEvent<HTMLSelectElement>) => e.target.value && p.nav({ view: p.state.view === 'parcours' ? 'parcours' : 'focus', cs: e.target.value })}>
           <option value="">Capacité…</option>
           {capabilities(GRAPH).map(c => {
             const n = capabilityCounts(GRAPH, c.id);

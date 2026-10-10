@@ -76,6 +76,7 @@ console.log("adresse (route.ts)");
 const ADRESSES = [
   '#/', '#/carte', '#/garanties', '#/registre', '#/phase0', '#/phase0?n=ph0:c5', '#/phase0?n=point:13',
   '#/capacite/CS01', '#/capacite/CS06/CS06.2',
+  '#/parcours/CS01', '#/parcours/CS09?n=step:incident:1',
   '#/flux/orientation', '#/flux/structuration',
   '#/carte?n=CS04', '#/registre?n=point:22', '#/garanties?n=gar:souverainete',
   '#/flux/structuration?n=step:structuration:11A',
@@ -107,6 +108,8 @@ check(abime.state.view === 'map' && abime.sel === '',
 check(resolveRoute(ix, fromHash('#/capacite/CS42')).state.view === 'home',
   'capacité absente du graphe : accueil — focusLayout déréférence le nœud sans contrôle');
 check(resolveRoute(ix, fromHash('#/flux/inexistant')).state.view === 'home', 'workflow absent : accueil');
+check(resolveRoute(ix, fromHash('#/parcours/CS42')).state.view === 'home', "parcours d'une capacité absente : accueil");
+check(resolveRoute(ix, fromHash('#/parcours/CS01.3')).state.view === 'home', "parcours d'une sous-capacité : accueil (le parcours est celui d'une capacité)");
 const melange = resolveRoute(ix, fromHash('#/capacite/CS01/CS06.2'));
 check(melange.state.view === 'focus' && (melange.state as { sub?: string }).sub === undefined,
   'sous-capacité d\'une autre capacité : abandonnée, on reste sur le focus');
@@ -141,6 +144,13 @@ check(applyPatch(ix, HOME, { select: 'step:orientation:5' }).state.view === 'wor
   'désigner une étape depuis l\'accueil emmène dans son flux');
 check(toHash(applyPatch(ix, HOME, { select: 'point:22' })) === '#/registre?n=point:22',
   'un point d\'architecture ouvre le registre');
+const parcours = resolveRoute(ix, fromHash('#/parcours/CS01'));
+check(parcours.sel === 'CS01' && toHash(parcours) === '#/parcours/CS01', 'parcours : la capacité est le sujet de la vue');
+check(applyPatch(ix, parcours, { select: 'step:collecte:12' }).state === parcours.state,
+  'dans un parcours, désigner une étape de la capacité ne quitte pas le parcours');
+check(applyPatch(ix, parcours, { select: 'step:structuration:1' }).state.view === 'workflow',
+  "une étape d'une autre capacité ouvre son flux");
+check(toHash(applyPatch(ix, HOME, { view: 'parcours', cs: 'CS06' })) === '#/parcours/CS06', "lien vers le parcours d'une capacité");
 const surLaCarte = resolveRoute(ix, fromHash('#/carte'));
 check(applyPatch(ix, surLaCarte, { select: 'CS04' }).state.view === 'map',
   'sur la carte, désigner une capacité ne quitte pas la carte');

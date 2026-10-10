@@ -66,7 +66,7 @@ const COMPOSANTES = [
     objectif: "Comprendre l'organisation, les circuits d'information, les pratiques et les contraintes réelles.",
     activites: "Sites urbains, périurbains, ruraux, zones et état-major ; entretiens, observation directe ; collecte de 2 000 à 5 000 documents.",
     livrables: "Rapport « pratiques et contraintes » ; corpus numérisé et annoté.",
-    produit: ['d1'], points: [10, 11, 15, 21, 22], workflows: ['orientation', 'collecte', 'brq', 'diffusion'], sous: [], e2e: [1, 2, 5, 6] },
+    produit: ['d1'], points: [10, 11, 15, 21, 22, 23], workflows: ['orientation', 'collecte', 'brq', 'diffusion'], sous: [], e2e: [1, 2, 5, 6] },
   { id: 'c3', titre: "Évaluations données, infrastructure et cybersécurité", debut: 2, fin: 5,
     objectif: "Établir l'état réel des données, du SI, des réseaux, de l'énergie et de la sécurité.",
     activites: "Inventaire et profilage des sources, mesures réseau et énergie, modélisation des menaces, diagnostic cyber.",

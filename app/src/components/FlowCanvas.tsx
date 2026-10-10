@@ -28,6 +28,12 @@ const edgeStyle = (style: LEdge['style'], c: Colors): Partial<Edge> => {
     case 'flow': return { style: { stroke: c.ink2, strokeWidth: 1.8 } };
     case 'branch': return { style: { stroke: c.decision.stroke, strokeWidth: 1.6 } };
     case 'loop': return { style: { stroke: c.link.stroke, strokeWidth: 1.4, strokeDasharray: '5 4' }, animated: true };
+    // passages d'un logigramme à l'autre : la teinte des services SENTINEL, pleine pour une suite,
+    // tiretée pour un appui ; un passage hors des flux déclarés prend la teinte de gouvernance
+    case 'passage': return { style: { stroke: c.sentinel.stroke, strokeWidth: 2.2 } };
+    case 'appui': return { style: { stroke: c.sentinel.stroke, strokeWidth: 1.8, strokeDasharray: '6 3' } };
+    case 'ecart': return { style: { stroke: c.gov.stroke, strokeWidth: 2, strokeDasharray: '3 3' } };
+    case 'poursuite': return { style: { stroke: c.muted, strokeWidth: 1.6, strokeDasharray: '1 3' } };
     default: return { style: { stroke: c.muted2, strokeWidth: 1.2 } };
   }
 };
@@ -40,6 +46,10 @@ const NATURES: { style: LEdge['style']; label: string }[] = [
   { style: 'retour', label: 'Boucle de retour' },
   { style: 'orientation', label: 'Orientation' },
   { style: 'transverse', label: 'Gouvernance transverse' },
+  { style: 'passage', label: "Passage : la sortie devient l'entrée" },
+  { style: 'appui', label: "Appui : l'étape puise dans ce que l'autre met à disposition" },
+  { style: 'ecart', label: 'Passage hors des flux déclarés entre capacités' },
+  { style: 'poursuite', label: 'Le logigramme se poursuit dans une autre capacité' },
 ];
 
 /** La légende ne s'affiche que si le schéma mêle au moins deux natures de liens. */
@@ -219,8 +229,9 @@ export function FlowCanvas({ layout, selectedId, onSelect, viewKey, options, rev
           nodeColor={(n) => {
             // la mini-carte doit se lire comme une miniature du schéma : mêmes teintes métier
             const d = n.data as Record<string, unknown>;
-            if (n.type === 'step') return d.decision ? colors.decision.stroke : d.governance ? colors.gov.stroke : d.human ? colors.human.stroke : colors.core.stroke;
+            if (n.type === 'step' || n.type === 'station') return d.decision ? colors.decision.stroke : d.governance ? colors.gov.stroke : d.human ? colors.human.stroke : colors.core.stroke;
             if (n.type === 'service') return colors.sentinel.stroke;
+            if (n.type === 'portal') return d.hors ? colors.gov.stroke : d.vide ? colors.muted2 : csPalette(String(d.cs ?? ''), colors).stroke;
             if (n.type === 'point' || n.type === 'workstream' || n.type === 'gate' || n.type === 'deliverable') return paletteByName(String(d.palette ?? ''), colors).stroke;
             if (n.type === 'capability' || n.type === 'band') return csPalette(n.id, colors).stroke;
             if (n.type === 'sub') return csPalette(String(d.sub ?? ''), colors).stroke;

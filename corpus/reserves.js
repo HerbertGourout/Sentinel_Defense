@@ -8,7 +8,7 @@
  * donc comme une évaluation ou un engagement, ce qu'ils ne sont pas.
  *
  * Ce module est la source unique. Les générateurs Word et `graph/build_graph.js` la lisent ; le graphe
- * la publie dans `meta.notes`, indexée par nom de propriété, par type de nœud, ou par clé de graphe
+ * la publie dans `meta.notes`, indexée par nom de propriété, par type de nœud, par type d'arête ou par clé de graphe
  * (voir graph/schema.md). L'application affiche, elle ne rédige pas : une réserve qui manque à l'écran
  * manque ici.
  */
@@ -33,6 +33,9 @@ const notes = {
 
   // propriété dossier (Workstream, Gate) — le détail du dossier de projet : ce qu'il faut vérifier, non des engagements
   dossier: "Détail repris du dossier de projet. Les seuils, volumes et ordres de grandeur sont ceux que la Phase 0 doit vérifier ou mesurer, pas des engagements : ils s'arrêtent avec l'institution. La composition des instances et la désignation des personnes relèvent d'elle.",
+
+  // arête PASSES_TO — un passage tient à ce que le texte nomme, pas à ce que l'institution pratique
+  PASSES_TO: "Un passage d'un logigramme à l'autre n'est retenu que si le texte d'une étape le nomme. L'absence de passage dit seulement que le texte des logigrammes ne nomme pas l'échange ; les circuits réels se relèvent au diagnostic métier.",
 
   // meta.emptyTypes — d'où viennent les couches que le ministère construira
   emptyTypes: "Ces quatre couches se construisent sur le gabarit du modèle de données remis, à partir des textes officiels publiés : et non à partir de documents transmis à titre privé.",

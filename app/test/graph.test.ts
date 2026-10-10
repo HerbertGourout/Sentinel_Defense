@@ -5,8 +5,10 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { assertGraph, buildIndex } from '../src/graph/index';
+import { parcoursOf } from '../src/graph/queries';
+import type { Step } from '../src/graph/types';
 import { architecturePoints, capabilities, capabilityCounts, capabilityFraming, concernCounts, concernedBy, flowsOf, guaranteeStatus, guaranteesOf, indicatorsOf, pointsConcerning, search, servicesOfStep, servicesOfSub, sheetOf, sheetsConcerning, searchFacets, compareCapabilities, stepsOf, subCapabilities, workflowCounts, workflowsOf, workflowsOfSub } from '../src/graph/queries';
-import { capabilityMapLayout, focusLayout, guaranteesLayout, overlaps, phase0Layout, reachLabel, registryLayout, workflowLayout, type Layout } from '../src/graph/layout';
+import { capabilityMapLayout, focusLayout, guaranteesLayout, overlaps, parcoursLayout, phase0Layout, reachLabel, registryLayout, workflowLayout, type Layout } from '../src/graph/layout';
 import { feedersOf, gates, programme, reachCounts, requiredBy, workstreams } from '../src/graph/queries';
 import { buildRevealSteps } from '../src/graph/reveal';
 import { ficheOf, indicatorsAtStep, summaryOf } from '../src/graph/fiche';
@@ -293,11 +295,13 @@ check(notes.maturite.includes("n'est pas établi par le corpus"),
   "la réserve de maturité dit que le niveau atteint n'est pas établi");
 check(notes.Indicator.includes('doctrine'),
   'la réserve des indicateurs renvoie les cibles à la doctrine, pas à l\'outil');
-// une réserve de type doit désigner un type qui existe, sinon elle ne s'afficherait jamais
+// une réserve doit désigner un type de nœud ou d'arête, une propriété ou une clé de meta qui existe,
+// sinon elle ne s'afficherait jamais
 const TYPES = new Set([...ix.byType.keys()]);
 for (const clef of Object.keys(notes)) {
   const propriete = ix.graph.nodes.some(n => clef in (n as object));
-  check(TYPES.has(clef as never) || propriete || clef in ix.graph.meta,
+  const arete = ix.graph.edges.some(e => e.type === clef);
+  check(TYPES.has(clef as never) || propriete || arete || clef in ix.graph.meta,
     `« ${clef} » désigne un type, une propriété ou une clé de meta qui existe`);
 }
 const layers = ix.graph.meta.emptyLayers ?? [];
@@ -332,7 +336,10 @@ check(cs01.subs === 7 && cs01.workflows === 4 && cs01.services === 58,
 const cs10 = empreintes.find(e => e.id === 'CS10')!;
 check(cs10.external > 0 && cs10.workflows < cs10.external,
   `CS10 : ${cs10.workflows} workflow propre et ${cs10.external} d'autres capacités, comptés à part`);
-check(empreintes.find(e => e.id === 'CS03')!.open === 0, "CS03 ne porte aucun point ouvert : l'écran n'affichera rien");
+// CS03 n'avait aucun point ouvert ; elle en porte un depuis le relevé des passages entre logigrammes
+check(empreintes.find(e => e.id === 'CS03')!.open === 1
+  && pointsConcerning(ix, 'CS03').filter(p => p.kind !== 'Décision prise').every(p => p.label.startsWith('Passages entre logigrammes')),
+  'CS03 : un seul point ouvert, celui des passages entre logigrammes qui touchent la mémoire nationale');
 
 const wStruct = workflowCounts(ix, 'wf:structuration');
 check(wStruct.steps === stepsOf(ix, 'wf:structuration').length && wStruct.services === 14,
@@ -448,7 +455,7 @@ check(etapesPh0.length === gts.length && ph0.nodes.every(n => vus.has(n.id)),
 check(etapesPh0.every((e, i) => e.nodes.includes(gts[i].id)), "chaque pas porte son jalon, dans l'ordre");
 // portée : un dénombrement d'arêtes, rendu une seule fois pour l'écran et l'export
 const c2 = reachCounts(ix, 'ph0:c2');
-check(reachLabel(c2) === '5 points · 4 logigrammes · 4 indicateurs', `portée de la composante 2 : « ${reachLabel(c2)} »`);
+check(reachLabel(c2) === '6 points · 4 logigrammes · 4 indicateurs', `portée de la composante 2 : « ${reachLabel(c2)} »`);
 const ph0Svg = layoutToSvg(ph0, { title: 'Phase 0', colors: PALETTES.charte });
 check(ph0Svg.includes('Livrable 1') && ph0Svg.includes('◆ M5') && ph0Svg.includes(reachLabel(c2)), "l'export SVG porte les mêmes badges et la même portée qu'à l'écran");
 
@@ -484,6 +491,56 @@ const avecDossier = [...wss, ...gts].filter(x => x.dossier.length > 0).map(x => 
 check(wss.every(w => w.dossier.length > 0) && avecDossier.includes('ph0:g4'),
   `dossier : les ${wss.length} composantes et le jalon final portent le détail du dossier de projet`);
 check(!!ix.graph.meta.notes?.dossier, 'la réserve « dossier » accompagne ce détail');
+
+console.log("passages entre logigrammes et parcours d'une capacité");
+const passes = ix.graph.edges.filter(e => e.type === 'PASSES_TO');
+check(passes.length > 0, `${passes.length} passages entre logigrammes`);
+// la règle de la table : chaque passage relie deux logigrammes différents et se justifie par le texte d'une étape
+check(passes.every(e => {
+  const a = ix.byId.get(e.from) as Step | undefined, b = ix.byId.get(e.to) as Step | undefined;
+  const porte = e.cote === 'de' ? a : b;
+  return !!a && !!b && a.workflow !== b.workflow && !!e.cite && !!porte && `${porte.label} : ${porte.desc}`.includes(e.cite);
+}), 'chaque passage relie deux logigrammes et sa citation figure mot pour mot dans le texte de l\'étape qui la porte');
+check(passes.every(e => e.de === (ix.byId.get(e.from) as Step).capability && e.vers === (ix.byId.get(e.to) as Step).capability),
+  'les capacités portées par un passage sont celles de ses deux étapes');
+check(ix.graph.nodes.filter(n => n.type === 'Step').every(s => (s as Step).capability && ix.byId.get((s as Step).capability)?.type === 'Capability'),
+  'chaque étape porte sa capacité (calculée à l\'export)');
+const hors = passes.filter(e => e.hors);
+check(hors.length > 0 && hors.every(e => e.de === 'CS03' || e.vers === 'CS03'),
+  `${hors.length} passages hors des flux déclarés, tous autour de la mémoire nationale, comme le dit le point d'architecture`);
+check(architecturePoints(ix).some(p => p.label.startsWith('Passages entre logigrammes') && p.kind === 'À confirmer'),
+  'le registre porte le point qui rend compte des écarts entre passages et flux déclarés');
+const nus = ix.graph.edges.filter(e => e.type === 'DEPENDS_ON' && !e.all && e.nature !== 'transverse' && e.passages === 0);
+check(ix.graph.edges.filter(e => e.type === 'DEPENDS_ON').every(e => typeof e.passages === 'number'), 'chaque flux déclaré compte ses passages');
+check(nus.some(e => e.from === 'CS06' && e.to === 'CS07'), 'CS06 vers CS07 : flux déclaré, aucun passage établi dans le texte (le manque reste visible)');
+check(!!ix.graph.meta.notes?.PASSES_TO, 'la réserve « PASSES_TO » accompagne les passages');
+
+const p01 = parcoursOf(ix, 'CS01');
+check(p01.lanes.map(l => l.wf.key).join() === 'orientation,collecte,offline,qualification',
+  'CS01 : un couloir par logigramme, dans l\'ordre de lecture des sous-capacités');
+check(p01.internes.some(p => p.from.id === 'step:collecte:12' && p.to.id === 'step:qualification:1'),
+  'CS01 : la collecte passe à la qualification (étape 12 vers étape 1)');
+check(p01.sorties.some(p => p.from.id === 'step:qualification:12' && p.to.id === 'step:structuration:1' && p.to.capability === 'CS02'),
+  'CS01 : la sortie de la qualification va à la structuration, dans CS02');
+check(p01.entrees.some(p => p.from.id === 'step:decision:8') && p01.entrees.some(p => p.from.id === 'step:detection:11'),
+  'CS01 : orientée par l\'aide à la décision (étape 8) et par la détection (étape 11), comme le dit le flux déclaré');
+check(parcoursOf(ix, 'CS06').sansPassage.some(g => g.sens === 'sortie' && g.autre.id === 'CS07'),
+  'CS06 : le flux déclaré vers CS07 sans passage établi figure au parcours');
+check(parcoursOf(ix, 'CS10').continuations.some(c => c.sens === 'entree' && c.to.workflow === 'homologation'),
+  'CS10 : le logigramme d\'homologation arrive de CS09 (son propre flux franchit la frontière)');
+for (const cs of capabilities(ix)) {
+  const L = parcoursLayout(ix, cs.id), P = parcoursOf(ix, cs.id);
+  const ids = new Set(L.nodes.map(n => n.id));
+  check(overlaps(L.nodes).length === 0 && L.edges.every(e => ids.has(e.from) && ids.has(e.to))
+    && P.lanes.every(l => l.steps.every(s => ids.has(s.id))) && ids.size === L.nodes.length,
+    `${cs.id} : parcours sans chevauchement, chaque étape de la capacité y figure, chaque lien a ses deux bouts`);
+}
+// la qualification commence sous l'étape de la collecte qui lui passe la main
+const y = (id: string) => parcoursLayout(ix, 'CS01').nodes.find(n => n.id === id)!.y;
+check(y('step:qualification:1') > y('step:collecte:12'), "le rang d'une étape tient compte du passage qui l'alimente");
+const portail = parcoursLayout(ix, 'CS01').nodes.find(n => n.id === 'step:structuration:1');
+check(portail?.kind === 'portal' && (portail.data as { kicker: string }).kicker.startsWith('Vers CS02'),
+  'les sorties disent vers quelle capacité et quel logigramme');
 
 console.log('export SVG');
 for (const mode of ['charte', 'sombre'] as const) {

@@ -22,6 +22,7 @@ const EDGE_LABEL: Record<EdgeType, [string, string]> = {
   HAS_STEP: ['Étapes', 'Logigramme'],
   FLOWS_TO: ['Étape suivante', 'Étape précédente'],
   LOOPS_TO: ['Boucle vers', 'Boucle depuis'],
+  PASSES_TO: ['Passe à un autre logigramme', "Reçoit d'un autre logigramme"],
   HAS_SERVICE: ['Services habilitants', 'Logigramme'],
   SUPPORTS: ['Enrichit les étapes', 'Enrichie par'],
   REALIZES: ['Réalise la sous-capacité', 'Étapes'],
@@ -139,6 +140,15 @@ const GESTES: Record<string, { titre: string; items: string[] }> = {
       'Cliquez une étape pour ses services habilitants, sa sous-capacité et ses points d\'architecture.',
       '« Isoler le chemin » ne garde que son amont et son aval, ce qui aide à lire une branche de décision.',
       'Les chapitres sous le schéma suivent la sélection et la révélation progressive.',
+    ],
+  },
+  parcours: {
+    titre: 'Dans le parcours',
+    items: [
+      "Un couloir par logigramme de la capacité, dans l'ordre de lecture de ses sous-capacités ; une étape qui ouvre une sous-capacité en porte l'identifiant.",
+      "Les flèches orange relient deux logigrammes : pleines, la sortie de l'un devient l'entrée de l'autre ; tiretées, l'étape puise dans ce que l'autre met à disposition.",
+      "En haut, ce qui entre depuis une autre capacité ; en bas, ce qui sort, vers quelle capacité et quel logigramme. Une carte en tireté signale un flux déclaré qu'aucun passage n'établit.",
+      "Cliquez une étape : l'inspecteur cite le texte qui justifie chacun de ses passages.",
     ],
   },
   phase0: {
@@ -280,6 +290,7 @@ export function DetailPanel({ id, nav, view = '', isolated = '', onIsolate }: De
         <h2>{n.label}</h2>
         <div className="sd-actions">
           {n.type === 'Capability' && <a href={nav.href({ view: 'focus', cs: n.id })}>Ouvrir le focus</a>}
+          {n.type === 'Capability' && <a href={nav.href({ view: 'parcours', cs: n.id })}>Ouvrir le parcours</a>}
           {n.type === 'SubCapability' && <a href={nav.href({ view: 'focus', cs: n.capability, sub: n.id })}>Ouvrir dans le focus</a>}
           {n.type === 'Workflow' && <a href={nav.href({ view: 'workflow', wf: n.id })}>Ouvrir le flux</a>}
           {n.type === 'Step' && <a href={nav.href({ view: 'workflow', wf: `wf:${n.workflow}`, select: n.id })}>Voir dans le flux</a>}
@@ -316,6 +327,11 @@ export function DetailPanel({ id, nav, view = '', isolated = '', onIsolate }: De
       <Dossier sections={dossier} />
       <Fiche sections={fiche} nav={nav} />
 
+      {/* réserve portée par les passages : leur absence dit ce que le texte ne nomme pas, rien de plus */}
+      {GRAPH.graph.meta.notes?.PASSES_TO && [...(GRAPH.out.get(n.id) ?? []), ...(GRAPH.inn.get(n.id) ?? [])].some(e => e.type === 'PASSES_TO') && (
+        <div className="sd-card"><p className="sd-reserve">{GRAPH.graph.meta.notes.PASSES_TO}</p></div>
+      )}
+
       {/* réserve portée par le type lui-même : un sens d'indicateur sans elle se lit comme un engagement,
           une fiche de décision comme une question restée sans réponse */}
       {GRAPH.graph.meta.notes?.[n.type] && (
@@ -342,6 +358,8 @@ export function DetailPanel({ id, nav, view = '', isolated = '', onIsolate }: De
                   {edge.quoi && <span className="sd-edge"> · {edge.quoi}</span>}
                   {edge.text && <div className="sd-edge">{edge.text}</div>}
                   {edge.label && <span className="sd-edge"> · {edge.label}</span>}
+                  {edge.cite && <span className="sd-edge"> · « {edge.cite} »</span>}
+                  {edge.type === 'DEPENDS_ON' && edge.passages === 0 && !edge.all && edge.nature !== 'transverse' && <span className="sd-edge"> · aucun passage établi dans le texte des logigrammes</span>}
                   {summaryOf(node) && <div className="sd-resume">{summaryOf(node)}</div>}
                 </li>
               ))}

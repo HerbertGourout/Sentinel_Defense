@@ -8,7 +8,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { assertGraph, buildIndex } from '../src/graph/index';
-import { capabilityMapLayout, focusLayout, workflowLayout, type Layout } from '../src/graph/layout';
+import { capabilityMapLayout, focusLayout, parcoursLayout, workflowLayout, type Layout } from '../src/graph/layout';
 import { layoutToSvg } from '../src/graph/svg';
 import { orient, type Direction } from '../src/graph/viewOptions';
 import { PALETTES } from '../src/theme';
@@ -26,6 +26,7 @@ const write = (name: string, l: Layout, title: string) => {
 write('carte', capabilityMapLayout(ix), 'Carte des capacités');
 for (const cs of ['CS01', 'CS06']) write(`focus_${cs}`, focusLayout(ix, cs), `Focus ${cs}`);
 write('flux_orientation', workflowLayout(ix, 'wf:orientation'), 'Flux — Orientation et plan de recherche');
+for (const cs of ['CS01', 'CS06', 'CS10']) write(`parcours_${cs}`, parcoursLayout(ix, cs), `Parcours de ${cs}`);
 
 // un aperçu par sens de lecture, pour contrôler la réorientation
 for (const d of ['TB', 'LR', 'RL', 'BT'] as Direction[]) {

@@ -8,6 +8,8 @@
  *      content.js (niveaux 1 et 2), map_services.js (rattachement niveau 2 → niveau 4), des exports
  *      --dump des 25 logigrammes (étapes, contrôles, décisions, boucles, indicateurs) et de flows_design.js
  *      (ordre de lecture, phases, décisions de parcours, nœuds d'entrée et d'effet) ;
+ *      Les passages d'un logigramme à l'autre (passages_content.js) s'ajoutent à chaque carte de
+ *      réalisation, et l'entrée et l'effet disent à quelles étapes la capacité reçoit et transmet ;
  *   2. appelle mermaid2docx.js — le générateur des 25 logigrammes — avec un vocabulaire adapté
  *      (« Sous-capacité », « Logigramme W01 », « Réalise → », « Contrôles ») pour produire le Word.
  *
@@ -24,10 +26,14 @@ const { execFileSync } = require('child_process');
 const CT = require('../content.js');
 const { DOCS, parseWf, build } = require('../map_services.js');
 const DESIGN = require('./flows_design.js');
+const { resoudre } = require('../passages_content.js');
 
 const GEN = path.resolve(__dirname, '../../docx/mermaid2docx.js');
 const OUT = __dirname;
 const { dumps } = build();
+const PASS = resoudre(dumps);
+if (PASS.problems.length) throw new Error('passages_content.js :\n  ' + PASS.problems.join('\n  '));
+const etapeDe = (r) => `${DOCS[r.k]}, ét. ${r.num}`;
 const MAX_SERVICES = 6;
 
 const CFG_BASE = {
@@ -85,6 +91,18 @@ function controls(k, steps) {
   return parts.join('  ·  ');   // vide : aucun contrôle propre à ces étapes — la carte ne porte alors pas de bloc Contrôles
 }
 
+/**
+ * Passages qui touchent les étapes d'un segment : ce que le segment transmet à un autre logigramme, et
+ * ce qu'il en reçoit. Chaque passage est justifié par le texte d'une étape (passages_content.js).
+ */
+function passages(k, steps) {
+  const sortants = PASS.passages.filter(p => p.from.k === k && steps.has(p.from.num))
+    .map(p => `ét. ${p.from.num} : ${p.nature === 'appui' ? "sert d'appui à" : 'passe à'} ${etapeDe(p.to)}`);
+  const entrants = PASS.passages.filter(p => p.to.k === k && steps.has(p.to.num))
+    .map(p => `ét. ${p.to.num} : ${p.nature === 'appui' ? "s'appuie sur" : 'reçoit de'} ${etapeDe(p.from)}`);
+  return [...entrants, ...sortants];
+}
+
 /** Carte SENTINEL d'un segment (k, plage d'étapes) réalisant une sous-capacité. */
 function card(k, seg) {
   const svcs = dumps[k].services.filter(sv => sv.steps.some(st => seg.steps.has(st)));
@@ -97,7 +115,8 @@ function card(k, seg) {
   const title = `${DOCS[k]} · ${seg.spec}`;
   return { title, bullets, ctrl: controls(k, seg.steps), nSvc: svcs.length,
     raw: ['SENTINEL DEFENSE', `<b>${esc(title)}</b>`, ...bullets.map(b => '• ' + esc(b)),
-      ...(controls(k, seg.steps) ? ['<b>Contrôles</b>', esc(controls(k, seg.steps))] : [])].join('<br/>') };
+      ...(controls(k, seg.steps) ? ['<b>Contrôles</b>', esc(controls(k, seg.steps))] : []),
+      ...(passages(k, seg.steps).length ? ['<b>Passages</b>', ...passages(k, seg.steps).map(esc)] : [])].join('<br/>') };
 }
 
 // ----------------------------------------------------------------------------- une capacité
@@ -115,8 +134,21 @@ function buildOne(cs) {
   const amont = CT.DEPS.filter(d => d.vers.includes(cs.id) && d.nature !== 'transverse');
   // l'apport générique de toutes les capacités à CS10 est porté par la bande transverse de fin, pas par le nœud d'effet
   const aval = CT.DEPS.filter(d => d.de.includes(cs.id));
-  const entreeDesc = [D.entree.desc, ...amont.map(d => `Reçoit de ${capList(d.de)} - ${d.quoi}.`)].join(' ');
-  const effetDesc = [cs.effets.join(' · ') + '.', ...aval.map(d => `Fournit à ${capList(d.vers)} - ${d.quoi}.`)].join(' ');
+  // passages qui franchissent la frontière de la capacité, et flux déclarés qu'aucun passage n'établit
+  const recus = PASS.passages.filter(p => p.csVers === cs.id && p.csDe !== cs.id);
+  const transmis = PASS.passages.filter(p => p.csDe === cs.id && p.csVers !== cs.id);
+  const sansPassage = (de, vers) => !PASS.passages.some(p => p.csDe === de && p.csVers === vers);
+  const nus = (lignes, sens) => lignes.filter(d => !/toutes/.test(d.de + d.vers)).flatMap(d => {
+    const autres = (sens === 'amont' ? d.de : d.vers).match(/\bCS\d\d\b/g) || [];
+    return autres.filter(o => sens === 'amont' ? sansPassage(o, cs.id) : sansPassage(cs.id, o));
+  });
+  const phrase = (titre, liste) => liste.length ? `${titre} : ${liste.join(' ; ')}.` : '';
+  const entreeDesc = [D.entree.desc, ...amont.map(d => `Reçoit de ${capList(d.de)} - ${d.quoi}.`),
+    phrase('Passages établis dans les logigrammes', recus.map(p => `${etapeDe(p.from)}, vers ${etapeDe(p.to)}${p.hors ? ' (hors des flux déclarés)' : ''}`)),
+    phrase('Flux déclarés sans passage établi', [...new Set(nus(amont, 'amont'))].map(o => `depuis ${o}`))].filter(Boolean).join(' ');
+  const effetDesc = [cs.effets.join(' · ') + '.', ...aval.map(d => `Fournit à ${capList(d.vers)} - ${d.quoi}.`),
+    phrase('Passages établis dans les logigrammes', transmis.map(p => `${etapeDe(p.from)}, vers ${etapeDe(p.to)}${p.hors ? ' (hors des flux déclarés)' : ''}`)),
+    phrase('Flux déclarés sans passage établi', [...new Set(nus(aval, 'aval'))].map(o => `vers ${o}`))].filter(Boolean).join(' ');
   node('E', `${esc(D.entree.titre)}<br/><small>${esc(entreeDesc)}</small>`);
   node('EFF', `${esc(D.effet.titre)}<br/><small>${esc(effetDesc)}</small>`);
 

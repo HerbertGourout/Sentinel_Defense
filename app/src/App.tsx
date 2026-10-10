@@ -11,7 +11,7 @@ import { HomeScreen } from './components/HomeScreen';
 import { CompareView } from './components/CompareView';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { GRAPH } from './graph/load';
-import { capabilityMapLayout, focusLayout, guaranteesLayout, phase0Layout, registryLayout, workflowLayout } from './graph/layout';
+import { capabilityMapLayout, focusLayout, guaranteesLayout, parcoursLayout, phase0Layout, registryLayout, workflowLayout } from './graph/layout';
 import type { Layout } from './graph/layout';
 import { activePhase, atLeast, chapterBounds, gateCards, LEGEND_HEADROOM, phaseCards } from './graph/phases';
 import { isolatePath, pathLabel, stepNeighbourhood } from './graph/paths';
@@ -121,6 +121,7 @@ export default function App() {
       : state.view === 'phase0' ? 'Phase 0 : préfiguration et expérimentation'
       : state.view === 'compare' ? `Comparer ${state.a} et ${state.b}`
       : state.view === 'focus' ? `${state.sub ?? state.cs} ${nomme(state.sub ?? state.cs)}`.trim()
+      : state.view === 'parcours' ? `Parcours de ${state.cs}`
       : nomme(state.wf);
     document.title = court ? `${court} - SENTINEL DEFENSE` : 'SENTINEL DEFENSE';
   }, [state]);
@@ -129,6 +130,7 @@ export default function App() {
   const base = useMemo<Layout>(() => {
     if (state.view === 'focus') return focusLayout(GRAPH, state.cs, state.sub);
     if (state.view === 'workflow') return workflowLayout(GRAPH, state.wf);
+    if (state.view === 'parcours') return parcoursLayout(GRAPH, state.cs);
     if (state.view === 'registre') return registryLayout(GRAPH);
     if (state.view === 'garanties') return guaranteesLayout(GRAPH);
     if (state.view === 'phase0') return phase0Layout(GRAPH);
@@ -197,12 +199,13 @@ export default function App() {
 
   const title = state.view === 'focus' ? `${state.cs} : entrée, sous-capacités, logigrammes et services habilitants ; effet souverain produit`
     : state.view === 'workflow' ? `${GRAPH.byId.get(state.wf)?.label ?? ''} : flux étape par étape (décisions, branches, boucles)`
+    : state.view === 'parcours' ? `Parcours de ${state.cs} : ses logigrammes, ce qui passe de l'un à l'autre, ce qui entre et ce qui sort`
     : state.view === 'registre' ? "Registre des points d'architecture : ce que le corpus ne tranche pas, par nature"
     : state.view === 'garanties' ? 'Garanties transverses : les sept garanties du cadrage, capacité par capacité'
     : state.view === 'phase0' ? 'Phase 0 : composantes, jalons et livrables, mois par mois'
     : state.view === 'compare' ? `Comparaison de ${state.a} et ${state.b}`
     : 'Carte des capacités : dix capacités et les flux qui les relient';
-  const viewKey = (state.view === 'focus' ? `focus:${state.cs}` : state.view === 'workflow' ? `wf:${state.wf}` : state.view)
+  const viewKey = (state.view === 'focus' ? `focus:${state.cs}` : state.view === 'parcours' ? `parcours:${state.cs}` : state.view === 'workflow' ? `wf:${state.wf}` : state.view)
     + `:${layout.direction}:${presenting ? 'p' : 'n'}`;
 
   /**

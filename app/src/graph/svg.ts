@@ -21,7 +21,8 @@ const palOf = (n: LNode, c: Colors): Palette => {
   if (n.kind === 'sub') return csPalette(String(d.sub), c);
   if (n.kind === 'service') return c.sentinel;
   if (n.kind === 'workflow') return d.external ? c.link : c.core;
-  if (n.kind === 'step') return d.decision ? c.decision : d.governance ? c.gov : d.human ? c.human : c.core;
+  if (n.kind === 'step' || n.kind === 'station') return d.decision ? c.decision : d.governance ? c.gov : d.human ? c.human : c.core;
+  if (n.kind === 'portal') return d.hors ? c.gov : d.vide ? { ...c.core, stroke: c.muted2 } : csPalette(String(d.cs), c);
   // phases d'un flux et natures du registre : la palette voyage par son nom dans les données du nœud
   if (n.kind === 'phase' || n.kind === 'point' || n.kind === 'cell' || n.kind === 'workstream' || n.kind === 'gate' || n.kind === 'deliverable') {
     return paletteByName(String(d.palette ?? ''), c);
@@ -31,9 +32,10 @@ const palOf = (n: LNode, c: Colors): Palette => {
 const strokeOf = (style: string, c: Colors): string => ({
   produit: c.core.stroke, socle: c.habil.stroke, retour: c.learn.stroke, orientation: c.link.stroke,
   transverse: c.gov.stroke, flow: c.ink2, branch: c.decision.stroke, loop: c.link.stroke, link: c.muted2,
+  passage: c.sentinel.stroke, appui: c.sentinel.stroke, ecart: c.gov.stroke, poursuite: c.muted,
 } as Record<string, string>)[style] ?? c.muted2;
 const dashOf = (style: string): string => ({
-  socle: '6 4', retour: '2 4', orientation: '2 4', transverse: '1 4', loop: '5 4',
+  socle: '6 4', retour: '2 4', orientation: '2 4', transverse: '1 4', loop: '5 4', appui: '6 3', ecart: '3 3', poursuite: '1 3',
 } as Record<string, string>)[style] ?? '';
 
 export interface SvgOptions { title: string; colors: Colors }
@@ -73,16 +75,16 @@ export function layoutToSvg(l: Layout, { title, colors: c }: SvgOptions): string
     const badge = n.kind === 'capability' || n.kind === 'band' ? n.id
       : n.kind === 'sub' ? String(d.sub)
       : n.kind === 'service' ? `${d.workflow} ${d.ref}`
-      : n.kind === 'step' ? (d.decision ? `◆ Décision ${d.num}` : `Étape ${d.num}`)
+      : n.kind === 'step' || n.kind === 'station' ? (d.decision ? `◆ Décision ${d.num}` : `Étape ${d.num}`)
       : n.kind === 'point' ? `Point ${d.num}`
       : n.kind === 'cell' ? String(d.mot ?? '')
       : n.kind === 'workstream' ? `${d.num} · ${d.debut === d.fin ? `M${d.debut}` : `M${d.debut}–M${d.fin}`}`
       : n.kind === 'gate' ? `◆ M${d.mois}`
       : n.kind === 'deliverable' ? `Livrable ${d.num}`
-      : n.kind === 'workflow' ? 'workflow' : '';
+      : n.kind === 'workflow' ? 'Logigramme' : '';
     const fill = n.kind === 'band' || n.kind === 'phase' ? p.band
       : n.kind === 'workflow' || (n.kind === 'step' && !d.decision) ? c.surface : p.fill;
-    const tirets = (n.kind === 'step' && d.decision) || n.kind === 'gate';
+    const tirets = ((n.kind === 'step' || n.kind === 'station') && d.decision) || n.kind === 'gate' || (n.kind === 'portal' && (d.vide || d.hors));
     parts.push(`<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="6" fill="${fill}" stroke="${p.stroke}" stroke-width="${d.selected ? 2.5 : 1.5}" ${tirets ? 'stroke-dasharray="5 3"' : ''}/>`);
     let y = n.y + 16;
     if (badge) {
@@ -115,7 +117,15 @@ export function layoutToSvg(l: Layout, { title, colors: c }: SvgOptions): string
       ecrire(String(d.titre ?? ''), 11, `font-weight="700" fill="${c.ink}"`);
       if (d.desc) ecrire(String(d.desc), 9.5, `fill="${c.ink2}"`);
       for (const a of (d.apports ?? []) as string[]) ecrire(a, 9.5, `font-weight="700" fill="${p.stroke}"`);
-    } else ecrire(String(d.label), 11.5, `font-weight="700" fill="${c.ink}"`);
+    } else if (n.kind === 'portal') {
+      // bord du parcours : la capacité d'en face, l'étape et ses citations — mêmes lignes qu'à l'écran
+      ecrire(String(d.kicker ?? ''), 9, `font-weight="700" fill="${p.stroke}"`);
+      ecrire(String(d.titre ?? ''), 11, `font-weight="700" fill="${c.ink}"`);
+      for (const l of (d.lignes ?? []) as string[]) ecrire(l, 9.5, `fill="${d.hors ? c.gov.stroke : c.muted}"`);
+    } else {
+      if (n.kind === 'station' && d.ouvre) ecrire(String(d.ouvre), 9.5, `font-weight="700" fill="${csPalette(String(d.sub), c).stroke}"`);
+      ecrire(String(d.label), 11.5, `font-weight="700" fill="${c.ink}"`);
+    }
     if (n.kind === 'sub' && d.desc) ecrire(String(d.desc), 9.5, `fill="${c.muted}"`);
     const issues = (d.issues ?? []) as { label: string; to: string }[];
     if (n.kind === 'step' && d.decision && issues.length) {
