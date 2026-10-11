@@ -5,6 +5,24 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 11 octobre 2026 : documents d'architecture déposés remis à jour
+
+- Les seize documents d'architecture de `docx/ref/capability/` (étape 1, fiches, fiches de décision, note,
+  modèle agentique, architecture analytique, dix flux de capacité) sont régénérés : ils portent les passages
+  entre logigrammes, la voie réflexe, le flux CS01 vers CS05 et les points 23 et 24. Le PDF de l'étape 1
+  reste celui du 10 octobre : il est à réexporter depuis le document régénéré.
+- Deux retouches faites dans Word sur l'étape 1 déposée sont reportées dans la source, pour survivre aux
+  régénérations : « décider en connaissance de cause » (`content.js`, synthèse) et le retrait de la légende
+  du visuel exécutif (`build_archi_docx.js`).
+- Les dix copies `_1` des flux de capacité, sans source dans le générateur et identiques aux anciennes
+  versions, sont laissées en l'état.
+
+## 10 octobre 2026 : l'incident parmi les entrées du guichet de l'orientation
+
+La carte C01 de l'orientation (« Guichet unique des demandes de renseignement ») reçoit l'élément
+« Incident signalé par une unité », en accord avec l'étape 1, qui cite désormais l'incident parmi les
+déclencheurs. Référence de l'orientation renouvelée ; `check` : 0 écart.
+
 ## 10 octobre 2026 : voie réflexe de l'incident terrain
 
 Demande : qu'un incident constaté par une unité (une intrusion, par exemple) soit traité sans attendre

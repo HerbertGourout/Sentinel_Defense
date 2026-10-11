@@ -202,7 +202,7 @@ A.push(p(t(RESERVES.Capability, { size: 8.5, italic: true, color: C.muted }), { 
 // =========================================================================
 const B = [];
 B.push(...h1('3', 'Capability Map : représentation graphique'));
-B.push(body(t('Visuel exécutif à mise en page maîtrisée, dans la palette du corpus. Les capacités transverses figurent en couches pleine largeur. La source Mermaid équivalente, exportable en SVG ou PNG, est fournie en annexe A ; sa mise en page automatique ne rend pas les couches transverses sous forme de bandes, ce qui justifie le visuel maîtrisé pour l\'usage exécutif.', { size: 10, color: C.ink2 })));
+// la légende du visuel a été retirée dans le document remis (retouche faite dans Word, reportée ici)
 {
   const px = Math.round((A3L_W / 1440) * 96);       // largeur utile en pixels (96 dpi)
   B.push(image(path.join(__dirname, 'capability_map_exec.png'), px, Math.round(px * 980 / 1800)));
