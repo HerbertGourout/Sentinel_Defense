@@ -294,20 +294,10 @@ CT.POINTS.forEach((pt, i) => {
   ]));
 });
 E.push(new Table({ columnWidths: pW, width: { size: W, type: WidthType.DXA }, rows: pRows }));
-E.push(p(t(`Ce document se lit avec les dix fiches détaillées (étape 2), les dix flux de capacité, le modèle d'exploitation agentique et l'architecture analytique, qui rattachent les ${N_SVC} services habilitants (niveau 4). Les points 6, 7 et 16 sont portés par les logigrammes continuite, habilitations et homologation. Les points 13 à 15, 17 à 20 et 21 à 22, tous vérifiés dans le corpus, sont à instruire avec l'autorité de sécurité, les unités de terrain et la direction de la transformation ; les points 8, 13, 14 et 19, qui relèvent de la doctrine de sécurité, font chacun l'objet d'une fiche de décision.`, { size: 9.5, bold: true, color: C.ink }), { before: 160, after: 0, line: 360 }));
+E.push(p(t(`Ce document se lit avec les dix fiches détaillées (étape 2), les dix flux de capacité, le modèle d'exploitation agentique et l'architecture analytique, qui rattachent les ${N_SVC} services habilitants (niveau 4). Les points 6, 7 et 16 sont portés par les logigrammes continuite, habilitations et homologation. Les points 13 à 15 et 17 à 23, tous vérifiés dans le corpus, sont à instruire avec l'autorité de sécurité, les unités de terrain et la direction de la transformation ; les points 8, 13, 14 et 19, qui relèvent de la doctrine de sécurité, et le point 24, qui relève du commandement, font chacun l'objet d'une fiche de décision.`, { size: 9.5, bold: true, color: C.ink }), { before: 160, after: 0, line: 360 }));
 
-// annexe A — source Mermaid
-E.push(new Paragraph({ children: [new PageBreak()] }));
-E.push(...h1('A', 'Annexe : sources Mermaid des diagrammes'));
-E.push(body(t('Sources complètes, exportables en SVG ou PNG (mermaid-cli, ou tout éditeur compatible). Le style, la palette et la légende sont définis dans la source.', { size: 10, color: C.ink2 })));
-for (const [label, file] of [['A.1  Capability Map : niveau 1', 'capability_map.mmd'], ['A.2  Dépendances entre capacités', 'dependencies.mmd']]) {
-  E.push(h2('', label));
-  const src = fs.readFileSync(path.join(__dirname, file), 'utf8').split('\n');
-  const codeRows = src.map(line => row([cell(new Paragraph({ children: [new TextRun({ text: line || ' ', font: 'Consolas', size: 14, color: C.ink2 })], spacing: { before: 0, after: 0, line: 220 } }), W,
-    { fill: C.bg, borders: NOB, margins: { top: 0, bottom: 0, left: 160, right: 160 } })]));
-  E.push(new Table({ columnWidths: [W], width: { size: W, type: WidthType.DXA }, borders: TABLE_NOB, rows: codeRows }));
-  E.push(p(t('', { size: 4 }), { after: 120 }));
-}
+// Pas d'annexe de code : les deux diagrammes figurent en images (sections 3 et 6). Leurs sources Mermaid
+// restent dans le dépôt (capability_map.mmd, dependencies.mmd) pour qui veut les rééditer.
 
 // =========================================================================
 // ASSEMBLAGE
