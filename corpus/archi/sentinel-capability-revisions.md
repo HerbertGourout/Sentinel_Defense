@@ -5,6 +5,18 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 11 octobre 2026 : plus de code Mermaid dans les documents
+
+Demande : les documents montrent les diagrammes en images, pas leur code source.
+
+- Étape 1 : l'annexe A (sources Mermaid de la carte des capacités et des dépendances) est retirée. Les deux
+  diagrammes restent dans le document en images (sections 3 et 6) ; les fichiers `capability_map.mmd` et
+  `dependencies.mmd` restent dans le dépôt pour qui veut les rééditer. Aucun autre document, présentation
+  comprise, ne contenait de code Mermaid.
+- Au passage, la phrase qui conclut le registre de l'étape 1 couvre les points 23 et 24 et la fiche de
+  décision du point 24.
+- Le PDF de l'étape 1 est réexporté depuis Word à partir du document régénéré : 23 pages, sans annexe.
+
 ## 11 octobre 2026 : documents d'architecture déposés remis à jour
 
 - Les seize documents d'architecture de `docx/ref/capability/` (étape 1, fiches, fiches de décision, note,
