@@ -97,6 +97,333 @@ function decisionAttendue(d) {
   });
 }
 
+/** Le cadre d'architecture existe déjà : dénombrements comptés dans le graphe, et l'explorateur tel qu'il est. */
+function dejaConstruit(d) {
+  const { K, T, box, trait, G, W, M, MEDIAS } = d;
+  const s = d.contenu('Déjà construit', 'Ce que vous venez de voir existe déjà', '21',
+    "Le cadre d'architecture est construit : générique et non classifié, prêt à être remis au ministère, il se peuple avec vos données pendant la Phase 0. Ne pas parler de prix ici : si la question vient, « présenté en séance restreinte ». Tous les nombres sont comptés dans le corpus.",
+    { vue: '#/carte' });
+  const n = (t) => G.nodes.filter(x => x.type === t).length;
+  const C = [[n('Capability'), 'capacités souveraines'], [n('SubCapability'), 'sous-capacités'], [n('Workflow'), 'logigrammes'], [n('Step'), 'étapes décrites'],
+    [n('Service'), 'services habilitants'], [n('Indicator'), 'indicateurs'], [n('ArchitecturePoint'), "points d'architecture"], [n('DecisionSheet'), 'fiches de décision']];
+  const cw = 2.6;
+  C.forEach(([v, t], i) => {
+    const x = M + (i % 2) * (cw + 0.2), y = 1.95 + Math.floor(i / 2) * 1.02;
+    trait(s, x, y, x + cw, y, K.line, 1);
+    T(s, String(v), { x, y: y + 0.08, w: cw, h: 0.55, fontSize: 30, bold: true, color: K.accent });
+    T(s, t, { x, y: y + 0.6, w: cw, h: 0.35, fontSize: 14, color: K.soft });
+  });
+  const iw = 6.4, ih = iw * 990 / 1760, ix = W - M - iw, iy = 1.95;
+  box(s, ix - 0.06, iy - 0.06, iw + 0.12, ih + 0.12, 'EEF2F6');
+  s.addImage({ path: require('path').join(MEDIAS, 'explorateur_registre.png'), x: ix, y: iy, w: iw, h: ih });
+  T(s, "L'explorateur, hors ligne : ici le registre des points d'architecture.", { x: ix, y: iy + ih + 0.12, w: iw, h: 0.3, fontSize: 11, italic: true, color: K.muted });
+  trait(s, M, 6.15, W - M, 6.15, K.line, 1);
+  T(s, [{ text: 'Générique et non classifié  ', options: { bold: true, color: K.accent } }, { text: 'prêt à être remis au ministère ; il se peuple avec vos données pendant la Phase 0.', options: { color: K.soft } }],
+    { x: M, y: 6.22, w: W - 2 * M, h: 0.45, fontSize: 15 });
+}
+
+/** Séance restreinte : ce que couvre exactement la prestation de l'étape préalable (etape_prealable.js). */
+function etapePrealable(d) {
+  const { K, T, W, M } = d;
+  const { LIVRABLES } = require('../etape_prealable');
+  const s = d.contenu('Étape préalable  ·  Restreint', 'Six livrables, déjà construits, point de départ de la Phase 0', '21',
+    "Si l'on demande pourquoi payer un cadre qui existe déjà : il est générique et livré sous licence distincte. Le ministère acquiert le droit de l'utiliser, sa remise et son adaptation ; c'est le point de départ de la Phase 0, il ne la remplace pas et n'en réduit pas le périmètre. Montant : 65 M FCFA HT, hors enveloppe de la Phase 0.",
+    { vue: '#/carte' });
+  const h = (t) => ({ text: t, options: { bold: true, color: K.accent, fill: { color: K.panel2 }, fontSize: 12 } });
+  const rows = [[h('Livrable'), h('Contenu'), h('Ce qu\'il apporte à la Phase 0')],
+    ...LIVRABLES.map(([l, c, a]) => [{ text: l, options: { bold: true } }, c, a])];
+  s.addTable(rows, {
+    x: M, y: 1.95, w: W - 2 * M, colW: [2.4, 5.05, 4.68], fontFace: 'Calibri', fontSize: 12, color: K.text,
+    fill: { color: K.panel }, border: { type: 'solid', pt: 0.75, color: K.line }, valign: 'middle', margin: 0.08, rowH: 0.58,
+  });
+  T(s, [{ text: 'Prestation d\'HIDIYA  ', options: { bold: true, color: K.accent } }, { text: '65 M FCFA HT, sous licence distincte, facturée séparément, hors enveloppe de la Phase 0.', options: { color: K.soft } }],
+    { x: M, y: 6.3, w: W - 2 * M, h: 0.4, fontSize: 15 });
+}
+
+/**
+ * Diapositive gardée en réserve : la question probable, la vue de l'explorateur qui y répond, le document
+ * de référence. Les vues sont vérifiées dans le graphe ; le document d'un logigramme ou d'une capacité est
+ * nommé d'après le graphe.
+ */
+function pourAllerPlusLoin(d, lignes) {
+  const { K, T, G, W, M } = d;
+  const s = d.contenu('En réserve', "Pour aller plus loin, dans l'explorateur", '',
+    "Diapositive de réserve : on y revient quand une question appelle le détail, et l'on bascule sur l'explorateur à la vue indiquée.");
+  const doc = (vue, defaut) => {
+    const [, genre, id] = vue.replace(/^#\//, '').match(/^(flux|capacite|parcours)\/([^/]+)/) || [];
+    if (genre === 'flux') return `Logigramme : ${G.nodes.find(n => n.id === `wf:${id}`).label}`;
+    if (genre === 'capacite' || genre === 'parcours') return `Fiche de capacité ${id}`;
+    return defaut;
+  };
+  const h = (t) => ({ text: t, options: { bold: true, color: K.accent, fill: { color: K.panel2 }, fontSize: 12 } });
+  const rows = [[h('Question probable'), h("Vue de l'explorateur"), h('Document de référence')],
+    ...lignes.map(([q, vue, defaut]) => [q, { text: d.verifierVue(vue), options: { color: K.accent, fontFace: 'Consolas', fontSize: 12 } }, doc(vue, defaut)])];
+  s.addTable(rows, {
+    x: M, y: 1.95, w: W - 2 * M, colW: [5.6, 2.9, 3.63], fontFace: 'Calibri', fontSize: 13, color: K.text,
+    fill: { color: K.panel }, border: { type: 'solid', pt: 0.75, color: K.line }, valign: 'middle', margin: 0.08, rowH: 0.55,
+  });
+}
+
+/**
+ * Le parcours d'une capacité, en trois diapositives qui construisent le même schéma : ce qui entre, ce qui
+ * se passe à l'intérieur, ce qui sort. Même lecture que la vue « Parcours » de l'explorateur (parcoursOf,
+ * app/src/graph/queries.ts) : un couloir par logigramme qui porte des étapes de la capacité, découpé en ses
+ * chapitres ; les passages (PASSES_TO) sont ceux que le texte d'une étape nomme, rien d'autre. Un flux
+ * déclaré entre capacités sans passage nommé (DEPENDS_ON.passages = 0) est montré comme tel.
+ */
+function parcours(d, csId, pages) {
+  const { K, T, box, rond, trait, fleche, G, W, M } = d;
+  const N = new Map(G.nodes.map(n => [n.id, n]));
+  const cs = N.get(csId);
+  const dans = (s) => s && s.type === 'Step' && s.capability === csId;
+  const wfs = G.nodes.filter(n => n.type === 'Workflow' && G.nodes.some(s => s.type === 'Step' && s.workflow === n.id.slice(3) && dans(s)));
+  wfs.sort((a, b) => (b.capability === csId) - (a.capability === csId));
+  const lanes = wfs.map(wf => ({ wf, chap: G.nodes.filter(p => p.type === 'Phase' && p.workflow === wf.id.slice(3) && G.nodes.some(s => s.zone === p.id && dans(s))).sort((a, b) => a.order - b.order) }));
+  const P = G.edges.filter(e => e.type === 'PASSES_TO' && (dans(N.get(e.from)) || dans(N.get(e.to)))).sort((a, b) => a.order - b.order);
+  const internes = P.filter(e => dans(N.get(e.from)) && dans(N.get(e.to)));
+  const entrees = P.filter(e => !dans(N.get(e.from)));
+  const sorties = P.filter(e => !dans(N.get(e.to)));
+  const nu = G.edges.filter(e => e.type === 'DEPENDS_ON' && !e.all && e.nature !== 'transverse' && e.passages === 0 && (e.from === csId || e.to === csId));
+  const wfLabel = (s) => N.get(`wf:${s.workflow}`).label;
+  const chiffre = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit'];
+
+  // géométrie commune aux trois diapositives
+  const xl = M, wl = 2.3, xr = W - M - 2.3, x0 = xl + wl + 0.35, x1 = xr - 0.3, y0 = 2.3, y1 = 6.8;
+  const gap = lanes.length > 2 ? 0.38 : 0.6, lh = (y1 - y0 - gap * (lanes.length - 1)) / lanes.length, head = 0.42;
+  const pos = new Map();
+  lanes.forEach((l, i) => {
+    const y = y0 + i * (lh + gap), cg = 0.08, cw = (x1 - x0 - (l.chap.length - 1) * cg) / l.chap.length;
+    l.y = y;
+    l.chap.forEach((p, k) => pos.set(p.id, { x: x0 + k * (cw + cg), y: y + head, w: cw, h: lh - head, lane: i }));
+  });
+  const ch = (s) => pos.get(N.get(s).zone);
+
+  const dessiner = (etape) => {
+    const titres = [`Par où elle commence : ce qui entre, et d'où`,
+      `À l'intérieur : ${chiffre[lanes.length]} logigrammes, reliés par leurs passages`,
+      'Où elle aboutit : ce qui sort, et vers qui'];
+    const notes = [
+      `Partir de la gauche : chaque entrée vient d'une autre capacité, et la pastille E indique le chapitre où elle arrive. Une ligne en pointillé est un flux déclaré entre capacités dont aucun passage n'est nommé dans les textes : c'est le point d'architecture 23, laissé ouvert, pas un oubli.`,
+      "Suivre les couloirs de gauche à droite, chapitre par chapitre. Les liens entre couloirs sont les passages que le texte d'une étape nomme ; un enchaînement « évident » qui n'est pas tracé n'est pas écrit dans le cadre.",
+      "Finir par la droite : chaque sortie part du chapitre marqué S, vers la capacité indiquée. Un passage marqué « hors flux déclaré » existe dans les textes sans figurer dans la carte des flux.",
+    ][etape];
+    const s = d.contenu(`Parcours de ${csId}  ·  ${etape + 1} / 3`, titres[etape], pages, notes, { vue: `#/parcours/${csId}` });
+    T(s, `${csId}  ${cs.label}`, { x: x0, y: 1.92, w: x1 - x0, h: 0.3, fontSize: 12, bold: true, color: K.soft });
+    const vif = (k) => etape === k;
+    // couloirs et chapitres
+    lanes.forEach((l) => {
+      box(s, x0 - 0.1, l.y - 0.05, x1 - x0 + 0.2, lh + 0.1, K.bg, { line: { color: K.line, width: 1 } });
+      T(s, `LOGIGRAMME  ·  ${l.wf.label.toUpperCase()}`, { x: x0, y: l.y, w: x1 - x0, h: 0.22, fontSize: 9, bold: true, color: vif(1) ? K.accent : K.muted, charSpacing: 1 });
+      l.chap.forEach((p) => {
+        const c = pos.get(p.id);
+        box(s, c.x, c.y, c.w, c.h, vif(1) ? K.panel2 : K.panel);
+        const dy = lanes.length > 2 ? 0.12 : 0;
+        T(s, p.label.replace(/^Zone \d+ · /, '').replace(/ : étapes? .*$/, ''), { x: c.x + 0.06, y: c.y + dy, w: c.w - 0.12, h: c.h - dy, fontSize: lanes.length > 2 ? 9 : 10.5, color: vif(1) ? K.text : K.soft, valign: 'middle' });
+      });
+    });
+    // passages internes : par l'intervalle entre couloirs, ou par le rail de gauche si les couloirs ne sont pas voisins
+    internes.forEach((e, i) => {
+      const a = ch(e.from), b = ch(e.to), ax = a.x + a.w * 0.55, bx = b.x + b.w * 0.45, bas = b.lane > a.lane;
+      const ya = bas ? a.y + a.h : a.y - head, yb = bas ? b.y - head : b.y + b.h;
+      const ga = bas ? a.y + a.h + gap / 2 : a.y - head - gap / 2, gb = bas ? b.y - head - gap / 2 : b.y + b.h + gap / 2;
+      const dec = (i % 3 - 1) * 0.06, rail = x0 - 0.22 - (i % 3) * 0.04;
+      const pts = Math.abs(b.lane - a.lane) === 1 ? [[ax, ya], [ax, ga + dec], [bx, ga + dec], [bx, yb]] : [[ax, ya], [ax, ga + dec], [rail, ga + dec], [rail, gb + dec], [bx, gb + dec], [bx, yb]];
+      fleche(s, pts, vif(1) ? K.core : K.line, { width: vif(1) ? 1.75 : 1, dash: e.nature === 'appui' ? 'dash' : undefined });
+      if (vif(1)) T(s, `« ${e.cite} »`, { x: bx + 0.06, y: gb + dec + 0.02, w: 2.6, h: 0.22, fontSize: 9, italic: true, color: K.core });
+    });
+    // entrées et sorties : liste latérale et pastilles sur les chapitres
+    const pastille = (c, n, t, couleur, haut, k) => {
+      const dx = c.x + (haut ? 0.05 : c.w - 0.31) + (haut ? 1 : -1) * k * 0.28, dy = haut ? c.y - 0.13 : c.y + c.h - 0.13;
+      rond(s, dx, dy, 0.26, couleur);
+      T(s, `${t}${n}`, { x: dx, y: dy, w: 0.26, h: 0.26, fontSize: 8, bold: true, color: K.bg, align: 'center', valign: 'middle' });
+    };
+    const liste = (x, titre, items, couleur, actif) => {
+      T(s, titre, { x, y: 1.95, w: wl, h: 0.3, fontSize: 11, bold: true, color: actif ? couleur : K.muted, charSpacing: 2 });
+      const ih = Math.min(0.72, (y1 - y0) / Math.max(items.length, 1));
+      items.forEach(([tag, l1, l2, pointille], i) => {
+        const y = y0 + i * ih;
+        if (pointille) box(s, x, y + 0.04, 0.3, 0.26, K.bg, { line: { color: actif ? couleur : K.line, width: 1, dashType: 'dash' } });
+        else { rond(s, x + 0.02, y + 0.04, 0.26, actif ? couleur : K.line); T(s, tag, { x: x + 0.02, y: y + 0.04, w: 0.26, h: 0.26, fontSize: 8, bold: true, color: K.bg, align: 'center', valign: 'middle' }); }
+        T(s, [{ text: `${l1}\n`, options: { bold: true, color: actif ? K.text : K.muted } }, { text: l2, options: { color: actif ? K.soft : K.muted, italic: true } }],
+          { x: x + 0.38, y, w: wl - 0.38, h: ih - 0.04, fontSize: ih < 0.6 ? 8.5 : 9.5 });
+      });
+    };
+    const compte = new Map();
+    const k = (id) => { const v = compte.get(id) || 0; compte.set(id, v + 1); return v; };
+    const E = entrees.map((e, i) => { const f = N.get(e.from); return [`E${i + 1}`, `${f.capability}  ·  ${wfLabel(f)}`, `« ${e.cite} »${e.hors ? ' (hors flux déclaré)' : ''}`]; });
+    nu.filter(e => e.to === csId).forEach(e => E.push(['', `${e.from}  ·  ${N.get(e.from).label}`, `${e.quoi} : flux déclaré, aucun passage nommé`, true]));
+    const S = sorties.map((e, i) => { const t = N.get(e.to); return [`S${i + 1}`, `vers ${t.capability}  ·  ${wfLabel(t)}`, `« ${e.cite} »${e.hors ? ' (hors flux déclaré)' : ''}`]; });
+    nu.filter(e => e.from === csId).forEach(e => S.push(['', `vers ${e.to}  ·  ${N.get(e.to).label}`, `${e.quoi} : flux déclaré, aucun passage nommé`, true]));
+    liste(xl, 'ENTRE DEPUIS', E, K.habil, vif(0));
+    liste(xr, 'SORT VERS', S, K.accent, vif(2));
+    entrees.forEach((e, i) => { const c = ch(e.to); pastille(c, i + 1, 'E', vif(0) ? K.habil : K.line, true, k(`e${N.get(e.to).zone}`)); });
+    sorties.forEach((e, i) => { const c = ch(e.from); pastille(c, i + 1, 'S', vif(2) ? K.accent : K.line, false, k(`s${N.get(e.from).zone}`)); });
+  };
+  [0, 1, 2].forEach(dessiner);
+}
+
+/** Les six indicateurs de bout en bout du corpus, et la composante de la Phase 0 qui en établit la ligne de base. */
+function mesures(d) {
+  const { K, T, G, W, M } = d;
+  const s = d.contenu('Ce que nous mesurerons', 'Six indicateurs, mesurés avant toute promesse de gain', '5',
+    "Aucun chiffre de gain n'est avancé : la Phase 0 mesure d'abord la situation actuelle. Ces six indicateurs de bout en bout sont décrits dans le cadre d'architecture ; la colonne de droite dit quelle composante de la Phase 0 en établit la ligne de base, d'après le corpus. Les cibles sont fixées par l'institution.",
+    { vue: '#/phase0' });
+  const N = new Map(G.nodes.map(n => [n.id, n]));
+  const ind = G.nodes.filter(n => n.type === 'E2EIndicator').sort((a, b) => a.order - b.order);
+  const base = (i) => {
+    const w = G.edges.filter(e => e.type === 'BASELINES' && e.to === i.id).map(e => N.get(e.from)).sort((a, b) => a.debut - b.debut);
+    return w.length ? w.map(x => `${x.label} (M${x.debut} à M${x.fin})`).join(' ; ') : 'non fixée par le cadre';
+  };
+  const h = (t) => ({ text: t, options: { bold: true, color: K.accent, fill: { color: K.panel2 }, fontSize: 12 } });
+  s.addTable([[h('Indicateur'), h('Ce qu\'il mesure'), h('Ligne de base établie par')],
+    ...ind.map(i => [{ text: i.label, options: { bold: true } }, i.def, { text: base(i), options: { color: K.soft } }])], {
+    x: M, y: 1.95, w: W - 2 * M, colW: [3.0, 6.0, 3.13], fontFace: 'Calibri', fontSize: 12, color: K.text,
+    fill: { color: K.panel }, border: { type: 'solid', pt: 0.75, color: K.line }, valign: 'middle', margin: 0.09,
+  });
+  T(s, G.meta.notes.Indicator, { x: M, y: 6.5, w: W - 2 * M, h: 0.3, fontSize: 12, italic: true, color: K.muted });
+}
+
+/** Ce que le ministère garde à chaque jalon : livrables exigés par le jalon (REQUIRES, PRODUCES), cumulés. */
+function garde(d) {
+  const { K, T, box, trait, G, W, M } = d;
+  const s = d.contenu('Phase 0', 'Ce que le ministère garde, jalon après jalon', '23 et 24',
+    "Le budget est libéré par jalons, contre des livrables vérifiables : à chaque jalon, ce qui a été livré reste acquis au ministère, qui décide alors de poursuivre ou de s'arrêter. Principe proposé, à inscrire au contrat. Les livrables exigés par chaque jalon sont lus dans le corpus.",
+    { vue: '#/phase0' });
+  const N = new Map(G.nodes.map(n => [n.id, n]));
+  const gates = G.nodes.filter(n => n.type === 'Gate').sort((a, b) => a.order - b.order);
+  const livres = (g) => {
+    const out = [];
+    for (const e of G.edges.filter(x => x.type === 'REQUIRES' && x.from === g.id)) {
+      const t = N.get(e.to);
+      if (t.type === 'Deliverable') out.push(t.label);
+      else {
+        const prod = G.edges.filter(x => x.type === 'PRODUCES' && x.from === t.id).map(x => N.get(x.to).label);
+        out.push(...(prod.length ? prod : t.livrables.replace(/\.$/, '').split(/ ; |, /)));
+      }
+    }
+    return [...new Set(out)];
+  };
+  const n = gates.length, gap = 0.12, cw = (W - 2 * M - (n - 1) * gap) / n, bas = 6.3;
+  gates.forEach((g, i) => {
+    const x = M + i * (cw + gap), y = 3.75 - i * 0.42, h = bas - y;
+    box(s, x, y, cw, h, i === n - 1 ? K.panel2 : K.panel, i === n - 1 ? { line: { color: K.accent, width: 1.25 } } : {});
+    T(s, `M${g.mois}  ·  JALON ${i}`, { x: x + 0.15, y: y + 0.12, w: cw - 0.3, h: 0.28, fontSize: 11, bold: true, color: K.accent, charSpacing: 1 });
+    const nom = g.label.includes(' - ') ? g.label.slice(g.label.indexOf(' - ') + 3) : g.label;
+    T(s, nom.charAt(0).toUpperCase() + nom.slice(1), { x: x + 0.15, y: y + 0.4, w: cw - 0.3, h: 0.55, fontSize: 13, bold: true });
+    const L = livres(g);
+    T(s, [...L.map((l, k) => ({ text: l, options: { bullet: { indent: 10 }, breakLine: true } })),
+      ...(i ? [{ text: 'et tout ce qui précède', options: { italic: true, color: K.muted } }] : [])],
+      { x: x + 0.15, y: y + 1.0, w: cw - 0.3, h: h - 1.1, fontSize: 11, color: K.soft, paraSpaceAfter: 2 });
+  });
+  T(s, "À chaque jalon, le ministère décide de poursuivre ; ce qui a été livré lui reste acquis.", { x: M, y: 2.0, w: 7.5, h: 0.9, fontSize: 20, bold: true, color: K.soft });
+  trait(s, M, 6.45, W - M, 6.45, K.line, 1);
+  T(s, G.meta.notes.Gate, { x: M, y: 6.5, w: W - 2 * M, h: 0.35, fontSize: 11, italic: true, color: K.muted });
+}
+
+/** Les questions que la salle se pose, traitées avant qu'on les pose. Réponses reprises des diapositives et du dossier. */
+function objections(d, { restreint = false } = {}) {
+  const { K, T, trait, W, M } = d;
+  const Q = [
+    ['Nos données partiront-elles à l\'étranger ?', "Hébergement national, modèles exécutés sur place, aucune connexion à des services externes : ni les documents, ni les questions, ni les réponses ne quittent l'infrastructure."],
+    ['Et si le prestataire disparaît ?', "Le code source est propriété de l'État, déposé sous séquestre auprès d'un tiers de confiance ; les équipes du ministère sont formées pour reprendre la technologie."],
+    ['Nos unités l\'utiliseront-elles ?', "Le papier reste compatible pendant la transition ; l'interface est conçue pour des agents non techniques et éprouvée sur le terrain avec environ 30 agents."],
+    ['Sans réseau, sans électricité ?', 'Toujours actif, parfois connecté : saisie et sauvegarde locales, synchronisation au retour du réseau. La Phase 0 le vérifie sur des sites ruraux.'],
+    ['Et si l\'IA se trompe ?', "Elle propose, un responsable identifié valide ; rien ne fait foi sans lui. Faute de sources suffisantes, elle refuse de répondre."],
+    ...(restreint ? [['Pourquoi 3,5 milliards ?', "Une enveloppe maximale, libérée par jalons contre des livrables ; la réserve n'est mobilisée que sur autorisation ; à chaque jalon, le ministère peut s'arrêter en gardant ce qui est livré."]] : []),
+  ];
+  const s = d.contenu(restreint ? 'Vos questions  ·  Restreint' : 'Vos questions', 'Les questions que vous vous posez, et nos réponses', '',
+    "Traiter ces questions avant qu'on les pose. Chaque réponse renvoie à une diapositive déjà vue ou au dossier : souveraineté, gouvernance, transition, hors ligne, autorité humaine" + (restreint ? ', libération par jalons.' : '.'),
+    { vue: '#/garanties' });
+  const ih = (6.6 - 1.95) / Q.length;
+  Q.forEach(([q, r], i) => {
+    const y = 1.95 + i * ih;
+    trait(s, M, y, W - M, y, K.line, 1);
+    T(s, q, { x: M, y: y + 0.08, w: 4.2, h: ih - 0.12, fontSize: 17, bold: true, valign: 'middle' });
+    T(s, r, { x: M + 4.5, y: y + 0.08, w: W - 2 * M - 4.5, h: ih - 0.12, fontSize: 14, color: K.soft, valign: 'middle' });
+  });
+}
+
+/** Une capacité qui reste au pays : la composante « Formation et transfert » du corpus, et la composition des équipes. */
+function competences(d) {
+  const { K, T, box, trait, fleche, G, W, M } = d;
+  const w8 = G.nodes.find(n => n.type === 'Workstream' && n.label === 'Formation et transfert');
+  if (!w8) throw new Error('composante « Formation et transfert » absente du graphe');
+  const s = d.contenu('Compétences nationales', 'Une capacité qui reste au pays', '23, 27 et 54',
+    "Le transfert de compétences est une composante de la Phase 0, avec ses livrables (compétences nationales, documentation, procédures d'exploitation). Les équipes associent compétences locales, diaspora congolaise et experts internationaux ciblés.",
+    { vue: '#/phase0' });
+  const E = [['FORMER', 'Un parcours par métier', 'Utilisateur, analyste, administrateur, données, IA, sécurité.'],
+    ['DÉMULTIPLIER', 'Dix champions régionaux', 'Formés pour former à leur tour, et déployer progressivement.'],
+    ['REPRENDRE', 'Le ministère autonome', `${w8.objectif.replace(/\.$/, '')} : documentation et procédures d'exploitation remises.`]];
+  const n = E.length, gap = 0.55, cw = (W - 2 * M - (n - 1) * gap) / n, y = 2.05, h = 2.6;
+  E.forEach(([tag, t, txt], i) => {
+    const x = M + i * (cw + gap);
+    box(s, x, y, cw, h, i === n - 1 ? K.panel2 : K.panel, i === n - 1 ? { line: { color: K.accent, width: 1.25 } } : {});
+    T(s, tag, { x: x + 0.3, y: y + 0.25, w: cw - 0.6, h: 0.3, fontSize: 12, bold: true, color: K.accent, charSpacing: 2 });
+    T(s, t, { x: x + 0.3, y: y + 0.65, w: cw - 0.6, h: 0.5, fontSize: 21, bold: true });
+    T(s, txt, { x: x + 0.3, y: y + 1.25, w: cw - 0.6, h: 1.2, fontSize: 15, color: K.soft });
+    if (i < n - 1) fleche(s, [[x + cw + 0.08, y + h / 2], [x + cw + gap - 0.08, y + h / 2]], K.muted, { width: 2 });
+  });
+  // calendrier de la composante, lu dans le graphe
+  const x0 = M, x1 = W - M, mw = (x1 - x0) / 12, yb = 5.15;
+  for (let m = 1; m <= 12; m++) T(s, `M${m}`, { x: x0 + (m - 1) * mw, y: yb - 0.32, w: mw, h: 0.28, fontSize: 10, color: K.muted, align: 'center' });
+  trait(s, x0, yb + 0.2, x1, yb + 0.2, K.line, 1);
+  box(s, x0 + (w8.debut - 1) * mw, yb + 0.05, (w8.fin - w8.debut + 1) * mw, 0.3, K.accent);
+  T(s, `Formation et transfert : M${w8.debut} à M${w8.fin}`, { x: x0 + (w8.debut - 1) * mw + 0.1, y: yb + 0.05, w: (w8.fin - w8.debut + 1) * mw - 0.2, h: 0.3, fontSize: 11, bold: true, color: K.bg, valign: 'middle' });
+  trait(s, M, 5.85, W - M, 5.85, K.line, 1);
+  T(s, [{ text: 'Les équipes  ', options: { bold: true, color: K.accent } }, { text: 'compétences locales, diaspora congolaise et experts internationaux ciblés, avec transfert.', options: { color: K.soft } }],
+    { x: M, y: 5.95, w: W - 2 * M, h: 0.45, fontSize: 16 });
+}
+
+/** De la décision de principe au lancement : les actes successifs, sans délai inventé. */
+function chemin(d) {
+  const { K, T, rond, trait, W, M } = d;
+  const s = d.contenu('Ce qui suit la décision', 'De la décision de principe au lancement, cinq étapes', '',
+    "Les délais sont à convenir avec le cabinet ; ils ne sont pas fixés à l'avance. Le projet de lettre d'intention (document 08) porte les termes de référence de la Phase 0 en annexe ; les modalités contractuelles et financières font l'objet d'un acte distinct, selon les règles du ministère.",
+    { vue: '#/phase0' });
+  const E = [['Lettre d\'intention', "Principe approuvé ; étape préalable engagée."], ['Point focal', 'Désigné par le ministère.'],
+    ['Termes de référence', 'De la Phase 0, validés avec le point focal.'], ['Acte contractuel', 'Selon les règles du ministère.'],
+    ['Jalon 0', 'Pilotage installé, périmètre posé : la Phase 0 commence.']];
+  const x0 = M + 0.9, x1 = W - M - 0.9, yl = 3.7, pas = (x1 - x0) / (E.length - 1);
+  trait(s, x0, yl, x1, yl, K.line, 2);
+  E.forEach(([t, txt], i) => {
+    const cx = x0 + i * pas, cw = 2.3, fin = i === E.length - 1;
+    rond(s, cx - 0.2, yl - 0.2, 0.4, fin ? K.accent : K.panel2);
+    T(s, String(i + 1), { x: cx - 0.2, y: yl - 0.2, w: 0.4, h: 0.4, fontSize: 14, bold: true, color: fin ? K.bg : K.accent, align: 'center', valign: 'middle' });
+    T(s, '[délai à convenir]', { x: cx - cw / 2, y: yl - 0.75, w: cw, h: 0.3, fontSize: 11, italic: true, color: K.muted, align: 'center' });
+    T(s, t, { x: cx - cw / 2, y: yl + 0.4, w: cw, h: 0.45, fontSize: 18, bold: true, align: 'center' });
+    T(s, txt, { x: cx - cw / 2, y: yl + 0.9, w: cw, h: 0.9, fontSize: 14, color: K.soft, align: 'center' });
+  });
+}
+
+/**
+ * Les orientations nationales que le projet sert, citées mot pour mot depuis des textes publics fournis
+ * par le porteur (presentations/textes_nationaux.js). Tant que la liste est vide, la diapositive n'est pas
+ * produite : on ne paraphrase pas un texte officiel de mémoire.
+ */
+function textesNationaux(d) {
+  const { K, T, trait, W, M } = d;
+  const L = require('./textes_nationaux');
+  if (!L.length) {
+    if (!textesNationaux.signale) console.warn('  textes nationaux non fournis : diapositive omise (presentations/textes_nationaux.js)');
+    textesNationaux.signale = true;
+    return;
+  }
+  const s = d.contenu('Vos orientations', 'Ce projet sert des orientations que l\'État a déjà fixées', '',
+    'Citations exactes de textes publics, avec leur référence. Ne pas paraphraser.');
+  // hauteur de chaque citation selon sa longueur (18 points sur 12 pouces : environ 110 caractères par ligne)
+  const lignes = (t) => Math.max(1, Math.ceil(t.length / 110));
+  const total = L.reduce((s2, x) => s2 + lignes(x.extrait) * 0.34 + 0.62, 0);
+  const pas = Math.max(0, (6.45 - 1.95 - total) / L.length);
+  let y = 1.95;
+  L.forEach(({ extrait, reference }) => {
+    const hq = lignes(extrait) * 0.34 + 0.08;
+    trait(s, M, y, W - M, y, K.line, 1);
+    T(s, `« ${extrait} »`, { x: M, y: y + 0.1, w: W - 2 * M, h: hq, fontSize: 18, italic: true, color: K.text });
+    T(s, reference, { x: M, y: y + 0.08 + hq, w: W - 2 * M, h: 0.3, fontSize: 12, bold: true, color: K.accent });
+    y += hq + 0.54 + pas;
+  });
+}
+
 function constat(d) {
   const { K, T, trait, rond, W, M } = d;
   const s = d.contenu('Le constat', 'Vos forces produisent chaque jour une information précieuse', '3',
@@ -178,7 +505,7 @@ function benefices(d) {
 function capacites(d) {
   const { K, T, box, trait, G, W, M } = d;
   const s = d.contenu('La cible', 'Dix capacités, reliées par les flux que décrit le cadre', '7 à 17',
-    "Lire de gauche à droite : l'information entre, devient connaissance officielle, alimente la mémoire, éclaire la situation et la détection, devient renseignement, soutient la décision, se traduit en exécution. Trois boucles : l'aide à la décision et la détection réorientent la recherche ; l'exécution met à jour la mémoire ; un danger immédiat signalé par une unité déclenche l'alerte sans attendre.");
+    "Lire de gauche à droite : l'information entre, devient connaissance officielle, alimente la mémoire, éclaire la situation et la détection, devient renseignement, soutient la décision, se traduit en exécution. Trois boucles : l'aide à la décision et la détection réorientent la recherche ; l'exécution met à jour la mémoire ; un danger immédiat signalé par une unité déclenche l'alerte sans attendre.", { vue: '#/carte' });
   const dep = (a, b) => G.edges.find(e => e.type === 'DEPENDS_ON' && e.from === a && e.to === b);
   for (const [a, b] of [['CS01', 'CS02'], ['CS02', 'CS03'], ['CS03', 'CS04'], ['CS03', 'CS05'], ['CS03', 'CS06'], ['CS04', 'CS06'], ['CS05', 'CS06'],
     ['CS04', 'CS07'], ['CS05', 'CS07'], ['CS06', 'CS07'], ['CS07', 'CS08'], ['CS07', 'CS01'], ['CS01', 'CS05'], ['CS08', 'CS03']]) {
@@ -228,7 +555,7 @@ function capacites(d) {
 function effets(d, ids, titre, pages) {
   const { K, T, box, G, W, M } = d;
   const s = d.contenu('Les capacités, une à une', titre, pages,
-    "Pour chaque capacité, l'effet souverain : ce que l'État obtient. Les durées citées (« en quelques secondes ») sont des objectifs, à confirmer par la mesure de la Phase 0.");
+    "Pour chaque capacité, l'effet souverain : ce que l'État obtient. Les durées citées (« en quelques secondes ») sont des objectifs, à confirmer par la mesure de la Phase 0.", { vue: `#/capacite/${ids[0]}` });
   const couleur = { CS03: K.habil, CS09: K.gov, CS10: K.learn };
   ids.forEach((id, i) => {
     const c = G.nodes.find(n => n.id === id);
@@ -249,7 +576,7 @@ function scenarioIntro(d) {
 function scenario(d) {
   const { K, T, rond, trait, W, M } = d;
   const s = d.contenu('Scénario', 'Le commandement prévenu en quelques minutes', '67',
-    "Dérouler de gauche à droite. Le point rouge est le moment clé : le commandement est prévenu en quelques minutes, avant toute qualification. Terminer sur ce qui reste au commandement : ces règles sont les siennes.");
+    "Dérouler de gauche à droite. Le point rouge est le moment clé : le commandement est prévenu en quelques minutes, avant toute qualification. Terminer sur ce qui reste au commandement : ces règles sont les siennes.", { vue: '#/parcours/CS07' });
   const P = [
     ['Sur le terrain', "Compte rendu saisi, identifié, horodaté ; conservé chiffré sans réseau. Un danger immédiat déclenche l'alerte.", false],
     ['Quelques minutes', 'Le commandement est notifié sans attendre la qualification, avec accusé de réception.', true],
@@ -272,7 +599,7 @@ function scenario(d) {
 function voieReflexe(d) {
   const { K, T, box, rond, W, M, MEDIAS } = d;
   const s = d.contenu("Dans le cadre d'architecture", 'La voie réflexe, telle que la décrit le logigramme', '68',
-    "Montrer l'image avant de parler. Puis les trois points. Dire que c'est un extrait réel de l'explorateur, qui fonctionne sans réseau.");
+    "Montrer l'image avant de parler. Puis les trois points. Dire que c'est un extrait réel de l'explorateur, qui fonctionne sans réseau.", { vue: '#/flux/alertes' });
   [['1', "À l'arrivée du signal, une première question : danger immédiat ?"],
     ['2', 'Si oui, le commandement est notifié aussitôt : message minimal, accusé de réception, trace de qui a été informé et quand.'],
     ['3', 'La qualification se poursuit en parallèle ; une fausse alerte est close et comptée, pour régler le seuil.']].forEach(([n, t], i) => {
@@ -289,7 +616,7 @@ function voieReflexe(d) {
 function principe(d) {
   const { K, T, trait, W, M } = d;
   const s = d.contenu('Principe', "L'IA prépare. L'humain décide.", '18',
-    "Le principe qui rassure. Il est écrit dans chaque logigramme, avec ses contrôles humains.", { taille: 48 });
+    "Le principe qui rassure. Il est écrit dans chaque logigramme, avec ses contrôles humains.", { taille: 48, vue: '#/garanties' });
   const C = [['Rien ne fait foi sans validation', "Aucune information, aucune alerte, aucun rapport sans la validation d'un responsable identifié."],
     ["L'aide à la décision, sous autorité humaine", "La plateforme éclaire et trace. La décision, l'autorisation d'agir et la clôture d'un incident restent humaines."],
     ['Des agents IA homologués', "Homologation bornée et datée, déploiement réversible ; l'IA ne voit jamais plus que l'utilisateur."]];
@@ -323,7 +650,7 @@ function echecs(d) {
 function demarche(d) {
   const { K, T, box, trait, W, M } = d;
   const s = d.contenu('La démarche', "Comprendre et prouver avant d'engager", '21 à 23',
-    "Trois temps. L'étape préalable décrit ce que l'État doit acquérir ; la Phase 0 le met à l'épreuve sur vos données et votre terrain ; la Phase 1 se décide sur des preuves.");
+    "Trois temps. L'étape préalable décrit ce que l'État doit acquérir ; la Phase 0 le met à l'épreuve sur vos données et votre terrain ; la Phase 1 se décide sur des preuves.", { vue: '#/phase0' });
   const ya = 5.35;
   trait(s, M, ya, W - M, ya, K.muted, 1.5, { endArrowType: 'triangle' });
   // étape préalable
@@ -354,7 +681,7 @@ function demarche(d) {
 function jalons(d) {
   const { K, T, box, rond, trait, G, W, M } = d;
   const s = d.contenu('Phase 0', 'Cinq jalons ; à chacun, le ministère décide de la suite', '23',
-    "Les mois des jalons sont indicatifs : chacun tombe à la fin de la dernière composante qui produit ce qu'il exige. À chaque jalon, l'institution décide du passage au suivant.");
+    "Les mois des jalons sont indicatifs : chacun tombe à la fin de la dernière composante qui produit ce qu'il exige. À chaque jalon, l'institution décide du passage au suivant.", { vue: '#/phase0' });
   const gates = G.nodes.filter(n => n.type === 'Gate').sort((a, b) => a.order - b.order);
   const x0 = M + 0.4, x1 = W - M - 0.4, ya = 4.15, mx = (m) => x0 + (m - 1) * (x1 - x0) / 11;
   trait(s, x0, ya, x1, ya, K.line, 2);
@@ -379,7 +706,7 @@ function jalons(d) {
 function diagnostic(d) {
   const { K, T, box, W, M } = d;
   const s = d.contenu('Phase 0  ·  Diagnostic terrain', 'Observer, écouter, documenter : du poste au ministère', '29 et 30',
-    "Le diagnostic se mène sur place. Les sites sont choisis pour leur contraste : urbain, périurbain, rural, frontalier. Leur choix appartient au ministère.");
+    "Le diagnostic se mène sur place. Les sites sont choisis pour leur contraste : urbain, périurbain, rural, frontalier. Leur choix appartient au ministère.", { vue: '#/phase0' });
   [['Unités opérationnelles', "Producteurs primaires de l'information, en zones urbaines, rurales, frontalières ou sensibles."],
     ['Forces territoriales', 'La remontée en zones étendues, à connectivité irrégulière et à forte contrainte logistique.'],
     ["Structures d'analyse et de renseignement", 'Synthèses, signaux faibles, corrélations et hypothèses opérationnelles.'],
@@ -398,7 +725,7 @@ function diagnostic(d) {
 function souverainete(d) {
   const { K, T, box, trait, W, M } = d;
   const s = d.contenu('Souveraineté', "Les données, l'infrastructure et le code appartiennent à l'État", '1 et 62',
-    "Ces principes sont écrits dans un document fondateur signé par les parties, opposable à tout prestataire. Le séquestre protège l'État si le prestataire disparaît.");
+    "Ces principes sont écrits dans un document fondateur signé par les parties, opposable à tout prestataire. Le séquestre protège l'État si le prestataire disparaît.", { vue: '#/capacite/CS09' });
   const bx = M, by = 2.0, bw = 7.85, bh = 4.4;
   box(s, bx, by, bw, bh, K.bg, { line: { color: K.accent, width: 1.25, dashType: 'dash' } });
   T(s, "SOUS LE CONTRÔLE DE L'ÉTAT", { x: bx + 0.3, y: by + 0.15, w: 5, h: 0.3, fontSize: 12, bold: true, color: K.accent, charSpacing: 2 });
@@ -484,7 +811,7 @@ function programme(d) {
 function brq(d) {
   const { K, T, box, fleche, G, W, M } = d;
   const s = d.contenu('Un logigramme en détail', 'Le BRQ : treize étapes, quatre verrous de gouvernance', '13 et logigramme du BRQ',
-    "Pour chaque chapitre, demander à la salle : comment faites-vous aujourd'hui ? Qui déclenche, qui consolide, qui relit, qui valide ? Noter mot pour mot les formulations métier. Les étapes et les verrous sont lus dans le logigramme du corpus.");
+    "Pour chaque chapitre, demander à la salle : comment faites-vous aujourd'hui ? Qui déclenche, qui consolide, qui relit, qui valide ? Noter mot pour mot les formulations métier. Les étapes et les verrous sont lus dans le logigramme du corpus.", { vue: '#/flux/brq' });
   const ph = G.nodes.filter(n => n.type === 'Phase' && n.workflow === 'brq').sort((a, b) => a.order - b.order);
   const st = G.nodes.filter(n => n.type === 'Step' && n.workflow === 'brq').sort((a, b) => a.order - b.order);
   const n = ph.length, gap = 0.45, cw = (W - 2 * M - (n - 1) * gap) / n, y0 = 2.55, nh = 0.5, pas = 0.62;
@@ -580,7 +907,7 @@ function methodes(d) {
 function parcoursCR(d) {
   const { K, T, rond, trait, fleche, W, M } = d;
   const s = d.contenu('Diagnostic terrain', "Ce que nous viendrons observer : le chemin d'un compte rendu", '34',
-    "Ce sont aussi les questions à poser à la salle, maintenant : vos réponses orientent le diagnostic.");
+    "Ce sont aussi les questions à poser à la salle, maintenant : vos réponses orientent le diagnostic.", { vue: '#/flux/collecte' });
   const ya = 3.1, x0 = M + 0.4, x1 = W - M - 3.4;
   trait(s, x0, ya, x1 + 0.6, ya, K.line, 3, { endArrowType: 'triangle' });
   T(s, 'hiérarchie', { x: x1 + 0.7, y: ya - 0.17, w: 1.6, h: 0.35, fontSize: 14, bold: true, color: K.soft });
@@ -678,7 +1005,7 @@ function reseau(d) {
 function offline(d) {
   const { K, T, box, fleche, trait, W, M } = d;
   const s = d.contenu('Validation technique', 'Toujours actif, parfois connecté : rien ne se perd', '45',
-    "Le principe même de SENTINEL-DEFENSE : le travail continue sans réseau, et rien ne se perd au retour de la connexion.");
+    "Le principe même de SENTINEL-DEFENSE : le travail continue sans réseau, et rien ne se perd au retour de la connexion.", { vue: '#/flux/offline' });
   const y = 2.75, h = 1.95, w = 3.0;
   const N = [[M, 'SUR LE TERRAIN', 'Sauvegarde locale', 'Tout ce qui est saisi est enregistré aussitôt sur le terminal.'],
     [M + 3.9, 'SUR LE TERMINAL', "File d'attente", 'Les modifications attendent, sans perte, même pendant une longue coupure.'],
@@ -724,7 +1051,7 @@ function ocr(d) {
 function rag(d) {
   const { K, T, box, fleche, trait, W, M } = d;
   const s = d.contenu('Validation technique', "L'assistant fonctionne entièrement dans votre infrastructure", '48',
-    "L'assistant n'est industrialisé que si la lecture automatique est robuste et si l'architecture reste entièrement souveraine.");
+    "L'assistant n'est industrialisé que si la lecture automatique est robuste et si l'architecture reste entièrement souveraine.", { vue: '#/flux/ia' });
   const bx = M, by = 1.95, bw = 9.15, bh = 4.5;
   box(s, bx, by, bw, bh, K.bg, { line: { color: K.accent, width: 1.25, dashType: 'dash' } });
   T(s, 'INFRASTRUCTURE DU MINISTÈRE', { x: bx + 0.3, y: by + 0.15, w: 5, h: 0.3, fontSize: 12, bold: true, color: K.accent, charSpacing: 2 });
@@ -784,7 +1111,7 @@ function tiers(d) {
 function pra(d) {
   const { K, T, box, fleche, trait, W, M } = d;
   const s = d.contenu('Validation technique', 'Aucun sinistre unique ne détruit tout, et la reprise est testée', '52',
-    "La perte de données admissible et la fréquence des sauvegardes relèvent de la doctrine de continuité du ministère : la Phase 0 en teste la faisabilité, elle ne les fixe pas.");
+    "La perte de données admissible et la fréquence des sauvegardes relèvent de la doctrine de continuité du ministère : la Phase 0 en teste la faisabilité, elle ne les fixe pas.", { vue: '#/flux/continuite' });
   T(s, 'RÈGLE 3-2-1', { x: M, y: 1.95, w: 5, h: 0.3, fontSize: 12, bold: true, color: K.accent, charSpacing: 2 });
   box(s, M, 2.35, 4.4, 3.0, K.bg, { line: { color: K.line, width: 1.25, dashType: 'dash' } });
   T(s, 'Site principal', { x: M + 0.2, y: 2.45, w: 3, h: 0.3, fontSize: 12, bold: true, color: K.muted });
@@ -818,7 +1145,7 @@ function pra(d) {
 function securite(d) {
   const { K, T, box, trait, W, M } = d;
   const s = d.contenu('Validation technique', 'Trois protections emboîtées autour des données classifiées', '53',
-    "Mécanismes à valider avant tout développement à grande échelle. Les exigences cryptographiques nationales et la doctrine de sécurité relèvent de l'autorité compétente.");
+    "Mécanismes à valider avant tout développement à grande échelle. Les exigences cryptographiques nationales et la doctrine de sécurité relèvent de l'autorité compétente. Cadre légal congolais à connaître (textes_nationaux.js, CADRE_DEFENSE) : " + require('./textes_nationaux').CADRE_DEFENSE.join(' '), { vue: '#/capacite/CS09' });
   const C = [['Audit et traçabilité', K.learn], ['Identités et accès', K.core], ['Chiffrement', K.accent]];
   const x = M, y = 1.95, w = 6.6, h = 4.6;
   C.forEach(([t, c], i) => {
@@ -843,7 +1170,7 @@ function securite(d) {
 function support(d) {
   const { K, T, box, fleche, W, M } = d;
   const s = d.contenu('Validation technique', "Un incident remonte d'un niveau seulement s'il le faut", '54',
-    "Les délais sont des objectifs dont la Phase 0 teste la faisabilité. Dix champions régionaux sont formés pour former à leur tour.");
+    "Les délais sont des objectifs dont la Phase 0 teste la faisabilité. Dix champions régionaux sont formés pour former à leur tour.", { vue: '#/flux/incident' });
   const w = 2.4, y = 2.6, h = 2.6, gap = (W - 2 * M - 4 * w) / 3;
   const N = [['', 'Incident signalé', 'Un utilisateur, un poste, un relais.', K.panel],
     ['NIVEAU 1  ·  LOCAL', 'Moins de 2 heures', 'Au relais régional : canaux légers, base de connaissances hors ligne.', K.panel],
@@ -866,7 +1193,7 @@ function support(d) {
 function goNoGo(d) {
   const { K, T, box, trait, fleche, rond, W, M, pres } = d;
   const s = d.contenu('Validation technique', "L'industrialisation se décide sur des preuves", '55',
-    "Avant tout développement, chaque critère est vérifié et documenté par un livrable. Sans preuve, la décision d'industrialiser n'est pas prise.");
+    "Avant tout développement, chaque critère est vérifié et documenté par un livrable. Sans preuve, la décision d'industrialiser n'est pas prise.", { vue: '#/phase0' });
   const C = [['Infrastructure', 'Hors ligne démontré, reprise après sinistre, tests réseau et énergie.'], ['Lecture automatique', 'Seuils atteints ; correction humaine sous 30 % du temps de saisie.'],
     ['Assistant', 'Scénarios faisables, réponses inventées maîtrisées, validation humaine.'], ['Sécurité et exploitation', 'Accès, chiffrement, secrets, audit ; support et formation prêts.']];
   const lw = 5.6, dx = 7.6, dy = 3.85;
@@ -1006,7 +1333,7 @@ function reserve(d) {
 function gantt(d) {
   const { K, T, box, rond, trait, G, W, M } = d;
   const s = d.contenu('Phase 0', 'Neuf composantes sur douze mois', '23',
-    "Les composantes se chevauchent ; le calendrier est indicatif. Les losanges marquent les jalons, qui libèrent le budget par étape.");
+    "Les composantes se chevauchent ; le calendrier est indicatif. Les losanges marquent les jalons, qui libèrent le budget par étape.", { vue: '#/phase0' });
   const ws = G.nodes.filter(n => n.type === 'Workstream').sort((a, b) => a.order - b.order);
   const gates = G.nodes.filter(n => n.type === 'Gate').sort((a, b) => a.order - b.order);
   const xl = M + 4.6, x1 = W - M, mw = (x1 - xl) / 12, y0 = 2.15, rh2 = 0.47;
@@ -1028,7 +1355,7 @@ function gantt(d) {
 function livrables(d) {
   const { K, T, box, G, W, M } = d;
   const s = d.contenu('Phase 0', 'Quatorze familles de livrables, chacune exigée par un jalon', '24',
-    "Le budget est contractualisé contre ces résultats. Le jalon qui exige chaque livrable est lu dans le corpus.");
+    "Le budget est contractualisé contre ces résultats. Le jalon qui exige chaque livrable est lu dans le corpus.", { vue: '#/phase0' });
   const L = G.nodes.filter(n => n.type === 'Deliverable').sort((a, b) => a.order - b.order);
   const gates = G.nodes.filter(n => n.type === 'Gate').sort((a, b) => a.order - b.order);
   const jalonDe = (l) => {
@@ -1070,7 +1397,7 @@ function comites(d) {
 function decisionsFin(d) {
   const { K, T, box, trait, W, M } = d;
   const s = d.contenu('Fin de Phase 0', 'Quatre décisions à formaliser, sur les résultats mesurés', '63',
-    "Ces décisions se prennent sur les résultats de la Phase 0, à l'atelier interinstitutionnel final.");
+    "Ces décisions se prennent sur les résultats de la Phase 0, à l'atelier interinstitutionnel final.", { vue: '#/registre' });
   [['Périmètre de la Phase 1', "Composantes et zones pilotes ; calendrier fixé à l'issue de la Phase 0."], ['Fiches opérationnelles', 'Un format standard approuvé par toutes les composantes ; des taxonomies communes.'],
     ['Hébergement', 'Datacenter national certifié ; sauvegarde et reprise validées et testées.'], ['Gouvernance de la Phase 1', 'Comités confirmés, responsable nommé, budget approuvé et engagé.']].forEach(([t, txt], i) => {
     const y = 2.05 + i * 1.08;
@@ -1134,7 +1461,7 @@ function prochaines(d) {
 }
 
 module.exports = {
-  couverture, decisionAttendue, constat, obstacles, reponse, benefices, capacites, effets, scenarioIntro, scenario, voieReflexe, principe, echecs,
+  couverture, decisionAttendue, parcours, mesures, garde, objections, competences, chemin, textesNationaux, dejaConstruit, etapePrealable, pourAllerPlusLoin, constat, obstacles, reponse, benefices, capacites, effets, scenarioIntro, scenario, voieReflexe, principe, echecs,
   demarche, jalons, diagnostic, souverainete, gouvernance, suite, programme,
   brq, sites, documents, methodes, parcoursCR, protocole,
   garanties9, validation4, reseau, offline, ocr, rag, tiers, pra, securite, support, goNoGo,

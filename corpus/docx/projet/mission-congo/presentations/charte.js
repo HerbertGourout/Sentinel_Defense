@@ -25,6 +25,22 @@ const K = {
   core: '8FA3BA', habil: '6DAF67', gov: 'D0605A', learn: 'D8B04A',
 };
 const FONT = 'Calibri';
+
+/**
+ * Une adresse de l'explorateur citée par une présentation doit mener quelque part : mêmes formes que
+ * app/src/route.ts, et les objets désignés doivent exister dans le graphe. Sinon la génération échoue,
+ * plutôt qu'un écran d'accueil devant le ministre.
+ */
+function verifierVue(vue) {
+  const a = (id, type) => G.nodes.some(n => n.id === id && n.type === type);
+  const p = vue.replace(/^#\//, '').split('/');
+  const ok = ['carte', 'registre', 'phase0', 'garanties'].includes(p[0]) && p.length === 1
+    || p[0] === 'capacite' && a(p[1], 'Capability') && (p.length === 2 || p.length === 3 && a(p[2], 'SubCapability'))
+    || p[0] === 'parcours' && p.length === 2 && a(p[1], 'Capability')
+    || p[0] === 'flux' && p.length === 2 && a(`wf:${p[1]}`, 'Workflow');
+  if (!vue.startsWith('#/') || !ok) throw new Error(`présentations : adresse de l'explorateur invalide ou absente du graphe : ${vue}`);
+  return vue;
+}
 const W = 13.333, H = 7.5, M = 0.6;
 
 function nouveauDeck(etiquette, { restreint = false, titre = '' } = {}) {
@@ -74,13 +90,15 @@ function nouveauDeck(etiquette, { restreint = false, titre = '' } = {}) {
 
   // plan de la présentation : titre et pages du dossier citées, diapositive par diapositive (lu par les discours)
   const plan = [];
-  const contenu = (kicker, titre, pages, notes, { taille } = {}) => {
+  /** `vue` : l'adresse de l'explorateur à ouvrir si la question vient ; vérifiée, puis portée par les notes. */
+  const contenu = (kicker, titre, pages, notes, { taille, vue } = {}) => {
     const s = pres.addSlide({ masterName: 'CONTENU' });
-    plan.push({ titre, pages });
+    plan.push({ titre, pages, ...(vue ? { vue: verifierVue(vue) } : {}) });
     s.addText(kicker.toUpperCase(), { placeholder: 'kicker' });
     s.addText(titre, { placeholder: 'title', ...(taille ? { fontSize: taille } : {}) });
     if (pages) source(s, pages);
-    if (notes) s.addNotes(notes);
+    const n = [notes, vue && `Si la question vient, ouvrir dans l'explorateur : ${vue}`].filter(Boolean).join('\n\n');
+    if (n) s.addNotes(n);
     return s;
   };
   const section = (kicker, titre, sous, pages, notes) => {
@@ -94,7 +112,7 @@ function nouveauDeck(etiquette, { restreint = false, titre = '' } = {}) {
     return s;
   };
 
-  return { pres, plan, G, K, W, H, M, MEDIAS, restreint, T, box, rond, trait, fleche, chevron, source, pastille, contenu, section };
+  return { pres, plan, verifierVue, G, K, W, H, M, MEDIAS, restreint, T, box, rond, trait, fleche, chevron, source, pastille, contenu, section };
 }
 
-module.exports = { nouveauDeck, K, W, H, M, G, FONT };
+module.exports = { nouveauDeck, verifierVue, K, W, H, M, G, FONT };
