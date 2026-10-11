@@ -18,8 +18,8 @@ SRC = os.path.join(os.path.dirname(ICI), "Plateforme d'intelligence de defense â
 
 DECKS = {
     '02_Deck_J1_Audience_cabinet.pptx':        [1, 2, 3, 4, 5, 7, 18, 23, 63],
-    '03_Deck_J2_Presentation_pleniere.pptx':   [1, 2, 3, 4, 5, 6, 7, 8, 13, 18, 19, 20, 23, 29, 30, 41, 45, 53, 55, 56, 57, 62, 63],
-    '04_Deck_J3_Atelier_metier.pptx':          [1, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40],
+    '03_Deck_J2_Presentation_pleniere.pptx':   [1, 2, 3, 4, 5, 6, 7, 8, 13, 67, 18, 19, 20, 23, 29, 30, 41, 45, 53, 55, 56, 57, 62, 63],
+    '04_Deck_J3_Atelier_metier.pptx':          [1, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 67, 68, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40],
     '05_Deck_J3_Atelier_technique.pptx':       [1, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
     '06_Deck_J4_Phase0_budget_RESTREINT.pptx': [1, 21, 22, 23, 24, 25, 26, 27, 28, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66],
     '10_Deck_J5_Restitution.pptx':             [1, 5, 26, 23, 55, 63],

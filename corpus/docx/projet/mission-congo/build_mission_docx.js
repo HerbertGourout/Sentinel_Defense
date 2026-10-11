@@ -73,7 +73,7 @@ D.push(write('00_Programme_du_sejour.docx', 'Programme du séjour de présentati
   table(['Jour', 'Séquence', 'Participants souhaités', 'Durée'], [10, 42, 34, 14], [
     ['Jour 1', "Audience de courtoisie et de cadrage : présentation courte du projet (constat, vision, démarche), remise de la note de synthèse ; validation du programme et des participants.", "Cabinet du Ministre ; point focal désigné", '1 h'],
     ['Jour 2', "Présentation plénière : le constat, la vision, les dix capacités souveraines, les principes (autorité humaine, souveraineté), la démarche en deux temps ; démonstration de l'explorateur ; échanges.", "Cabinet ; état-major général ; renseignement militaire ; commandements ; direction des systèmes d'information", '1 h 30 à 2 h'],
-    ['Jour 3 matin', "Atelier métier : une capacité et son logigramme parcourus en détail (production du BRQ), besoins des utilisateurs, diagnostic terrain envisagé.", "Responsables opérations et renseignement ; analystes ; rédacteurs de bulletins", '2 h 30'],
+    ['Jour 3 matin', "Atelier métier : une capacité et son logigramme parcourus en détail (production du BRQ), un scénario d'incident sur le terrain suivi de bout en bout, besoins des utilisateurs, diagnostic terrain envisagé.", "Responsables opérations et renseignement ; analystes ; rédacteurs de bulletins", '2 h 30'],
     ['Jour 3 après-midi', "Atelier technique : fonctionnement hors ligne, énergie et réseaux, architecture à trois niveaux, sécurité et hébergement souverain.", "Direction des systèmes d'information ; responsables SIC ; sécurité des systèmes d'information", '2 h 30'],
     ['Jour 4', "Séance restreinte : la Phase 0 en détail (composantes, jalons, livrables, gouvernance), proposition financière. Si possible, visite d'une unité.", "Cabinet ; état-major ; direction administrative et financière", '2 h (+ visite)'],
     ['Jour 5', "Restitution : synthèse des échanges, relevé de conclusions, suites à donner et calendrier.", "Cabinet ; point focal", '1 h'],
@@ -336,8 +336,8 @@ D.push(write('13_Guide_de_mission_INTERNE.docx', 'Guide de mission : usage inter
   h1('2', 'Jour par jour'),
   table(['Jour', 'Objectif', 'Support', 'Messages clés', 'Sortie attendue'], [9, 18, 22, 31, 20], [
     ['J1', 'Être reçu, cadrer le séjour', 'Deck 02 (9 pages) ; note 01 remise en main propre', "Une richesse inexploitée ; une transition sans rupture ; comprendre et prouver avant d'engager.", 'Programme et participants validés ; point focal connu'],
-    ['J2', "Faire adhérer à la vision", 'Deck 03 (23 pages) ; démonstration', "Dix capacités souveraines ; l'IA prépare, l'humain décide ; souveraineté ; les deux échecs étrangers ; la Phase 0 en quatre résultats.", 'Questions et attentes notées ; ateliers J3 confirmés'],
-    ['J3', 'Convaincre ceux qui porteront le projet', 'Matin : deck 04 ; après-midi : deck 05 ; explorateur', "Matin : le logigramme du BRQ, du bulletin reçu au bulletin diffusé ; le diagnostic terrain. Après-midi : hors ligne d'abord, énergie, trois niveaux, sécurité.", 'Besoins et contraintes relevés ; sites pilotes évoqués'],
+    ['J2', "Faire adhérer à la vision", 'Deck 03 (24 pages) ; démonstration', "Dix capacités souveraines ; l'IA prépare, l'humain décide ; souveraineté ; les deux échecs étrangers ; la Phase 0 en quatre résultats.", 'Questions et attentes notées ; ateliers J3 confirmés'],
+    ['J3', 'Convaincre ceux qui porteront le projet', 'Matin : deck 04 (27 pages) ; après-midi : deck 05 ; explorateur', "Matin : le logigramme du BRQ, du bulletin reçu au bulletin diffusé ; un incident sur le terrain, du compte rendu de l'unité au commandement prévenu en quelques minutes ; le diagnostic terrain. Après-midi : hors ligne d'abord, énergie, trois niveaux, sécurité.", 'Besoins et contraintes relevés ; sites pilotes évoqués'],
     ['J4', 'Rendre la décision possible', 'Deck 06 (restreint) ; proposition 07 ; lettre 08', "Libération par jalons ; réserve contrôlée, mobilisée sur autorisation ; ce que la Phase 0 ne finance pas ; étape préalable à 65 M HT.", 'Réactions sur le budget ; projet de lettre discuté'],
     ['J5', 'Repartir avec un engagement', 'Deck 10 ; relevé 11 ; informations 09', "Ce que nous avons entendu ; ce que nous proposons ; les prochaines étapes datées.", 'Relevé signé ou validé ; point focal ; calendrier'],
   ], { size: 8 }),
@@ -349,6 +349,14 @@ D.push(write('13_Guide_de_mission_INTERNE.docx', 'Guide de mission : usage inter
     ['3', '#/flux/brq', "Le logigramme du BRQ, révélé chapitre par chapitre (→) : chaque étape porte ce que la plateforme apporte ; les contrôles humains sont visibles."],
     ['4', '#/phase0', "La Phase 0 jalon par jalon (→) : ce qui s'engage, ce qui est livré, ce que chaque jalon exige."],
   ], { size: 9 }),
+  para("Séquence « incident sur le terrain » (atelier métier du J3, ou en plénière si la question est posée ; cinq minutes). Ces écrans n'ont pas de touche directe : les ouvrir à l'avance dans des onglets."),
+  table(['Ordre', 'Adresse', 'Ce que l\'on montre'], [8, 30, 62], [
+    ['A', '#/flux/collecte', "Une patrouille constate une intrusion, sans réseau : compte rendu identifié et horodaté, conservé chiffré ; au contrôle local, un danger immédiat déclenche l'alerte."],
+    ['B', '#/flux/alertes', "« Danger immédiat ? » : le commandement est notifié aussitôt, sans attendre la qualification, qui se poursuit en parallèle."],
+    ['C', '#/parcours/CS07', "L'alerte immédiate entre chez le commandement ; sa décision part vers l'exécution, la diffusion et, si besoin, une nouvelle orientation."],
+    ['D', '#/flux/orientation', "Les questions ouvertes deviennent un besoin urgent, lancé sans attendre l'arbitrage des priorités."],
+    ['E', '#/registre?n=point:24', "Ce qui reste au commandement : seuil du danger immédiat, délai du compte rendu, autorité de permanence (fiche de décision 5)."],
+  ], { size: 9 }),
   para("En cas de panne : le PDF 14 reprend ces écrans ; l'ordinateur de secours porte la même version. Une coupure de courant pendant la démonstration est un argument : la plateforme est conçue pour fonctionner hors ligne."),
   h1('4', 'Questions attendues'),
   table(['Question', 'Réponse'], [34, 66], [
@@ -358,6 +366,7 @@ D.push(write('13_Guide_de_mission_INTERNE.docx', 'Guide de mission : usage inter
     ['À qui appartiennent les données ?', "À l'État, de façon exclusive et inaliénable. Hébergement national ; code source propriété de l'État, sous séquestre."],
     ['Pourquoi douze mois et 3,5 Md ?', "Parce que la Phase 0 n'est pas une étude : elle achète la connaissance du terrain, les preuves techniques, les compétences et la réduction de risque. Le budget est libéré par jalons, contre des livrables vérifiables ; la réserve n'est mobilisée que sur autorisation. (Séance restreinte uniquement.)"],
     ['Quel gain chiffré ?', "Aucun chiffre sans ligne de base mesurée : la Phase 0 mesure d'abord la situation actuelle (délais, champs incomplets, documents perdus) et fixe ensuite des objectifs chiffrés."],
+    ["Si une intrusion se produit, faut-il attendre un besoin de renseignement ?", "Non. L'incident entre par la collecte ; un danger immédiat déclenche l'alerte, qui prévient le commandement sans attendre la qualification. L'orientation n'intervient qu'ensuite, s'il faut comprendre, par une voie d'urgence. Le seuil du danger immédiat et l'autorité de permanence appartiennent au commandement."],
     ['Qui décide de la classification et des accès ?', "L'institution. La plateforme applique sa doctrine ; les questions de sécurité qui en relèvent sont instruites avec l'autorité compétente, et non tranchées à sa place."],
   ], { size: 8.5 }),
   h1('5', 'Matériel et confidentialité'),

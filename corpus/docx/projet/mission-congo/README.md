@@ -9,8 +9,8 @@ et de `corpus/archi/projet_content.js` : une correction s'y fait, puis on régé
 | 00 | Programme du séjour | L'hôte (à envoyer avant le départ) | Avant |
 | 01 | Note de synthèse (3 pages) | Cabinet du Ministre | J1 |
 | 02 | Deck J1 — audience de cadrage (9 pages) | Cabinet | J1 |
-| 03 | Deck J2 — présentation plénière (23 pages) | Ministère, état-major, directions | J2 |
-| 04 | Deck J3 — atelier métier (25 pages) | Opérations, renseignement | J3 matin |
+| 03 | Deck J2 — présentation plénière (24 pages) | Ministère, état-major, directions | J2 |
+| 04 | Deck J3 — atelier métier (27 pages) | Opérations, renseignement | J3 matin |
 | 05 | Deck J3 — atelier technique (16 pages) | DSI, SIC, sécurité | J3 après-midi |
 | 06 | Deck J4 — Phase 0 et budget (**restreint**) | Séance restreinte | J4 |
 | 07 | Proposition financière (**restreint**) | Séance restreinte | J4 |
@@ -21,6 +21,8 @@ et de `corpus/archi/projet_content.js` : une correction s'y fait, puis on régé
 | 12 | HIDIYA et CV | Tous | À la demande |
 | 13 | Guide de mission (**usage interne**) | Soi-même | Tout le séjour |
 | 14 | Écrans de démonstration (PDF de secours) | Soi-même | J2–J3 |
+
+**Scénario d'incident (11 octobre 2026).** Les pages 67 et 68 du dossier v3 racontent une intrusion constatée sur le terrain, avant que le commandement soit informé, et montrent la voie réflexe du cadre d'architecture. Elles sont projetées au J2 (après la page 13) et au J3 matin (après la page 18). Le guide de mission et le PDF 14 reprennent la séquence « incident sur le terrain » de la démonstration (écrans A à E). Les pages sont produites par un script ponctuel sur le modèle de la page 8 : une correction se fait directement dans le dossier v3.
 
 `pdf/` : les documents Word convertis, prêts à imprimer. Les valeurs entre crochets (`[date]`,
 `[à préciser]`) sont à compléter : elles ne sont pas connues du dossier et ne sont pas inventées.
