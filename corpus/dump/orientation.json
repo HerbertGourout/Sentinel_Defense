@@ -20,7 +20,8 @@
     "Demande du commandement",
     "Préparation d'opération",
     "Orientation issue d'une analyse",
-    "Alerte confirmée appelant un approfondissement"
+    "Alerte confirmée appelant un approfondissement",
+    "Incident signalé par une unité"
    ],
    "valeur": "Les besoins cessent de circuler par messages informels sans trace ni suivi",
    "steps": [
