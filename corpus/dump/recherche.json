@@ -21,7 +21,7 @@
     "Reconnaissance du contexte métier",
     "Prise en compte du niveau de commandement"
    ],
-   "valeur": "La plateforme traite un besoin opérationnel, et non une simple suite de mots-clés",
+   "valeur": "La plateforme traite un besoin opérationnel dans son contexte",
    "steps": [
     "1"
    ]

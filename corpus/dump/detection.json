@@ -142,7 +142,6 @@
    "ref": "C10",
    "title": "Évaluation explicable de la criticité",
    "bullets": [
-    "Probabilité",
     "Gravité",
     "Urgence",
     "Impact potentiel",
@@ -273,7 +272,7 @@
    "num": "10",
    "title": "Évaluation de la criticité",
    "nature": "Gouvernance / sécurité",
-   "desc": "Probabilité, gravité, urgence, impact, confiance et risque d'escalade"
+   "desc": "Gravité, urgence, impact, confiance et risque d'escalade"
   },
   {
    "num": "11",

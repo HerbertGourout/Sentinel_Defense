@@ -5,6 +5,38 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 12 octobre 2026 (soir) : défauts relevés en expliquant les logigrammes
+
+Origine : la réécriture du discours des logigrammes (explication, chapitre par chapitre, de ce que la
+plateforme apporte) a obligé à lire les 390 services un par un. Sept défauts du corpus en sont sortis.
+
+- **Détection, criticité** (étape 10 et son service) : « Probabilité » figurait parmi les éléments, alors
+  que le cadre s'interdit tout score de probabilité (note d'accompagnement ; réponse « une criticité
+  explicable »). Retiré.
+- **Validation, rangement des étapes** : la revue de l'expert (9) tombait dans le chapitre « étapes 10 à
+  12 » et la décision de l'autorité (12) dans le chapitre « étapes 13 à 16 », parce que l'ordre de
+  déclaration du schéma les plaçait après les décisions 10 et 13. Ordre rétabli : chaque chapitre contient
+  exactement les étapes que son titre annonce.
+- **Homologation, arbitrage** (17) : trois suites annoncées, une seule issue tracée, sans libellé. Issues
+  nommées : « Retrait », « Maintien aux mêmes conditions » (vers le parc maîtrisé), la boucle « Nouvelle
+  homologation » existant déjà.
+- **Habilitations** : le maintien confirmé et l'ajustement menaient sans condition à la fin de droits.
+  Issue nommée « Événement de fin de droits ».
+- **Logistique** : deux sorties sans libellé, nommées « Action rétablie » et « Enseignements capitalisés ».
+- **Retour d'expérience** : les éléments des dix services étaient des mots isolés et deux services
+  portaient un intitulé anglais ou un sigle (« Knowledge Evolution », « Diffusion des RETEX »). Réécrits en
+  phrases, en français (« Évolution des connaissances », « Diffusion des enseignements »).
+- **Valeurs ajoutées en antithèse** : vingt-six formules du type « …, pas … » ou « … et non … », lues dans
+  les documents Word, reformulées sans changer leur sens (orientation, recherche, alertes, geospatial,
+  decision, execution, logistique, acces, incident, offline, continuite, homologation, habilitations).
+  Deux durées du corpus sont conservées telles quelles (« en quelques minutes ») : ce sont des objectifs.
+
+Références Word renouvelées (seize logigrammes), documents d'architecture déposés régénérés.
+
+Discours des logigrammes (usage interne, hors dépôt) : les tableaux qui recopiaient les services sont
+remplacés par des textes « à dire » chapitre par chapitre ; la génération vérifie que chaque chapitre a
+son texte et que chaque service est expliqué une fois, dans le chapitre de son étape.
+
 ## 12 octobre 2026 (suite) : audit de cohérence du corpus
 
 Origine : audit systématique demandé par le porteur du projet après la correction de l'orientation. Un

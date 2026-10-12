@@ -27,6 +27,13 @@ corpus. Elles remplacent, depuis le 11 octobre 2026, les découpages du dossier.
 | 12 | HIDIYA et CV | Tous | À la demande |
 | 13 | Guide de mission (**usage interne**) | Soi-même | Tout le séjour |
 | 14 | Écrans de démonstration (PDF de secours) | Soi-même | J2–J3 |
+| 15 | Atlas des capacités et de leurs logigrammes (26 diapositives) | Référence, à projeter ou remettre à la demande | J3 et après |
+
+**L'atlas (15)** présente les dix capacités l'une après l'autre : la carte, les flux entre capacités dans
+les deux sens avec les étapes qui les portent (chaîne de production ; orientation et socle ; retours),
+puis pour chaque capacité sa fiche (ce qui entre, ce qu'elle doit garantir, l'effet souverain, les
+sous-capacités et leurs logigrammes) et son parcours complet (un couloir par logigramme, ses chapitres,
+les passages internes, les entrées et les sorties). Tout est lu dans le graphe ; aucun montant.
 
 **Scénario d'incident (11 octobre 2026).** Les pages 67 et 68 du dossier v3 racontent une intrusion constatée sur le terrain, avant que le commandement soit informé, et montrent la voie réflexe du cadre d'architecture. Les présentations du J2 et du J3 matin en reprennent le récit en trois diapositives (le cas, la chronologie, la voie réflexe). Le guide de mission et le PDF 14 reprennent la séquence « incident sur le terrain » de la démonstration (écrans A à E). Les pages sont produites par un script ponctuel sur le modèle de la page 8 : une correction se fait directement dans le dossier v3.
 

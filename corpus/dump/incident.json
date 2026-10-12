@@ -125,7 +125,7 @@
     "Exports, impressions et téléchargements",
     "Classification des éléments touchés"
    ],
-   "valeur": "La question « qu'est-ce qui a fuité, exactement » trouve une réponse en minutes, pas en semaines",
+   "valeur": "La question « qu'est-ce qui a fuité, exactement » trouve une réponse en quelques minutes",
    "steps": [
     "8"
    ]
@@ -198,7 +198,7 @@
     "Défaillance technique, humaine ou procédurale",
     "Corrélation avec d'autres incidents"
    ],
-   "valeur": "L'enquête s'appuie sur des traces immuables et non sur des déclarations",
+   "valeur": "L'enquête s'appuie sur des traces immuables",
    "steps": [
     "12"
    ]

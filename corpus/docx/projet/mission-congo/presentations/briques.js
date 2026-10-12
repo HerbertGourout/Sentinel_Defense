@@ -170,8 +170,12 @@ function pourAllerPlusLoin(d, lignes) {
  * app/src/graph/queries.ts) : un couloir par logigramme qui porte des étapes de la capacité, découpé en ses
  * chapitres ; les passages (PASSES_TO) sont ceux que le texte d'une étape nomme, rien d'autre. Un flux
  * déclaré entre capacités sans passage nommé (DEPENDS_ON.passages = 0) est montré comme tel.
+ *
+ * `complet` : une seule diapositive où tout est éclairé (l'atlas des capacités). Au-delà de quatre
+ * logigrammes (CS09 en a huit), la disposition est compacte : le nom du logigramme passe à gauche de son
+ * couloir, et les citations des passages internes vont dans les notes de l'orateur.
  */
-function parcours(d, csId, pages) {
+function parcours(d, csId, pages, { complet = false } = {}) {
   const { K, T, box, rond, trait, fleche, G, W, M } = d;
   const N = new Map(G.nodes.map(n => [n.id, n]));
   const cs = N.get(csId);
@@ -189,15 +193,22 @@ function parcours(d, csId, pages) {
 
   // géométrie commune aux trois diapositives
   const xl = M, wl = 2.3, xr = W - M - 2.3, x0 = xl + wl + 0.35, x1 = xr - 0.3, y0 = 2.3, y1 = 6.8;
-  const gap = lanes.length > 2 ? 0.38 : 0.6, lh = (y1 - y0 - gap * (lanes.length - 1)) / lanes.length, head = 0.42;
+  const compact = lanes.length > 4, tw = compact ? 1.55 : 0;
+  const gap = compact ? 0.14 : lanes.length > 2 ? 0.38 : 0.6, lh = Math.min(2.4, (y1 - y0 - gap * (lanes.length - 1)) / lanes.length), head = compact ? 0 : 0.42;
   const pos = new Map();
   lanes.forEach((l, i) => {
-    const y = y0 + i * (lh + gap), cg = 0.08, cw = (x1 - x0 - (l.chap.length - 1) * cg) / l.chap.length;
+    const xa = x0 + tw, y = y0 + i * (lh + gap), cg = 0.06, cw = (x1 - xa - (l.chap.length - 1) * cg) / l.chap.length;
     l.y = y;
-    l.chap.forEach((p, k) => pos.set(p.id, { x: x0 + k * (cw + cg), y: y + head, w: cw, h: lh - head, lane: i }));
+    l.chap.forEach((p, k) => pos.set(p.id, { x: xa + k * (cw + cg), y: y + head, w: cw, h: lh - head, lane: i }));
   });
   const ch = (s) => pos.get(N.get(s).zone);
 
+  const titreComplet = () => {
+    const nl = lanes.length, np = internes.length, L = (n) => (n === 1 ? 'un' : chiffre[n]);
+    if (nl === 1) return 'Un logigramme, relié aux capacités voisines';
+    if (!np) return `${L(nl).charAt(0).toUpperCase() + L(nl).slice(1)} logigrammes, reliés par les capacités voisines`;
+    return `${L(nl).charAt(0).toUpperCase() + L(nl).slice(1)} logigrammes reliés par ${L(np)} passage${np > 1 ? 's' : ''}`;
+  };
   const dessiner = (etape) => {
     const titres = [`Par où elle commence : ce qui entre, et d'où`,
       `À l'intérieur : ${chiffre[lanes.length]} logigrammes, reliés par leurs passages`,
@@ -207,18 +218,25 @@ function parcours(d, csId, pages) {
       "Suivre les couloirs de gauche à droite, chapitre par chapitre. Les liens entre couloirs sont les passages que le texte d'une étape nomme ; un enchaînement « évident » qui n'est pas tracé n'est pas écrit dans le cadre.",
       "Finir par la droite : chaque sortie part du chapitre marqué S, vers la capacité indiquée. Tous les passages correspondent à un flux de la carte ; un passage marqué « hors flux déclaré » signalerait un écart, il n'y en a plus.",
     ][etape];
-    const s = d.contenu(`Parcours de ${csId}  ·  ${etape + 1} / 3`, titres[etape], pages, notes, { vue: `#/parcours/${csId}` });
+    const tout = etape === 'tout';
+    const citations = internes.map(e => `${wfLabel(N.get(e.from))} vers ${wfLabel(N.get(e.to))} : « ${e.cite} »`);
+    const s = tout
+      ? d.contenu(`${csId}  ·  ${cs.kind}  ·  parcours complet`, titreComplet(), pages,
+        `À gauche, ce qui entre et depuis quelle capacité (pastilles E sur le chapitre d'arrivée) ; au centre, un couloir par logigramme, découpé en ses chapitres, et les passages de l'un à l'autre ; à droite, ce qui sort et vers quelle capacité (pastilles S sur le chapitre de départ). Chaque passage est nommé par le texte d'une étape.${citations.length ? ' Passages internes : ' + citations.join(' ; ') + '.' : ' Aucun passage interne : les logigrammes de cette capacité sont reliés par les capacités voisines, pas directement.'}`,
+        { vue: `#/parcours/${csId}` })
+      : d.contenu(`Parcours de ${csId}  ·  ${etape + 1} / 3`, titres[etape], pages, notes, { vue: `#/parcours/${csId}` });
     T(s, `${csId}  ${cs.label}`, { x: x0, y: 1.92, w: x1 - x0, h: 0.3, fontSize: 12, bold: true, color: K.soft });
-    const vif = (k) => etape === k;
+    const vif = (k) => tout || etape === k;
     // couloirs et chapitres
     lanes.forEach((l) => {
       box(s, x0 - 0.1, l.y - 0.05, x1 - x0 + 0.2, lh + 0.1, K.bg, { line: { color: K.line, width: 1 } });
-      T(s, `LOGIGRAMME  ·  ${l.wf.label.toUpperCase()}`, { x: x0, y: l.y, w: x1 - x0, h: 0.22, fontSize: 9, bold: true, color: vif(1) ? K.accent : K.muted, charSpacing: 1 });
+      if (compact) T(s, l.wf.label, { x: x0, y: l.y, w: tw - 0.1, h: lh, fontSize: 9, bold: true, color: vif(1) ? K.accent : K.muted, valign: 'middle' });
+      else T(s, `LOGIGRAMME  ·  ${l.wf.label.toUpperCase()}`, { x: x0, y: l.y, w: x1 - x0, h: 0.22, fontSize: 9, bold: true, color: vif(1) ? K.accent : K.muted, charSpacing: 1 });
       l.chap.forEach((p) => {
         const c = pos.get(p.id);
         box(s, c.x, c.y, c.w, c.h, vif(1) ? K.panel2 : K.panel);
-        const dy = lanes.length > 2 ? 0.12 : 0;
-        T(s, p.label.replace(/^Zone \d+ · /, '').replace(/ : étapes? .*$/, ''), { x: c.x + 0.06, y: c.y + dy, w: c.w - 0.12, h: c.h - dy, fontSize: lanes.length > 2 ? 9 : 10.5, color: vif(1) ? K.text : K.soft, valign: 'middle' });
+        const dy = compact ? 0.08 : lanes.length > 2 ? 0.12 : 0;
+        T(s, p.label.replace(/^Zone \d+ · /, '').replace(/ : (étapes?|parcours|étape) .*$/, ''), { x: c.x + 0.05, y: c.y + dy, w: c.w - 0.1, h: c.h - dy, fontSize: compact ? 7.5 : lanes.length > 2 ? 9 : 10.5, color: vif(1) ? K.text : K.soft, valign: 'middle' });
       });
     });
     // passages internes : par l'intervalle entre couloirs, ou par le rail de gauche si les couloirs ne sont pas voisins
@@ -229,7 +247,7 @@ function parcours(d, csId, pages) {
       const dec = (i % 3 - 1) * 0.06, rail = x0 - 0.22 - (i % 3) * 0.04;
       const pts = Math.abs(b.lane - a.lane) === 1 ? [[ax, ya], [ax, ga + dec], [bx, ga + dec], [bx, yb]] : [[ax, ya], [ax, ga + dec], [rail, ga + dec], [rail, gb + dec], [bx, gb + dec], [bx, yb]];
       fleche(s, pts, vif(1) ? K.core : K.line, { width: vif(1) ? 1.75 : 1, dash: e.nature === 'appui' ? 'dash' : undefined });
-      if (vif(1)) T(s, `« ${e.cite} »`, { x: bx + 0.06, y: gb + dec + 0.02, w: 2.6, h: 0.22, fontSize: 9, italic: true, color: K.core });
+      if (vif(1) && !compact) T(s, `« ${e.cite} »`, { x: bx + 0.06, y: gb + dec + 0.02, w: 2.6, h: 0.22, fontSize: 9, italic: true, color: K.core });
     });
     // entrées et sorties : liste latérale et pastilles sur les chapitres
     const pastille = (c, n, t, couleur, haut, k) => {
@@ -259,7 +277,7 @@ function parcours(d, csId, pages) {
     entrees.forEach((e, i) => { const c = ch(e.to); pastille(c, i + 1, 'E', vif(0) ? K.habil : K.line, true, k(`e${N.get(e.to).zone}`)); });
     sorties.forEach((e, i) => { const c = ch(e.from); pastille(c, i + 1, 'S', vif(2) ? K.accent : K.line, false, k(`s${N.get(e.from).zone}`)); });
   };
-  [0, 1, 2].forEach(dessiner);
+  if (complet) dessiner('tout'); else [0, 1, 2].forEach(dessiner);
 }
 
 /** Les six indicateurs de bout en bout du corpus, et la composante de la Phase 0 qui en établit la ligne de base. */
@@ -422,6 +440,95 @@ function textesNationaux(d) {
     T(s, reference, { x: M, y: y + 0.08 + hq, w: W - 2 * M, h: 0.3, fontSize: 12, bold: true, color: K.accent });
     y += hq + 0.54 + pas;
   });
+}
+
+/** Comment lire l'atlas : la légende du schéma de parcours, dessinée avec les mêmes éléments. */
+function atlasLecture(d) {
+  const { K, T, box, rond, fleche, trait, W, M } = d;
+  const s = d.contenu("Lire l'atlas", 'Une capacité se lit comme un trajet : ce qui entre, ce qui la traverse, ce qui sort', '7 à 17',
+    "Pour chaque capacité, deux diapositives : la fiche (ce qu'elle reçoit, ce qu'elle doit produire, ses sous-capacités et leurs logigrammes), puis le parcours complet. Tout est lu dans le corpus : un passage n'est dessiné que si le texte d'une étape le nomme.");
+  const x0 = 3.4, y = 2.55, w = 6.6, h = 1.2;
+  box(s, x0 - 0.1, y - 0.05, w + 0.2, h + 0.1, K.bg, { line: { color: K.line, width: 1 } });
+  T(s, 'LOGIGRAMME  ·  NOM DU LOGIGRAMME', { x: x0, y, w, h: 0.22, fontSize: 9, bold: true, color: K.accent, charSpacing: 1 });
+  const cw = (w - 3 * 0.08) / 4;
+  ['Chapitre 1', 'Chapitre 2', 'Chapitre 3', 'Chapitre 4'].forEach((t, i) => {
+    box(s, x0 + i * (cw + 0.08), y + 0.42, cw, h - 0.42, K.panel2);
+    T(s, t, { x: x0 + i * (cw + 0.08) + 0.08, y: y + 0.42, w: cw - 0.16, h: h - 0.42, fontSize: 11, valign: 'middle' });
+  });
+  rond(s, x0 + 0.05, y + 0.29, 0.26, K.habil); T(s, 'E1', { x: x0 + 0.05, y: y + 0.29, w: 0.26, h: 0.26, fontSize: 8, bold: true, color: K.bg, align: 'center', valign: 'middle' });
+  rond(s, x0 + w - 0.31, y + h - 0.13, 0.26, K.accent); T(s, 'S1', { x: x0 + w - 0.31, y: y + h - 0.13, w: 0.26, h: 0.26, fontSize: 8, bold: true, color: K.bg, align: 'center', valign: 'middle' });
+  fleche(s, [[M + 2.3, y + 0.42], [x0 + 0.05, y + 0.42]], K.habil, { width: 1.75 });
+  fleche(s, [[x0 + w - 0.05, y + h], [x0 + w + 0.35, y + h], [x0 + w + 0.35, y + 0.6], [x0 + w + 0.9, y + 0.6]], K.accent, { width: 1.75 });
+  T(s, [{ text: 'Ce qui entre\n', options: { bold: true, color: K.habil } }, { text: "depuis une autre capacité ; la pastille E marque le chapitre d'arrivée", options: { color: K.soft } }], { x: M, y: y - 0.1, w: 2.4, h: 1.2, fontSize: 13 });
+  T(s, [{ text: 'Ce qui sort\n', options: { bold: true, color: K.accent } }, { text: 'vers une autre capacité ; la pastille S marque le chapitre de départ', options: { color: K.soft } }], { x: x0 + w + 1.0, y: y - 0.1, w: W - M - (x0 + w + 1.0), h: 1.4, fontSize: 13 });
+  const L = [[K.core, false, 'Passage interne', "d'un logigramme à un autre de la même capacité, avec la phrase de l'étape qui le nomme"],
+    [K.core, true, "Passage d'appui", "l'étape d'arrivée puise dans ce que l'autre produit ou met à disposition (le fonds de la mémoire, les habilitations, le journal)"],
+    [K.habil, false, 'Entrée', "ce qu'une autre capacité fournit, et à quel moment"],
+    [K.accent, false, 'Sortie', "ce que la capacité fournit à une autre, et à quel moment"]];
+  L.forEach(([c, pointille, t, txt], i) => {
+    const yy = 4.35 + i * 0.55;
+    trait(s, M, yy + 0.2, M + 0.9, yy + 0.2, c, 2, pointille ? { dashType: 'dash' } : {});
+    T(s, [{ text: `${t}  `, options: { bold: true } }, { text: txt, options: { color: K.soft } }], { x: M + 1.15, y: yy, w: W - 2 * M - 1.15, h: 0.4, fontSize: 14, valign: 'middle' });
+  });
+}
+
+/** La fiche d'une capacité : ce qu'elle reçoit, ce qu'elle doit produire, ses sous-capacités et leurs logigrammes. */
+function ficheCapacite(d, csId, pages) {
+  const { K, T, box, trait, G, W, M } = d;
+  const N = new Map(G.nodes.map(n => [n.id, n]));
+  const cs = N.get(csId);
+  const couleur = { 'Habilitante': K.habil, 'Transverse': csId === 'CS10' ? K.learn : K.gov }[cs.kind] || K.core;
+  const subs = (cs.ordreLecture || []).map(id => N.get(id)).filter(Boolean);
+  const wfLabel = (k) => (N.get(`wf:${k}`) || {}).label || k;
+  const recoit = G.edges.filter(e => e.type === 'DEPENDS_ON' && e.to === csId && !e.all).map(e => e.from);
+  const fournit = G.edges.filter(e => e.type === 'DEPENDS_ON' && e.from === csId && !e.all).map(e => e.to);
+  const s = d.contenu(`${csId}  ·  ${cs.kind}`, cs.label, pages,
+    `${cs.objectif} Bénéficiaires : ${cs.beneficiaires || 'non renseigné dans le corpus'}. Reçoit de : ${[...new Set(recoit)].join(', ') || 'aucune capacité déclarée'} ; fournit à : ${[...new Set(fournit)].join(', ') || 'aucune capacité déclarée'}.`,
+    { vue: `#/capacite/${csId}` });
+  const xl = M, wl = 4.2;
+  const bloc = (y, h, tag, c, texte, sous, taille = 13) => {
+    box(s, xl, y, wl, h, K.panel, { line: { color: c, width: 1.25 } });
+    T(s, tag, { x: xl + 0.2, y: y + 0.12, w: wl - 0.4, h: 0.28, fontSize: 11, bold: true, color: c, charSpacing: 2 });
+    T(s, texte, { x: xl + 0.2, y: y + 0.42, w: wl - 0.4, h: h - 0.5, fontSize: taille, bold: taille > 12 });
+    if (sous) T(s, sous, { x: xl + 0.2, y: y + h - 0.45, w: wl - 0.4, h: 0.35, fontSize: 11, color: K.soft, italic: true });
+  };
+  bloc(1.95, 1.55, 'CE QUI ENTRE', K.habil, (cs.entree && cs.entree.titre || '').replace(/^Entrée\s*:\s*/, ''), recoit.length ? `depuis ${[...new Set(recoit)].join(' · ')}` : '');
+  trait(s, xl + wl / 2, 3.5, xl + wl / 2, 3.72, K.muted, 1.5, { endArrowType: 'triangle' });
+  bloc(3.75, 1.3, 'CE QU\'ELLE DOIT GARANTIR', couleur, cs.objectif, '', cs.objectif.length > 170 ? 10.5 : 12);
+  trait(s, xl + wl / 2, 5.05, xl + wl / 2, 5.17, K.muted, 1.5, { endArrowType: 'triangle' });
+  bloc(5.2, 1.6, 'EFFET SOUVERAIN', K.accent, (cs.effet && cs.effet.titre || '').replace(/^Effet souverain\s*[:(]\s*/, '').replace(/\)\s*/, ', '), fournit.length ? `vers ${[...new Set(fournit)].join(' · ')}` : '', 12);
+  // sous-capacités et logigrammes
+  const h = (t) => ({ text: t, options: { bold: true, color: K.accent, fill: { color: K.panel2 }, fontSize: 11 } });
+  const rows = [[h('Sous-capacité'), h('Logigrammes et étapes')], ...subs.map(sc => [
+    { text: [{ text: `${sc.id}  `, options: { bold: true, color: couleur } }, { text: sc.label, options: { bold: true } }] },
+    { text: (sc.wf || '').split(/\s*;\s*(?=[a-z]+ :)/).map(p => p.replace(/^([a-z]+) :/, (m, k) => `${wfLabel(k)} :`)).join('\n'), options: { color: K.soft } },
+  ])];
+  s.addTable(rows, { x: xl + wl + 0.35, y: 1.95, w: W - M - (xl + wl + 0.35), colW: [3.6, W - M - (xl + wl + 0.35) - 3.6], fontFace: 'Calibri', fontSize: subs.length > 6 ? 10 : 11, color: K.text,
+    fill: { color: K.panel }, border: { type: 'solid', pt: 0.75, color: K.line }, valign: 'middle', margin: 0.06 });
+}
+
+/**
+ * Les flux entre capacités, dans les deux sens, avec les étapes qui les portent (PASSES_TO). `natures`
+ * choisit les lignes : la chaîne de production, ou les retours (orientation, socle, retour).
+ */
+function fluxCapacites(d, { natures, titre, kicker, notes }) {
+  const { K, G, W, M } = d;
+  const N = new Map(G.nodes.map(n => [n.id, n]));
+  const wfLabel = (st) => N.get(`wf:${st.workflow}`).label;
+  const F = G.edges.filter(e => e.type === 'DEPENDS_ON' && !e.all && natures.includes(e.nature));
+  if (!F.length) throw new Error('flux entre capacités : aucune ligne pour ' + natures.join(', '));
+  const porte = (e) => G.edges.filter(p => p.type === 'PASSES_TO' && p.de === e.from && p.vers === e.to)
+    .map(p => { const a = N.get(p.from), b = N.get(p.to); return `${wfLabel(a)} (${a.num}) vers ${wfLabel(b)} (${b.num})`; });
+  const s = d.contenu(kicker, titre, '7 à 17', notes, { vue: '#/carte' });
+  const h = (t) => ({ text: t, options: { bold: true, color: K.accent, fill: { color: K.panel2 }, fontSize: 11 } });
+  const nat = { produit: 'produit', socle: 'socle', orientation: 'orientation', retour: 'retour' };
+  const rows = [[h('De'), h('Vers'), h('Ce qui passe'), h('Porté par les étapes')], ...F.map(e => [
+    { text: e.from, options: { bold: true } }, { text: e.to, options: { bold: true } },
+    { text: [{ text: `${nat[e.nature]}  `, options: { bold: true, color: K.muted } }, { text: e.quoi.replace(/\s*\((?:[a-z]+ : étapes? [^)]*)\)\s*$/, '') }] },
+    { text: porte(e).join('\n') || 'aucun passage nommé', options: { color: K.soft } },
+  ])];
+  s.addTable(rows, { x: M, y: 1.9, w: W - 2 * M, colW: [0.75, 0.75, 5.0, W - 2 * M - 6.5], fontFace: 'Calibri', fontSize: F.length > 9 ? 9 : 10, color: K.text,
+    fill: { color: K.panel }, border: { type: 'solid', pt: 0.75, color: K.line }, valign: 'middle', margin: 0.05 });
 }
 
 function constat(d) {
@@ -1468,7 +1575,7 @@ function prochaines(d) {
 }
 
 module.exports = {
-  couverture, decisionAttendue, parcours, mesures, garde, objections, competences, chemin, textesNationaux, dejaConstruit, etapePrealable, pourAllerPlusLoin, constat, obstacles, reponse, benefices, capacites, effets, scenarioIntro, scenario, voieReflexe, principe, echecs,
+  couverture, decisionAttendue, parcours, atlasLecture, ficheCapacite, fluxCapacites, mesures, garde, objections, competences, chemin, textesNationaux, dejaConstruit, etapePrealable, pourAllerPlusLoin, constat, obstacles, reponse, benefices, capacites, effets, scenarioIntro, scenario, voieReflexe, principe, echecs,
   demarche, jalons, diagnostic, souverainete, gouvernance, suite, programme,
   brq, sites, documents, methodes, parcoursCR, protocole,
   garanties9, validation4, reseau, offline, ocr, rag, tiers, pra, securite, support, goNoGo,

@@ -14,13 +14,13 @@ flowchart RL
     F --> G{"7. Expertise spécialisée<br>requise ?"}
     G -- Non --> H@{ label: "8A. Validation par l'opérateur habilité<br><small>Information suffisamment claire<br>et conforme au niveau de responsabilité</small>" }
     G -- Oui --> I["8B. Transmission à un expert métier<br><small>Renseignement, opérations, logistique,<br>géospatial, sécurité ou autre spécialité</small>"]
-    H --> K{"10. Validation hiérarchique<br>requise ?"}
     I --> J@{ label: "9. Revue de l'expert<br><small>Vérification de la cohérence métier,<br>des sources et de l'interprétation</small>" }
+    H --> K{"10. Validation hiérarchique<br>requise ?"}
     J --> K
     K -- Non --> L["11A. Validation fonctionnelle finale<br><small>Information officiellement reconnue<br>dans le périmètre autorisé</small>"]
     K -- Oui --> M@{ label: "11B. Transmission à l'autorité compétente<br><small>Chef de cellule, responsable de service,<br>commandement local ou niveau supérieur</small>" }
-    L --> O{"13. Statut final"}
     M --> N@{ label: "12. Décision de l'autorité<br><small>Approuver, corriger, requalifier,<br>retourner ou rejeter</small>" }
+    L --> O{"13. Statut final"}
     N --> O
     O -- Validée --> P["14A. Information validée<br><small>Version officielle disponible<br>pour recherche, analyse et exploitation</small>"]
     O -- À corriger --> Q@{ label: "14B. Information à corriger<br><small>Retour vers le producteur,<br>l'opérateur ou l'expert concerné</small>" }

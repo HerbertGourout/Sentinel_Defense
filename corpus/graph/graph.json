@@ -37,7 +37,7 @@
    "IN_FAMILY": 178,
    "HAS_PHASE": 106,
    "HAS_STEP": 416,
-   "FLOWS_TO": 425,
+   "FLOWS_TO": 426,
    "LOOPS_TO": 18,
    "HAS_SERVICE": 390,
    "SUPPORTS": 391,
@@ -61,7 +61,7 @@
    "REQUIRES": 15
   },
   "nodes": 1273,
-  "edges": 4417,
+  "edges": 4418,
   "emptyTypes": [
    "OrganizationUnit",
    "DataAsset",
@@ -2013,7 +2013,7 @@
     "Degré de précision utile",
     "Reformulation proposée"
    ],
-   "valeur": "On cherche ce dont le demandeur a besoin, pas ce qu'il a formulé en premier",
+   "valeur": "On cherche ce dont le demandeur a réellement besoin, au-delà de sa première formulation",
    "workflow": "orientation",
    "steps": [
     "3"
@@ -2065,7 +2065,7 @@
     "Capacité résiduelle des capteurs",
     "Conflits de priorité signalés"
    ],
-   "valeur": "L'arbitrage se fait sur une vue d'ensemble et non demande par demande",
+   "valeur": "L'arbitrage porte sur l'ensemble des besoins à la fois",
    "workflow": "orientation",
    "steps": [
     "6"
@@ -2171,7 +2171,7 @@
     "Risque de non-réponse à l'échéance",
     "Alerte avant dépassement"
    ],
-   "valeur": "Le manque de renseignement est visible avant l'échéance, pas après",
+   "valeur": "Le manque de renseignement est visible avant l'échéance, quand on peut encore agir",
    "workflow": "orientation",
    "steps": [
     "12"
@@ -4403,21 +4403,6 @@
    "human": true
   },
   {
-   "id": "step:validation:10",
-   "type": "Step",
-   "num": "10",
-   "label": "Validation hiérarchique requise ?",
-   "desc": "",
-   "nature": "Décision",
-   "workflow": "validation",
-   "order": 10,
-   "zone": "zone:validation:3",
-   "capability": "CS02",
-   "decision": true,
-   "governance": false,
-   "human": false
-  },
-  {
    "id": "step:validation:9",
    "type": "Step",
    "num": "9",
@@ -4425,12 +4410,27 @@
    "desc": "Vérification de la cohérence métier, des sources et de l'interprétation",
    "nature": "Contrôle humain",
    "workflow": "validation",
-   "order": 11,
-   "zone": "zone:validation:3",
+   "order": 10,
+   "zone": "zone:validation:2",
    "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": true
+  },
+  {
+   "id": "step:validation:10",
+   "type": "Step",
+   "num": "10",
+   "label": "Validation hiérarchique requise ?",
+   "desc": "",
+   "nature": "Décision",
+   "workflow": "validation",
+   "order": 11,
+   "zone": "zone:validation:3",
+   "capability": "CS02",
+   "decision": true,
+   "governance": false,
+   "human": false
   },
   {
    "id": "step:validation:11A",
@@ -4463,21 +4463,6 @@
    "human": true
   },
   {
-   "id": "step:validation:13",
-   "type": "Step",
-   "num": "13",
-   "label": "Statut final",
-   "desc": "",
-   "nature": "Décision",
-   "workflow": "validation",
-   "order": 14,
-   "zone": "zone:validation:4",
-   "capability": "CS02",
-   "decision": true,
-   "governance": false,
-   "human": false
-  },
-  {
    "id": "step:validation:12",
    "type": "Step",
    "num": "12",
@@ -4485,12 +4470,27 @@
    "desc": "Approuver, corriger, requalifier, retourner ou rejeter",
    "nature": "Contrôle humain",
    "workflow": "validation",
-   "order": 15,
-   "zone": "zone:validation:4",
+   "order": 14,
+   "zone": "zone:validation:3",
    "capability": "CS02",
    "decision": false,
    "governance": false,
    "human": true
+  },
+  {
+   "id": "step:validation:13",
+   "type": "Step",
+   "num": "13",
+   "label": "Statut final",
+   "desc": "",
+   "nature": "Décision",
+   "workflow": "validation",
+   "order": 15,
+   "zone": "zone:validation:4",
+   "capability": "CS02",
+   "decision": true,
+   "governance": false,
+   "human": false
   },
   {
    "id": "step:validation:14A",
@@ -5705,7 +5705,7 @@
     "Reconnaissance du contexte métier",
     "Prise en compte du niveau de commandement"
    ],
-   "valeur": "La plateforme traite un besoin opérationnel, et non une simple suite de mots-clés",
+   "valeur": "La plateforme traite un besoin opérationnel dans son contexte",
    "workflow": "recherche",
    "steps": [
     "1"
@@ -6150,7 +6150,7 @@
    "type": "Step",
    "num": "10",
    "label": "Évaluation de la criticité",
-   "desc": "Probabilité, gravité, urgence, impact, confiance et risque d'escalade",
+   "desc": "Gravité, urgence, impact, confiance et risque d'escalade",
    "nature": "Gouvernance / sécurité",
    "workflow": "detection",
    "order": 10,
@@ -6349,7 +6349,6 @@
    "ref": "C10",
    "label": "Évaluation explicable de la criticité",
    "bullets": [
-    "Probabilité",
     "Gravité",
     "Urgence",
     "Impact potentiel",
@@ -7016,7 +7015,7 @@
     "Autorité confirmante",
     "Rattachement à la situation en cours"
    ],
-   "valeur": "Chaque alerte confirmée devient un objet suivi et non un message",
+   "valeur": "Chaque alerte confirmée devient un objet suivi jusqu'à sa clôture",
    "workflow": "alertes",
    "steps": [
     "10A"
@@ -7705,7 +7704,7 @@
     "Alerte confirmée sur une zone",
     "Échéance de situation périodique"
    ],
-   "valeur": "L'analyse spatiale devient un réflexe et non une production exceptionnelle",
+   "valeur": "L'analyse spatiale devient un réflexe de travail courant",
    "workflow": "geospatial",
    "steps": [
     "1"
@@ -7843,7 +7842,7 @@
     "Distinction visuelle sur la carte",
     "Exclusion possible des analyses fines"
    ],
-   "valeur": "L'approximation est représentée comme telle et non comme un point exact",
+   "valeur": "L'approximation est représentée comme telle, avec son incertitude",
    "workflow": "geospatial",
    "steps": [
     "7C"
@@ -7861,7 +7860,7 @@
     "Mode dégradé sans connexion",
     "Export vers les produits d'intelligence"
    ],
-   "valeur": "La carte devient un outil d'analyse et non une simple illustration",
+   "valeur": "La carte devient un véritable outil d'analyse",
    "workflow": "geospatial",
    "steps": [
     "8"
@@ -9379,7 +9378,7 @@
     "Tendances observées",
     "Recommandations de vigilance"
    ],
-   "valeur": "L'analyste se concentre sur l'interprétation et non sur la recherche documentaire",
+   "valeur": "L'analyste consacre son temps à l'interprétation",
    "workflow": "decision",
    "steps": [
     "6"
@@ -10138,7 +10137,7 @@
     "Écarts éventuels",
     "Avis des responsables"
    ],
-   "valeur": "La clôture repose sur des éléments vérifiables et non sur une simple déclaration",
+   "valeur": "La clôture repose sur des éléments vérifiables",
    "workflow": "execution",
    "steps": [
     "14"
@@ -10816,7 +10815,7 @@
     "Conséquences d'un report",
     "Traçabilité de l'option retenue"
    ],
-   "valeur": "Le choix logistique est argumenté et non dicté par l'habitude",
+   "valeur": "Le choix logistique est argumenté et comparé",
    "workflow": "logistique",
    "steps": [
     "7"
@@ -11009,7 +11008,7 @@
     "Responsable de la prise en charge",
     "Preuve de livraison conservée"
    ],
-   "valeur": "La clôture repose sur une réception constatée et non déclarée",
+   "valeur": "La clôture repose sur une réception constatée",
    "workflow": "logistique",
    "steps": [
     "14"
@@ -11362,10 +11361,9 @@
    "ref": "C01",
    "label": "Capitalisation nationale",
    "bullets": [
-    "rapports",
-    "décisions",
-    "résultats",
-    "preuves"
+    "Rapports de fin de mission conservés",
+    "Décisions et résultats rattachés à la mission",
+    "Preuves conservées avec leur source"
    ],
    "valeur": "Aucun enseignement n'est perdu",
    "workflow": "retex",
@@ -11379,10 +11377,10 @@
    "ref": "C02",
    "label": "Analyse comparative",
    "bullets": [
-    "objectifs",
-    "résultats",
-    "écarts",
-    "indicateurs"
+    "Objectifs fixés au départ",
+    "Résultats obtenus",
+    "Écarts mesurés",
+    "Indicateurs de la mission"
    ],
    "valeur": "Mesure réelle de la performance",
    "workflow": "retex",
@@ -11396,10 +11394,10 @@
    "ref": "C03",
    "label": "Analyse des causes",
    "bullets": [
-    "facteurs de succès",
-    "difficultés",
-    "contraintes",
-    "risques"
+    "Facteurs de succès",
+    "Difficultés rencontrées",
+    "Contraintes subies",
+    "Risques révélés"
    ],
    "valeur": "Compréhension des causes profondes",
    "workflow": "retex",
@@ -11413,10 +11411,10 @@
    "ref": "C04",
    "label": "Gestion des enseignements",
    "bullets": [
-    "doctrine",
-    "procédures",
-    "référentiels",
-    "connaissances"
+    "Évolutions de doctrine proposées",
+    "Procédures à faire évoluer",
+    "Référentiels à mettre à jour",
+    "Connaissances à partager"
    ],
    "valeur": "Le système évolue avec les opérations",
    "workflow": "retex",
@@ -11430,10 +11428,10 @@
    "ref": "C05",
    "label": "Validation institutionnelle",
    "bullets": [
-    "experts",
-    "états-majors",
-    "autorités",
-    "gouvernance"
+    "Avis des experts",
+    "Avis des états-majors",
+    "Décision des autorités compétentes",
+    "Trace de la gouvernance"
    ],
    "valeur": "Les évolutions restent sous contrôle humain",
    "workflow": "retex",
@@ -11445,12 +11443,12 @@
    "id": "svc:retex:C06",
    "type": "Service",
    "ref": "C06",
-   "label": "Knowledge Evolution",
+   "label": "Évolution des connaissances",
    "bullets": [
-    "mémoire nationale",
-    "connaissances",
-    "référentiels",
-    "graphes"
+    "Mémoire nationale enrichie",
+    "Connaissances consolidées",
+    "Référentiels mis à jour",
+    "Liens entre objets métier mis à jour"
    ],
    "valeur": "La mémoire devient de plus en plus riche",
    "workflow": "retex",
@@ -11483,7 +11481,7 @@
     "nouvelles connaissances",
     "nouveaux exemples",
     "nouvelles évaluations",
-    "nouveaux prompts"
+    "Consignes des assistants mises à jour"
    ],
    "valeur": "Une IA qui progresse sans apprentissage incontrôlé",
    "workflow": "retex",
@@ -11495,12 +11493,12 @@
    "id": "svc:retex:C09",
    "type": "Service",
    "ref": "C09",
-   "label": "Diffusion des RETEX",
+   "label": "Diffusion des enseignements",
    "bullets": [
-    "doctrine",
-    "formation",
-    "procédures",
-    "guides"
+    "Doctrine mise à jour",
+    "Formation des personnels",
+    "Procédures révisées",
+    "Guides de bonnes pratiques"
    ],
    "valeur": "Les enseignements profitent à toutes les unités",
    "workflow": "retex",
@@ -11514,10 +11512,10 @@
    "ref": "C10",
    "label": "Apprentissage national",
    "bullets": [
-    "amélioration continue",
-    "capitalisation",
-    "souveraineté",
-    "mémoire"
+    "Amélioration continue des capacités",
+    "Capitalisation des missions",
+    "Connaissance conservée sur des moyens nationaux",
+    "Mémoire nationale enrichie"
    ],
    "valeur": "Chaque mission améliore les suivantes",
    "workflow": "retex",
@@ -12584,7 +12582,7 @@
     "Affectation actuelle",
     "Responsabilités temporaires"
    ],
-   "valeur": "Les droits évoluent avec la mission et non uniquement avec le grade",
+   "valeur": "Les droits évoluent avec la mission, au-delà du seul grade",
    "workflow": "acces",
    "steps": [
     "3"
@@ -13709,7 +13707,7 @@
     "Exports, impressions et téléchargements",
     "Classification des éléments touchés"
    ],
-   "valeur": "La question « qu'est-ce qui a fuité, exactement » trouve une réponse en minutes, pas en semaines",
+   "valeur": "La question « qu'est-ce qui a fuité, exactement » trouve une réponse en quelques minutes",
    "workflow": "incident",
    "steps": [
     "8"
@@ -13797,7 +13795,7 @@
     "Défaillance technique, humaine ou procédurale",
     "Corrélation avec d'autres incidents"
    ],
-   "valeur": "L'enquête s'appuie sur des traces immuables et non sur des déclarations",
+   "valeur": "L'enquête s'appuie sur des traces immuables",
    "workflow": "incident",
    "steps": [
     "12"
@@ -14435,7 +14433,7 @@
     "Pas de perte documentaire",
     "Historique conservé"
    ],
-   "valeur": "La plateforme s'adapte au terrain, pas l'inverse",
+   "valeur": "La plateforme s'adapte aux conditions du terrain",
    "workflow": "offline",
    "steps": [
     "12"
@@ -15350,7 +15348,7 @@
     "Points uniques de défaillance",
     "Effet d'une perte de site sur chaque capacité"
    ],
-   "valeur": "Les fragilités sont connues à froid, pas découvertes pendant la crise",
+   "valeur": "Les fragilités sont connues à froid, avant toute crise",
    "workflow": "continuite",
    "steps": [
     "3"
@@ -15367,7 +15365,7 @@
     "Responsables et suppléants désignés",
     "Approbation et date de révision"
    ],
-   "valeur": "La reprise suit un plan approuvé et non l'initiative du moment",
+   "valeur": "La reprise suit un plan approuvé à l'avance",
    "workflow": "continuite",
    "steps": [
     "4"
@@ -15418,7 +15416,7 @@
     "Détection des sauvegardes illisibles",
     "Alerte en cas d'échec du contrôle"
    ],
-   "valeur": "Une sauvegarde non restaurable est détectée avant le sinistre, pas pendant",
+   "valeur": "Une sauvegarde non restaurable est détectée avant le sinistre",
    "workflow": "continuite",
    "steps": [
     "7"
@@ -15435,7 +15433,7 @@
     "Écarts aux exigences consignés",
     "Enseignements versés au plan"
    ],
-   "valeur": "La capacité de reprise est prouvée périodiquement, pas supposée",
+   "valeur": "La capacité de reprise est prouvée périodiquement",
    "workflow": "continuite",
    "steps": [
     "8"
@@ -15469,7 +15467,7 @@
     "Données concernées et fraîcheur perdue",
     "Missions affectées et urgence opérationnelle"
    ],
-   "valeur": "La réaction est proportionnée à l'atteinte et non au bruit ressenti",
+   "valeur": "La réaction est proportionnée à l'atteinte réelle",
    "workflow": "continuite",
    "steps": [
     "10"
@@ -15571,7 +15569,7 @@
     "Capacités de mission dans l'ordre du plan",
     "Fonctions secondaires en dernier"
    ],
-   "valeur": "Le service revient dans l'ordre utile à l'opération, pas dans l'ordre technique",
+   "valeur": "Le service revient dans l'ordre utile à l'opération",
    "workflow": "continuite",
    "steps": [
     "14"
@@ -15605,7 +15603,7 @@
     "Perte de données constatée",
     "Décision de conformité tracée"
    ],
-   "valeur": "La reprise est déclarée réussie sur preuve et non sur impression",
+   "valeur": "La reprise est déclarée réussie sur preuve",
    "workflow": "continuite",
    "steps": [
     "16"
@@ -15656,7 +15654,7 @@
     "Pertes constatées et écarts au plan",
     "Dossier opposable à l'autorité de sécurité"
    ],
-   "valeur": "La disponibilité se démontre par des traces et non par une déclaration",
+   "valeur": "La disponibilité se démontre par des traces",
    "workflow": "continuite",
    "steps": [
     "18"
@@ -16385,7 +16383,7 @@
     "Retour arrière préparé avant la mise en service",
     "Comparaison avec le fonctionnement sans agent"
    ],
-   "valeur": "La mise en service est une expérience maîtrisée et non un basculement",
+   "valeur": "La mise en service est une expérience maîtrisée et progressive",
    "workflow": "homologation",
    "steps": [
     "12"
@@ -17263,7 +17261,7 @@
     "Motifs d'ajustement ou de restriction",
     "Autorité compétente pour chaque suite"
    ],
-   "valeur": "Retirer un droit devenu inutile n'est pas une sanction, c'est la règle",
+   "valeur": "Retirer un droit devenu inutile est la règle ordinaire",
    "workflow": "habilitations",
    "steps": [
     "14"
@@ -23203,13 +23201,13 @@
   {
    "type": "HAS_STEP",
    "from": "wf:validation",
-   "to": "step:validation:10",
+   "to": "step:validation:9",
    "order": 10
   },
   {
    "type": "HAS_STEP",
    "from": "wf:validation",
-   "to": "step:validation:9",
+   "to": "step:validation:10",
    "order": 11
   },
   {
@@ -23227,13 +23225,13 @@
   {
    "type": "HAS_STEP",
    "from": "wf:validation",
-   "to": "step:validation:13",
+   "to": "step:validation:12",
    "order": 14
   },
   {
    "type": "HAS_STEP",
    "from": "wf:validation",
-   "to": "step:validation:12",
+   "to": "step:validation:13",
    "order": 15
   },
   {
@@ -23324,15 +23322,15 @@
   },
   {
    "type": "FLOWS_TO",
-   "from": "step:validation:8A",
-   "to": "step:validation:10",
+   "from": "step:validation:8B",
+   "to": "step:validation:9",
    "label": "",
    "decision": false
   },
   {
    "type": "FLOWS_TO",
-   "from": "step:validation:8B",
-   "to": "step:validation:9",
+   "from": "step:validation:8A",
+   "to": "step:validation:10",
    "label": "",
    "decision": false
   },
@@ -23359,15 +23357,15 @@
   },
   {
    "type": "FLOWS_TO",
-   "from": "step:validation:11A",
-   "to": "step:validation:13",
+   "from": "step:validation:11B",
+   "to": "step:validation:12",
    "label": "",
    "decision": false
   },
   {
    "type": "FLOWS_TO",
-   "from": "step:validation:11B",
-   "to": "step:validation:12",
+   "from": "step:validation:11A",
+   "to": "step:validation:13",
    "label": "",
    "decision": false
   },
@@ -28311,7 +28309,7 @@
    "type": "FLOWS_TO",
    "from": "step:logistique:13B",
    "to": "step:logistique:14",
-   "label": "",
+   "label": "Action rétablie",
    "decision": false
   },
   {
@@ -28332,7 +28330,7 @@
    "type": "FLOWS_TO",
    "from": "step:logistique:16",
    "to": "step:logistique:17",
-   "label": "",
+   "label": "Enseignements capitalisés",
    "decision": false
   },
   {
@@ -32740,7 +32738,14 @@
    "type": "FLOWS_TO",
    "from": "step:homologation:17",
    "to": "step:homologation:18",
-   "label": "",
+   "label": "Retrait",
+   "decision": false
+  },
+  {
+   "type": "FLOWS_TO",
+   "from": "step:homologation:17",
+   "to": "step:homologation:19",
+   "label": "Maintien aux mêmes conditions",
    "decision": false
   },
   {
@@ -33384,14 +33389,14 @@
    "type": "FLOWS_TO",
    "from": "step:habilitations:15A",
    "to": "step:habilitations:16",
-   "label": "",
+   "label": "Événement de fin de droits",
    "decision": false
   },
   {
    "type": "FLOWS_TO",
    "from": "step:habilitations:15B",
    "to": "step:habilitations:16",
-   "label": "",
+   "label": "Événement de fin de droits",
    "decision": false
   },
   {
@@ -34701,8 +34706,8 @@
     "7",
     "8A",
     "8B",
-    "10",
     "9",
+    "10",
     "11A",
     "11B",
     "12",
@@ -34756,12 +34761,12 @@
   },
   {
    "type": "REALIZES",
-   "from": "step:validation:10",
+   "from": "step:validation:9",
    "to": "CS02.5"
   },
   {
    "type": "REALIZES",
-   "from": "step:validation:9",
+   "from": "step:validation:10",
    "to": "CS02.5"
   },
   {

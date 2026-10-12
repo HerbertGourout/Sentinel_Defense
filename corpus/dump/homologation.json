@@ -208,7 +208,7 @@
     "Retour arrière préparé avant la mise en service",
     "Comparaison avec le fonctionnement sans agent"
    ],
-   "valeur": "La mise en service est une expérience maîtrisée et non un basculement",
+   "valeur": "La mise en service est une expérience maîtrisée et progressive",
    "steps": [
     "12"
    ]
@@ -669,7 +669,12 @@
   {
    "from": "17",
    "to": "18",
-   "label": ""
+   "label": "Retrait"
+  },
+  {
+   "from": "17",
+   "to": "19",
+   "label": "Maintien aux mêmes conditions"
   },
   {
    "from": "18",

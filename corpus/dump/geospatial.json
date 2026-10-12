@@ -22,7 +22,7 @@
     "Alerte confirmée sur une zone",
     "Échéance de situation périodique"
    ],
-   "valeur": "L'analyse spatiale devient un réflexe et non une production exceptionnelle",
+   "valeur": "L'analyse spatiale devient un réflexe de travail courant",
    "steps": [
     "1"
    ]
@@ -136,7 +136,7 @@
     "Distinction visuelle sur la carte",
     "Exclusion possible des analyses fines"
    ],
-   "valeur": "L'approximation est représentée comme telle et non comme un point exact",
+   "valeur": "L'approximation est représentée comme telle, avec son incertitude",
    "steps": [
     "7C"
    ]
@@ -151,7 +151,7 @@
     "Mode dégradé sans connexion",
     "Export vers les produits d'intelligence"
    ],
-   "valeur": "La carte devient un outil d'analyse et non une simple illustration",
+   "valeur": "La carte devient un véritable outil d'analyse",
    "steps": [
     "8"
    ]

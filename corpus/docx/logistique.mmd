@@ -62,7 +62,7 @@ SE["SENTINEL DEFENSE<br/><b>Mesure de l'impact opérationnel</b><br/><br/>• Mi
 
 SF["SENTINEL DEFENSE<br/><b>Priorisation automatique des demandes</b><br/><br/>• Urgence déclarée et criticité réelle<br/>• Priorité de la mission concernée<br/>• Zone sensible ou isolée<br/>• Arbitrage entre demandes concurrentes<br/>• Proposition de rang de traitement<br/><br/><b>Valeur ajoutée</b><br/>Les moyens rares vont d'abord<br/>là où ils manquent le plus"]
 
-SG["SENTINEL DEFENSE<br/><b>Aide au choix de la réponse logistique</b><br/><br/>• Options possibles comparées<br/>• Délai et coût de chaque option<br/>• Précédents comparables<br/>• Conséquences d'un report<br/>• Traçabilité de l'option retenue<br/><br/><b>Valeur ajoutée</b><br/>Le choix logistique est argumenté<br/>et non dicté par l'habitude"]
+SG["SENTINEL DEFENSE<br/><b>Aide au choix de la réponse logistique</b><br/><br/>• Options possibles comparées<br/>• Délai et coût de chaque option<br/>• Précédents comparables<br/>• Conséquences d'un report<br/>• Traçabilité de l'option retenue<br/><br/><b>Valeur ajoutée</b><br/>Le choix logistique est<br/>argumenté et comparé"]
 
 SH["SENTINEL DEFENSE<br/><b>Affectation et réservation des moyens</b><br/><br/>• Réservation immédiate du moyen<br/>• Unité bénéficiaire et durée<br/>• Prévention des doubles affectations<br/>• Conditions de restitution<br/><br/><b>Valeur ajoutée</b><br/>Un même moyen n'est plus promis<br/>à deux unités en même temps"]
 
@@ -84,7 +84,7 @@ SP["SENTINEL DEFENSE<br/><b>Poursuite gouvernée de l'action</b><br/><br/>• St
 
 SQ["SENTINEL DEFENSE<br/><b>Relance et escalade logistique</b><br/><br/>• Relance automatique du prestataire<br/>• Recherche d'une solution alternative<br/>• Remontée à l'autorité compétente<br/>• Dossier de blocage complet<br/>• Traçabilité de l'escalade<br/><br/><b>Valeur ajoutée</b><br/>Un blocage logistique remonte<br/>avant de devenir une rupture"]
 
-SR["SENTINEL DEFENSE<br/><b>Confirmation et contrôle de conformité</b><br/><br/>• Réception ou remise en service<br/>• Contrôle de conformité<br/>• Réserves éventuelles<br/>• Responsable de la prise en charge<br/>• Preuve de livraison conservée<br/><br/><b>Valeur ajoutée</b><br/>La clôture repose sur une réception<br/>constatée et non déclarée"]
+SR["SENTINEL DEFENSE<br/><b>Confirmation et contrôle de conformité</b><br/><br/>• Réception ou remise en service<br/>• Contrôle de conformité<br/>• Réserves éventuelles<br/>• Responsable de la prise en charge<br/>• Preuve de livraison conservée<br/><br/><b>Valeur ajoutée</b><br/>La clôture repose sur<br/>une réception constatée"]
 
 SS["SENTINEL DEFENSE<br/><b>Mise à jour automatique du parc</b><br/><br/>• Disponibilité et localisation<br/>• Affectation en cours<br/>• Potentiel restant<br/>• Prochaine échéance d'entretien<br/>• Répercussion sur la situation opérationnelle<br/><br/><b>Valeur ajoutée</b><br/>L'état des moyens reflète<br/>les mouvements réels, sans ressaisie"]
 
@@ -123,11 +123,11 @@ O -->|Non| Q
 Q -. Nouvelle relance .-> N
 
 P --> R
-Q --> R
+Q -->|Action rétablie| R
 
 R --> S
 S --> T
-T --> U
+T -->|Enseignements capitalisés| U
 
 T -. Ajustement des seuils .-> C
 

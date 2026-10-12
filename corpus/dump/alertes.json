@@ -123,7 +123,7 @@
     "Autorité confirmante",
     "Rattachement à la situation en cours"
    ],
-   "valeur": "Chaque alerte confirmée devient un objet suivi et non un message",
+   "valeur": "Chaque alerte confirmée devient un objet suivi jusqu'à sa clôture",
    "steps": [
     "10A"
    ]

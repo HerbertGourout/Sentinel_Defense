@@ -112,7 +112,7 @@
     "Conséquences d'un report",
     "Traçabilité de l'option retenue"
    ],
-   "valeur": "Le choix logistique est argumenté et non dicté par l'habitude",
+   "valeur": "Le choix logistique est argumenté et comparé",
    "steps": [
     "7"
    ]
@@ -272,7 +272,7 @@
     "Responsable de la prise en charge",
     "Preuve de livraison conservée"
    ],
-   "valeur": "La clôture repose sur une réception constatée et non déclarée",
+   "valeur": "La clôture repose sur une réception constatée",
    "steps": [
     "14"
    ]
@@ -668,7 +668,7 @@
   {
    "from": "13B",
    "to": "14",
-   "label": ""
+   "label": "Action rétablie"
   },
   {
    "from": "14",
@@ -683,7 +683,7 @@
   {
    "from": "16",
    "to": "17",
-   "label": ""
+   "label": "Enseignements capitalisés"
   }
  ],
  "governance": [],

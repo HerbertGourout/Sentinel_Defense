@@ -389,16 +389,16 @@
    "desc": "Renseignement, opérations, logistique, géospatial, sécurité ou autre spécialité"
   },
   {
-   "num": "10",
-   "title": "Validation hiérarchique requise ?",
-   "nature": "Décision",
-   "desc": ""
-  },
-  {
    "num": "9",
    "title": "Revue de l'expert",
    "nature": "Contrôle humain",
    "desc": "Vérification de la cohérence métier, des sources et de l'interprétation"
+  },
+  {
+   "num": "10",
+   "title": "Validation hiérarchique requise ?",
+   "nature": "Décision",
+   "desc": ""
   },
   {
    "num": "11A",
@@ -413,16 +413,16 @@
    "desc": "Chef de cellule, responsable de service, commandement local ou niveau supérieur"
   },
   {
-   "num": "13",
-   "title": "Statut final",
-   "nature": "Décision",
-   "desc": ""
-  },
-  {
    "num": "12",
    "title": "Décision de l'autorité",
    "nature": "Contrôle humain",
    "desc": "Approuver, corriger, requalifier, retourner ou rejeter"
+  },
+  {
+   "num": "13",
+   "title": "Statut final",
+   "nature": "Décision",
+   "desc": ""
   },
   {
    "num": "14A",
@@ -580,13 +580,13 @@
    "label": "Oui"
   },
   {
-   "from": "8A",
-   "to": "10",
+   "from": "8B",
+   "to": "9",
    "label": ""
   },
   {
-   "from": "8B",
-   "to": "9",
+   "from": "8A",
+   "to": "10",
    "label": ""
   },
   {
@@ -605,13 +605,13 @@
    "label": "Oui"
   },
   {
-   "from": "11A",
-   "to": "13",
+   "from": "11B",
+   "to": "12",
    "label": ""
   },
   {
-   "from": "11B",
-   "to": "12",
+   "from": "11A",
+   "to": "13",
    "label": ""
   },
   {

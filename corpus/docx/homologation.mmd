@@ -78,7 +78,7 @@ SL["SENTINEL DEFENSE<br/><b>Journal des refus</b><br/><br/>• Motif de refus co
 
 SM["SENTINEL DEFENSE<br/><b>Registre des agents et des outils</b><br/><br/>• Version et propriétaire<br/>• Classification et périmètre<br/>• Statut d'homologation et date de réévaluation<br/>• Outils autorisés et interdits<br/>• Historique des décisions<br/><br/><b>Valeur ajoutée</b><br/>L'institution sait, à tout instant,<br/>ce qui tourne en son nom"]
 
-SN["SENTINEL DEFENSE<br/><b>Déploiement progressif réversible</b><br/><br/>• Périmètre restreint d'abord<br/>• Volume et durée bornés<br/>• Retour arrière préparé avant la mise en service<br/>• Comparaison avec le fonctionnement sans agent<br/><br/><b>Valeur ajoutée</b><br/>La mise en service est une expérience maîtrisée<br/>et non un basculement"]
+SN["SENTINEL DEFENSE<br/><b>Déploiement progressif réversible</b><br/><br/>• Périmètre restreint d'abord<br/>• Volume et durée bornés<br/>• Retour arrière préparé avant la mise en service<br/>• Comparaison avec le fonctionnement sans agent<br/><br/><b>Valeur ajoutée</b><br/>La mise en service est<br/>une expérience maîtrisée et progressive"]
 
 SO["SENTINEL DEFENSE<br/><b>Observation des agents en service</b><br/><br/>• Tâches réussies et abandonnées<br/>• Corrections humaines apportées<br/>• Refus et passages de relais<br/>• Comportements anormaux<br/>• Écarts aux conditions d'emploi<br/><br/><b>Valeur ajoutée</b><br/>Le comportement en service réel<br/>est mesuré, au-delà de l'évaluation"]
 
@@ -124,7 +124,8 @@ P -->|Non| R
 Q --> S
 R --> S
 S --> T
-T --> U
+T -->|Retrait| U
+T -->|Maintien aux mêmes conditions| V
 U --> V
 
 K -. Nouvelle évaluation .-> E

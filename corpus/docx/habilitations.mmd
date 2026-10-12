@@ -84,7 +84,7 @@ SN["SENTINEL DEFENSE<br/><b>Registre des habilitations</b><br/><br/>• Titulair
 
 SO["SENTINEL DEFENSE<br/><b>Revue périodique assistée</b><br/><br/>• Échéances de revue calculées<br/>• Droits accumulés mis en évidence<br/>• Accès jamais utilisés signalés<br/>• Compartiments devenus inutiles<br/>• Comparaison à la fonction exercée<br/><br/><b>Valeur ajoutée</b><br/>La revue se concentre<br/>sur les écarts identifiés"]
 
-SP["SENTINEL DEFENSE<br/><b>Règles de justification des droits</b><br/><br/>• Critères de maintien<br/>• Seuils d'inutilisation<br/>• Motifs d'ajustement ou de restriction<br/>• Autorité compétente pour chaque suite<br/><br/><b>Valeur ajoutée</b><br/>Retirer un droit devenu inutile<br/>n'est pas une sanction, c'est la règle"]
+SP["SENTINEL DEFENSE<br/><b>Règles de justification des droits</b><br/><br/>• Critères de maintien<br/>• Seuils d'inutilisation<br/>• Motifs d'ajustement ou de restriction<br/>• Autorité compétente pour chaque suite<br/><br/><b>Valeur ajoutée</b><br/>Retirer un droit devenu inutile<br/>est la règle ordinaire"]
 
 SQ["SENTINEL DEFENSE<br/><b>Clôture de revue tracée</b><br/><br/>• Décision de maintien et son auteur<br/>• Éléments examinés conservés<br/>• Prochaine échéance fixée<br/>• Preuve opposable à l'audit<br/><br/><b>Valeur ajoutée</b><br/>Une revue laisse une trace,<br/>elle ne se résume pas à une absence de changement"]
 
@@ -125,8 +125,8 @@ O --> P
 P -->|Oui| Q
 P -->|Non| R
 
-Q --> S
-R --> S
+Q -->|Événement de fin de droits| S
+R -->|Événement de fin de droits| S
 S --> T
 T --> U
 U --> V

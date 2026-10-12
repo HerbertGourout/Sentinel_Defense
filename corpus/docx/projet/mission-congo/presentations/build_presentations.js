@@ -147,6 +147,26 @@ deck('10_Deck_J5_Restitution.pptx', 'Restitution', {}, (d) => {
   });
 });
 
+// ---------------------------------------------------------------------------------- 15 : atlas des capacités
+// Document de référence, pas une séance : la carte, les flux entre capacités dans les deux sens, puis pour
+// chaque capacité sa fiche et son parcours complet (logigrammes, chapitres, passages, entrées, sorties).
+deck('15_Deck_Atlas_capacites_logigrammes.pptx', 'Atlas des capacités', {}, (d) => {
+  B.couverture(d, { sousTitre: 'Atlas des capacités et de leurs logigrammes', ligne: 'Document de référence  ·  Proposé par HIDIYA' });
+  B.capacites(d);
+  B.atlasLecture(d);
+  B.fluxCapacites(d, { natures: ['produit'], kicker: 'Entre capacités  ·  1 / 3', titre: 'La chaîne de production : ce que chaque capacité fournit à la suivante',
+    notes: "Chaque ligne est un flux de la carte ; la dernière colonne donne les étapes qui le portent, dans le logigramme de départ et dans celui d'arrivée (numéro d'étape entre parenthèses)." });
+  B.fluxCapacites(d, { natures: ['orientation', 'socle'], kicker: 'Entre capacités  ·  2 / 3', titre: 'En sens inverse : ce qui oriente la recherche et ce qui sert de socle',
+    notes: "L'orientation remonte la chaîne : l'aide à la décision et la détection expriment des besoins de renseignement, le commandement demande une compréhension de situation. La mémoire nationale sert de socle : son fonds est interrogé avant toute collecte, toute détection et toute production." });
+  B.fluxCapacites(d, { natures: ['retour'], kicker: 'Entre capacités  ·  3 / 3', titre: "Les retours : validation, exécution et retour d'expérience",
+    notes: "Les retours ferment les boucles : la validation renvoie le statut des réponses à l'orientation, l'exécution met à jour la mémoire, le retour d'expérience met à jour les référentiels, les règles de détection et la gouvernance. Deux flux s'appliquent à toutes les capacités et ne figurent pas ici ligne à ligne : la gouvernance et la sécurité (CS09), appliquées à chaque étape, et les résultats, écarts et corrections que chaque capacité verse à l'apprentissage (CS10)." });
+  for (let n = 1; n <= 10; n++) {
+    const id = `CS${String(n).padStart(2, '0')}`;
+    B.ficheCapacite(d, id, String(7 + n));
+    B.parcours(d, id, String(7 + n), { complet: true });
+  }
+});
+
 // ---------------------------------------------------------------------------------- production
 /** Plan de chaque présentation, sans rien écrire : numéro, fichier, diapositives (titre, pages du dossier). */
 function plans() {

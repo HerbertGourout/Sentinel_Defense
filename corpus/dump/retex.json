@@ -16,10 +16,9 @@
    "ref": "C01",
    "title": "Capitalisation nationale",
    "bullets": [
-    "rapports",
-    "décisions",
-    "résultats",
-    "preuves"
+    "Rapports de fin de mission conservés",
+    "Décisions et résultats rattachés à la mission",
+    "Preuves conservées avec leur source"
    ],
    "valeur": "Aucun enseignement n'est perdu",
    "steps": [
@@ -30,10 +29,10 @@
    "ref": "C02",
    "title": "Analyse comparative",
    "bullets": [
-    "objectifs",
-    "résultats",
-    "écarts",
-    "indicateurs"
+    "Objectifs fixés au départ",
+    "Résultats obtenus",
+    "Écarts mesurés",
+    "Indicateurs de la mission"
    ],
    "valeur": "Mesure réelle de la performance",
    "steps": [
@@ -44,10 +43,10 @@
    "ref": "C03",
    "title": "Analyse des causes",
    "bullets": [
-    "facteurs de succès",
-    "difficultés",
-    "contraintes",
-    "risques"
+    "Facteurs de succès",
+    "Difficultés rencontrées",
+    "Contraintes subies",
+    "Risques révélés"
    ],
    "valeur": "Compréhension des causes profondes",
    "steps": [
@@ -58,10 +57,10 @@
    "ref": "C04",
    "title": "Gestion des enseignements",
    "bullets": [
-    "doctrine",
-    "procédures",
-    "référentiels",
-    "connaissances"
+    "Évolutions de doctrine proposées",
+    "Procédures à faire évoluer",
+    "Référentiels à mettre à jour",
+    "Connaissances à partager"
    ],
    "valeur": "Le système évolue avec les opérations",
    "steps": [
@@ -72,10 +71,10 @@
    "ref": "C05",
    "title": "Validation institutionnelle",
    "bullets": [
-    "experts",
-    "états-majors",
-    "autorités",
-    "gouvernance"
+    "Avis des experts",
+    "Avis des états-majors",
+    "Décision des autorités compétentes",
+    "Trace de la gouvernance"
    ],
    "valeur": "Les évolutions restent sous contrôle humain",
    "steps": [
@@ -84,12 +83,12 @@
   },
   {
    "ref": "C06",
-   "title": "Knowledge Evolution",
+   "title": "Évolution des connaissances",
    "bullets": [
-    "mémoire nationale",
-    "connaissances",
-    "référentiels",
-    "graphes"
+    "Mémoire nationale enrichie",
+    "Connaissances consolidées",
+    "Référentiels mis à jour",
+    "Liens entre objets métier mis à jour"
    ],
    "valeur": "La mémoire devient de plus en plus riche",
    "steps": [
@@ -116,7 +115,7 @@
     "nouvelles connaissances",
     "nouveaux exemples",
     "nouvelles évaluations",
-    "nouveaux prompts"
+    "Consignes des assistants mises à jour"
    ],
    "valeur": "Une IA qui progresse sans apprentissage incontrôlé",
    "steps": [
@@ -125,12 +124,12 @@
   },
   {
    "ref": "C09",
-   "title": "Diffusion des RETEX",
+   "title": "Diffusion des enseignements",
    "bullets": [
-    "doctrine",
-    "formation",
-    "procédures",
-    "guides"
+    "Doctrine mise à jour",
+    "Formation des personnels",
+    "Procédures révisées",
+    "Guides de bonnes pratiques"
    ],
    "valeur": "Les enseignements profitent à toutes les unités",
    "steps": [
@@ -141,10 +140,10 @@
    "ref": "C10",
    "title": "Apprentissage national",
    "bullets": [
-    "amélioration continue",
-    "capitalisation",
-    "souveraineté",
-    "mémoire"
+    "Amélioration continue des capacités",
+    "Capitalisation des missions",
+    "Connaissance conservée sur des moyens nationaux",
+    "Mémoire nationale enrichie"
    ],
    "valeur": "Chaque mission améliore les suivantes",
    "steps": [

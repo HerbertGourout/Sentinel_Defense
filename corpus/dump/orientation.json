@@ -52,7 +52,7 @@
     "Degré de précision utile",
     "Reformulation proposée"
    ],
-   "valeur": "On cherche ce dont le demandeur a besoin, pas ce qu'il a formulé en premier",
+   "valeur": "On cherche ce dont le demandeur a réellement besoin, au-delà de sa première formulation",
    "steps": [
     "3"
    ]
@@ -95,7 +95,7 @@
     "Capacité résiduelle des capteurs",
     "Conflits de priorité signalés"
    ],
-   "valeur": "L'arbitrage se fait sur une vue d'ensemble et non demande par demande",
+   "valeur": "L'arbitrage porte sur l'ensemble des besoins à la fois",
    "steps": [
     "6"
    ]
@@ -183,7 +183,7 @@
     "Risque de non-réponse à l'échéance",
     "Alerte avant dépassement"
    ],
-   "valeur": "Le manque de renseignement est visible avant l'échéance, pas après",
+   "valeur": "Le manque de renseignement est visible avant l'échéance, quand on peut encore agir",
    "steps": [
     "12"
    ]

@@ -50,7 +50,7 @@
     "Points uniques de défaillance",
     "Effet d'une perte de site sur chaque capacité"
    ],
-   "valeur": "Les fragilités sont connues à froid, pas découvertes pendant la crise",
+   "valeur": "Les fragilités sont connues à froid, avant toute crise",
    "steps": [
     "3"
    ]
@@ -64,7 +64,7 @@
     "Responsables et suppléants désignés",
     "Approbation et date de révision"
    ],
-   "valeur": "La reprise suit un plan approuvé et non l'initiative du moment",
+   "valeur": "La reprise suit un plan approuvé à l'avance",
    "steps": [
     "4"
    ]
@@ -106,7 +106,7 @@
     "Détection des sauvegardes illisibles",
     "Alerte en cas d'échec du contrôle"
    ],
-   "valeur": "Une sauvegarde non restaurable est détectée avant le sinistre, pas pendant",
+   "valeur": "Une sauvegarde non restaurable est détectée avant le sinistre",
    "steps": [
     "7"
    ]
@@ -120,7 +120,7 @@
     "Écarts aux exigences consignés",
     "Enseignements versés au plan"
    ],
-   "valeur": "La capacité de reprise est prouvée périodiquement, pas supposée",
+   "valeur": "La capacité de reprise est prouvée périodiquement",
    "steps": [
     "8"
    ]
@@ -148,7 +148,7 @@
     "Données concernées et fraîcheur perdue",
     "Missions affectées et urgence opérationnelle"
    ],
-   "valeur": "La réaction est proportionnée à l'atteinte et non au bruit ressenti",
+   "valeur": "La réaction est proportionnée à l'atteinte réelle",
    "steps": [
     "10"
    ]
@@ -232,7 +232,7 @@
     "Capacités de mission dans l'ordre du plan",
     "Fonctions secondaires en dernier"
    ],
-   "valeur": "Le service revient dans l'ordre utile à l'opération, pas dans l'ordre technique",
+   "valeur": "Le service revient dans l'ordre utile à l'opération",
    "steps": [
     "14"
    ]
@@ -260,7 +260,7 @@
     "Perte de données constatée",
     "Décision de conformité tracée"
    ],
-   "valeur": "La reprise est déclarée réussie sur preuve et non sur impression",
+   "valeur": "La reprise est déclarée réussie sur preuve",
    "steps": [
     "16"
    ]
@@ -302,7 +302,7 @@
     "Pertes constatées et écarts au plan",
     "Dossier opposable à l'autorité de sécurité"
    ],
-   "valeur": "La disponibilité se démontre par des traces et non par une déclaration",
+   "valeur": "La disponibilité se démontre par des traces",
    "steps": [
     "18"
    ]

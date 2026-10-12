@@ -232,7 +232,7 @@
     "Motifs d'ajustement ou de restriction",
     "Autorité compétente pour chaque suite"
    ],
-   "valeur": "Retirer un droit devenu inutile n'est pas une sanction, c'est la règle",
+   "valeur": "Retirer un droit devenu inutile est la règle ordinaire",
    "steps": [
     "14"
    ]
@@ -671,12 +671,12 @@
   {
    "from": "15A",
    "to": "16",
-   "label": ""
+   "label": "Événement de fin de droits"
   },
   {
    "from": "15B",
    "to": "16",
-   "label": ""
+   "label": "Événement de fin de droits"
   },
   {
    "from": "16",
