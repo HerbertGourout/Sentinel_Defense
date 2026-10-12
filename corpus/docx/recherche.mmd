@@ -4,7 +4,7 @@ flowchart TB
     %% LOGIGRAMME METIER CENTRAL
     %% =====================================================
 
-    A["1. Expression du besoin opérationnel<br/><small>Question, incident, zone, mission,<br/>événement ou dossier à comprendre</small>"]
+    A["1. Expression du besoin opérationnel<br/><small>Demande du commandement, question, incident, zone,<br/>mission, événement ou dossier à comprendre</small>"]
 
     B["2. Identification du contexte de la demande<br/><small>Autorité, utilisateur, unité,<br/>mission, zone et période</small>"]
 
@@ -112,7 +112,9 @@ flowchart TB
     classDef legendGovernance fill:#e6b8af,stroke:#990000,color:#111111;
     classDef legendLink fill:#d9d2e9,stroke:#674ea7,color:#111111;
 
-    class A,B,D,E,F,G,H,I,K,L business;
+    class A,B,D,E,F,G,H,I,L business;
+
+    class K human;
     class C,J governance;
 
     class SA,SB,SC,SD,SE,SF,SG,SH,SI,SJ,SK,SL sentinel;

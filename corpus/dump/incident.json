@@ -87,34 +87,6 @@
   },
   {
    "ref": "C06",
-   "title": "Investigation technique préalable",
-   "bullets": [
-    "Éléments manquants identifiés",
-    "Traces techniques à collecter",
-    "Délai de réponse attendu",
-    "Conservation du signalement initial"
-   ],
-   "valeur": "Le doute déclenche une vérification au lieu d'un abandon silencieux",
-   "steps": [
-    "5B"
-   ]
-  },
-  {
-   "ref": "C07",
-   "title": "Réglage des règles de détection",
-   "bullets": [
-    "Motif de non-confirmation",
-    "Conservation du signalement",
-    "Comptage par type et par source",
-    "Ajustement des seuils de détection"
-   ],
-   "valeur": "Les fausses alertes de sécurité servent à affiner la détection au lieu d'être effacées",
-   "steps": [
-    "5C"
-   ]
-  },
-  {
-   "ref": "C08",
    "title": "Confinement immédiat",
    "bullets": [
     "Isolement du système concerné",
@@ -129,7 +101,7 @@
    ]
   },
   {
-   "ref": "C09",
+   "ref": "C07",
    "title": "Révocation d'urgence des accès",
    "bullets": [
     "Retrait immédiat des droits",
@@ -144,7 +116,7 @@
    ]
   },
   {
-   "ref": "C10",
+   "ref": "C08",
    "title": "Reconstitution du périmètre exposé",
    "bullets": [
     "Informations effectivement consultées",
@@ -159,7 +131,7 @@
    ]
   },
   {
-   "ref": "C11",
+   "ref": "C09",
    "title": "Évaluation de l'impact opérationnel",
    "bullets": [
     "Missions et unités affectées",
@@ -174,7 +146,7 @@
    ]
   },
   {
-   "ref": "C12",
+   "ref": "C10",
    "title": "Règles de notification",
    "bullets": [
     "Obligations applicables selon la gravité",
@@ -189,7 +161,7 @@
    ]
   },
   {
-   "ref": "C13",
+   "ref": "C11",
    "title": "Notification traçable aux autorités",
    "bullets": [
     "Dossier de notification constitué",
@@ -203,7 +175,7 @@
    ]
   },
   {
-   "ref": "C14",
+   "ref": "C12",
    "title": "Justification du traitement interne",
    "bullets": [
     "Critères de non-signalement retenus",
@@ -217,7 +189,7 @@
    ]
   },
   {
-   "ref": "C15",
+   "ref": "C13",
    "title": "Investigation appuyée sur l'audit",
    "bullets": [
     "Chronologie complète reconstituée",
@@ -232,7 +204,7 @@
    ]
   },
   {
-   "ref": "C16",
+   "ref": "C14",
    "title": "Construction du plan de remédiation",
    "bullets": [
     "Correctifs techniques",
@@ -247,7 +219,7 @@
    ]
   },
   {
-   "ref": "C17",
+   "ref": "C15",
    "title": "Dossier de validation du plan",
    "bullets": [
     "Mesures proposées et leur coût opérationnel",
@@ -261,7 +233,7 @@
    ]
   },
   {
-   "ref": "C18",
+   "ref": "C16",
    "title": "Mise en œuvre suivie des mesures",
    "bullets": [
     "Suivi mesure par mesure",
@@ -275,7 +247,7 @@
    ]
   },
   {
-   "ref": "C19",
+   "ref": "C17",
    "title": "Contrôle d'efficacité",
    "bullets": [
     "Vérification que la cause est traitée",
@@ -289,7 +261,7 @@
    ]
   },
   {
-   "ref": "C20",
+   "ref": "C18",
    "title": "Clôture officielle et historisée",
    "bullets": [
     "Date, autorité et motif de clôture",
@@ -300,6 +272,34 @@
    "valeur": "Preuve complète de la manière dont l'incident a été traité et contrôlé",
    "steps": [
     "17"
+   ]
+  },
+  {
+   "ref": "C19",
+   "title": "Investigation technique préalable",
+   "bullets": [
+    "Éléments manquants identifiés",
+    "Traces techniques à collecter",
+    "Délai de réponse attendu",
+    "Conservation du signalement initial"
+   ],
+   "valeur": "Le doute déclenche une vérification au lieu d'un abandon silencieux",
+   "steps": [
+    "5B"
+   ]
+  },
+  {
+   "ref": "C20",
+   "title": "Réglage des règles de détection",
+   "bullets": [
+    "Motif de non-confirmation",
+    "Conservation du signalement",
+    "Comptage par type et par source",
+    "Ajustement des seuils de détection"
+   ],
+   "valeur": "Les fausses alertes de sécurité servent à affiner la détection au lieu d'être effacées",
+   "steps": [
+    "5C"
    ]
   },
   {
@@ -678,6 +678,11 @@
   },
   {
    "from": "17",
+   "to": "18",
+   "label": ""
+  },
+  {
+   "from": "5C",
    "to": "18",
    "label": ""
   },

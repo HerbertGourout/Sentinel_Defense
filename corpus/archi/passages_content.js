@@ -37,7 +37,10 @@ const PASSAGES = [
   { de: 'collecte 5', vers: 'alertes 1', nature: 'suite', cite: "compte rendu immédiat qui déclenche l'alerte" },
   { de: 'collecte 12', vers: 'orientation 12', nature: 'appui', cite: "Suivi de la collecte" },
   { de: 'qualification 12', vers: 'structuration 1', nature: 'suite', cite: "Prête à être structurée" },
-  { de: 'orientation 18', vers: 'memoire 1', nature: 'suite', cite: "Clôture et capitalisation du besoin" },
+  { de: 'orientation 18', vers: 'retex 1', nature: 'suite', cite: "versés au retour d'expérience" },
+  { de: 'validation 16', vers: 'orientation 14', nature: 'suite', cite: "information officielle" },
+  { de: 'orientation 8A', vers: 'detection 1', nature: 'suite', cite: "périmètre de surveillance" },
+  { de: 'offline 9', vers: 'collecte 10', nature: 'suite', cite: "Synchronisation différée" },
 
   // CS02 : transformer en connaissance officielle
   { de: 'structuration 14', vers: 'validation 1', nature: 'suite', cite: "Disponible pour validation finale" },
@@ -92,7 +95,16 @@ const PASSAGES = [
   // CS10 : apprendre et améliorer
   { de: 'retex 8', vers: 'detection 7', nature: 'suite', cite: "Règles d'analyse, détection et recommandations" },
   { de: 'retex 9', vers: 'ia 4', nature: 'suite', cite: "Mise à jour des assistants IA" },
-  { de: 'retex 11', vers: 'memoire 1', nature: 'suite', cite: "Mémoire nationale enrichie" },
+  { de: 'retex 11', vers: 'memoire 1', nature: 'suite', cite: "mémoire nationale est enrichie" },
+  { de: 'retex 7', vers: 'structuration 6', nature: 'appui', cite: "Mise à jour des référentiels" },
+  { de: 'memoire 11', vers: 'detection 2', nature: 'appui', cite: "mémoire nationale" },
+  { de: 'memoire 11', vers: 'production 4', nature: 'appui', cite: "mémoire nationale" },
+  { de: 'memoire 11', vers: 'brq 4', nature: 'appui', cite: "mémoire nationale" },
+  { de: 'production 12', vers: 'decision 2', nature: 'appui', cite: "produits d'intelligence" },
+  { de: 'brq 13', vers: 'decision 2', nature: 'appui', cite: "produits d'intelligence" },
+  { de: 'execution 17', vers: 'memoire 1', nature: 'suite', cite: "Compte rendu d'exécution" },
+  { de: 'decision 8', vers: 'recherche 1', nature: 'suite', cite: "Demande du commandement" },
+  { de: 'decision 8', vers: 'geospatial 1', nature: 'suite', cite: "demande du commandement" },
 ];
 
 const NATURES = ['suite', 'appui'];

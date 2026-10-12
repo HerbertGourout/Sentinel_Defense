@@ -5,6 +5,89 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 12 octobre 2026 (suite) : audit de cohérence du corpus
+
+Origine : audit systématique demandé par le porteur du projet après la correction de l'orientation. Un
+script a interrogé le graphe et les sources (flux déclarés sans passage, passages hors flux, premières et
+dernières étapes sans passage, branches sans suite, décisions sans libellé, marquage des contrôles humains,
+références d'étapes et de services dans les textes, décomptes écrits, jalons et livrables, règles
+d'écriture), puis les textes concernés ont été lus un par un.
+
+### Corrigé
+
+- **Décomptes de la synthèse de l'étape 1** : le texte disait 412 étapes et 388 services ; le corpus en a
+  416 et 390 depuis la voie réflexe. Les nombres viennent désormais de `COMPTES` (content.js), écrits en
+  lettres par une fonction, et `build_graph.js` échoue s'ils ne sont plus ceux du graphe. Le point 12 ne
+  cite plus de nombre.
+- **Marquage « contrôle humain »** : cinq étapes dont le titre dit la validation humaine étaient classées
+  métier ou gouvernance (brq 10, production 10, detection 11, recherche 11, ia 9A). Elles sont marquées
+  humaines ; les contrôles déclarés de ces logigrammes (content.js, MATRIX) et le point 1 suivent.
+- **Orientation, branche « réponse immédiate » (8B)** : elle n'avait aucune suite. Elle rejoint la
+  constitution de la réponse (16A) puis la restitution ; le service C09 ne renvoie plus à un
+  « logigramme de recherche » ambigu.
+- **Branches sans suite** : la clôture pour fausse alerte (alertes 10C) et le classement sans suite
+  (incident 5C) rejoignent le retour d'expérience de leur logigramme, où leur comptage est annoncé.
+- **Flux déclarés sans passage, passages hors flux (point 23)** : tous résorbés. Carte complétée (CS10 vers
+  CS03 en retour, CS07 vers CS04 en orientation, en plus des deux flux de la révision précédente) et
+  passages nommés par les étapes : mémoire 11 vers détection 2, production 4 et BRQ 4 (« mémoire
+  nationale ») ; production 12 et BRQ 13 vers décision 2 (« produits d'intelligence ») ; exécution 17 vers
+  mémoire 1 (compte rendu validé à l'étape 14) ; retex 7 vers structuration 6 (référentiels) ; décision 8
+  vers recherche 1 et geospatial 1 (demande du commandement) ; orientation 8A vers détection 1 (périmètre
+  de surveillance) ; offline 9 vers collecte 10 (synchronisation différée). Le point 23 passe à « Décision
+  prise ». Retex 11 est renommé « Enseignements intégrés » : il portait le même intitulé que la dernière
+  étape de la mémoire nationale.
+- **Phase 0** : les deux indicateurs de bout en bout sans ligne de base (prévision contre réalité, effet
+  attendu contre effet observé) sont mesurés par le pilote (composante 6).
+- Références Word renouvelées : orientation, détection, recherche, production, BRQ, assistance IA,
+  alertes, incident, aide à la décision, RETEX. Documents d'architecture déposés et PDF de l'étape 1
+  régénérés ; tests de l'explorateur recalés.
+
+### Relevé, laissé en l'état (choix de conception, à confirmer avec l'institution)
+
+- Logigrammes dont la première étape n'est nommée par aucun autre logigramme : accès, audit, assistance
+  IA, continuité, homologation, habilitations. Ils sont déclenchés par un événement (demande, action,
+  événement de gestion du personnel) et non par la sortie d'un autre processus ; c'est voulu, mais
+  l'assistance IA n'a ni appelant ni retour nommés : qui la sollicite, et où va son résultat, reste à écrire.
+- Deux refus terminaux sans suite (homologation 10C, habilitations 9C) : états finaux journalisés.
+- Décision « nature du contenu » (structuration 3) : six issues sans libellé, les cibles portant elles-mêmes
+  la nature ; lisible, laissé tel quel.
+- Qualification, mémoire, accès, audit, mode déconnecté : aucune étape humaine marquée ; documenté dans les
+  fiches et les discours comme un point à arrêter avec l'institution (part de l'automatique).
+- Production et BRQ partagent cinq intitulés d'étapes : objet du point 1 (arbitrage), inchangé.
+- Composante 1 (lancement) sans famille de livrable alors que le jalon 0 l'exige : le dossier fixe quatorze
+  familles ; à trancher avec le dossier, pas ici.
+- Les rattachements des points et des fiches aux logigrammes se font par mot-clé (« recherche »,
+  « production », « validation »…) : relus un par un, aucun faux rattachement restant.
+
+## 12 octobre 2026 : orientation, restitution sur information validée
+
+Origine : relecture du logigramme d'orientation par le porteur du projet. Constat : les réponses reçues des
+capteurs servaient à mesurer la couverture du besoin (étape 14), à constituer la réponse (étape 16A) et à la
+restituer (étape 17) sans attendre la qualification (CS01.5) ni la validation (CS02), alors que la branche
+« réponse immédiate » (8B) répond, elle, depuis la mémoire nationale, donc sur information validée ; le
+niveau de confiance de l'étape 14 n'avait pas de base ; et le besoin clos entrait dans la mémoire nationale
+par l'étape « Information officiellement validée » sans être passé par la validation (passage hors flux
+déclaré, point 23).
+
+Retenu : restitution sur information validée par défaut, réponse d'urgence marquée non validée puis
+consolidée (même logique que la voie réflexe des alertes). Point d'architecture 25, « Décision prise ».
+
+- `docx/orientation.mmd` et `.config.json` : étapes 13, 14, 16A, 17, 18 et 19 réécrites ; services C15
+  (statut de validation), C17 (couverture comptée sur les réponses validées, urgence), C18 (éléments validés
+  et non validés distingués), C20 (marquage « non validé », réponse consolidée), C21 (dossier de recherche
+  conservé, enseignements au retour d'expérience), C22 (statut de validation) ; nouvel indicateur « Part des
+  réponses d'urgence remises non validées » (étape 17, à réduire). Sous-titre et note de légende à jour.
+- `archi/passages_content.js` : le passage « orientation 18 vers memoire 1 » (hors flux) est remplacé par
+  « orientation 18 vers retex 1 » (enseignements versés au retour d'expérience, flux déclaré vers CS10) ;
+  nouveau passage « validation 16 vers orientation 14 » (information officielle).
+- `archi/content.js` : flux CS02 vers CS01 (retour, statut de validation) et CS03 vers CS01 (socle, que la
+  confrontation au fonds à l'étape 5 supposait déjà : le passage « memoire 11 vers orientation 5 » n'est
+  plus hors flux) ; CS01.7, logigramme d'orientation (contrib, produits, contrôles) et point 23 mis à jour.
+- `archi/fiches_content.js` : CS01, garantie « contrôle humain » et nouvelle condition de réussite (délai de
+  retour de la validation).
+- Documents impactés : logigramme d'orientation (référence renouvelée), étape 1, fiche CS01, flux de
+  capacité CS01, CS02, CS03 et CS10 ; explorateur (parcours de CS01, carte des flux).
+
 ## 11 octobre 2026 : documents d'architecture déposés remis à jour
 
 - Les seize documents d'architecture de `docx/ref/capability/` (étape 1, fiches, fiches de décision, note,

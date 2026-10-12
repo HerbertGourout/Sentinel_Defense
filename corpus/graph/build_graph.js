@@ -365,6 +365,12 @@ for (const n of nodes.values()) {
 }
 if (JSON.stringify(PJ.CONSTAT).match(PH0_INTERDITS)) problems.push('constat : montant ou lieu');
 
+// les décomptes écrits dans la synthèse de l'étape 1 sont ceux du graphe
+for (const [k, t] of [['logigrammes', 'Workflow'], ['etapes', 'Step'], ['services', 'Service']]) {
+  const n = [...nodes.values()].filter(x => x.type === t).length;
+  if (CT.COMPTES[k] !== n) problems.push(`synthèse : ${CT.COMPTES[k]} ${k} écrits, ${n} dans le graphe (content.js, COMPTES)`);
+}
+
 // aucun point ouvert du registre n'est laissé de côté par la Phase 0
 const addressed = new Set(edges.filter(e => e.type === 'ADDRESSES').map(e => e.to));
 CT.POINTS.forEach((pt, i) => {

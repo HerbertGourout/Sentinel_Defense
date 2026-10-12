@@ -225,7 +225,7 @@
    "num": "2",
    "title": "Constitution de la situation de référence",
    "nature": "Étape métier",
-   "desc": "Historique, fréquence habituelle, saisonnalité et comportements connus"
+   "desc": "Historique tiré de la mémoire nationale, fréquence habituelle, saisonnalité et comportements connus"
   },
   {
    "num": "3",
@@ -278,7 +278,7 @@
   {
    "num": "11",
    "title": "Validation humaine et orientation",
-   "nature": "Gouvernance / sécurité",
+   "nature": "Contrôle humain",
    "desc": "Surveillance, investigation, collecte, alerte, synthèse ou absence d'action"
   },
   {
@@ -370,9 +370,10 @@
  ],
  "governance": [
   "4",
-  "10",
+  "10"
+ ],
+ "human": [
   "11"
  ],
- "human": [],
  "loops": []
 }

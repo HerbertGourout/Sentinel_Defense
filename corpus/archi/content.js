@@ -10,8 +10,24 @@ const ACONF = 'À confirmer avec les parties prenantes';
 // ---------------------------------------------------------------------------
 // 1. SYNTHÈSE EXÉCUTIVE
 // ---------------------------------------------------------------------------
+// Décomptes du corpus écrits dans la synthèse : build_graph.js échoue s'ils ne sont plus ceux du graphe.
+const COMPTES = { logigrammes: 25, etapes: 416, services: 390 };
+function lettres(n) {
+  const U = ['', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf'];
+  const D = ['', 'dix', 'vingt', 'trente', 'quarante', 'cinquante', 'soixante', 'soixante', 'quatre-vingt', 'quatre-vingt'];
+  const dizaines = (x) => {
+    if (x < 20) return U[x];
+    const d = Math.floor(x / 10), u = x % 10;
+    if (d === 7 || d === 9) return D[d] + (u === 1 && d === 7 ? ' et ' : '-') + U[10 + u];
+    if (u === 0) return D[d] + (d === 8 ? 's' : '');
+    return D[d] + (u === 1 && d < 8 ? ' et ' : '-') + U[u];
+  };
+  const cent = Math.floor(n / 100), reste = n % 100;
+  const c = cent ? (cent > 1 ? U[cent] + ' cent' : 'cent') + (reste ? ' ' : (cent > 1 ? 's' : '')) : '';
+  return c + (reste ? dizaines(reste) : '');
+}
 const SYNTHESE = [
-  ['Le corpus (vingt-cinq logigrammes, quatre cent douze étapes, trois cent quatre-vingt-huit services SENTINEL DEFENSE) constitue la ',
+  [`Le corpus (${lettres(COMPTES.logigrammes)} logigrammes, ${lettres(COMPTES.etapes)} étapes, ${lettres(COMPTES.services)} services SENTINEL DEFENSE) constitue la `,
    'Business Process Architecture', ' de la plateforme : il décrit comment les processus opérationnels s\'exécutent, étape après étape, avec leurs points de décision, leurs contrôles humains et leurs verrous de gouvernance. Cette architecture est nécessaire à ceux qui conçoivent, déploient et exploitent. Elle ne répond pas à la question que se pose un décideur.'],
   ['Cette question est la suivante : ', 'quelles capacités souveraines l\'État acquiert-il grâce à SENTINEL DEFENSE ?', ' Un ministre, une direction générale ou un état-major n\'a pas à connaître un logigramme de qualification ni un moteur de recherche. Il doit voir des effets (acquérir sans perdre, comprendre en secondes, détecter avant de subir, décider en connaissance de cause, exécuter avec un responsable) et des garanties : souveraineté, confidentialité, traçabilité, contrôle humain.'],
   ['La ', 'Capability Architecture', ' répond à cette question en quatre niveaux. Le niveau 1 énonce dix capacités souveraines, stables dans le temps, formulées en effets opérationnels. Le niveau 2 les décompose en sous-capacités, elles aussi formulées comme des résultats et non comme des technologies. Le niveau 3 est constitué des vingt-cinq logigrammes, considérés comme des réalisations qui supportent les capacités, et non comme l\'architecture principale. Le niveau 4 regroupe les services habilitants SENTINEL DEFENSE (les trois cent quatre-vingt-huit cartes de la colonne de droite des documents de logigramme) et c\'est là, et là seulement, que les technologies apparaissent.'],
@@ -96,7 +112,7 @@ const L2 = {
     { id: 'CS01.4', nom: "Identifier, horodater et tracer dès la source", desc: "Attribuer un identifiant unique, un horodatage et l'auteur à chaque information au moment de sa création.", wf: "collecte : étape 4" },
     { id: 'CS01.5', nom: "Qualifier l'origine, l'intégrité, la complétude et l'urgence", desc: "Contrôler la provenance, détecter les doublons, qualifier l'urgence, poser une classification initiale et orienter vers acceptation, correction, quarantaine ou rejet motivé.", wf: "qualification : étapes 1 à 12" },
     { id: 'CS01.6', nom: "Contrôler localement, sécuriser la transmission et accuser réception", desc: "Contrôler la qualité avant que l'information ne quitte l'unité productrice, préparer, chiffrer et transmettre à l'échelon destinataire, obtenir un accusé de réception et rendre l'information disponible pour traitement.", wf: "collecte : étapes 5, 6, 8A, 10, 11 et 12" },
-    { id: 'CS01.7', nom: "Conduire la recherche jusqu'à la satisfaction du besoin", desc: "Attribuer les questions aux capteurs et aux unités, émettre les ordres de recherche, suivre la collecte, rattacher les réponses, mesurer la couverture, relancer ou clôturer, restituer au demandeur et capitaliser.", wf: "orientation : étapes 9 à 19" },
+    { id: 'CS01.7', nom: "Conduire la recherche jusqu'à la satisfaction du besoin", desc: "Attribuer les questions aux capteurs et aux unités, émettre les ordres de recherche, suivre la collecte, rattacher les réponses et suivre leur validation, mesurer la couverture sur les réponses validées, relancer ou clôturer, restituer au demandeur une réponse validée (ou marquée non validée en cas d'urgence) et capitaliser.", wf: "orientation : étapes 9 à 19" },
   ],
   CS02: [
     { id: 'CS02.1', nom: "Numériser, transcrire et lire tout format de contenu", desc: "Reconnaître le format, puis lire un texte imprimé, un manuscrit, un message audio, un formulaire ou une photo pour en obtenir un contenu exploitable.", wf: "structuration : étapes 2 à 4" },
@@ -176,11 +192,11 @@ const L2 = {
 // 4. MATRICE DE TRAÇABILITÉ — 25 logigrammes
 // ---------------------------------------------------------------------------
 const MATRIX = [
-  { wf: 'orientation', titre: "Orientation et plan de recherche", cs: 'CS01', sous: 'CS01.1 · CS01.6', contrib: 'CS07 · CS04 · CS03',
+  { wf: 'orientation', titre: "Orientation et plan de recherche", cs: 'CS01', sous: 'CS01.1 · CS01.6', contrib: 'CS07 · CS04 · CS03 · CS02',
     acteurs: "Commandement (demandeur) ; cellule renseignement ; capteurs et unités de recherche ; services spécialisés.",
-    produits: "Plan de recherche ; ordres de recherche ; réponse restituée avec sources et limites ; besoin capitalisé.",
+    produits: "Plan de recherche ; ordres de recherche ; réponse restituée sur information validée, avec sources et limites (réponse d'urgence marquée non validée) ; besoin capitalisé.",
     donnees: "Besoins et intentions du commandement ; ordres de recherche ; réponses collectées.",
-    controles: "Gouvernance : étape 5 (périmètre autorisé du demandeur). Humain : étapes 6 (arbitrage) et 17 (restitution). Décisions 7 et 15. Boucles 8C vers 2, 16B vers 9.",
+    controles: "Gouvernance : étape 5 (périmètre autorisé du demandeur). Humain : étapes 6 (arbitrage) et 17 (restitution, sur information validée sauf urgence marquée). Décisions 7 et 15 (couverture comptée sur les réponses validées). Boucles 8C vers 2, 16B vers 9.",
     note: "Rattachement à CS01 validé ; alternative CS07 écartée." },
   { wf: 'collecte', titre: "Collecte et transmission de l'information", cs: 'CS01', sous: 'CS01.2 · CS01.3 · CS01.4 · CS01.6', contrib: 'CS09',
     acteurs: "Producteur (unité de terrain) ; échelon destinataire.",
@@ -212,12 +228,12 @@ const MATRIX = [
     acteurs: "Utilisateur opérationnel ; analyste (" + ACONF + ").",
     produits: "Situation opérationnelle comprise ; chronologie ; faits qualifiés avec sources et incertitudes.",
     donnees: "Fonds autorisé selon mission et habilitation.",
-    controles: "Gouvernance : étapes 3 (périmètre autorisé) et 10 (faits, hypothèses, lacunes)." },
+    controles: "Gouvernance : étapes 3 (périmètre autorisé) et 10 (faits, hypothèses, lacunes). Humain : étape 11 (validation et restitution adaptée)." },
   { wf: 'detection', titre: "Détection précoce des menaces et vulnérabilités", cs: 'CS05', sous: 'CS05.1 à CS05.4', contrib: 'CS04 · CS01',
     acteurs: "Cellule de veille ; analyste (" + ACONF + ").",
     produits: "Menace ou vulnérabilité qualifiée ; hypothèses explicables ; orientation (surveillance, investigation, collecte, alerte).",
     donnees: "Signaux multi-source ; données logistiques ; situation de référence.",
-    controles: "Gouvernance : étapes 4 (qualité, fraîcheur), 10 (criticité), 11 (validation humaine et orientation)." },
+    controles: "Gouvernance : étapes 4 (qualité, fraîcheur) et 10 (criticité). Humain : étape 11 (validation humaine et orientation)." },
   { wf: 'alertes', titre: "Gestion des alertes", cs: 'CS05', sous: 'CS05.5 · CS05.6', contrib: 'CS08 · CS09 · CS10',
     acteurs: "Analyste ; officier de permanence ; autorité de veille ; responsable de traitement ; destinataires habilités.",
     produits: "Alerte confirmée et numérotée ; notification ; accusé ; clôture ; retour d'expérience.",
@@ -233,12 +249,12 @@ const MATRIX = [
     acteurs: "Cellule de production ; analyste ; expert ; autorité hiérarchique.",
     produits: "Produit d'intelligence publié et archivé : BRQ, note, rapport, carte, tableau de bord, dossier.",
     donnees: "Faits et sources consolidés ; classification du produit.",
-    controles: "Gouvernance : étapes 3 (périmètre), 9 (cohérence et sources), 10 (responsabilité éditoriale), 11 (diffusion)." },
+    controles: "Gouvernance : étapes 3 (périmètre), 9 (cohérence et sources), 11 (diffusion). Humain : étape 10 (relecture et validation hiérarchique)." },
   { wf: 'brq', titre: "Production, validation et diffusion du BRQ", cs: 'CS06', sous: 'CS06.1 · CS06.5 · CS06.6', contrib: 'CS09',
     acteurs: "Cellule de production ; relecteur humain (étape 10) ; autorité hiérarchique.",
     produits: "BRQ officiellement disponible, diffusé, versionné et archivé.",
     donnees: "Faits et sources consolidés ; classification du produit.",
-    controles: "Gouvernance : étapes 3, 9, 11, 12. Relecture humaine à l'étape 10 (non classée « contrôle humain » dans la source).",
+    controles: "Gouvernance : étapes 3, 9, 11, 12. Humain : étape 10 (relecture et enrichissement).",
     note: "Doublon partiel avec production : à arbitrer." },
   { wf: 'decision', titre: "Aide à la décision et commandement", cs: 'CS07', sous: 'CS07.1 à CS07.6', contrib: 'CS04 · CS06',
     acteurs: "Commandement ; responsables compétents ; cellule d'aide à la décision.",
@@ -310,7 +326,7 @@ const MATRIX = [
     acteurs: "Utilisateur ; analyste (analyse humaine, étape 7).",
     produits: "Réponse IA vérifiée, sourcée, expliquée et validée ; apprentissage contrôlé.",
     donnees: "Contexte autorisé soumis à l'IA : documents, événements, historique, cartes, décisions.",
-    controles: "Vérification des droits (étape 2). Vérification automatique (étape 5). Humain : étape 7. Décision 8. Boucle 9B vers 4.",
+    controles: "Vérification des droits (étape 2). Vérification automatique (étape 5). Humain : étapes 7 (analyse) et 9A (validation). Décision 8. Boucle 9B vers 4.",
     note: "À confirmer : rattachement dual, le contrôle relève de CS09, l'assistance sert CS02, CS04 et CS06." },
 ];
 
@@ -321,15 +337,18 @@ const DEPS = [
   { de: 'CS01', vers: 'CS02', quoi: "Information qualifiée, identifiée et tracée", nature: 'produit' },
   { de: 'CS01', vers: 'CS05', quoi: "Danger immédiat signalé par une unité : compte rendu immédiat qui déclenche l'alerte", nature: 'produit' },
   { de: 'CS02', vers: 'CS03', quoi: "Connaissance structurée et officialisée", nature: 'produit' },
-  { de: 'CS03', vers: 'CS04 · CS05 · CS06', quoi: "Fonds interrogeable, situation de référence, informations consolidables", nature: 'socle' },
+  { de: 'CS03', vers: 'CS01 · CS04 · CS05 · CS06', quoi: "Fonds interrogeable, situation de référence, informations consolidables", nature: 'socle' },
+  { de: 'CS02', vers: 'CS01', quoi: "Statut de validation des réponses rattachées à une question de recherche : seule une information validée est restituée au demandeur (validation : étape 16 ; orientation : étape 14)", nature: 'retour' },
   { de: 'CS04', vers: 'CS06 · CS07', quoi: "Situation comprise, chronologie, faits qualifiés, cartes de situation", nature: 'produit' },
   { de: 'CS05', vers: 'CS06 · CS07', quoi: "Menace ou vulnérabilité qualifiée ; alerte confirmée", nature: 'produit' },
   { de: 'CS06', vers: 'CS07', quoi: "Produits d'intelligence sourcés et validés", nature: 'produit' },
   { de: 'CS07', vers: 'CS08', quoi: "Décision validée, justifiée et diffusée", nature: 'produit' },
   { de: 'CS07 · CS05', vers: 'CS01', quoi: "Orientation : besoin de renseignement à couvrir (decision : étape 8 ; detection : étape 11)", nature: 'orientation' },
+  { de: 'CS07', vers: 'CS04', quoi: "Demande du commandement : besoin de compréhension de situation ou d'analyse territoriale (decision : étape 8)", nature: 'orientation' },
   { de: 'CS08', vers: 'CS03', quoi: "Situation opérationnelle mise à jour, comptes rendus d'exécution", nature: 'retour' },
   { de: 'CS08 · toutes', vers: 'CS10', quoi: "Résultats, écarts, indicateurs, corrections humaines, incidents, faux positifs", nature: 'retour' },
   { de: 'CS10', vers: 'CS02 · CS05 · CS09', quoi: "Référentiels, règles d'analyse, règles de détection, modèles et prompts mis à jour", nature: 'retour' },
+  { de: 'CS10', vers: 'CS03', quoi: "Enseignements validés et agents homologués versés à la mémoire nationale", nature: 'retour' },
   { de: 'CS09', vers: 'toutes', quoi: "Habilitations, classification, traçabilité, contrôle de l'IA, traitement des incidents : appliqués à chaque étape", nature: 'transverse' },
 ];
 
@@ -338,7 +357,7 @@ const DEPS = [
 // ---------------------------------------------------------------------------
 const POINTS = [
   { kind: 'Arbitrage', titre: "Production et BRQ : deux logigrammes ou un logigramme et un gabarit ?",
-    detail: "Le BRQ est une variante détaillée de la production, avec les mêmes verrous de gouvernance (3, 9, 11, 12 contre 3, 9, 10, 11). Les deux se rattachent à CS06 sur les mêmes sous-capacités. Maintenir deux logigrammes est défendable si le BRQ a un circuit de validation propre ; sinon, un gabarit de produit dans le catalogue institutionnel suffit." },
+    detail: "Le BRQ est une variante détaillée de la production, avec les mêmes verrous de gouvernance (3, 9, 11, 12 contre 3, 9, 11) et la même relecture humaine (étape 10). Les deux se rattachent à CS06 sur les mêmes sous-capacités. Maintenir deux logigrammes est défendable si le BRQ a un circuit de validation propre ; sinon, un gabarit de produit dans le catalogue institutionnel suffit." },
   { kind: 'Arbitrage', titre: "Gestion des alertes : frontière entre détection (CS05) et coordination (CS08).",
     detail: "Les étapes 1 à 10 qualifient et confirment : détection ; en cas de danger immédiat, la voie réflexe (étape 3A) informe le commandement dès le signal. Les étapes 11 à 18 notifient, affectent, suivent et escaladent : coordination. Le rattachement principal à CS05 est retenu par cohérence de lecture ; l'alternative consiste à scinder la sous-capacité CS05.6 vers CS08." },
   { kind: 'Arbitrage', titre: "Logistique : la disponibilité des moyens relève-t-elle de l'exécution ?",
@@ -360,7 +379,7 @@ const POINTS = [
   { kind: 'À confirmer', titre: "Acteurs et données sensibles.",
     detail: "Les acteurs sont extraits des descriptions d'étapes ; leur dénomination institutionnelle exacte (cellule, service, fonction) n'est pas établie. Les données sensibles sont caractérisées à gros grain (classification, habilitations, sources, positions) et devront être qualifiées avec l'autorité de sécurité." },
   { kind: 'Décision prise', titre: "Numérotation CS01–CS10 distincte des références « Capacité Cnn » des documents de logigramme.",
-    detail: "Les 388 services habilitants conservent leur référence Cnn propre à chaque document. Les capacités souveraines portent le préfixe CS pour éviter toute collision. Cette convention est à propager dans la documentation du générateur." },
+    detail: "Les services habilitants conservent leur référence Cnn propre à chaque document. Les capacités souveraines portent le préfixe CS pour éviter toute collision. Cette convention est à propager dans la documentation du générateur." },
   // Points 13 à 15 — ajoutés en v1.2 à l'issue d'une revue croisée de CS01 avec une analyse indépendante ; vérifiés dans le corpus.
   { kind: 'Manque', titre: "Import depuis un support physique contrôlé en environnement isolé.",
     detail: "La collecte accueille papier, saisie mobile ou web, audio, photo, import de document et systèmes existants (collecte, étape 3) ; le mode déconnecté (offline) traite le terminal privé de réseau. Aucun logigramme ne décrit l'entrée d'informations depuis un support physique contrôlé (clé, disque, média) vers un environnement isolé ou depuis celui-ci, avec contrôle du support, du contenu et de la chaîne de garde. À instruire avec l'autorité de sécurité ; relève de CS01.2 et de CS09.7." },
@@ -386,10 +405,12 @@ const POINTS = [
     detail: "Mesurer par source le volume, la fraîcheur et la complétude est dérivable du corpus (collecte C03, qualification C01–C05). Noter la fiabilité d'une source ou d'une unité, ses contradictions ou son utilisation analytique, est d'une autre nature : un tel score a des effets organisationnels et disciplinaires, peut être contesté et ne doit jamais être affiché comme un classement. Qui le calcule, qui le voit, qui peut le contester, comment il est révisé : à établir avec l'autorité de sécurité ; relève de CS09.1 et de CS10.3." },
   { origine: 'analytique', kind: 'Décision prise', titre: "Aucun chiffre de valeur sans ligne de base mesurée.",
     detail: "Les gains attendus de la plateforme (temps de compréhension d'une situation, délai de parution des produits d'intelligence, délai de détection, corrections évitées) ne sont présentés au ministère qu'en regard d'une mesure de départ établie avec l'institution sur les mêmes indicateurs (les 111 de pilotage et les six de bout en bout). Jusqu'à cette ligne de base, il s'agit d'objectifs et non de résultats ; les pourcentages figurant dans des exemples ou des maquettes sont des illustrations et sont marqués comme telles. Relève de CS10.5." },
-  { kind: 'À confirmer', titre: "Passages entre logigrammes : des flux entre capacités sans passage établi, des passages hors des flux déclarés.",
-    detail: "Un passage d'un logigramme à l'autre n'est retenu que si le texte d'une étape le nomme : la sortie de la collecte à l'étape 12 est « prête pour qualification », celle de la validation à l'étape 16 part vers la mémoire nationale. Établis ainsi, plusieurs flux déclarés entre capacités n'ont encore aucun passage, et quelques passages relevés dans les étapes ne correspondent à aucun flux déclaré : ces derniers touchent tous la mémoire nationale (CS03), que la carte ne fait alimenter que par CS02 et CS08. Le détail, calculé, se lit dans le parcours de chaque capacité de l'explorateur. À confirmer au diagnostic métier : compléter la carte des flux, ou faire nommer leurs passages par les logigrammes." },
+  { kind: 'Décision prise', titre: "Passages entre logigrammes : chaque flux déclaré entre capacités est nommé par une étape, et chaque passage relevé correspond à un flux déclaré.",
+    detail: "Un passage d'un logigramme à l'autre n'est retenu que si le texte d'une étape le nomme : la sortie de la collecte à l'étape 12 est « prête pour qualification », celle de la validation à l'étape 16 part vers la mémoire nationale. Au relevé initial (11 octobre 2026), plusieurs flux déclarés entre capacités n'avaient aucun passage et quelques passages ne correspondaient à aucun flux déclaré, tous autour de la mémoire nationale (CS03). Retenu le 12 octobre 2026 : la carte des flux est complétée (CS03 socle de CS01, CS02 et CS10 vers CS01 et CS03 en retour, CS07 vers CS04 en orientation) et les logigrammes nomment les passages manquants (mémoire nationale vers détection, production et BRQ ; produits d'intelligence vers l'aide à la décision ; compte rendu d'exécution vers la mémoire ; référentiels du retour d'expérience vers la structuration ; demande du commandement vers la recherche et l'analyse territoriale ; plan de recherche vers le périmètre de surveillance ; synchronisation différée vers la réception). Le détail, calculé, se lit dans le parcours de chaque capacité de l'explorateur ; build_graph.js refuse un passage que le texte ne nomme pas." },
   { kind: 'Manque', titre: "Alerte réflexe : seuil du danger immédiat, délai du compte rendu et autorité de permanence à fixer par l'institution.",
     detail: "La voie réflexe décrit le circuit de l'information lorsqu'une unité constate un danger sur le terrain : compte rendu immédiat (collecte, étape 5), notification du commandement sans attendre la qualification (alertes, étapes 2 et 3A), entrée en aide à la décision (decision, étape 1), besoin de renseignement urgent (orientation, étape 8D). Elle ne fixe ni ce qui constitue un danger immédiat, ni le délai du compte rendu, ni l'autorité de permanence et l'ordre des personnes à prévenir : ces éléments relèvent de la doctrine de l'institution et sont à instruire avec le commandement." },
+  { kind: 'Décision prise', titre: "Restitution d'un besoin de renseignement sur information validée ; réponse d'urgence marquée non validée.",
+    detail: "Le logigramme d'orientation pilote la couverture d'un besoin ; il ne traite pas l'information. Dans sa version initiale, les réponses reçues des capteurs servaient à mesurer la couverture du besoin et à constituer la réponse au demandeur sans attendre la qualification (CS01.5) ni la validation (CS02), et le besoin clos entrait dans la mémoire nationale comme une information validée. Retenu le 12 octobre 2026 : chaque réponse rattachée entre dans le circuit de qualification (orientation, étape 13) ; la couverture se mesure sur les informations officielles, dont le statut revient de la validation (orientation, étape 14 ; validation, étape 16) ; la réponse remise ne contient que des éléments validés (étapes 16A et 17), sauf besoin urgent, où elle est remise marquée non validée puis consolidée après validation, comme la voie réflexe prévient le commandement avant de qualifier ; la clôture conserve le dossier du besoin, verse les enseignements au retour d'expérience (CS10) et laisse les informations entrer dans la mémoire nationale par la validation (étape 18). La carte des flux ajoute le retour CS02 vers CS01 et le socle CS03 vers CS01, que la confrontation au fonds (étape 5) supposait déjà." },
 ];
 
-module.exports = { ACONF, SYNTHESE, L1, L2, MATRIX, DEPS, POINTS };
+module.exports = { ACONF, SYNTHESE, COMPTES, L1, L2, MATRIX, DEPS, POINTS };

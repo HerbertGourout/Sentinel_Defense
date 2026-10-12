@@ -1,7 +1,7 @@
 {
- "total": 130,
+ "total": 131,
  "parFamille": {
-  "F1": 12,
+  "F1": 13,
   "F4": 30,
   "F2": 24,
   "F3": 16,
@@ -10,7 +10,7 @@
   "F6": 11
  },
  "parMaillon": {
-  "M1": 15,
+  "M1": 16,
   "M2": 4,
   "M3": 16,
   "M4": 10,
@@ -24,7 +24,7 @@
  "parFamilleNature": {
   "F1": {
    "Délai": 6,
-   "Qualité": 4,
+   "Qualité": 5,
    "Charge": 1,
    "Décision": 1
   },
@@ -66,7 +66,7 @@
  },
  "parMaillonWf": {
   "M1": {
-   "orientation": 5,
+   "orientation": 6,
    "collecte": 5,
    "offline": 5
   },
@@ -163,6 +163,17 @@
    "famille": "Qualité",
    "label": "Taux de relances ou de réorientations",
    "at": "Étape 16B · décision 15",
+   "sens": "À réduire",
+   "familleTB": "F1",
+   "maillon": "M1"
+  },
+  {
+   "k": "orientation",
+   "doc": "Orientation et plan de recherche",
+   "cs": "CS01",
+   "famille": "Qualité",
+   "label": "Part des réponses d'urgence remises non validées",
+   "at": "Étape 17",
    "sens": "À réduire",
    "familleTB": "F1",
    "maillon": "M1"

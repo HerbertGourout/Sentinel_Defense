@@ -130,34 +130,6 @@
   },
   {
    "ref": "C09",
-   "title": "Relance ciblée de vérification",
-   "bullets": [
-    "Éléments manquants identifiés",
-    "Unité ou source sollicitée",
-    "Délai de réponse attendu",
-    "Conservation du dossier initial"
-   ],
-   "valeur": "Le doute déclenche une vérification au lieu d'un abandon silencieux",
-   "steps": [
-    "10B"
-   ]
-  },
-  {
-   "ref": "C10",
-   "title": "Traitement des fausses alertes",
-   "bullets": [
-    "Motif de non-confirmation",
-    "Conservation du signal d'origine",
-    "Comptage par type et par source",
-    "Révision des seuils concernés"
-   ],
-   "valeur": "Les faux positifs sont mesurés au lieu d'être simplement effacés",
-   "steps": [
-    "10C"
-   ]
-  },
-  {
-   "ref": "C11",
    "title": "Ciblage des destinataires",
    "bullets": [
     "Contrôle des habilitations",
@@ -172,7 +144,7 @@
    ]
   },
   {
-   "ref": "C12",
+   "ref": "C10",
    "title": "Diffusion sécurisée et graduée",
    "bullets": [
     "Canal adapté au degré d'urgence",
@@ -187,7 +159,7 @@
    ]
   },
   {
-   "ref": "C13",
+   "ref": "C11",
    "title": "Accusé de réception traçable",
    "bullets": [
     "Confirmation de réception",
@@ -201,7 +173,7 @@
    ]
   },
   {
-   "ref": "C14",
+   "ref": "C12",
    "title": "Affectation et chaîne de responsabilité",
    "bullets": [
     "Responsable du traitement",
@@ -215,7 +187,7 @@
    ]
   },
   {
-   "ref": "C15",
+   "ref": "C13",
    "title": "Supervision consolidée des alertes",
    "bullets": [
     "Tableau de suivi national",
@@ -230,7 +202,7 @@
    ]
   },
   {
-   "ref": "C16",
+   "ref": "C14",
    "title": "Suivi automatique des délais",
    "bullets": [
     "Délai cible par niveau de gravité",
@@ -244,7 +216,7 @@
    ]
   },
   {
-   "ref": "C17",
+   "ref": "C15",
    "title": "Poursuite gouvernée du traitement",
    "bullets": [
     "Statut maintenu à jour",
@@ -258,7 +230,7 @@
    ]
   },
   {
-   "ref": "C18",
+   "ref": "C16",
    "title": "Gestion des escalades",
    "bullets": [
     "Identification de l'autorité supérieure",
@@ -273,7 +245,7 @@
    ]
   },
   {
-   "ref": "C19",
+   "ref": "C17",
    "title": "Clôture officielle et historisée",
    "bullets": [
     "Date et responsable de clôture",
@@ -285,6 +257,34 @@
    "valeur": "Preuve complète que l'alerte a été traitée et contrôlée",
    "steps": [
     "18"
+   ]
+  },
+  {
+   "ref": "C18",
+   "title": "Relance ciblée de vérification",
+   "bullets": [
+    "Éléments manquants identifiés",
+    "Unité ou source sollicitée",
+    "Délai de réponse attendu",
+    "Conservation du dossier initial"
+   ],
+   "valeur": "Le doute déclenche une vérification au lieu d'un abandon silencieux",
+   "steps": [
+    "10B"
+   ]
+  },
+  {
+   "ref": "C19",
+   "title": "Traitement des fausses alertes",
+   "bullets": [
+    "Motif de non-confirmation",
+    "Conservation du signal d'origine",
+    "Comptage par type et par source",
+    "Révision des seuils concernés"
+   ],
+   "valeur": "Les faux positifs sont mesurés au lieu d'être simplement effacés",
+   "steps": [
+    "10C"
    ]
   },
   {
@@ -733,6 +733,11 @@
   },
   {
    "from": "18",
+   "to": "19",
+   "label": ""
+  },
+  {
+   "from": "10C",
    "to": "19",
    "label": ""
   },

@@ -203,9 +203,9 @@ function parcours(d, csId, pages) {
       `À l'intérieur : ${chiffre[lanes.length]} logigrammes, reliés par leurs passages`,
       'Où elle aboutit : ce qui sort, et vers qui'];
     const notes = [
-      `Partir de la gauche : chaque entrée vient d'une autre capacité, et la pastille E indique le chapitre où elle arrive. Une ligne en pointillé est un flux déclaré entre capacités dont aucun passage n'est nommé dans les textes : c'est le point d'architecture 23, laissé ouvert, pas un oubli.`,
+      `Partir de la gauche : chaque entrée vient d'une autre capacité, et la pastille E indique le chapitre où elle arrive. Une ligne en pointillé signalerait un flux déclaré entre capacités dont aucun passage n'est nommé dans les textes ; depuis le 12 octobre 2026 il n'y en a plus : chaque flux de la carte est nommé par une étape (point d'architecture 23, tranché).`,
       "Suivre les couloirs de gauche à droite, chapitre par chapitre. Les liens entre couloirs sont les passages que le texte d'une étape nomme ; un enchaînement « évident » qui n'est pas tracé n'est pas écrit dans le cadre.",
-      "Finir par la droite : chaque sortie part du chapitre marqué S, vers la capacité indiquée. Un passage marqué « hors flux déclaré » existe dans les textes sans figurer dans la carte des flux.",
+      "Finir par la droite : chaque sortie part du chapitre marqué S, vers la capacité indiquée. Tous les passages correspondent à un flux de la carte ; un passage marqué « hors flux déclaré » signalerait un écart, il n'y en a plus.",
     ][etape];
     const s = d.contenu(`Parcours de ${csId}  ·  ${etape + 1} / 3`, titres[etape], pages, notes, { vue: `#/parcours/${csId}` });
     T(s, `${csId}  ${cs.label}`, { x: x0, y: 1.92, w: x1 - x0, h: 0.3, fontSize: 12, bold: true, color: K.soft });
@@ -505,10 +505,10 @@ function benefices(d) {
 function capacites(d) {
   const { K, T, box, trait, G, W, M } = d;
   const s = d.contenu('La cible', 'Dix capacités, reliées par les flux que décrit le cadre', '7 à 17',
-    "Lire de gauche à droite : l'information entre, devient connaissance officielle, alimente la mémoire, éclaire la situation et la détection, devient renseignement, soutient la décision, se traduit en exécution. Trois boucles : l'aide à la décision et la détection réorientent la recherche ; l'exécution met à jour la mémoire ; un danger immédiat signalé par une unité déclenche l'alerte sans attendre.", { vue: '#/carte' });
+    "Lire de gauche à droite : l'information entre, devient connaissance officielle, alimente la mémoire, éclaire la situation et la détection, devient renseignement, soutient la décision, se traduit en exécution. Les retours : l'aide à la décision et la détection réorientent la recherche, et le commandement oriente aussi la compréhension de situation ; la mémoire fournit son fonds à l'acquisition ; la validation renvoie le statut des réponses ; l'exécution met à jour la mémoire ; un danger immédiat signalé par une unité déclenche l'alerte sans attendre. Chaque flux dessiné est nommé par une étape d'un logigramme ; la génération échoue sinon.", { vue: '#/carte' });
   const dep = (a, b) => G.edges.find(e => e.type === 'DEPENDS_ON' && e.from === a && e.to === b);
   for (const [a, b] of [['CS01', 'CS02'], ['CS02', 'CS03'], ['CS03', 'CS04'], ['CS03', 'CS05'], ['CS03', 'CS06'], ['CS04', 'CS06'], ['CS05', 'CS06'],
-    ['CS04', 'CS07'], ['CS05', 'CS07'], ['CS06', 'CS07'], ['CS07', 'CS08'], ['CS07', 'CS01'], ['CS01', 'CS05'], ['CS08', 'CS03']]) {
+    ['CS04', 'CS07'], ['CS05', 'CS07'], ['CS06', 'CS07'], ['CS07', 'CS08'], ['CS07', 'CS01'], ['CS01', 'CS05'], ['CS08', 'CS03'], ['CS02', 'CS01'], ['CS03', 'CS01'], ['CS07', 'CS04']]) {
     if (!dep(a, b)) throw new Error(`carte des capacités : flux ${a} vers ${b} absent du graphe`);
   }
   const court = { CS01: 'Orienter, acquérir et protéger', CS02: 'Transformer en connaissance officielle', CS03: 'Mémoire nationale de défense', CS04: 'Comprendre la situation',
@@ -530,7 +530,14 @@ function capacites(d) {
   fl([[9.0, yc], [9.35, yc]]); fl([[10.75, yc], [11.1, yc]]);
   // boucles
   fl([[10.4, 3.1], [10.4, 1.98], [1.3, 1.98], [1.3, 3.1]], K.learn, { dash: 'dash', width: 1.25 });
-  T(s, "Orientation : besoin de renseignement à couvrir", { x: 1.5, y: 2.03, w: 4.2, h: 0.3, fontSize: 11, italic: true, color: K.learn });
+  T(s, "Orientation : besoin de renseignement à couvrir", { x: 7.0, y: 2.03, w: 3.3, h: 0.3, fontSize: 11, italic: true, color: K.learn, align: 'right' });
+  // retours vers CS01 : le fonds de la mémoire (socle) et le statut de validation des réponses
+  fl([[4.3, 3.1], [4.3, 2.45], [0.95, 2.45], [0.95, 3.1]], K.habil, { width: 1.25 });
+  T(s, 'Fonds interrogeable', { x: 1.5, y: 2.12, w: 2.7, h: 0.28, fontSize: 10, italic: true, color: K.habil });
+  fl([[3.4, 3.1], [3.4, 2.72], [1.6, 2.72], [1.6, 3.1]], K.core, { dash: 'dash', width: 1.25 });
+  // le commandement oriente aussi la compréhension de situation (CS07 vers CS04)
+  fl([[9.45, 3.1], [9.45, 2.75], [7.25, 2.75]], K.learn, { dash: 'dash', width: 1.25 });
+  T(s, 'Statut de validation des réponses', { x: 1.72, y: 2.76, w: 2.4, h: 0.26, fontSize: 9, italic: true, color: K.core });
   fl([[1.3, 4.1], [1.3, 5.3], [6.3, 5.3], [6.3, 5.0]], K.alert, { width: 1.75 });
   T(s, 'Danger immédiat signalé par une unité', { x: 1.5, y: 4.95, w: 3.6, h: 0.3, fontSize: 11, bold: true, color: K.alert });
   fl([[11.8, 4.1], [11.8, 5.62], [4.8, 5.62], [4.8, 4.1]], K.habil, { dash: 'dash', width: 1.25 });
@@ -543,7 +550,7 @@ function capacites(d) {
     T(s, court[id], { x: x + 0.1, y: y + 0.32, w: w - 0.2, h: 0.64, fontSize: 12, bold: true });
   }
   // capacités transverses
-  [['CS10', 'Apprendre et améliorer', 'reçoit de chaque capacité résultats, écarts et corrections humaines ; renvoie référentiels, règles et modèles mis à jour', K.learn],
+  [['CS10', 'Apprendre et améliorer', 'reçoit de chaque capacité résultats, écarts et corrections humaines ; renvoie référentiels, règles et modèles mis à jour, et verse les enseignements à la mémoire nationale', K.learn],
     ['CS09', 'Gouverner, sécuriser, partager', "habilitations, classification, traçabilité, contrôle de l'IA : appliqués à chaque étape", K.gov]].forEach(([id, t, txt, c], i) => {
     const y = 6.0 + i * 0.45;
     box(s, M, y, W - 2 * M, 0.38, K.panel);

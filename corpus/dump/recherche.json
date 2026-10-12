@@ -219,7 +219,7 @@
    "num": "1",
    "title": "Expression du besoin opérationnel",
    "nature": "Étape métier",
-   "desc": "Question, incident, zone, mission, événement ou dossier à comprendre"
+   "desc": "Demande du commandement, question, incident, zone, mission, événement ou dossier à comprendre"
   },
   {
    "num": "2",
@@ -278,7 +278,7 @@
   {
    "num": "11",
    "title": "Validation et restitution adaptée",
-   "nature": "Étape métier",
+   "nature": "Contrôle humain",
    "desc": "Synthèse, carte, chronologie, tableau ou dossier de situation"
   },
   {
@@ -372,6 +372,8 @@
   "3",
   "10"
  ],
- "human": [],
+ "human": [
+  "11"
+ ],
  "loops": []
 }

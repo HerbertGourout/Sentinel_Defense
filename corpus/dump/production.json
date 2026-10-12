@@ -238,7 +238,7 @@
    "num": "4",
    "title": "Consolidation des informations autorisées",
    "nature": "Étape métier",
-   "desc": "Faits, événements, analyses, alertes, actions, moyens et sources"
+   "desc": "Faits, événements, analyses de la mémoire nationale, alertes, actions, moyens et sources"
   },
   {
    "num": "5",
@@ -273,7 +273,7 @@
   {
    "num": "10",
    "title": "Relecture et validation hiérarchique",
-   "nature": "Gouvernance / sécurité",
+   "nature": "Contrôle humain",
    "desc": "Analyste, expert, chef de cellule, responsable sécurité et autorité de diffusion"
   },
   {
@@ -367,9 +367,10 @@
  "governance": [
   "3",
   "9",
-  "10",
   "11"
  ],
- "human": [],
+ "human": [
+  "10"
+ ],
  "loops": []
 }

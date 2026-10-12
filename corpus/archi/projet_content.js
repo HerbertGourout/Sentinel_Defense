@@ -86,7 +86,7 @@ const COMPOSANTES = [
     objectif: "Valider avec les utilisateurs réels, du terrain au commandement.",
     activites: "Campagnes pilotes (≈ 30 agents, 3 semaines), tests de résilience, retours.",
     livrables: "Rapport UAT ; décision Go / No-Go.",
-    produit: ['d11'], points: [], workflows: ['validation', 'production'], sous: [], e2e: [2, 6] },
+    produit: ['d11'], points: [], workflows: ['validation', 'production'], sous: [], e2e: [2, 3, 4, 6] },
   { id: 'c7', titre: "Sécurité indépendante", debut: 8, fin: 11,
     objectif: "Éprouver la plateforme avant tout engagement.",
     activites: "Tests d'intrusion, red teaming IA/RAG/agents, revue de la chaîne d'approvisionnement, IAM, vérification des remédiations.",

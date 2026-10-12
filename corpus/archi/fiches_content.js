@@ -28,10 +28,11 @@ const FICHES = {
       interoperabilite: "Capture depuis rapport papier, saisie mobile ou web, audio, photo, import de document et systèmes existants (collecte, étape 3). Formats d'échange avec les systèmes existants : " + ACONF + ".",
       auditabilite: "Identifiant unique et horodatage (collecte, étape 4) ; accusés de réception (collecte, étape 11 ; orientation, étape 11) ; journalisation de chaque décision de qualification (qualification, étape 11).",
       securite: "Chiffrement local (collecte, service C03 ; offline, étape 4) ; contrôle d'intégrité à la synchronisation (offline, étape 10) ; mise en quarantaine des contenus suspects (qualification, étape 10C).",
-      controle_humain: "Contrôle local initial avant transmission (collecte, étape 5) ; arbitrage et priorisation du besoin (orientation, étape 6) ; restitution contrôlée au demandeur (orientation, étape 17).",
+      controle_humain: "Contrôle local initial avant transmission (collecte, étape 5) ; arbitrage et priorisation du besoin (orientation, étape 6) ; restitution contrôlée au demandeur, sur information validée sauf urgence marquée (orientation, étape 17).",
     },
     conditions: [
       "La confrontation au fonds existant (orientation, étape 5) n'est efficace que si CS03 est alimentée et indexée : une mémoire pauvre déclenche des collectes inutiles.",
+      "La restitution sur information validée (orientation, étapes 14 et 17) suppose que la validation (CS02) renvoie le statut de chaque réponse rattachée à sa question de recherche dans un délai compatible avec l'échéance du demandeur ; au-delà, la voie d'urgence remet une réponse marquée non validée.",
       "La qualification (CS01.5) ne comporte aucune étape marquée « contrôle humain » : le caractère automatique ou humain de l'acceptation 10A est à confirmer.",
       "La continuité hors ligne suppose que les terminaux embarquent un cache à jour (offline, étape 11) ; sa politique de rafraîchissement n'est pas décrite.",
     ],

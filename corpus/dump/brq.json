@@ -247,7 +247,7 @@
    "num": "4",
    "title": "Consolidation des informations autorisées",
    "nature": "Étape métier",
-   "desc": "Événements validés, documents, alertes, analyses, décisions, actions et données logistiques"
+   "desc": "Événements validés et documents de la mémoire nationale, alertes, analyses, décisions, actions et données logistiques"
   },
   {
    "num": "5",
@@ -282,7 +282,7 @@
   {
    "num": "10",
    "title": "Relecture et enrichissement humain",
-   "nature": "Étape métier",
+   "nature": "Contrôle humain",
    "desc": "Correction, interprétation, qualification, reformulation et ajout du jugement métier"
   },
   {
@@ -395,6 +395,8 @@
   "11",
   "12"
  ],
- "human": [],
+ "human": [
+  "10"
+ ],
  "loops": []
 }

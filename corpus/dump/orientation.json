@@ -1,6 +1,6 @@
 {
  "title": "Logigramme d'orientation et de plan de recherche",
- "subtitle": "Du besoin de renseignement exprimé à la réponse restituée : décomposition en questions, confrontation au fonds existant, plan de recherche, attribution aux capteurs, suivi de la collecte et mesure de la satisfaction du besoin.",
+ "subtitle": "Du besoin de renseignement exprimé à la réponse restituée : décomposition en questions, confrontation au fonds existant, plan de recherche, attribution aux capteurs, suivi de la collecte, mesure de la satisfaction du besoin et restitution sur information validée.",
  "nSteps": 23,
  "nSen": 23,
  "nDec": 2,
@@ -131,34 +131,6 @@
   },
   {
    "ref": "C09",
-   "title": "Réponse directe depuis la mémoire nationale",
-   "bullets": [
-    "Éléments déjà validés",
-    "Sources et date de validité",
-    "Limites et incertitudes connues",
-    "Restitution via le logigramme de recherche"
-   ],
-   "valeur": "Le délai passe de plusieurs jours de collecte à une restitution immédiate",
-   "steps": [
-    "8B"
-   ]
-  },
-  {
-   "ref": "C10",
-   "title": "Motivation et réorientation des demandes",
-   "bullets": [
-    "Motif de non-recevabilité",
-    "Reformulation suggérée",
-    "Autorité compétente si hors périmètre",
-    "Conservation de la demande initiale"
-   ],
-   "valeur": "Le demandeur sait pourquoi et vers qui se tourner",
-   "steps": [
-    "8C"
-   ]
-  },
-  {
-   "ref": "C11",
    "title": "Attribution assistée aux capteurs",
    "bullets": [
     "Capteurs et unités compétents par zone",
@@ -173,7 +145,7 @@
    ]
   },
   {
-   "ref": "C12",
+   "ref": "C10",
    "title": "Ordre de recherche numérique",
    "bullets": [
     "Question à couvrir, sans le besoin global",
@@ -188,7 +160,7 @@
    ]
   },
   {
-   "ref": "C13",
+   "ref": "C11",
    "title": "Accusé de prise en compte traçable",
    "bullets": [
     "Confirmation de réception",
@@ -202,7 +174,7 @@
    ]
   },
   {
-   "ref": "C14",
+   "ref": "C12",
    "title": "Tableau de couverture du plan",
    "bullets": [
     "Questions couvertes et en attente",
@@ -217,7 +189,7 @@
    ]
   },
   {
-   "ref": "C15",
+   "ref": "C13",
    "title": "Rattachement automatique des réponses",
    "bullets": [
     "Information reçue rattachée à sa question",
@@ -231,13 +203,14 @@
    ]
   },
   {
-   "ref": "C16",
+   "ref": "C14",
    "title": "Mesure de la couverture du besoin",
    "bullets": [
     "Questions répondues et partiellement répondues",
+    "Statut de qualification et de validation de chaque réponse",
     "Lacunes persistantes",
     "Convergence ou contradiction des réponses",
-    "Niveau de confiance global"
+    "Niveau de confiance global, fondé sur les réponses validées"
    ],
    "valeur": "La satisfaction du besoin se mesure au lieu de se présumer",
    "steps": [
@@ -245,11 +218,12 @@
    ]
   },
   {
-   "ref": "C17",
+   "ref": "C15",
    "title": "Règles de clôture ou de relance",
    "bullets": [
-    "Seuil de couverture attendu",
+    "Seuil de couverture attendu, compté sur les réponses validées",
     "Échéance du demandeur",
+    "Urgence déclarée : réponse possible sur éléments non validés, marquée comme telle",
     "Coût d'une recherche complémentaire",
     "Traçabilité de la décision prise"
    ],
@@ -259,12 +233,12 @@
    ]
   },
   {
-   "ref": "C18",
+   "ref": "C16",
    "title": "Constitution assistée de la réponse",
    "bullets": [
     "Assemblage par question de recherche",
     "Sources citées",
-    "Faits confirmés et hypothèses séparés",
+    "Éléments validés, éléments non validés et hypothèses distingués",
     "Lacunes assumées explicitement",
     "Format adapté au demandeur"
    ],
@@ -274,7 +248,7 @@
    ]
   },
   {
-   "ref": "C19",
+   "ref": "C17",
    "title": "Relance et réorientation de la recherche",
    "bullets": [
     "Questions non couvertes isolées",
@@ -289,11 +263,13 @@
    ]
   },
   {
-   "ref": "C20",
+   "ref": "C18",
    "title": "Restitution contrôlée au demandeur",
    "bullets": [
     "Contrôle de pertinence par la cellule",
     "Adaptation au niveau d'habilitation",
+    "Marquage « non validé » d'une réponse d'urgence",
+    "Réponse consolidée remise après validation",
     "Accusé de réception du demandeur",
     "Possibilité de question de suite"
    ],
@@ -303,14 +279,14 @@
    ]
   },
   {
-   "ref": "C21",
+   "ref": "C19",
    "title": "Capitalisation des besoins et des réponses",
    "bullets": [
-    "Besoin, plan et réponses conservés",
+    "Dossier de recherche conservé : besoin, plan, questions, réponses rattachées",
     "Capteurs les plus productifs",
     "Questions récurrentes identifiées",
     "Délais réellement constatés",
-    "Enrichissement de la mémoire nationale"
+    "Enseignements versés au retour d'expérience"
    ],
    "valeur": "Un besoin déjà traité se retrouve au lieu d'être recherché deux fois",
    "steps": [
@@ -318,18 +294,46 @@
    ]
   },
   {
-   "ref": "C22",
+   "ref": "C20",
    "title": "Continuité besoin, collecte, réponse",
    "bullets": [
     "Besoin d'origine et son demandeur",
     "Questions et capteurs engagés",
-    "Informations collectées",
+    "Informations collectées et leur statut de validation",
     "Réponse restituée et sa date",
     "Taux de satisfaction constaté"
    ],
    "valeur": "Le commandement peut suivre un besoin depuis son expression jusqu'à sa réponse",
    "steps": [
     "19"
+   ]
+  },
+  {
+   "ref": "C21",
+   "title": "Réponse directe depuis la mémoire nationale",
+   "bullets": [
+    "Éléments déjà validés",
+    "Sources et date de validité",
+    "Limites et incertitudes connues",
+    "Constitution et restitution de la réponse (étapes 16A et 17)"
+   ],
+   "valeur": "Le délai passe de plusieurs jours de collecte à une restitution immédiate",
+   "steps": [
+    "8B"
+   ]
+  },
+  {
+   "ref": "C22",
+   "title": "Motivation et réorientation des demandes",
+   "bullets": [
+    "Motif de non-recevabilité",
+    "Reformulation suggérée",
+    "Autorité compétente si hors périmètre",
+    "Conservation de la demande initiale"
+   ],
+   "valeur": "Le demandeur sait pourquoi et vers qui se tourner",
+   "steps": [
+    "8C"
    ]
   },
   {
@@ -375,6 +379,12 @@
   {
    "label": "Taux de relances ou de réorientations",
    "at": "Étape 16B · décision 15",
+   "famille": "Qualité",
+   "sens": "À réduire"
+  },
+  {
+   "label": "Part des réponses d'urgence remises non validées",
+   "at": "Étape 17",
    "famille": "Qualité",
    "sens": "À réduire"
   }
@@ -426,7 +436,7 @@
    "num": "8A",
    "title": "Élaboration du plan de recherche",
    "nature": "Étape métier",
-   "desc": "Questions à couvrir, capteurs pressentis, échéances et critères d'arrêt"
+   "desc": "Questions à couvrir, capteurs pressentis, périmètre de surveillance éventuel, échéances et critères d'arrêt"
   },
   {
    "num": "8B",
@@ -474,13 +484,13 @@
    "num": "13",
    "title": "Réception et rattachement des réponses",
    "nature": "Étape métier",
-   "desc": "Chaque information reçue est rattachée à la question de recherche qu'elle couvre"
+   "desc": "Chaque information reçue est rattachée à la question de recherche qu'elle couvre et entre dans le circuit de qualification"
   },
   {
    "num": "14",
    "title": "Évaluation de la couverture du besoin",
    "nature": "Étape métier",
-   "desc": "Questions répondues, réponses partielles, lacunes persistantes et niveau de confiance"
+   "desc": "Questions répondues par une information officielle, réponses en attente de validation, réponses partielles et lacunes persistantes"
   },
   {
    "num": "15",
@@ -492,7 +502,7 @@
    "num": "16A",
    "title": "Constitution de la réponse",
    "nature": "Étape métier",
-   "desc": "Assemblage des éléments collectés, avec sources, limites et incertitudes"
+   "desc": "Assemblage des éléments validés, avec sources, limites et incertitudes ; en cas de besoin urgent, les éléments non encore validés sont signalés comme tels"
   },
   {
    "num": "16B",
@@ -504,19 +514,19 @@
    "num": "17",
    "title": "Restitution au demandeur",
    "nature": "Contrôle humain",
-   "desc": "Contrôle de pertinence et de forme avant remise à l'autorité demandeuse"
+   "desc": "Contrôle de pertinence et de forme avant remise à l'autorité demandeuse ; une réponse d'urgence est remise marquée non validée, puis consolidée"
   },
   {
    "num": "18",
    "title": "Clôture et capitalisation du besoin",
    "nature": "Étape métier",
-   "desc": "Besoin, plan, réponses et enseignements conservés pour les demandes futures"
+   "desc": "Besoin, plan, délais et réponses rattachées conservés pour les demandes futures ; enseignements versés au retour d'expérience ; les informations entrent dans la mémoire nationale par la validation"
   },
   {
    "num": "19",
    "title": "Cycle du renseignement bouclé",
    "nature": "Étape métier",
-   "desc": "Du besoin exprimé à la réponse restituée, avec traçabilité de la recherche engagée"
+   "desc": "Du besoin exprimé à la réponse restituée, avec traçabilité de la recherche engagée et du statut de validation de chaque réponse"
   }
  ],
  "zonesAt": [
@@ -653,6 +663,11 @@
   {
    "from": "8A",
    "to": "9",
+   "label": ""
+  },
+  {
+   "from": "8B",
+   "to": "16A",
    "label": ""
   },
   {

@@ -199,7 +199,7 @@
   {
    "num": "9A",
    "title": "Validation humaine",
-   "nature": "Étape métier",
+   "nature": "Contrôle humain",
    "desc": ""
   },
   {
@@ -311,7 +311,8 @@
  ],
  "governance": [],
  "human": [
-  "7"
+  "7",
+  "9A"
  ],
  "loops": [
   {

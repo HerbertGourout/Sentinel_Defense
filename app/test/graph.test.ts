@@ -67,7 +67,7 @@ const steps = stepsOf(ix, 'wf:orientation');
 check(steps.length === 23 && steps[0].num === '1' && steps[7].num === '8A' && steps[10].num === '8D',
   "orientation : 23 étapes dans l'ordre du source, dont le plan de recherche d'urgence 8D");
 const { flow, loops } = flowsOf(ix, 'wf:orientation');
-check(flow.length === 23 && loops.length === 2, 'orientation : 23 arêtes de flux, 2 boucles');
+check(flow.length === 24 && loops.length === 2, 'orientation : 24 arêtes de flux (la réponse immédiate rejoint la constitution de la réponse), 2 boucles');
 check(flow.filter(e => e.decision).length === 6, 'orientation : 6 branches de décision (la décision 7 en a quatre)');
 const al = stepsOf(ix, 'wf:alertes');
 check(al.map(x => x.num).slice(0, 5).join() === '1,2,3A,3B,4' && (ix.byId.get('step:alertes:2') as Step).decision,
@@ -75,7 +75,7 @@ check(al.map(x => x.num).slice(0, 5).join() === '1,2,3A,3B,4' && (ix.byId.get('s
 check(servicesOfStep(ix, 'step:alertes:3A').some(x => x.ref === 'C22') && servicesOfStep(ix, 'step:alertes:4').some(x => x.ref === 'C02'),
   'alertes : le service ajouté prend C22, les services existants gardent leur numéro');
 check(servicesOfStep(ix, 'step:orientation:1').some(s => s.ref === 'C01'), 'orientation étape 1 enrichie par C01');
-check(indicatorsOf(ix, 'wf:orientation').length === 5, 'orientation : 5 indicateurs');
+check(indicatorsOf(ix, 'wf:orientation').length === 6, 'orientation : 6 indicateurs');
 check(pointsConcerning(ix, 'CS06').length >= 1, 'CS06 : au moins un point d\'architecture');
 check(search(ix, 'BRQ').length > 0, 'recherche « BRQ »');
 check(search(ix, 'detection').some(h => /détection/i.test(h.label)), 'recherche sans accent : « detection » trouve « Détection »');
@@ -176,7 +176,7 @@ check(cadre01.effet.desc === (ix.byId.get('CS01') as { effets: string[] }).effet
   "l'effet énumère les effets attendus de la capacité, sans reformulation");
 // le document écarte du nœud d'effet l'apport générique « toutes les capacités → CS10 »
 check(cadre01.effet.lien === 'Fournit à CS02 · CS05', `CS01 : ${cadre01.effet.lien} — la dépendance générique reste hors du nœud d'effet`);
-check(cadre01.entree.lien === 'Reçoit de CS05 · CS07', `CS01 : ${cadre01.entree.lien}`);
+check(cadre01.entree.lien === 'Reçoit de CS02 · CS03 · CS05 · CS07', `CS01 : ${cadre01.entree.lien}`);
 check(capabilities(ix).every(c => {
   const f = capabilityFraming(ix, c.id);
   return f.entree.titre.length > 0 && f.effet.titre.length > 0;
@@ -252,7 +252,7 @@ console.log('fidélité aux logigrammes');
   }
   // entrée et effet : ce que chaque capacité voisine fournit, écrit dans le nœud comme dans le document
   const cad = capabilityFraming(ix, 'CS01');
-  check(cad.entree.apports.join() === 'Reçoit de CS05 · CS07 - Orientation : besoin de renseignement à couvrir (decision : étape 8 ; detection : étape 11)'
+  check(cad.entree.apports.join() === 'Reçoit de CS03 - Fonds interrogeable, situation de référence, informations consolidables,Reçoit de CS02 - Statut de validation des réponses rattachées à une question de recherche : seule une information validée est restituée au demandeur (validation : étape 16 ; orientation : étape 14),Reçoit de CS05 · CS07 - Orientation : besoin de renseignement à couvrir (decision : étape 8 ; detection : étape 11)'
     && cad.effet.apports.join(' | ') === "Fournit à CS02 - Information qualifiée, identifiée et tracée | Fournit à CS05 - Danger immédiat signalé par une unité : compte rendu immédiat qui déclenche l'alerte",
     "focus : l'entrée et l'effet disent ce que chaque capacité voisine fournit, comme le document de capacité");
   const svgs = [...capabilities(ix).map(c => layoutToSvg(focusLayout(ix, c.id), { title: c.id, colors: PALETTES.charte })),
@@ -344,10 +344,11 @@ check(cs01.subs === 7 && cs01.workflows === 4 && cs01.services === 59,
 const cs10 = empreintes.find(e => e.id === 'CS10')!;
 check(cs10.external > 0 && cs10.workflows < cs10.external,
   `CS10 : ${cs10.workflows} workflow propre et ${cs10.external} d'autres capacités, comptés à part`);
-// CS03 n'avait aucun point ouvert ; elle en porte un depuis le relevé des passages entre logigrammes
-check(empreintes.find(e => e.id === 'CS03')!.open === 1
-  && pointsConcerning(ix, 'CS03').filter(p => p.kind !== 'Décision prise').every(p => p.label.startsWith('Passages entre logigrammes')),
-  'CS03 : un seul point ouvert, celui des passages entre logigrammes qui touchent la mémoire nationale');
+// CS03 a porté le point des passages entre logigrammes tant qu'il était ouvert ; il est tranché depuis le
+// 12 octobre 2026 (carte des flux complétée, passages nommés) : la mémoire nationale n'a plus de point ouvert
+check(empreintes.find(e => e.id === 'CS03')!.open === 0
+  && pointsConcerning(ix, 'CS03').some(p => p.label.startsWith('Passages entre logigrammes') && p.kind === 'Décision prise'),
+  'CS03 : aucun point ouvert ; le point des passages entre logigrammes y figure, tranché');
 
 const wStruct = workflowCounts(ix, 'wf:structuration');
 check(wStruct.steps === stepsOf(ix, 'wf:structuration').length && wStruct.services === 14,
@@ -514,13 +515,14 @@ check(passes.every(e => e.de === (ix.byId.get(e.from) as Step).capability && e.v
 check(ix.graph.nodes.filter(n => n.type === 'Step').every(s => (s as Step).capability && ix.byId.get((s as Step).capability)?.type === 'Capability'),
   'chaque étape porte sa capacité (calculée à l\'export)');
 const hors = passes.filter(e => e.hors);
-check(hors.length > 0 && hors.every(e => e.de === 'CS03' || e.vers === 'CS03'),
-  `${hors.length} passages hors des flux déclarés, tous autour de la mémoire nationale, comme le dit le point d'architecture`);
-check(architecturePoints(ix).some(p => p.label.startsWith('Passages entre logigrammes') && p.kind === 'À confirmer'),
-  'le registre porte le point qui rend compte des écarts entre passages et flux déclarés');
+check(hors.length === 0, `${hors.length} passage hors des flux déclarés : la carte des flux et les logigrammes concordent`);
+check(architecturePoints(ix).some(p => p.label.startsWith('Passages entre logigrammes') && p.kind === 'Décision prise'),
+  'le registre garde le point des passages entre logigrammes, tranché : les écarts relevés ont été résorbés');
 const nus = ix.graph.edges.filter(e => e.type === 'DEPENDS_ON' && !e.all && e.nature !== 'transverse' && e.passages === 0);
 check(ix.graph.edges.filter(e => e.type === 'DEPENDS_ON').every(e => typeof e.passages === 'number'), 'chaque flux déclaré compte ses passages');
-check(nus.some(e => e.from === 'CS06' && e.to === 'CS07'), 'CS06 vers CS07 : flux déclaré, aucun passage établi dans le texte (le manque reste visible)');
+check(nus.length === 0, 'chaque flux déclaré entre capacités est nommé par au moins un passage');
+check(ix.graph.edges.some(e => e.type === 'PASSES_TO' && e.from === 'step:brq:13' && e.to === 'step:decision:2'),
+  'CS06 vers CS07 : le BRQ officiellement disponible entre dans la consolidation de la situation');
 check(!!ix.graph.meta.notes?.PASSES_TO, 'la réserve « PASSES_TO » accompagne les passages');
 
 const p01 = parcoursOf(ix, 'CS01');
@@ -530,10 +532,12 @@ check(p01.internes.some(p => p.from.id === 'step:collecte:12' && p.to.id === 'st
   'CS01 : la collecte passe à la qualification (étape 12 vers étape 1)');
 check(p01.sorties.some(p => p.from.id === 'step:qualification:12' && p.to.id === 'step:structuration:1' && p.to.capability === 'CS02'),
   'CS01 : la sortie de la qualification va à la structuration, dans CS02');
+check(p01.entrees.some(p => p.from.id === 'step:validation:16' && p.to.id === 'step:orientation:14'),
+  'CS01 : le statut de validation des réponses revient de CS02 à l\'évaluation de la couverture');
 check(p01.entrees.some(p => p.from.id === 'step:decision:8') && p01.entrees.some(p => p.from.id === 'step:detection:11'),
   'CS01 : orientée par l\'aide à la décision (étape 8) et par la détection (étape 11), comme le dit le flux déclaré');
-check(parcoursOf(ix, 'CS06').sansPassage.some(g => g.sens === 'sortie' && g.autre.id === 'CS07'),
-  'CS06 : le flux déclaré vers CS07 sans passage établi figure au parcours');
+check(parcoursOf(ix, 'CS06').sansPassage.length === 0 && parcoursOf(ix, 'CS06').sorties.some(p => p.to.capability === 'CS07'),
+  'CS06 : aucun flux déclaré sans passage ; la sortie vers CS07 est nommée');
 check(parcoursOf(ix, 'CS10').continuations.some(c => c.sens === 'entree' && c.to.workflow === 'homologation'),
   'CS10 : le logigramme d\'homologation arrive de CS09 (son propre flux franchit la frontière)');
 for (const cs of capabilities(ix)) {
