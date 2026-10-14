@@ -455,7 +455,7 @@
    "num": "13",
    "title": "Observation en service réel",
    "nature": "Étape métier",
-   "desc": "Tâches réussies, corrections humaines, refus, délais, comportements anormaux et écarts aux conditions d'emploi"
+   "desc": "Tâches réussies, corrections humaines relevées dans l'assistance IA, refus, délais, comportements anormaux et écarts aux conditions d'emploi"
   },
   {
    "num": "14",

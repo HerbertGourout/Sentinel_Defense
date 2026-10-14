@@ -30,7 +30,7 @@
   "edgeTypes": {
    "GUARANTEES": 70,
    "HAS_SUBCAPABILITY": 61,
-   "DEPENDS_ON": 40,
+   "DEPENDS_ON": 42,
    "REALIZED_BY": 107,
    "CONTRIBUTES_TO": 44,
    "ON_MAILLON": 177,
@@ -44,7 +44,7 @@
    "MEASURES": 131,
    "REALIZES": 422,
    "ENABLES": 398,
-   "PASSES_TO": 55,
+   "PASSES_TO": 67,
    "MAILLON_OF": 16,
    "BUILT_ON": 12,
    "GROUNDED_ON": 641,
@@ -61,7 +61,7 @@
    "REQUIRES": 15
   },
   "nodes": 1273,
-  "edges": 4418,
+  "edges": 4432,
   "emptyTypes": [
    "OrganizationUnit",
    "DataAsset",
@@ -1851,7 +1851,7 @@
    "type": "Step",
    "num": "13",
    "label": "Réception et rattachement des réponses",
-   "desc": "Chaque information reçue est rattachée à la question de recherche qu'elle couvre et entre dans le circuit de qualification",
+   "desc": "Chaque information reçue est rattachée à la question de recherche qu'elle couvre et entre dans le circuit de qualification, de structuration et de validation",
    "nature": "Étape métier",
    "workflow": "orientation",
    "order": 16,
@@ -1896,7 +1896,7 @@
    "type": "Step",
    "num": "16A",
    "label": "Constitution de la réponse",
-   "desc": "Assemblage des éléments validés, avec sources, limites et incertitudes ; en cas de besoin urgent, les éléments non encore validés sont signalés comme tels",
+   "desc": "Assemblage des éléments validés, avec sources, limites et incertitudes ; en cas de besoin urgent, les éléments non encore validés sont signalés comme tels ; une question qui appelle une analyse est confiée à la production du renseignement, dont le produit validé entre dans la réponse",
    "nature": "Étape métier",
    "workflow": "orientation",
    "order": 19,
@@ -2499,7 +2499,7 @@
    "type": "Step",
    "num": "1",
    "label": "Apparition d'une information",
-   "desc": "Événement, incident, observation, besoin logistique ou fait de renseignement",
+   "desc": "Événement, incident, observation, besoin logistique, fait de renseignement ou ordre de recherche reçu",
    "nature": "Étape métier",
    "workflow": "collecte",
    "order": 1,
@@ -5609,7 +5609,7 @@
    "type": "Step",
    "num": "7",
    "label": "Contextualisation géographique",
-   "desc": "Zones, axes, infrastructures, unités et événements voisins",
+   "desc": "Zones, axes, infrastructures, unités et événements voisins, lus sur la situation territoriale partagée",
    "nature": "Étape métier",
    "workflow": "recherche",
    "order": 7,
@@ -7413,7 +7413,7 @@
    "type": "Step",
    "num": "1",
    "label": "Besoin d'analyse territoriale",
-   "desc": "Situation de zone, préparation d'opération, suivi de tension ou demande du commandement",
+   "desc": "Situation de zone, préparation d'opération, suivi de tension, demande du commandement ou approfondissement d'une recherche de situation",
    "nature": "Étape métier",
    "workflow": "geospatial",
    "order": 1,
@@ -8131,7 +8131,7 @@
    "type": "Step",
    "num": "1",
    "label": "Déclenchement du besoin de production",
-   "desc": "Échéance, événement critique, alerte, demande hiérarchique ou situation de crise",
+   "desc": "Échéance, événement critique, alerte, demande hiérarchique, situation de crise ou question de recherche qui appelle une analyse",
    "nature": "Étape métier",
    "workflow": "production",
    "order": 1,
@@ -14570,7 +14570,7 @@
    "type": "Step",
    "num": "2",
    "label": "Vérification des droits",
-   "desc": "Utilisateur, mission, habilitation et périmètre",
+   "desc": "Utilisateur, mission, habilitation, périmètre et agent inscrit au registre des agents et des outils",
    "nature": "Étape métier",
    "workflow": "ia",
    "order": 2,
@@ -16031,7 +16031,7 @@
    "type": "Step",
    "num": "13",
    "label": "Observation en service réel",
-   "desc": "Tâches réussies, corrections humaines, refus, délais, comportements anormaux et écarts aux conditions d'emploi",
+   "desc": "Tâches réussies, corrections humaines relevées dans l'assistance IA, refus, délais, comportements anormaux et écarts aux conditions d'emploi",
    "nature": "Étape métier",
    "workflow": "homologation",
    "order": 15,
@@ -20630,6 +20630,24 @@
    "from": "CS02",
    "to": "CS01",
    "quoi": "Statut de validation des réponses rattachées à une question de recherche : seule une information validée est restituée au demandeur (validation : étape 16 ; orientation : étape 14)",
+   "nature": "retour",
+   "all": false,
+   "passages": 1
+  },
+  {
+   "type": "DEPENDS_ON",
+   "from": "CS01",
+   "to": "CS06",
+   "quoi": "Question de recherche qui appelle une analyse, confiée à la production du renseignement (orientation : étape 16A ; production : étape 1)",
+   "nature": "orientation",
+   "all": false,
+   "passages": 1
+  },
+  {
+   "type": "DEPENDS_ON",
+   "from": "CS06",
+   "to": "CS01",
+   "quoi": "Produit d'analyse validé qui complète la réponse au demandeur (production : étape 12 ; orientation : étape 16A)",
    "nature": "retour",
    "all": false,
    "passages": 1
@@ -38969,6 +38987,54 @@
   },
   {
    "type": "PASSES_TO",
+   "from": "step:orientation:10",
+   "to": "step:collecte:1",
+   "nature": "suite",
+   "cite": "ordre de recherche reçu",
+   "cote": "vers",
+   "de": "CS01",
+   "vers": "CS01",
+   "hors": false,
+   "order": 3
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:collecte:12",
+   "to": "step:orientation:13",
+   "nature": "suite",
+   "cite": "Chaque information reçue",
+   "cote": "vers",
+   "de": "CS01",
+   "vers": "CS01",
+   "hors": false,
+   "order": 4
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:orientation:16A",
+   "to": "step:production:1",
+   "nature": "suite",
+   "cite": "question qui appelle une analyse",
+   "cote": "de",
+   "de": "CS01",
+   "vers": "CS06",
+   "hors": false,
+   "order": 5
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:production:12",
+   "to": "step:orientation:16A",
+   "nature": "suite",
+   "cite": "dont le produit validé entre dans la réponse",
+   "cote": "vers",
+   "de": "CS06",
+   "vers": "CS01",
+   "hors": false,
+   "order": 6
+  },
+  {
+   "type": "PASSES_TO",
    "from": "step:collecte:5",
    "to": "step:alertes:1",
    "nature": "suite",
@@ -38977,7 +39043,7 @@
    "de": "CS01",
    "vers": "CS05",
    "hors": false,
-   "order": 3
+   "order": 7
   },
   {
    "type": "PASSES_TO",
@@ -38989,7 +39055,7 @@
    "de": "CS01",
    "vers": "CS01",
    "hors": false,
-   "order": 4
+   "order": 8
   },
   {
    "type": "PASSES_TO",
@@ -39001,7 +39067,7 @@
    "de": "CS01",
    "vers": "CS02",
    "hors": false,
-   "order": 5
+   "order": 9
   },
   {
    "type": "PASSES_TO",
@@ -39013,7 +39079,7 @@
    "de": "CS01",
    "vers": "CS10",
    "hors": false,
-   "order": 6
+   "order": 10
   },
   {
    "type": "PASSES_TO",
@@ -39025,7 +39091,7 @@
    "de": "CS02",
    "vers": "CS01",
    "hors": false,
-   "order": 7
+   "order": 11
   },
   {
    "type": "PASSES_TO",
@@ -39037,7 +39103,7 @@
    "de": "CS01",
    "vers": "CS05",
    "hors": false,
-   "order": 8
+   "order": 12
   },
   {
    "type": "PASSES_TO",
@@ -39049,7 +39115,7 @@
    "de": "CS01",
    "vers": "CS01",
    "hors": false,
-   "order": 9
+   "order": 13
   },
   {
    "type": "PASSES_TO",
@@ -39061,7 +39127,7 @@
    "de": "CS02",
    "vers": "CS02",
    "hors": false,
-   "order": 10
+   "order": 14
   },
   {
    "type": "PASSES_TO",
@@ -39073,7 +39139,7 @@
    "de": "CS02",
    "vers": "CS03",
    "hors": false,
-   "order": 11
+   "order": 15
   },
   {
    "type": "PASSES_TO",
@@ -39085,7 +39151,7 @@
    "de": "CS03",
    "vers": "CS04",
    "hors": false,
-   "order": 12
+   "order": 16
   },
   {
    "type": "PASSES_TO",
@@ -39097,7 +39163,7 @@
    "de": "CS03",
    "vers": "CS01",
    "hors": false,
-   "order": 13
+   "order": 17
   },
   {
    "type": "PASSES_TO",
@@ -39109,7 +39175,7 @@
    "de": "CS04",
    "vers": "CS07",
    "hors": false,
-   "order": 14
+   "order": 18
   },
   {
    "type": "PASSES_TO",
@@ -39121,7 +39187,7 @@
    "de": "CS04",
    "vers": "CS06",
    "hors": false,
-   "order": 15
+   "order": 19
   },
   {
    "type": "PASSES_TO",
@@ -39133,7 +39199,31 @@
    "de": "CS04",
    "vers": "CS09",
    "hors": false,
-   "order": 16
+   "order": 20
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:geospatial:17",
+   "to": "step:recherche:7",
+   "nature": "appui",
+   "cite": "situation territoriale partagée",
+   "cote": "vers",
+   "de": "CS04",
+   "vers": "CS04",
+   "hors": false,
+   "order": 21
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:recherche:7",
+   "to": "step:geospatial:1",
+   "nature": "suite",
+   "cite": "approfondissement d'une recherche de situation",
+   "cote": "vers",
+   "de": "CS04",
+   "vers": "CS04",
+   "hors": false,
+   "order": 22
   },
   {
    "type": "PASSES_TO",
@@ -39145,7 +39235,7 @@
    "de": "CS05",
    "vers": "CS05",
    "hors": false,
-   "order": 17
+   "order": 23
   },
   {
    "type": "PASSES_TO",
@@ -39157,7 +39247,7 @@
    "de": "CS05",
    "vers": "CS01",
    "hors": false,
-   "order": 18
+   "order": 24
   },
   {
    "type": "PASSES_TO",
@@ -39169,7 +39259,7 @@
    "de": "CS05",
    "vers": "CS07",
    "hors": false,
-   "order": 19
+   "order": 25
   },
   {
    "type": "PASSES_TO",
@@ -39181,7 +39271,7 @@
    "de": "CS05",
    "vers": "CS06",
    "hors": false,
-   "order": 20
+   "order": 26
   },
   {
    "type": "PASSES_TO",
@@ -39193,7 +39283,7 @@
    "de": "CS05",
    "vers": "CS06",
    "hors": false,
-   "order": 21
+   "order": 27
   },
   {
    "type": "PASSES_TO",
@@ -39205,7 +39295,7 @@
    "de": "CS05",
    "vers": "CS07",
    "hors": false,
-   "order": 22
+   "order": 28
   },
   {
    "type": "PASSES_TO",
@@ -39217,7 +39307,7 @@
    "de": "CS05",
    "vers": "CS01",
    "hors": false,
-   "order": 23
+   "order": 29
   },
   {
    "type": "PASSES_TO",
@@ -39229,7 +39319,7 @@
    "de": "CS05",
    "vers": "CS01",
    "hors": false,
-   "order": 24
+   "order": 30
   },
   {
    "type": "PASSES_TO",
@@ -39241,7 +39331,7 @@
    "de": "CS05",
    "vers": "CS10",
    "hors": false,
-   "order": 25
+   "order": 31
   },
   {
    "type": "PASSES_TO",
@@ -39253,7 +39343,7 @@
    "de": "CS06",
    "vers": "CS09",
    "hors": false,
-   "order": 26
+   "order": 32
   },
   {
    "type": "PASSES_TO",
@@ -39265,7 +39355,7 @@
    "de": "CS06",
    "vers": "CS09",
    "hors": false,
-   "order": 27
+   "order": 33
   },
   {
    "type": "PASSES_TO",
@@ -39277,7 +39367,7 @@
    "de": "CS07",
    "vers": "CS01",
    "hors": false,
-   "order": 28
+   "order": 34
   },
   {
    "type": "PASSES_TO",
@@ -39289,7 +39379,7 @@
    "de": "CS07",
    "vers": "CS09",
    "hors": false,
-   "order": 29
+   "order": 35
   },
   {
    "type": "PASSES_TO",
@@ -39301,7 +39391,7 @@
    "de": "CS07",
    "vers": "CS08",
    "hors": false,
-   "order": 30
+   "order": 36
   },
   {
    "type": "PASSES_TO",
@@ -39313,7 +39403,7 @@
    "de": "CS08",
    "vers": "CS08",
    "hors": false,
-   "order": 31
+   "order": 37
   },
   {
    "type": "PASSES_TO",
@@ -39325,7 +39415,7 @@
    "de": "CS08",
    "vers": "CS10",
    "hors": false,
-   "order": 32
+   "order": 38
   },
   {
    "type": "PASSES_TO",
@@ -39337,7 +39427,7 @@
    "de": "CS08",
    "vers": "CS10",
    "hors": false,
-   "order": 33
+   "order": 39
   },
   {
    "type": "PASSES_TO",
@@ -39349,7 +39439,7 @@
    "de": "CS08",
    "vers": "CS10",
    "hors": false,
-   "order": 34
+   "order": 40
   },
   {
    "type": "PASSES_TO",
@@ -39361,7 +39451,7 @@
    "de": "CS09",
    "vers": "CS09",
    "hors": false,
-   "order": 35
+   "order": 41
   },
   {
    "type": "PASSES_TO",
@@ -39373,7 +39463,7 @@
    "de": "CS09",
    "vers": "CS09",
    "hors": false,
-   "order": 36
+   "order": 42
   },
   {
    "type": "PASSES_TO",
@@ -39385,7 +39475,7 @@
    "de": "CS09",
    "vers": "CS09",
    "hors": false,
-   "order": 37
+   "order": 43
   },
   {
    "type": "PASSES_TO",
@@ -39397,7 +39487,7 @@
    "de": "CS09",
    "vers": "CS09",
    "hors": false,
-   "order": 38
+   "order": 44
   },
   {
    "type": "PASSES_TO",
@@ -39409,7 +39499,7 @@
    "de": "CS09",
    "vers": "CS09",
    "hors": false,
-   "order": 39
+   "order": 45
   },
   {
    "type": "PASSES_TO",
@@ -39421,7 +39511,7 @@
    "de": "CS09",
    "vers": "CS10",
    "hors": false,
-   "order": 40
+   "order": 46
   },
   {
    "type": "PASSES_TO",
@@ -39433,7 +39523,7 @@
    "de": "CS09",
    "vers": "CS01",
    "hors": false,
-   "order": 41
+   "order": 47
   },
   {
    "type": "PASSES_TO",
@@ -39445,7 +39535,7 @@
    "de": "CS09",
    "vers": "CS10",
    "hors": false,
-   "order": 42
+   "order": 48
   },
   {
    "type": "PASSES_TO",
@@ -39457,7 +39547,79 @@
    "de": "CS10",
    "vers": "CS03",
    "hors": false,
-   "order": 43
+   "order": 49
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:homologation:11",
+   "to": "step:ia:2",
+   "nature": "appui",
+   "cite": "registre des agents et des outils",
+   "cote": "de",
+   "de": "CS09",
+   "vers": "CS09",
+   "hors": false,
+   "order": 50
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:habilitations:12",
+   "to": "step:ia:2",
+   "nature": "appui",
+   "cite": "habilitation",
+   "cote": "de",
+   "de": "CS09",
+   "vers": "CS09",
+   "hors": false,
+   "order": 51
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:ia:9B",
+   "to": "step:homologation:13",
+   "nature": "appui",
+   "cite": "relevées dans l'assistance IA",
+   "cote": "vers",
+   "de": "CS09",
+   "vers": "CS09",
+   "hors": false,
+   "order": 52
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:audit:8",
+   "to": "step:continuite:5",
+   "nature": "appui",
+   "cite": "journaux d'audit",
+   "cote": "vers",
+   "de": "CS09",
+   "vers": "CS09",
+   "hors": false,
+   "order": 53
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:habilitations:12",
+   "to": "step:continuite:5",
+   "nature": "appui",
+   "cite": "habilitations",
+   "cote": "de",
+   "de": "CS09",
+   "vers": "CS09",
+   "hors": false,
+   "order": 54
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:audit:8",
+   "to": "step:continuite:15",
+   "nature": "appui",
+   "cite": "continuité du journal d'audit",
+   "cote": "vers",
+   "de": "CS09",
+   "vers": "CS09",
+   "hors": false,
+   "order": 55
   },
   {
    "type": "PASSES_TO",
@@ -39469,7 +39631,7 @@
    "de": "CS10",
    "vers": "CS05",
    "hors": false,
-   "order": 44
+   "order": 56
   },
   {
    "type": "PASSES_TO",
@@ -39481,7 +39643,7 @@
    "de": "CS10",
    "vers": "CS09",
    "hors": false,
-   "order": 45
+   "order": 57
   },
   {
    "type": "PASSES_TO",
@@ -39493,7 +39655,7 @@
    "de": "CS10",
    "vers": "CS03",
    "hors": false,
-   "order": 46
+   "order": 58
   },
   {
    "type": "PASSES_TO",
@@ -39505,7 +39667,7 @@
    "de": "CS10",
    "vers": "CS02",
    "hors": false,
-   "order": 47
+   "order": 59
   },
   {
    "type": "PASSES_TO",
@@ -39517,7 +39679,7 @@
    "de": "CS03",
    "vers": "CS05",
    "hors": false,
-   "order": 48
+   "order": 60
   },
   {
    "type": "PASSES_TO",
@@ -39529,7 +39691,7 @@
    "de": "CS03",
    "vers": "CS06",
    "hors": false,
-   "order": 49
+   "order": 61
   },
   {
    "type": "PASSES_TO",
@@ -39541,7 +39703,7 @@
    "de": "CS03",
    "vers": "CS06",
    "hors": false,
-   "order": 50
+   "order": 62
   },
   {
    "type": "PASSES_TO",
@@ -39553,7 +39715,7 @@
    "de": "CS06",
    "vers": "CS07",
    "hors": false,
-   "order": 51
+   "order": 63
   },
   {
    "type": "PASSES_TO",
@@ -39565,7 +39727,7 @@
    "de": "CS06",
    "vers": "CS07",
    "hors": false,
-   "order": 52
+   "order": 64
   },
   {
    "type": "PASSES_TO",
@@ -39577,7 +39739,7 @@
    "de": "CS08",
    "vers": "CS03",
    "hors": false,
-   "order": 53
+   "order": 65
   },
   {
    "type": "PASSES_TO",
@@ -39589,7 +39751,7 @@
    "de": "CS07",
    "vers": "CS04",
    "hors": false,
-   "order": 54
+   "order": 66
   },
   {
    "type": "PASSES_TO",
@@ -39601,7 +39763,7 @@
    "de": "CS07",
    "vers": "CS04",
    "hors": false,
-   "order": 55
+   "order": 67
   },
   {
    "type": "MAILLON_OF",

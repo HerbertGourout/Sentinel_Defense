@@ -235,7 +235,10 @@ export function applyPatch(ix: GraphIndex, route: Route, patch: NavPatch): Route
 }
 
 /** « Désigner sur la scène » — un clic sur un nœud du canevas ne change pas de vue. Corps de `onSelect`. */
-export function selectIn(ix: GraphIndex, route: Route, id: string): Route {
+export function selectIn(ix: GraphIndex, route: Route, idNoeud: string): Route {
+  // un portail de sortie du parcours peut porter l'identifiant de son étape suffixé (layout.ts) : on sélectionne l'étape
+  const base = idNoeud.replace(/:sortie$/, '');
+  const id = !ix.byId.has(idNoeud) && ix.byId.has(base) ? base : idNoeud;
   const n = ix.byId.get(id);
   // dans le focus, cliquer une sous-capacité déplie ses services
   const state: ViewState = n?.type === 'SubCapability' && route.state.view === 'focus'

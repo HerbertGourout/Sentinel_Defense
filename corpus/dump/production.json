@@ -220,7 +220,7 @@
    "num": "1",
    "title": "Déclenchement du besoin de production",
    "nature": "Étape métier",
-   "desc": "Échéance, événement critique, alerte, demande hiérarchique ou situation de crise"
+   "desc": "Échéance, événement critique, alerte, demande hiérarchique, situation de crise ou question de recherche qui appelle une analyse"
   },
   {
    "num": "2",

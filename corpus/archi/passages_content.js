@@ -34,6 +34,10 @@ const PASSAGES = [
   // CS01 : orienter, acquérir, protéger
   { de: 'collecte 8B', vers: 'offline 7B', nature: 'suite', cite: "Travail hors ligne" },
   { de: 'collecte 12', vers: 'qualification 1', nature: 'suite', cite: "Prête pour qualification" },
+  { de: 'orientation 10', vers: 'collecte 1', nature: 'suite', cite: "ordre de recherche reçu" },
+  { de: 'collecte 12', vers: 'orientation 13', nature: 'suite', cite: "Chaque information reçue" },
+  { de: 'orientation 16A', vers: 'production 1', nature: 'suite', cite: "question qui appelle une analyse" },
+  { de: 'production 12', vers: 'orientation 16A', nature: 'suite', cite: "dont le produit validé entre dans la réponse" },
   { de: 'collecte 5', vers: 'alertes 1', nature: 'suite', cite: "compte rendu immédiat qui déclenche l'alerte" },
   { de: 'collecte 12', vers: 'orientation 12', nature: 'appui', cite: "Suivi de la collecte" },
   { de: 'qualification 12', vers: 'structuration 1', nature: 'suite', cite: "Prête à être structurée" },
@@ -54,6 +58,8 @@ const PASSAGES = [
   { de: 'recherche 12', vers: 'decision 1', nature: 'suite', cite: "Situation opérationnelle à traiter" },
   { de: 'geospatial 14', vers: 'brq 7', nature: 'appui', cite: "Carte de situation" },
   { de: 'geospatial 16', vers: 'diffusion 1', nature: 'suite', cite: "Diffusion de la carte de situation" },
+  { de: 'geospatial 17', vers: 'recherche 7', nature: 'appui', cite: "situation territoriale partagée" },
+  { de: 'recherche 7', vers: 'geospatial 1', nature: 'suite', cite: "approfondissement d'une recherche de situation" },
 
   // CS05 : détecter
   { de: 'detection 11', vers: 'alertes 1', nature: 'suite', cite: "collecte, alerte, synthèse" },
@@ -91,6 +97,12 @@ const PASSAGES = [
   { de: 'continuite 12C', vers: 'offline 1', nature: 'suite', cite: "bascule des unités sur le mode déconnecté" },
   { de: 'continuite 19', vers: 'retex 1', nature: 'suite', cite: "Retour d'expérience de continuité" },
   { de: 'homologation 18', vers: 'memoire 1', nature: 'suite', cite: "dans la mémoire nationale" },
+  { de: 'homologation 11', vers: 'ia 2', nature: 'appui', cite: "registre des agents et des outils" },
+  { de: 'habilitations 12', vers: 'ia 2', nature: 'appui', cite: "habilitation" },
+  { de: 'ia 9B', vers: 'homologation 13', nature: 'appui', cite: "relevées dans l'assistance IA" },
+  { de: 'audit 8', vers: 'continuite 5', nature: 'appui', cite: "journaux d'audit" },
+  { de: 'habilitations 12', vers: 'continuite 5', nature: 'appui', cite: "habilitations" },
+  { de: 'audit 8', vers: 'continuite 15', nature: 'appui', cite: "continuité du journal d'audit" },
 
   // CS10 : apprendre et améliorer
   { de: 'retex 8', vers: 'detection 7', nature: 'suite', cite: "Règles d'analyse, détection et recommandations" },

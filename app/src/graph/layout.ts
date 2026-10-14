@@ -519,15 +519,20 @@ export function parcoursLayout(ix: GraphIndex, csId: string): Layout {
     bord('entree', p.from.id, laneDe(p.to.id), () => portail(p.from, false, `Depuis ${nomCs(p.from.capability)}`), citation(p), !!p.edge.hors);
     relier(p);
   }
+  // une étape extérieure peut être à la fois entrée et sortie (aller et retour avec la même étape) :
+  // son portail de sortie porte alors un identifiant propre, que la sélection ramène à l'étape (route.ts)
+  const entrees = new Set([...P.entrees.map(p => p.from.id), ...P.continuations.filter(c => c.sens === 'entree').map(c => c.from.id)]);
+  const idSortie = (id: string) => (entrees.has(id) ? `${id}:sortie` : id);
   for (const p of P.sorties) {
-    bord('sortie', p.to.id, laneDe(p.from.id), () => portail(p.to, true, `Vers ${nomCs(p.to.capability)}`), citation(p), !!p.edge.hors);
-    relier(p);
+    const pid = idSortie(p.to.id);
+    bord('sortie', pid, laneDe(p.from.id), () => portail(p.to, true, `Vers ${nomCs(p.to.capability)}`), citation(p), !!p.edge.hors);
+    edges.push({ id: `pass:${p.from.id}>${pid}`, from: p.from.id, to: pid, style: styleDe(p), orientation: 'v' });
   }
   for (const c of P.continuations) {
-    const entre = c.sens === 'entree', ext = entre ? c.from : c.to;
-    bord(c.sens, ext.id, laneDe(entre ? c.to.id : c.from.id), () => portail(ext, !entre, `${entre ? 'Depuis' : 'Vers'} ${nomCs(ext.capability)}`),
+    const entre = c.sens === 'entree', ext = entre ? c.from : c.to, pid = entre ? ext.id : idSortie(ext.id);
+    bord(c.sens, pid, laneDe(entre ? c.to.id : c.from.id), () => portail(ext, !entre, `${entre ? 'Depuis' : 'Vers'} ${nomCs(ext.capability)}`),
       entre ? 'Le logigramme arrive de cette capacité' : 'Le logigramme se poursuit dans cette capacité');
-    edges.push({ id: `cont:${c.from.id}>${c.to.id}`, from: c.from.id, to: c.to.id, label: c.edge.label || undefined, style: 'poursuite', orientation: 'v' });
+    edges.push({ id: `cont:${c.from.id}>${pid}`, from: c.from.id, to: entre ? c.to.id : pid, label: c.edge.label || undefined, style: 'poursuite', orientation: 'v' });
   }
   for (const g of P.sansPassage) {
     const id = bords[g.sens].has(g.autre.id) ? `${g.autre.id}:${g.sens}` : g.autre.id;

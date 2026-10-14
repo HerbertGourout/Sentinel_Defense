@@ -158,7 +158,7 @@
    "num": "2",
    "title": "Vérification des droits",
    "nature": "Étape métier",
-   "desc": "Utilisateur, mission, habilitation et périmètre"
+   "desc": "Utilisateur, mission, habilitation, périmètre et agent inscrit au registre des agents et des outils"
   },
   {
    "num": "3",

@@ -175,8 +175,8 @@ check(cadre01.entree.titre.startsWith('Entrée : ') && cadre01.effet.titre.start
 check(cadre01.effet.desc === (ix.byId.get('CS01') as { effets: string[] }).effets.join(' · '),
   "l'effet énumère les effets attendus de la capacité, sans reformulation");
 // le document écarte du nœud d'effet l'apport générique « toutes les capacités → CS10 »
-check(cadre01.effet.lien === 'Fournit à CS02 · CS05', `CS01 : ${cadre01.effet.lien} — la dépendance générique reste hors du nœud d'effet`);
-check(cadre01.entree.lien === 'Reçoit de CS02 · CS03 · CS05 · CS07', `CS01 : ${cadre01.entree.lien}`);
+check(cadre01.effet.lien === 'Fournit à CS02 · CS05 · CS06', `CS01 : ${cadre01.effet.lien} — la dépendance générique reste hors du nœud d'effet`);
+check(cadre01.entree.lien === 'Reçoit de CS02 · CS03 · CS05 · CS06 · CS07', `CS01 : ${cadre01.entree.lien}`);
 check(capabilities(ix).every(c => {
   const f = capabilityFraming(ix, c.id);
   return f.entree.titre.length > 0 && f.effet.titre.length > 0;
@@ -252,8 +252,8 @@ console.log('fidélité aux logigrammes');
   }
   // entrée et effet : ce que chaque capacité voisine fournit, écrit dans le nœud comme dans le document
   const cad = capabilityFraming(ix, 'CS01');
-  check(cad.entree.apports.join() === 'Reçoit de CS03 - Fonds interrogeable, situation de référence, informations consolidables,Reçoit de CS02 - Statut de validation des réponses rattachées à une question de recherche : seule une information validée est restituée au demandeur (validation : étape 16 ; orientation : étape 14),Reçoit de CS05 · CS07 - Orientation : besoin de renseignement à couvrir (decision : étape 8 ; detection : étape 11)'
-    && cad.effet.apports.join(' | ') === "Fournit à CS02 - Information qualifiée, identifiée et tracée | Fournit à CS05 - Danger immédiat signalé par une unité : compte rendu immédiat qui déclenche l'alerte",
+  check(cad.entree.apports.join() === 'Reçoit de CS03 - Fonds interrogeable, situation de référence, informations consolidables,Reçoit de CS02 - Statut de validation des réponses rattachées à une question de recherche : seule une information validée est restituée au demandeur (validation : étape 16 ; orientation : étape 14),Reçoit de CS06 - Produit d\'analyse validé qui complète la réponse au demandeur (production : étape 12 ; orientation : étape 16A),Reçoit de CS05 · CS07 - Orientation : besoin de renseignement à couvrir (decision : étape 8 ; detection : étape 11)'
+    && cad.effet.apports.join(' | ') === "Fournit à CS02 - Information qualifiée, identifiée et tracée | Fournit à CS05 - Danger immédiat signalé par une unité : compte rendu immédiat qui déclenche l'alerte | Fournit à CS06 - Question de recherche qui appelle une analyse, confiée à la production du renseignement (orientation : étape 16A ; production : étape 1)",
     "focus : l'entrée et l'effet disent ce que chaque capacité voisine fournit, comme le document de capacité");
   const svgs = [...capabilities(ix).map(c => layoutToSvg(focusLayout(ix, c.id), { title: c.id, colors: PALETTES.charte })),
     ...(ix.byType.get('Workflow') ?? []).map(w => layoutToSvg(workflowLayout(ix, w.id), { title: w.id, colors: PALETTES.charte }))];

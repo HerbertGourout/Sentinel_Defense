@@ -189,7 +189,8 @@ function parcours(d, csId, pages, { complet = false } = {}) {
   const sorties = P.filter(e => !dans(N.get(e.to)));
   const nu = G.edges.filter(e => e.type === 'DEPENDS_ON' && !e.all && e.nature !== 'transverse' && e.passages === 0 && (e.from === csId || e.to === csId));
   const wfLabel = (s) => N.get(`wf:${s.workflow}`).label;
-  const chiffre = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit'];
+  const chiffre = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf', 'vingt'];
+  const enLettres = (n) => { if (chiffre[n] === undefined) throw new Error(`parcours ${csId} : nombre ${n} sans écriture en lettres`); return chiffre[n]; };
 
   // géométrie commune aux trois diapositives
   const xl = M, wl = 2.3, xr = W - M - 2.3, x0 = xl + wl + 0.35, x1 = xr - 0.3, y0 = 2.3, y1 = 6.8;
@@ -204,14 +205,14 @@ function parcours(d, csId, pages, { complet = false } = {}) {
   const ch = (s) => pos.get(N.get(s).zone);
 
   const titreComplet = () => {
-    const nl = lanes.length, np = internes.length, L = (n) => (n === 1 ? 'un' : chiffre[n]);
+    const nl = lanes.length, np = internes.length, L = (n) => (n === 1 ? 'un' : enLettres(n));
     if (nl === 1) return 'Un logigramme, relié aux capacités voisines';
     if (!np) return `${L(nl).charAt(0).toUpperCase() + L(nl).slice(1)} logigrammes, reliés par les capacités voisines`;
     return `${L(nl).charAt(0).toUpperCase() + L(nl).slice(1)} logigrammes reliés par ${L(np)} passage${np > 1 ? 's' : ''}`;
   };
   const dessiner = (etape) => {
     const titres = [`Par où elle commence : ce qui entre, et d'où`,
-      `À l'intérieur : ${chiffre[lanes.length]} logigrammes, reliés par leurs passages`,
+      `À l'intérieur : ${enLettres(lanes.length)} logigrammes, reliés par leurs passages`,
       'Où elle aboutit : ce qui sort, et vers qui'];
     const notes = [
       `Partir de la gauche : chaque entrée vient d'une autre capacité, et la pastille E indique le chapitre où elle arrive. Une ligne en pointillé signalerait un flux déclaré entre capacités dont aucun passage n'est nommé dans les textes ; depuis le 12 octobre 2026 il n'y en a plus : chaque flux de la carte est nommé par une étape (point d'architecture 23, tranché).`,
@@ -240,6 +241,7 @@ function parcours(d, csId, pages, { complet = false } = {}) {
       });
     });
     // passages internes : par l'intervalle entre couloirs, ou par le rail de gauche si les couloirs ne sont pas voisins
+    const places = [];
     internes.forEach((e, i) => {
       const a = ch(e.from), b = ch(e.to), ax = a.x + a.w * 0.55, bx = b.x + b.w * 0.45, bas = b.lane > a.lane;
       const ya = bas ? a.y + a.h : a.y - head, yb = bas ? b.y - head : b.y + b.h;
@@ -247,7 +249,19 @@ function parcours(d, csId, pages, { complet = false } = {}) {
       const dec = (i % 3 - 1) * 0.06, rail = x0 - 0.22 - (i % 3) * 0.04;
       const pts = Math.abs(b.lane - a.lane) === 1 ? [[ax, ya], [ax, ga + dec], [bx, ga + dec], [bx, yb]] : [[ax, ya], [ax, ga + dec], [rail, ga + dec], [rail, gb + dec], [bx, gb + dec], [bx, yb]];
       fleche(s, pts, vif(1) ? K.core : K.line, { width: vif(1) ? 1.75 : 1, dash: e.nature === 'appui' ? 'dash' : undefined });
-      if (vif(1) && !compact) T(s, `« ${e.cite} »`, { x: bx + 0.06, y: gb + dec + 0.02, w: 2.6, h: 0.22, fontSize: 9, italic: true, color: K.core });
+      if (vif(1) && !compact) {
+        // la citation tient sur une ligne et reste dans le cadre des couloirs
+        // une citation qui en chevaucherait une autre passe à gauche de sa flèche
+        // largeur réelle du texte (italique 9 pt, environ 0,065 pouce par signe)
+        const lw = Math.min(x1 - x0, 0.065 * (e.cite.length + 4) + 0.1);
+        let ly = gb + dec + 0.02;
+        const heurte = (x, y) => places.some(p => Math.abs(p.y - y) < 0.2 && x < p.x + p.w && p.x < x + lw);
+        let lx = Math.min(bx + 0.06, x1 - lw);
+        if (heurte(lx, ly)) lx = Math.max(x0, bx - 0.06 - lw);
+        if (heurte(lx, ly)) { lx = Math.min(bx + 0.06, x1 - lw); ly += 0.2; }
+        places.push({ x: lx, y: ly, w: lw });
+        T(s, `« ${e.cite} »`, { x: lx, y: ly, w: lw, h: 0.22, fontSize: 9, italic: true, color: K.core, fit: 'shrink', align: lx < bx ? 'right' : 'left' });
+      }
     });
     // entrées et sorties : liste latérale et pastilles sur les chapitres
     const pastille = (c, n, t, couleur, haut, k) => {
@@ -257,13 +271,20 @@ function parcours(d, csId, pages, { complet = false } = {}) {
     };
     const liste = (x, titre, items, couleur, actif) => {
       T(s, titre, { x, y: 1.95, w: wl, h: 0.3, fontSize: 11, bold: true, color: actif ? couleur : K.muted, charSpacing: 2 });
-      const ih = Math.min(0.72, (y1 - y0) / Math.max(items.length, 1));
+      // hauteur de chaque élément selon son texte ; la police ne diminue que si la colonne ne tient plus
+      const lignes = (t, f) => Math.max(1, Math.ceil(t.length / Math.floor((wl - 0.38) / (f * 0.0072))));
+      const haut = (it, f) => Math.max(0.36, (lignes(it[1], f) + lignes(it[2], f)) * f * 1.22 / 72 + 0.1);
+      let fs = 9.5;
+      while (fs > 7 && items.reduce((t, it) => t + haut(it, fs), 0) > y1 - y0) fs -= 0.5;
+      const total = items.reduce((t, it) => t + haut(it, fs), 0);
+      const pas = items.length > 1 ? Math.max(0, Math.min(0.72 * items.length, y1 - y0) - total) / items.length : 0;
+      let yc = y0;
       items.forEach(([tag, l1, l2, pointille], i) => {
-        const y = y0 + i * ih;
+        const y = yc, ih = haut(items[i], fs) + pas; yc += ih;
         if (pointille) box(s, x, y + 0.04, 0.3, 0.26, K.bg, { line: { color: actif ? couleur : K.line, width: 1, dashType: 'dash' } });
         else { rond(s, x + 0.02, y + 0.04, 0.26, actif ? couleur : K.line); T(s, tag, { x: x + 0.02, y: y + 0.04, w: 0.26, h: 0.26, fontSize: 8, bold: true, color: K.bg, align: 'center', valign: 'middle' }); }
         T(s, [{ text: `${l1}\n`, options: { bold: true, color: actif ? K.text : K.muted } }, { text: l2, options: { color: actif ? K.soft : K.muted, italic: true } }],
-          { x: x + 0.38, y, w: wl - 0.38, h: ih - 0.04, fontSize: ih < 0.6 ? 8.5 : 9.5 });
+          { x: x + 0.38, y, w: wl - 0.38, h: ih - 0.04, fontSize: fs, valign: 'top' });
       });
     };
     const compte = new Map();

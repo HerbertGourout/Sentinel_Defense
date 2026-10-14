@@ -5,6 +5,78 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 14 octobre 2026 (suite) : orientation, ce qui se passe entre l'étape 13 et l'étape 14, et réponse qui appelle une analyse
+
+Origine : lecture du logigramme d'orientation. Lu seul, il semblait restituer une réponse sans passer par la
+qualification, la structuration et la validation, alors que ces étapes ont lieu dans les autres logigrammes
+pendant que l'orientation attend leur issue. Second constat : une réponse se constituait par simple
+assemblage d'éléments validés, sans voie vers la production du renseignement quand la question demande une
+analyse.
+
+- **Clarification** (orientation) : l'étape 13 nomme le circuit complet (« qualification, de structuration
+  et de validation ») ; la note de légende dit qu'entre l'étape 13 et l'étape 14 l'information suit ces
+  trois logigrammes et que l'orientation n'en reçoit que l'issue, à l'étape 14.
+- **Réponse qui appelle une analyse** : l'étape 16A confie « une question qui appelle une analyse » à la
+  production du renseignement, « dont le produit validé entre dans la réponse » ; l'étape 1 de la production
+  accueille ce déclencheur. Deux passages (orientation 16A vers production 1 ; production 12 vers
+  orientation 16A) et deux flux déclarés entre capacités (`DEPS`) : CS01 vers CS06 (orientation) et CS06
+  vers CS01 (retour). 42 flux, 67 passages, aucun hors flux, aucun flux spécifique sans passage.
+- **Explorateur** : le parcours d'une capacité accepte qu'une même étape extérieure soit à la fois entrée et
+  sortie (aller et retour avec la production) ; son portail de sortie porte un identifiant propre, et le
+  clic sélectionne l'étape. Tests mis à jour (voisins de CS01 : CS06 ajouté).
+
+Références Word renouvelées (orientation, production) ; documents d'architecture, recueil, présentations et
+explorateur construit régénérés.
+
+## 14 octobre 2026 : logigrammes d'une même capacité reliés entre eux
+
+Origine : vérification de la connexité de chaque capacité (passages entre ses propres logigrammes). Trois
+capacités n'étaient pas reliées de l'intérieur : CS01 (l'orientation n'avait qu'un lien d'appui avec la
+collecte, et aucun dans le sens qui fait passer le besoin à l'action), CS04 (recherche et analyse
+géospatiale sans aucun passage) et CS09 (assistance IA, homologation et continuité isolées du reste).
+
+- **Textes complétés** (là où le passage logique n'était nommé par aucune étape) :
+  - collecte, étape 1 : « … fait de renseignement ou ordre de recherche reçu » ;
+  - recherche, étape 7 : « … lus sur la situation territoriale partagée » ;
+  - geospatial, étape 1 : « … ou approfondissement d'une recherche de situation » ;
+  - ia, étape 2 : « … périmètre et agent inscrit au registre des agents et des outils » ;
+  - homologation, étape 13 : « corrections humaines relevées dans l'assistance IA ».
+- **Dix passages ajoutés** (`passages_content.js`, 55 puis 65) : orientation 10 vers collecte 1 ;
+  collecte 12 vers orientation 13 ; geospatial 17 vers recherche 7 ; recherche 7 vers geospatial 1 ;
+  homologation 11 vers ia 2 ; habilitations 12 vers ia 2 ; ia 9B vers homologation 13 ; audit 8 vers
+  continuite 5 et 15 ; habilitations 12 vers continuite 5. Les quatre derniers étaient déjà justifiés par
+  le texte existant (sauvegarde des « journaux d'audit, habilitations », « continuité du journal d'audit »).
+  Aucun passage hors des flux déclarés.
+- **Laissé tel quel** : production et BRQ restent parallèles (mêmes entrées, mêmes sorties) ; c'est la
+  conséquence visible du point d'architecture 1, toujours ouvert.
+
+Références Word renouvelées (collecte, recherche, geospatial, ia, homologation) ; documents d'architecture,
+recueil des logigrammes et présentations régénérés. Parcours de capacité : nombres écrits en lettres
+jusqu'à vingt (CS09 compte onze passages internes), citations placées sans chevauchement.
+
+## 13 octobre 2026 : profils et outils de réalisation
+
+Nouveau document `SENTINEL_DEFENSE_Capability_Architecture_Profils_Outils.docx` (et son PDF, déposés dans
+`docx/ref/capability/`). Il répond à la question : pour réaliser chaque logigramme, qui intervient, pour faire
+quoi, avec quels outils. Comme le modèle agentique, c'est une **option de réalisation, à valider en Phase 0** ;
+la carte des capacités n'en dépend pas.
+
+- Source : `archi/realisation_content.js` (catalogue de 32 profils rangés dans les sept familles de ressources
+  du dossier de projet, plus les deux interlocuteurs de l'institution ; catalogue de 55 besoins techniques
+  rangés dans les onze couches de la plateforme, chacun avec des outils open source « ou équivalent ») et
+  `archi/realisation/logigrammes_a..e.js` (un chapitre par logigramme : enjeu, profils et rôle, outils et
+  usage, ce que la Phase 0 doit éprouver).
+- Hors du graphe : les couches `Technology` et `LogicalService` restent vides et se construisent au ministère.
+- Contrôle (`archi/realisation_check.js`, appelé par le générateur) : les 25 logigrammes décrits ; chaque
+  profil, outil et service cité existe ; chaque service habilitant est couvert par au moins un profil du
+  programme et au moins un outil ; le référent métier figure partout ; aucun élément du catalogue inutilisé
+  (sauf profils transverses) ; règles d'écriture ; aucun effectif, durée, montant ni pourcentage.
+- Les outils déjà nommés par le dossier sont repris (PostgreSQL répliqué, Keycloak, coffre de secrets,
+  Kubernetes, modèles et plongements locaux, OCR). Le coffre de secrets est proposé sous sa branche libre
+  (OpenBao), la licence de Vault ayant changé : le document demande de vérifier la licence de chaque
+  candidat au moment du choix.
+- Génération : `bash build.sh docs` (ou `node archi/build_realisation_docx.js`).
+
 ## 12 octobre 2026 (soir) : défauts relevés en expliquant les logigrammes
 
 Origine : la réécriture du discours des logigrammes (explication, chapitre par chapitre, de ce que la

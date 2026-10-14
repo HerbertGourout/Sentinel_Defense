@@ -339,6 +339,8 @@ const DEPS = [
   { de: 'CS02', vers: 'CS03', quoi: "Connaissance structurée et officialisée", nature: 'produit' },
   { de: 'CS03', vers: 'CS01 · CS04 · CS05 · CS06', quoi: "Fonds interrogeable, situation de référence, informations consolidables", nature: 'socle' },
   { de: 'CS02', vers: 'CS01', quoi: "Statut de validation des réponses rattachées à une question de recherche : seule une information validée est restituée au demandeur (validation : étape 16 ; orientation : étape 14)", nature: 'retour' },
+  { de: 'CS01', vers: 'CS06', quoi: "Question de recherche qui appelle une analyse, confiée à la production du renseignement (orientation : étape 16A ; production : étape 1)", nature: 'orientation' },
+  { de: 'CS06', vers: 'CS01', quoi: "Produit d'analyse validé qui complète la réponse au demandeur (production : étape 12 ; orientation : étape 16A)", nature: 'retour' },
   { de: 'CS04', vers: 'CS06 · CS07', quoi: "Situation comprise, chronologie, faits qualifiés, cartes de situation", nature: 'produit' },
   { de: 'CS05', vers: 'CS06 · CS07', quoi: "Menace ou vulnérabilité qualifiée ; alerte confirmée", nature: 'produit' },
   { de: 'CS06', vers: 'CS07', quoi: "Produits d'intelligence sourcés et validés", nature: 'produit' },

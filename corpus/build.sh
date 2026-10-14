@@ -57,6 +57,7 @@ docs() {
   ( cd archi && node build_fiches_docx.js )
   ( cd archi && node build_decisions_docx.js )
   ( cd archi && node build_note_docx.js )
+  ( cd archi && node build_realisation_docx.js )
   images
 }
 

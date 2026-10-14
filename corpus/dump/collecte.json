@@ -220,7 +220,7 @@
    "num": "1",
    "title": "Apparition d'une information",
    "nature": "Étape métier",
-   "desc": "Événement, incident, observation, besoin logistique ou fait de renseignement"
+   "desc": "Événement, incident, observation, besoin logistique, fait de renseignement ou ordre de recherche reçu"
   },
   {
    "num": "2",

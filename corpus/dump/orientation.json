@@ -484,7 +484,7 @@
    "num": "13",
    "title": "Réception et rattachement des réponses",
    "nature": "Étape métier",
-   "desc": "Chaque information reçue est rattachée à la question de recherche qu'elle couvre et entre dans le circuit de qualification"
+   "desc": "Chaque information reçue est rattachée à la question de recherche qu'elle couvre et entre dans le circuit de qualification, de structuration et de validation"
   },
   {
    "num": "14",
@@ -502,7 +502,7 @@
    "num": "16A",
    "title": "Constitution de la réponse",
    "nature": "Étape métier",
-   "desc": "Assemblage des éléments validés, avec sources, limites et incertitudes ; en cas de besoin urgent, les éléments non encore validés sont signalés comme tels"
+   "desc": "Assemblage des éléments validés, avec sources, limites et incertitudes ; en cas de besoin urgent, les éléments non encore validés sont signalés comme tels ; une question qui appelle une analyse est confiée à la production du renseignement, dont le produit validé entre dans la réponse"
   },
   {
    "num": "16B",
