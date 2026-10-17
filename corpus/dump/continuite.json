@@ -433,7 +433,7 @@
    "num": "10",
    "title": "Qualification de l'atteinte",
    "nature": "Étape métier",
-   "desc": "Périmètre touché, cause présumée, cinétique, données concernées et missions affectées"
+   "desc": "Périmètre touché, cause présumée, cinétique, données et missions affectées ; une cause malveillante présumée est signalée comme incident"
   },
   {
    "num": "11",
@@ -469,7 +469,7 @@
    "num": "14",
    "title": "Restauration et remise en service par priorité",
    "nature": "Étape métier",
-   "desc": "Rétablissement dans l'ordre du plan : mémoire, accès, puis capacités de mission et fonctions secondaires"
+   "desc": "Rétablissement dans l'ordre du plan : mémoire, accès, puis capacités de mission ; après accord de la conduite de l'incident si la cause est malveillante"
   },
   {
    "num": "15",

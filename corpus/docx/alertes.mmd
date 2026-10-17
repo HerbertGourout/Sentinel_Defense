@@ -4,7 +4,7 @@ flowchart TB
 %% LOGIGRAMME METIER CENTRAL
 %% =====================================================
 
-A["1. Signal déclencheur<br/><small>Dépassement de seuil, anomalie détectée,<br/>récurrence observée ou signalement humain</small>"]
+A["1. Signal déclencheur<br/><small>Menace qualifiée transmise par la<br/>détection, danger immédiat signalé par<br/>la collecte ou signalement humain</small>"]
 
 X2{"2. Danger immédiat ?" }
 
@@ -16,9 +16,9 @@ B["4. Constitution du dossier d'alerte<br/><small>Faits, sources, localisation,<
 
 C["5. Qualification de la nature de l'alerte<br/><small>Sécurité, logistique, sanitaire,<br/>technique, informationnelle ou opérationnelle</small>"]
 
-D["6. Évaluation de la gravité<br/><small>Impact potentiel, population exposée,<br/>moyens menacés et cinétique</small>"]
+D["6. Évaluation de la gravité<br/><small>Criticité reprise de la détection,<br/>complétée de la population exposée,<br/>des moyens menacés et de la cinétique</small>"]
 
-E["7. Évaluation du niveau de confiance<br/><small>Fiabilité des sources, convergence des indices<br/>et contradictions éventuelles</small>"]
+E["7. Évaluation du niveau de confiance<br/><small>Confiance reprise de la détection,<br/>contradictions et indices apparus<br/>depuis</small>"]
 
 F["8. Validation humaine de l'alerte<br/><small>Contrôle par l'analyste, l'officier de permanence<br/>ou l'autorité de veille</small>"]
 
@@ -56,15 +56,15 @@ U["20. Chaîne d'alerte maîtrisée<br/><small>Du signal à la clôture, avec re
 %% CAPACITES SENTINEL DEFENSE
 %% =====================================================
 
-SA["SENTINEL DEFENSE<br/><b>Surveillance continue multi-source</b><br/><br/>• Seuils paramétrés par domaine<br/>• Détection d'anomalies statistiques<br/>• Repérage des récurrences<br/>• Signalements humains intégrés<br/>• Veille permanente sans interruption<br/><br/><b>Valeur ajoutée</b><br/>Le signal est détecté sans dépendre<br/>de la vigilance d'un seul observateur"]
+SA["SENTINEL DEFENSE<br/><b>Réception centralisée des signaux</b><br/><br/>• Menaces qualifiées reçues de la détection (detection : étape 11)<br/>• Danger immédiat signalé par la collecte (collecte : étape 5)<br/>• Signalements humains intégrés<br/>• Veille permanente sans interruption<br/><br/><b>Valeur ajoutée</b><br/>Aucun signal ne se perd<br/>entre la détection et l'alerte"]
 
 SB["SENTINEL DEFENSE<br/><b>Dossier d'alerte constitué automatiquement</b><br/><br/>• Faits déclencheurs et sources<br/>• Localisation et unités concernées<br/>• Événements comparables récents<br/>• Pièces justificatives rattachées<br/><br/><b>Valeur ajoutée</b><br/>L'analyste dispose immédiatement<br/>du contexte au lieu de le reconstituer"]
 
 SC["SENTINEL DEFENSE<br/><b>Qualification assistée de l'alerte</b><br/><br/>• Typologie institutionnelle des alertes<br/>• Rattachement au domaine compétent<br/>• Rapprochement avec les cas connus<br/>• Proposition de catégorie<br/><br/><b>Valeur ajoutée</b><br/>Orientation plus rapide vers<br/>la bonne chaîne de traitement"]
 
-SD["SENTINEL DEFENSE<br/><b>Échelle de gravité normalisée</b><br/><br/>• Impact potentiel évalué<br/>• Population et moyens exposés<br/>• Cinétique de la menace<br/>• Zone et mission concernées<br/>• Proposition de niveau de gravité<br/><br/><b>Valeur ajoutée</b><br/>Gravité appréciée selon les mêmes critères<br/>d'une unité à l'autre"]
+SD["SENTINEL DEFENSE<br/><b>Échelle de gravité normalisée</b><br/><br/>• Criticité reprise de la détection (detection : étape 10)<br/>• Population et moyens exposés<br/>• Cinétique de la menace<br/>• Zone et mission concernées<br/>• Proposition de niveau de gravité<br/><br/><b>Valeur ajoutée</b><br/>Gravité appréciée selon les mêmes critères<br/>d'une unité à l'autre"]
 
-SE["SENTINEL DEFENSE<br/><b>Évaluation du niveau de confiance</b><br/><br/>• Fiabilité déclarée des sources<br/>• Convergence des indices<br/>• Contradictions signalées<br/>• Ancienneté des informations<br/><br/><b>Valeur ajoutée</b><br/>La décision distingue le fait établi<br/>de l'indice isolé"]
+SE["SENTINEL DEFENSE<br/><b>Évaluation du niveau de confiance</b><br/><br/>• Confiance reprise de la détection (detection : étape 10)<br/>• Indices nouveaux et leur convergence<br/>• Contradictions apparues depuis<br/>• Ancienneté des informations<br/><br/><b>Valeur ajoutée</b><br/>La décision distingue le fait établi<br/>de l'indice isolé"]
 
 SF["SENTINEL DEFENSE<br/><b>Dossier de confirmation pour l'autorité de veille</b><br/><br/>• Signal et éléments de preuve<br/>• Gravité et confiance proposées<br/>• Précédents comparables<br/>• Conséquences d'une non-prise en compte<br/><br/><b>Valeur ajoutée</b><br/>La confirmation reste humaine,<br/>mais documentée et rapide"]
 

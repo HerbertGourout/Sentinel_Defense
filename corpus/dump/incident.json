@@ -104,10 +104,10 @@
    "ref": "C07",
    "title": "Révocation d'urgence des accès",
    "bullets": [
-    "Retrait immédiat des droits",
+    "Retrait immédiat des droits, par le même mécanisme que le retrait des habilitations",
     "Invalidation des sessions actives",
     "Rappel des versions déjà diffusées",
-    "Retrait des copies hors ligne à la reconnexion",
+    "Effet durable instruit au registre (habilitations : étape 2)",
     "Journalisation de chaque révocation"
    ],
    "valeur": "Ce qui a été diffusé peut être rappelé, y compris sur les terminaux déconnectés",
@@ -418,13 +418,13 @@
    "num": "6",
    "title": "Mesures conservatoires immédiates",
    "nature": "Gouvernance / sécurité",
-   "desc": "Isolement du système, gel des comptes concernés et suspension des diffusions en cours"
+   "desc": "Isolement du système, gel des comptes concernés, suspension des diffusions ; une atteinte à la disponibilité est signalée à la continuité"
   },
   {
    "num": "7",
    "title": "Révocation et suspension des accès",
    "nature": "Gouvernance / sécurité",
-   "desc": "Retrait des droits, rappel des versions diffusées et invalidation des sessions actives"
+   "desc": "Retrait des droits, rappel des versions diffusées, invalidation des sessions ; effet durable instruit au registre des habilitations"
   },
   {
    "num": "8",

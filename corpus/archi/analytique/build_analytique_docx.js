@@ -17,6 +17,8 @@ const { DOCS, build } = require('../map_services.js');
 // « 22 logigrammes » après le passage à 129 et à 25
 const N_IND = DATA.indicators.length;
 const N_WF = Object.keys(DOCS).length;
+const N_TB = AN.DASHBOARDS.length, N_BILAN = AN.DASHBOARDS.filter(d => d.origine === 'bilan').length;
+const Maj = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const N_SVC = Object.values(build().dumps).reduce((a, d) => a + d.services.length, 0);
 const { C, t, p, cell, row, h1, h2, body, badge, headRow, widths, txt, bullets, band, spacer, bd, NOB, TABLE_NOB, unsplittable } = K;
 
@@ -92,7 +94,7 @@ Cc.push(new Table({ columnWidths: mW, width: { size: W, type: WidthType.DXA }, r
 
 // ---- 4. familles
 Cc.push(h1('4', "Sept familles de tableaux de bord, par rôle : les mêmes données, des vues adaptées"));
-Cc.push(body(t("Sept familles plutôt que vingt-trois écrans : chaque famille répond à un rôle, couvre des maillons, et se nourrit des mêmes indicateurs et des mêmes produits que les autres, et non des chiffres différents selon la direction. Les comptes sont ceux des indicateurs de pilotage existants ; la colonne « ce qui manque » renvoie aux indicateurs de bout en bout (section 6) et au registre des points.", { size: 10, color: C.ink2 })));
+Cc.push(body(t("Sept familles plutôt qu'un écran par tableau : chaque famille répond à un rôle, couvre des maillons, et se nourrit des mêmes indicateurs et des mêmes produits que les autres, et non des chiffres différents selon la direction. Les comptes sont ceux des indicateurs de pilotage existants ; la colonne « ce qui manque » renvoie aux indicateurs de bout en bout (section 6) et au registre des points.", { size: 10, color: C.ink2 })));
 const fW = widths(W, [15, 15, 8, 6, 34, 22]);
 const fRows = [headRow(['Famille', 'Rôles', 'Maillons', 'Indic.', 'Produits de situation et services du corpus', 'Ce qui manque'], fW)];
 for (const f of AN.FAMILLES) {
@@ -110,8 +112,9 @@ for (const f of AN.FAMILLES) {
 }
 Cc.push(new Table({ columnWidths: fW, width: { size: W, type: WidthType.DXA }, rows: fRows }));
 
-// ---- 5. les 23 tableaux rebasés
-Cc.push(h1('5', "Les vingt-trois tableaux proposés, confrontés au corpus"));
+// ---- 5. les tableaux rebasés : ceux de la proposition, puis ceux du bilan
+Cc.push(h1('5', `${Maj(CT.lettres(N_TB))} tableaux de bord, confrontés au corpus`));
+Cc.push(body(t(`Les tableaux 1 à ${N_TB - N_BILAN} viennent de la proposition analysée ; les ${CT.lettres(N_BILAN)} suivants ont été ajoutés au bilan des tableaux indispensables, pour couvrir la permanence, les besoins de renseignement, le terrain, la lecture automatique et l'exploitation de la plateforme.`, { size: 10, color: C.ink2 })));
 Cc.push(body(t("Pour chaque tableau : la famille et le maillon, ce que le corpus fournit déjà, produit d'un logigramme ou indicateurs, et le statut. « Produit existant » : le logigramme le décrit comme sortie ; « indicateurs existants » : les mesures sont définies et rattachées à une étape ; « partiel » : une part relève de données ou de règles non décrites ; « à créer » : il n'existe qu'avec les indicateurs de bout en bout ; « plateforme » : hors chaîne métier, couche d'observabilité.", { size: 10, color: C.ink2 })));
 const dW = widths(W, [4, 16, 7, 8, 38, 9, 18]);
 const dRows = [headRow(['N°', 'Tableau', 'Famille', 'Maillon', 'Ce que le corpus fournit', 'Statut', 'Note'], dW)];

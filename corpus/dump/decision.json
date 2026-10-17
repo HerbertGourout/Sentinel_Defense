@@ -16,9 +16,8 @@
    "ref": "C01",
    "title": "Construction automatique de la situation",
    "bullets": [
-    "Consolidation multi-sources",
-    "Historique des événements",
-    "Situation géographique",
+    "Situation consolidée reprise de la recherche (recherche : étape 12)",
+    "Alertes et produits d'intelligence",
     "Situation logistique",
     "Situation des unités"
    ],
@@ -155,7 +154,7 @@
    "num": "2",
    "title": "Consolidation de la situation",
    "nature": "Étape métier",
-   "desc": "Faits validés, événements, historique, alertes, produits d'intelligence, cartes et contexte"
+   "desc": "Situation reprise de la recherche, complétée des alertes, des produits d'intelligence, des cartes et de la situation des moyens"
   },
   {
    "num": "3",

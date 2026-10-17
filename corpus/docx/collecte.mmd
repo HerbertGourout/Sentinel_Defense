@@ -16,9 +16,9 @@ flowchart TB
 
     H["8A. Transmission immédiate<br/><small>Envoi sécurisé vers l'échelon autorisé</small>"]
 
-    I["8B. Conservation locale temporaire<br/><small>Travail hors ligne et mise en attente</small>"]
+    I["8B. Conservation locale temporaire<br/><small>Travail hors ligne et mise en attente,<br/>assurés par le logigramme hors ligne</small>"]
 
-    J["9. Synchronisation différée<br/><small>Reprise automatique lorsque<br/>la connectivité revient</small>"]
+    J["9. Synchronisation différée<br/><small>Reprise au retour du réseau, assurée<br/>par la synchronisation du logigramme<br/>hors ligne</small>"]
 
     K["10. Réception par l'échelon destinataire<br/><small>Contrôle de réception et intégration<br/>dans le circuit de traitement</small>"]
 
@@ -36,13 +36,13 @@ flowchart TB
 
     SF["SENTINEL DEFENSE<br/><b>Sécurisation de la transmission</b><br/><br/>• Chiffrement de l'information<br/>• Contrôle d'intégrité<br/>• Protection des pièces jointes<br/>• Classification initiale<br/>• Journalisation du transfert<br/><br/><b>Valeur ajoutée</b><br/>Réduction des risques de perte,<br/>d'altération et de diffusion non maîtrisée"]
 
-    SG["SENTINEL DEFENSE<br/><b>Gestion automatique de la connectivité</b><br/><br/>• Détection de l'état du réseau<br/>• Choix entre envoi immédiat et attente<br/>• Reprise après interruption<br/>• Préservation de l'ordre des transmissions<br/><br/><b>Valeur ajoutée</b><br/>Le fonctionnement ne dépend plus<br/>d'une connexion permanente"]
+    SG["SENTINEL DEFENSE<br/><b>Gestion automatique de la connectivité</b><br/><br/>• État du réseau fourni par le logigramme hors ligne (offline : étape 6)<br/>• Choix entre envoi immédiat et attente<br/>• Préservation de l'ordre des transmissions<br/><br/><b>Valeur ajoutée</b><br/>Le fonctionnement ne dépend plus<br/>d'une connexion permanente"]
 
     SH["SENTINEL DEFENSE<br/><b>Transmission sécurisée et suivie</b><br/><br/>• Routage vers l'échelon autorisé<br/>• Suivi de progression<br/>• Gestion des erreurs d'envoi<br/>• Confirmation technique de réception<br/><br/><b>Valeur ajoutée</b><br/>Réduction du délai de transmission<br/>et visibilité sur le statut réel"]
 
-    SI["SENTINEL DEFENSE<br/><b>Mode hors ligne opérationnel</b><br/><br/>• Stockage local chiffré<br/>• File d'attente sécurisée<br/>• Consultation des éléments disponibles<br/>• Protection contre la perte de données<br/><br/><b>Valeur ajoutée</b><br/>Continuité de la collecte dans les zones<br/>isolées ou à connectivité instable"]
+    SI["SENTINEL DEFENSE<br/><b>Mode hors ligne opérationnel</b><br/><br/>• Bascule sur le fonctionnement hors ligne (offline : étapes 7B à 9)<br/>• Stockage local chiffré commun<br/>• File d'attente des comptes rendus<br/>• Protection contre la perte de données<br/><br/><b>Valeur ajoutée</b><br/>Continuité de la collecte dans les zones<br/>isolées ou à connectivité instable"]
 
-    SJ["SENTINEL DEFENSE<br/><b>Synchronisation différée</b><br/><br/>• Reprise automatique des transmissions<br/>• Contrôle d'intégrité avant envoi<br/>• Détection des conflits<br/>• Gestion des nouvelles versions<br/><br/><b>Valeur ajoutée</b><br/>Suppression des ressaisies après coupure<br/>et réduction du risque de perte"]
+    SJ["SENTINEL DEFENSE<br/><b>Synchronisation différée</b><br/><br/>• Synchronisation assurée par le logigramme hors ligne (offline : étape 9)<br/>• Contrôle d'intégrité avant intégration<br/>• Gestion des nouvelles versions des comptes rendus<br/><br/><b>Valeur ajoutée</b><br/>Suppression des ressaisies après coupure<br/>et réduction du risque de perte"]
 
     SK["SENTINEL DEFENSE<br/><b>Réception et intégration contrôlées</b><br/><br/>• Vérification du destinataire<br/>• Contrôle de l'intégrité reçue<br/>• Enregistrement du statut de réception<br/>• Mise à disposition du circuit suivant<br/><br/><b>Valeur ajoutée</b><br/>Le document entre immédiatement dans<br/>un processus maîtrisé et traçable"]
 

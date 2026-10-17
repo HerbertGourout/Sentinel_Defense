@@ -117,6 +117,13 @@ const PASSAGES = [
   { de: 'execution 17', vers: 'memoire 1', nature: 'suite', cite: "Compte rendu d'exécution" },
   { de: 'decision 8', vers: 'recherche 1', nature: 'suite', cite: "Demande du commandement" },
   { de: 'decision 8', vers: 'geospatial 1', nature: 'suite', cite: "demande du commandement" },
+  // chevauchements résolus (17 octobre 2026) : le logigramme qui refaisait le travail d'un autre y renvoie
+  { de: 'diffusion 5', vers: 'acces 1', nature: 'suite', cite: "contrôle des accès" },
+  { de: 'memoire 11', vers: 'geospatial 3', nature: 'appui', cite: "mémoire nationale" },
+  { de: 'geospatial 14', vers: 'production 7', nature: 'appui', cite: "analyse géospatiale" },
+  { de: 'incident 7', vers: 'habilitations 2', nature: 'suite', cite: "registre des habilitations" },
+  { de: 'incident 6', vers: 'continuite 9', nature: 'suite', cite: "signalée à la continuité" },
+  { de: 'continuite 10', vers: 'incident 1', nature: 'suite', cite: "signalée comme incident" },
 ];
 
 const NATURES = ['suite', 'appui'];

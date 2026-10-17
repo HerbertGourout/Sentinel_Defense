@@ -6,9 +6,20 @@ ce SVG est le visuel exécutif : bandes pleine largeur pour les couches habilita
 et transverses, palette du corpus, aucun chevauchement possible puisque chaque
 position est calculée.
 """
+import json
+import re
+import subprocess
 from pathlib import Path
 
-W, H = 1800, 980
+HERE = Path(__file__).parent
+# le retour CS02 vers CS01 et le nombre de logigrammes sont lus dans content.js, la source unique
+_js = "const c=require('./content.js');console.log(JSON.stringify({DEPS:c.DEPS,N:c.COMPTES.logigrammes}))"
+DATA = json.loads(subprocess.run(["node", "-e", _js], cwd=HERE, capture_output=True,
+                                 text=True, encoding="utf-8", check=True).stdout)
+RETOUR = next(d for d in DATA["DEPS"] if d["de"] == "CS02" and d["vers"] == "CS01")
+RETOUR_TXT = re.sub(r"\s*\([^)]*\)", "", RETOUR["quoi"].split(" : ", 1)[-1]).strip()
+
+W, H = 1800, 1020
 M = 40
 FONT = "'Bell MT', Carlito, Calibri, 'Liberation Sans', Arial, sans-serif"
 
@@ -66,6 +77,8 @@ def band(x, y, w, h, title, fill, stroke, title_color):
 
 add(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">')
 add(f'<rect width="{W}" height="{H}" fill="{C["white"]}"/>')
+add(f'<defs><marker id="retour" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+    f'<path d="M0,0 L10,5 L0,10 z" fill="{C["lrn_stroke"]}"/></marker></defs>')
 
 # ---- en-tête ----------------------------------------------------------
 text(M, 42, "SENTINEL DEFENSE  ·  CAPABILITY MAP  ·  NIVEAU 1", size=13, weight="bold", fill=C["accent"], spacing=1.8)
@@ -73,7 +86,7 @@ text(W - M, 42, "Quelles capacités souveraines l'État acquiert-il ?", size=14,
 add(f'<line x1="{M}" y1="54" x2="{W - M}" y2="54" stroke="{C["line"]}" stroke-width="1"/>')
 
 # ---- bande cœur de mission --------------------------------------------
-by, bh = 92, 318
+by, bh = 92, 358
 band(M, by, W - 2 * M, bh, "CAPACITÉS DE CŒUR DE MISSION  ·  du besoin exprimé à l'action exécutée",
      C["core_band"], C["core_stroke"], C["core_stroke"])
 n = len(CORE); gap = 26; inner = W - 2 * M - 2 * 28
@@ -91,8 +104,16 @@ for i, (cid, name, effet) in enumerate(CORE):
         cx = x + bw + gap / 2
         add(f'<path d="M {cx - 5} {byy + bhh / 2 - 9} L {cx + 4} {byy + bhh / 2} L {cx - 5} {byy + bhh / 2 + 9}" fill="none" stroke="{C["muted2"]}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>')
 
+# ---- boucle de retour CS02 vers CS01 : l'information validée revient au besoin ----------
+x1 = bx0; x2 = bx0 + bw + gap
+xa, xb, yb = x2 + bw * 0.3, x1 + bw * 0.7, byy + bhh
+add(f'<path d="M {xa} {yb + 4} C {xa} {yb + 46}, {xb} {yb + 46}, {xb} {yb + 10}" fill="none" stroke="{C["lrn_stroke"]}" '
+    f'stroke-width="2.6" stroke-dasharray="4 4" marker-end="url(#retour)"/>')
+text(xa + 14, yb + 28, "Boucle de retour", size=13, weight="bold", fill=C["lrn_stroke"])
+text(xa + 14, yb + 46, RETOUR_TXT[0].upper() + RETOUR_TXT[1:] + " : elle revient évaluer la couverture du besoin.", size=13, fill=C["lrn_stroke"], italic=True)
+
 # ---- bande habilitante --------------------------------------------------
-hy, hh = 448, 118
+hy, hh = 488, 118
 band(M, hy, W - 2 * M, hh, "CAPACITÉ HABILITANTE  ·  connaissance et continuité",
      C["hab_band"], C["hab_stroke"], C["hab_badge"])
 rect(M + 28, hy + 30, W - 2 * M - 56, 62, C["hab_fill"], C["hab_stroke"], sw=2, r=8)
@@ -102,7 +123,7 @@ text(M + 122, hy + 78, "Un patrimoine informationnel durable, relié, versionné
      size=13.5, fill=C["ink2"], italic=True)
 
 # ---- bande transverse ---------------------------------------------------
-ty, th = 604, 236
+ty, th = 644, 236
 band(M, ty, W - 2 * M, th, "CAPACITÉS TRANSVERSES  ·  couvrent l'ensemble des capacités de mission",
      C["gov_band"], C["gov_stroke"], C["gov_badge"])
 for j, (cid, fill, stroke, bdg, name, desc) in enumerate([
@@ -120,7 +141,7 @@ for j, (cid, fill, stroke, bdg, name, desc) in enumerate([
     text(M + 122, y + 56, desc, size=13.5, fill=C["ink2"], italic=True)
 
 # ---- légende ------------------------------------------------------------
-ly = 880
+ly = 920
 add(f'<line x1="{M}" y1="{ly - 22}" x2="{W - M}" y2="{ly - 22}" stroke="{C["line"]}" stroke-width="1"/>')
 text(M, ly + 4, "Légende", size=13, weight="bold", fill=C["ink"], spacing=1)
 lx = M + 110
@@ -130,9 +151,12 @@ for lab, fill, stroke in [("Cœur de mission", C["core_fill"], C["core_stroke"])
     text(lx + 44, ly + 3, lab, size=13.5, fill=C["ink2"])
     lx += 44 + len(lab) * 7.2 + 42
 add(f'<path d="M {lx} {ly - 2} l 9 -9 l 9 9" fill="none" stroke="{C["muted2"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(90 {lx + 9} {ly - 2})"/>')
-text(lx + 30, ly + 3, "sens de lecture du cycle (les dépendances font l'objet d'une vue dédiée)", size=13.5, fill=C["ink2"])
+text(lx + 30, ly + 3, "sens de lecture du cycle", size=13.5, fill=C["ink2"])
+lx += 30 + 24 * 7.2 + 36
+add(f'<line x1="{lx}" y1="{ly - 2}" x2="{lx + 34}" y2="{ly - 2}" stroke="{C["lrn_stroke"]}" stroke-width="2.6" stroke-dasharray="4 4"/>')
+text(lx + 44, ly + 3, "boucle de retour (toutes les dépendances : vue dédiée)", size=13.5, fill=C["ink2"])
 
-text(M, ly + 40, "Niveau 1, capacités souveraines  ·  Niveau 2, sous-capacités  ·  Niveau 3 (logigrammes opérationnels (25 documents)  ·  Niveau 4) services habilitants SENTINEL DEFENSE",
+text(M, ly + 40, f"Niveau 1, capacités souveraines  ·  Niveau 2, sous-capacités  ·  Niveau 3, logigrammes opérationnels ({DATA['N']} documents)  ·  Niveau 4, services habilitants SENTINEL DEFENSE",
      size=12.5, fill=C["muted"])
 text(W - M, ly + 40, "Proposé par HIDIYA  ·  DIFFUSION RESTREINTE", size=12.5, fill=C["muted"], anchor="end")
 

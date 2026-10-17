@@ -312,6 +312,7 @@
    "ref": "C21",
    "title": "Réponse directe depuis la mémoire nationale",
    "bullets": [
+    "Recherche par le service commun de recherche (recherche C04)",
     "Éléments déjà validés",
     "Sources et date de validité",
     "Limites et incertitudes connues",
@@ -418,7 +419,7 @@
    "num": "5",
    "title": "Confrontation au fonds et identification des lacunes",
    "nature": "Gouvernance / sécurité",
-   "desc": "Ce que la mémoire nationale contient déjà, ce qui manque et ce qui est périmé"
+   "desc": "Ce que la mémoire nationale contient déjà, ce qui manque et ce qui est périmé, par le service commun de recherche"
   },
   {
    "num": "6",

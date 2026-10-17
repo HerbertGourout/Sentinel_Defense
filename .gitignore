@@ -20,3 +20,4 @@ app/test/preview/
 corpus/video/
 # réglages locaux de Visual Studio
 .vs/
+corpus/archi/diagnostic/questionnaire.json

@@ -35,7 +35,7 @@ module.exports = {
     enjeu: 'Ce logigramme est une chaîne de contrôles successifs avant toute transmission : classification, périmètre, habilitations, besoin d\'en connaître, puis décision d\'accès explicable. Ses briques dominantes sont un moteur de politiques qui rend des décisions motivées, la préparation de versions adaptées par destinataire, la transmission chiffrée et signée sur canal autorisé, et une preuve de diffusion conservée. La difficulté tient à la révocation : rappeler une version déjà reçue suppose que chaque copie soit connue et atteignable.',
     profils: [
       { id: 'arch-securite', role: 'Conçoit la chaîne de contrôle avant transmission, le choix du canal selon la classification et le mécanisme de suspension et de rappel des versions diffusées.', services: ['C02', 'C05', 'C06', 'C10', 'C15', 'C17'] },
-      { id: 'ing-securite', role: 'Écrit les politiques d\'accès par habilitation, fonction, mission et statut du terminal, et produit pour chaque destinataire une décision motivée : autoriser, autoriser sous conditions, exiger une approbation ou refuser avec justification.', services: ['C05', 'C06', 'C07', 'C09', 'C15', 'C16'] },
+      { id: 'ing-securite', role: 'Écrit les règles de diffusion propres au canal et à la version autorisée, et applique pour chaque destinataire la décision rendue par le contrôle des accès : autoriser, autoriser sous conditions, exiger une approbation ou refuser avec justification.', services: ['C05', 'C06', 'C07', 'C09', 'C15', 'C16'] },
       { id: 'expert-crypto', role: 'Valide le chiffrement, le contrôle d\'intégrité et la signature des transmissions, et la gestion des clés par canal.', services: ['C11'] },
       { id: 'integrateur-processus', role: 'Réalise le processus exécutable : dossier de diffusion, contrôles successifs, demande d\'approbation exceptionnelle, transmission, accusé, relance et escalade, réévaluation des droits.', services: ['C01', 'C03', 'C09', 'C12', 'C15', 'C16', 'C17'] },
       { id: 'dev-backend', role: 'Réalise l\'identification des destinataires à partir de l\'annuaire et des groupes, la préparation de la version autorisée avec masquage de champs et retrait d\'annexes, et le suivi du statut d\'envoi avec reprise.', services: ['C03', 'C04', 'C08', 'C11', 'C12'] },
@@ -49,7 +49,7 @@ module.exports = {
       { id: 'autorite-securite', role: 'Fixe les règles de classification et de déclassification, la liste des canaux homologués par niveau et l\'autorité compétente pour les accès exceptionnels.', services: ['C02', 'C09', 'C10'] },
     ],
     outils: [
-      { id: 'politiques', usage: 'Évalue habilitation, besoin d\'en connaître, classification et canal pour chaque destinataire, et rend une décision motivée.', services: ['C02', 'C05', 'C06', 'C07', 'C10', 'C15', 'C16'] },
+      { id: 'politiques', usage: 'Transmet au contrôle des accès la demande de chaque destinataire, applique la décision rendue et les règles de canal selon la classification.', services: ['C02', 'C05', 'C06', 'C07', 'C10', 'C15', 'C16'] },
       { id: 'identites', usage: 'Fournit l\'identité, la fonction, l\'unité d\'affectation et la validité du compte de chaque destinataire.', services: ['C04', 'C05'] },
       { id: 'moteur-processus', usage: 'Porte le dossier de diffusion, la demande d\'approbation, les relances et escalades de réception, la réévaluation périodique et la révocation.', services: ['C01', 'C03', 'C09', 'C12', 'C15', 'C16', 'C17'] },
       { id: 'expurgation', usage: 'Masque les champs et retire les annexes que le destinataire n\'a pas à connaître dans la version préparée.', services: ['C08'] },
@@ -129,7 +129,7 @@ module.exports = {
     enjeu: 'Ce logigramme demande d\'agir avant de comprendre : confinement et révocation d\'urgence doivent s\'appliquer sans attendre l\'investigation, y compris sur les terminaux déconnectés. Il s\'appuie ensuite sur le journal d\'audit pour reconstituer précisément le périmètre exposé, puis sur un dossier d\'incident qui porte notification, investigation, remédiation et clôture. La difficulté tient à l\'enchaînement de décisions humaines sous contrainte de délai, et à la conservation des preuves pendant que l\'on agit.',
     profils: [
       { id: 'analyste-soc', role: 'Qualifie les signalements, propose le niveau de gravité, conduit l\'investigation sur les traces immuables et contrôle l\'efficacité des mesures.', services: ['C01', 'C02', 'C03', 'C13', 'C17', 'C19'] },
-      { id: 'arch-securite', role: 'Conçoit les mécanismes de confinement et de révocation d\'urgence, et l\'enchaînement entre détection, audit et réponse.', services: ['C06', 'C07', 'C08'] },
+      { id: 'arch-securite', role: 'Conçoit le confinement et la révocation d\'urgence, réalisée par le mécanisme commun de retrait des habilitations, et l\'enchaînement entre détection, audit, réponse et continuité.', services: ['C06', 'C07', 'C08'] },
       { id: 'ing-securite', role: 'Réalise le gel des comptes, l\'invalidation des sessions, le blocage des exports et le rappel des versions diffusées, chacun journalisé.', services: ['C06', 'C07', 'C16'] },
       { id: 'ing-infra', role: 'Prépare l\'isolement d\'un système concerné et la restauration contrôlée du service normal.', services: ['C06', 'C16'] },
       { id: 'integrateur-processus', role: 'Réalise le dossier d\'incident exécutable : confirmation, investigation préalable, classement, notification, plan, validation, mise en œuvre, réouverture si récidive, clôture.', services: ['C04', 'C05', 'C10', 'C11', 'C12', 'C14', 'C15', 'C16', 'C17', 'C18', 'C19', 'C20'] },
@@ -148,7 +148,7 @@ module.exports = {
       { id: 'journal-audit', usage: 'Fournit les traces immuables qui reconstituent le périmètre exposé et la chronologie des actions de l\'auteur.', services: ['C08', 'C13', 'C22'] },
       { id: 'moteur-processus', usage: 'Porte la confirmation, les décisions de notification et de validation, les délais réglementaires, la mise en œuvre mesure par mesure et la réouverture si récidive.', services: ['C03', 'C04', 'C09', 'C10', 'C11', 'C14', 'C15', 'C16', 'C17'] },
       { id: 'identites', usage: 'Gèle les comptes impliqués et invalide les sessions actives.', services: ['C06', 'C07'] },
-      { id: 'politiques', usage: 'Retire immédiatement les droits, suspend les diffusions en cours et bloque exports et téléchargements.', services: ['C06', 'C07'] },
+      { id: 'politiques', usage: 'Retire immédiatement les droits par le mécanisme commun de retrait, suspend les diffusions en cours et bloque exports et téléchargements.', services: ['C06', 'C07'] },
       { id: 'gestion-terminaux', usage: 'Retire les copies hors ligne et efface à distance un terminal perdu ou volé, dès sa reconnexion.', services: ['C01', 'C07'] },
       { id: 'renseignement-menace', usage: 'Rapproche l\'incident d\'incidents comparables et partage les indicateurs de menace retenus.', services: ['C02', 'C13'] },
       { id: 'messagerie-securisee', usage: 'Transmet la notification aux autorités compétentes et conserve l\'accusé de réception.', services: ['C11'] },

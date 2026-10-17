@@ -16,15 +16,14 @@
  "services": [
   {
    "ref": "C01",
-   "title": "Surveillance continue multi-source",
+   "title": "Réception centralisée des signaux",
    "bullets": [
-    "Seuils paramétrés par domaine",
-    "Détection d'anomalies statistiques",
-    "Repérage des récurrences",
+    "Menaces qualifiées reçues de la détection (detection : étape 11)",
+    "Danger immédiat signalé par la collecte (collecte : étape 5)",
     "Signalements humains intégrés",
     "Veille permanente sans interruption"
    ],
-   "valeur": "Le signal est détecté sans dépendre de la vigilance d'un seul observateur",
+   "valeur": "Aucun signal ne se perd entre la détection et l'alerte",
    "steps": [
     "1"
    ]
@@ -61,7 +60,7 @@
    "ref": "C04",
    "title": "Échelle de gravité normalisée",
    "bullets": [
-    "Impact potentiel évalué",
+    "Criticité reprise de la détection (detection : étape 10)",
     "Population et moyens exposés",
     "Cinétique de la menace",
     "Zone et mission concernées",
@@ -76,9 +75,9 @@
    "ref": "C05",
    "title": "Évaluation du niveau de confiance",
    "bullets": [
-    "Fiabilité déclarée des sources",
-    "Convergence des indices",
-    "Contradictions signalées",
+    "Confiance reprise de la détection (detection : étape 10)",
+    "Indices nouveaux et leur convergence",
+    "Contradictions apparues depuis",
     "Ancienneté des informations"
    ],
    "valeur": "La décision distingue le fait établi de l'indice isolé",
@@ -381,7 +380,7 @@
    "num": "1",
    "title": "Signal déclencheur",
    "nature": "Étape métier",
-   "desc": "Dépassement de seuil, anomalie détectée, récurrence observée ou signalement humain"
+   "desc": "Menace qualifiée transmise par la détection, danger immédiat signalé par la collecte ou signalement humain"
   },
   {
    "num": "2",
@@ -417,13 +416,13 @@
    "num": "6",
    "title": "Évaluation de la gravité",
    "nature": "Étape métier",
-   "desc": "Impact potentiel, population exposée, moyens menacés et cinétique"
+   "desc": "Criticité reprise de la détection, complétée de la population exposée, des moyens menacés et de la cinétique"
   },
   {
    "num": "7",
    "title": "Évaluation du niveau de confiance",
    "nature": "Étape métier",
-   "desc": "Fiabilité des sources, convergence des indices et contradictions éventuelles"
+   "desc": "Confiance reprise de la détection, contradictions et indices apparus depuis"
   },
   {
    "num": "8",

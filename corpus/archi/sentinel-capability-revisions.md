@@ -5,6 +5,183 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 17 octobre 2026 (soir) : alignements avant consolidation
+
+- Sous-capacités (`content.js`) : descriptions de CS04.4 (lieux repris de CS02), CS05.5 (gravité et confiance
+  reprises de la détection), CS07.1 (situation reprise de CS04) et CS09.2 (décision demandée au contrôle des
+  accès) alignées sur les points 26 à 36 ; les intitulés ne changent pas.
+- Fiches de capacité (`fiches_content.js`) : CS01 (hors ligne porté par offline), CS02 (preuve d'officialisation,
+  conservation par CS03), CS04 (ambiguïtés de lieux restantes), CS07 (situation reprise de CS04).
+- Date du corpus : `build_graph.js` la lit dans la dernière entrée datée de ce journal ; elle était écrite en
+  dur au 26 septembre 2026. L'explorateur affiche désormais « corpus du 17 octobre 2026 ».
+- Mission : capture du registre de l'explorateur refaite (36 points, point 35 ouvert) ; présentations de
+  projection régénérées depuis le graphe, et leurs PDF.
+- CLAUDE.md : règle « pas de doublon entre logigrammes », date du corpus, documents dérivés ajoutés.
+
+## 17 octobre 2026 (suite) : chevauchements entre logigrammes, analyse et résolution
+
+Analyse systématique : chaque service comparé à tous les services des autres logigrammes (intitulé et puces,
+183 paires proches) et chaque étape à toutes les autres, puis examen paire par paire au regard des passages
+déclarés. Quatre familles : vrais doublons, frontières sans passage, contrôles successifs, mécanismes communs.
+
+- **Registre, points 26 à 36** (neuf « Décision prise », un « À confirmer », une règle) : détection et alertes ;
+  collecte et hors ligne ; diffusion et contrôle des accès ; structuration et géospatial (lieux) ; recherche et
+  aide à la décision (situation) ; géospatial et production (cartes) ; révocation d'urgence et habilitations ;
+  validation et mémoire (archivage) ; orientation et recherche (service commun de recherche, aiguillage des
+  besoins) ; incident et continuité (point 35, à confirmer : arbitrage entre preuves et rétablissement, à
+  instruire avec l'autorité de sécurité ; instruit par la composante c3) ; contrôles successifs (classification,
+  complétude, corrections). Production et BRQ (point 1) et exécution et logistique (point 3) étaient déjà au
+  registre.
+- **Logigrammes** (33 modifications dans 10 sources `.mmd`) : alertes C01 devient « Réception centralisée des
+  signaux », étapes 1, 6 et 7 et services C04, C05 reprennent la détection ; collecte 8B, 9 et services C06, C08,
+  C09 renvoient au logigramme offline ; diffusion 5, 6 et services C05, C06, C07 (« Application de la décision
+  d'accès ») renvoient au contrôle des accès ; geospatial 3 à 5 et C04, C05 reprennent la structuration ;
+  decision 2 et C01 reprennent la recherche ; production 7 et C07 reprennent les cartes géospatiales ;
+  incident 6, 7 et C07 ; validation 15 renommée « Officialisation et versement à la mémoire » ; orientation 5
+  et C21 ; continuite 10 et 14. Références Word des dix logigrammes renouvelées ; recueil régénéré.
+- **Passages** : six ajoutés (diffusion 5 vers acces 1, memoire 11 vers geospatial 3, geospatial 14 vers
+  production 7, incident 7 vers habilitations 2, incident 6 vers continuite 9, continuite 10 vers incident 1).
+- **Profils et outils** : chapitre « Les composants communs » (onze composants : accusé de réception, délais
+  et escalade, ouverture et clôture, dossier et décision bornée, décision d'accès, retrait des accès, recherche
+  dans le fonds, hors ligne, journalisation, échelles, retour d'expérience local), étapes vérifiées dans le
+  graphe ; dix-sept rôles et usages alignés.
+- **Application** : le test qui comptait les points concernant CS09 passe de 14 à 18.
+- **Discours des logigrammes** (interne) : source alignée et document 04 régénéré.
+
+## 17 octobre 2026 : frontière qualification et structuration, une seule lecture du contenu
+
+Question du commanditaire : qualifier une photo suppose d'en extraire des données ; n'y a-t-il pas chevauchement
+avec la structuration, qui commence par la reconnaissance du contenu ? Constat : oui. Qualification C03 et
+structuration C01 détectaient toutes deux le type de document ; qualification C02 et structuration C01 évaluaient
+toutes deux la qualité ; qualification C04 et C06 vérifiaient les champs attendus et les termes critiques avant
+toute lecture, que seule la structuration faisait (étapes 4 et 5).
+
+- Retenu (option A) : la qualification fait une **lecture préliminaire**, conservée ; la structuration la reprend
+  sans refaire la reconnaissance. Ordre des logigrammes et frontière CS01 / CS02 inchangés.
+- `qualification.mmd` : C03 porte la lecture préliminaire ; C04 et C06 s'appuient sur elle ; C05 compare aussi les
+  images. `structuration.mmd` : C01 reprend le format, le type et la qualité établis à la qualification, puis
+  analyse la mise en page et la langue et choisit la lecture complète. Références Word des deux logigrammes
+  renouvelées ; recueil des logigrammes régénéré.
+- Point 9 : « Hypothèse » sur les doublons devient « Décision prise » sur la frontière complète (une seule
+  lecture, deux niveaux de doublon). L'alternative écartée, placer la lecture avant la qualification, est notée.
+- Profils et outils : lecture préliminaire confiée à l'ingénieur document de la qualification, avec la
+  reconnaissance de texte et la transcription ; la structuration la reprend.
+- Modèle de données : objet « Lecture préliminaire » (naît à qualification 4, repris à structuration 2 et 4).
+- Discours des logigrammes (document interne, non suivi) : source mise à jour pour la qualification et la
+  structuration ; document 04 régénéré.
+
+## 16 octobre 2026 (soir, suite) : modèle conceptuel de données
+
+Nouveau document « Modèle conceptuel de données » (`archi/donnees/donnees_content.js`, générateur
+`build_donnees_docx.js`, ajouté à `build.sh docs`, déposé dans `docx/ref/capability/`).
+
+- 51 objets en 14 domaines (opérationnel, gouvernance et sécurité, technique, pilotage et préfiguration) et
+  8 référentiels partagés. Chaque objet porte ses attributs propres, ses états, l'étape qui le fait naître,
+  celles qui le font évoluer, ses relations et ses formes de stockage (candidats de Profils et outils).
+- Attributs communs (identifiant, classification, provenance, horodatages, identifiant de mission, version,
+  statut) et principes : aucun objet sans étape, original conservé, traces non modifiables, référentiels avec
+  propriétaire, un modèle commun et plusieurs formes de stockage.
+- Cycle de vie de l'information : état atteint à chacune des treize étapes, de « brute » à « officielle ».
+- Contrôles du générateur : chaque étape existe dans le graphe, chaque relation et chaque forme de stockage
+  existe, les 25 logigrammes créent ou font évoluer au moins un objet, aucun tiret long ni antithèse.
+- Écarts laissés visibles : la mission n'est créée par aucun logigramme (point 17) ; ligne de base, corpus de
+  test et données d'enquête naissent au diagnostic de la Phase 0.
+- Hors graphe : `DataAsset` reste vide (patrimoine réel, inventorié au ministère par le Data Assessment).
+  Faire entrer ces objets dans le graphe demanderait d'abord une évolution de `schema.md`.
+
+## 16 octobre 2026 (soir) : schéma des dépendances, toutes les boucles tracées
+
+Question du commanditaire : la carte des capacités, présentée de façon séquentielle, reste-t-elle valide alors
+que l'information collectée, qualifiée, structurée et validée revient au circuit de l'orientation ? Réponse : la
+carte (niveau 1) reste valide, elle dit ce que l'État acquiert et se lit dans le sens du cycle ; le schéma des
+dépendances, lui, ne montrait pas les boucles déclarées.
+
+- `build_deps_svg.py` trace désormais **toutes** les dépendances de `content.js` (DEPS) et échoue si l'une n'est
+  pas tracée ou si un lien tracé n'est pas déclaré. Les libellés sont lus dans DEPS (renvois d'étapes retirés).
+- Ajouts visibles : retour CS02 vers CS01 (seule une information validée est restituée au demandeur ; validation
+  étape 16, orientation étape 14), CS01 vers CS05 (danger immédiat), aller-retour CS01 et CS06 (question qui
+  appelle une analyse), CS07 vers CS04 (demande du commandement), CS03 vers CS01 (socle), CS10 vers CS03.
+- Corrigés : le schéma traçait un lien CS02 vers CS04 non déclaré (la connaissance officialisée va à CS03) et
+  faisait partir les retours de CS10 vers CS01 (ils vont à CS02, CS05 et CS09).
+- Document Étape 1 : le schéma était affiché avec un rapport hauteur sur largeur écrit en dur, qui l'écrasait de
+  moitié ; les proportions sont lues dans le PNG. La section 6 dit que le cycle se referme par des boucles.
+- **Carte des capacités (niveau 1)** : un arc « boucle de retour » de CS02 vers CS01, dont le texte est lu dans
+  DEPS, et une entrée de légende ; la carte des capacités elle-même ne change pas. Le pied de la carte, abîmé
+  par un remplacement mécanique des tirets, est rétabli, et le nombre de logigrammes y est lu dans COMPTES.
+  Proportions de l'image lues dans le PNG dans le document Étape 1.
+- **Annexe A.2** (`dependencies.mmd`) : les mêmes boucles y sont ajoutées.
+
+## 16 octobre 2026 (suite) : bilan des tableaux de bord indispensables
+
+Bilan des tableaux de bord, côté opérationnel et côté technique, confronté à l'architecture analytique
+(`archi/analytique/analytique_content.js`, document Architecture analytique).
+
+- **Sept tableaux ajoutés** (24 à 30, marqués `origine: 'bilan'`), absents de la proposition analysée :
+  besoins de renseignement et couverture (orientation), alertes actives et permanence (alertes), exploitation
+  et disponibilité de la plateforme (continuite), terrain et synchronisation hors ligne (offline), capacité et
+  ressources de calcul (point 20), chaîne logicielle et mise en service des versions (homologation et
+  composante c4), lecture automatique des documents (structuration). Chaque référence de service est vérifiée
+  par `build_graph.js`.
+- **Tableau 19** : la vue des habilitations est explicite (demandes incomplètes, revues dues, retraits en
+  attente, comptes sans titulaire) et cite habilitations C10, C14, C15, C20, C21, C23.
+- **Références périmées corrigées** après la renumérotation des logigrammes : supervision consolidée des
+  alertes en alertes C13 (C15 auparavant) ; tableau de couverture du plan en orientation C12 et mesure de la
+  couverture en C14 ; clôture des alertes en C17, contrôle d'efficacité des incidents en incident C17 ;
+  retrait effectif et absence d'accès résiduel en habilitations C20 et C21 ; ensemble de démarrage
+  « alertes C13–C17 ». Même correction dans la couche agentique (mémoire opérationnelle, moteur, terminaison).
+- **Nombre d'indicateurs calculé** : le corpus écrivait 111, 129 ou « cent vingt-neuf » selon les textes ; il
+  y en a 131. `COMPTES.indicateurs` (`content.js`) est vérifié par `build_graph.js` comme les logigrammes, les
+  étapes et les services, et les points 20 et 22, la fiche CS10, la couche agentique 10 et la synthèse
+  analytique le lisent. Le titre de la section 5 du document analytique compte les tableaux.
+
+## 16 octobre 2026 : diagnostic terrain, registre des hypothèses
+
+Premier document du kit d'enquête de la Phase 0 (composante c2) : le **registre des hypothèses** que le
+diagnostic terrain confirme, nuance ou infirme (`archi/diagnostic/hypotheses_content.js`, générateur
+`build_hypotheses_docx.js`, document déposé dans `docx/ref/capability/`).
+
+- 42 hypothèses en onze thèmes : naissance et forme des documents, circuits, délais et blocages, volumes et
+  qualité, archives, orientation, produits et diffusion, alerte, équipements et énergie, sécurité et accès,
+  adoption.
+- Chaque hypothèse porte son origine dans le cadre (rubrique du dossier de projet, logigramme, point
+  d'architecture, indicateur de bout en bout, ligne de base), la question de recherche, les méthodes
+  (questionnaire, entretien, groupe de discussion, observation, documents, inventaire), ce que l'on relève,
+  les niveaux, sites et populations, le critère de confirmation et l'effet sur le cadre si elle est infirmée.
+- Contrôles du générateur : chaque origine existe dans le corpus ; les logigrammes confrontés par c2, les
+  points d'architecture qu'elle instruit, ses indicateurs et les trois lignes de base sont tous couverts.
+- Aucun chiffre posé à l'avance : seules les hypothèses de dimensionnement du dossier (électricité, latence)
+  sont citées, à remplacer par les mesures. Aucun lieu, aucune unité, aucun nom : les sites restent des types.
+- Les instruments (questionnaire, guides d'entretien, grille d'observation) seront construits à partir de ce
+  registre, chaque question renvoyant à une hypothèse.
+- Le registre, relu par le commanditaire, est retenu tel quel.
+
+**Note méthodologique et plan d'échantillonnage** (`methode_content.js`, `build_methode_docx.js`) : objectifs,
+questions de recherche par thème, six méthodes reliées aux hypothèses qu'elles servent (comptées dans le
+registre), démarche par niveau, typologie des sites et types de documents repris du dossier de projet, effectifs
+proposés avec leur origine (un site par type ; 3 000 documents numérisés et 800 annotés, dans les fourchettes
+du dossier ; les autres effectifs restent des paramètres à fixer avec l'institution), critères de choix des
+sites, populations par fonction, déroulé, rôles, éthique et confidentialité, contrôle de la qualité, livrables.
+Trois hypothèses de priorité haute reposent sur une seule méthode (H10, H14, H17 : mesure directe) ; la note
+les signale.
+
+**Instruments d'enquête** (`instruments_content.js`, `build_instruments_docx.js`, `build_xlsform.py`) :
+questionnaire de 70 questions en dix sections, filtré par niveau ; huit guides d'entretien par population
+(ouverture commune, questions ouvertes, relances) ; guide du groupe de discussion ; grille d'observation pour
+six types de flux, avec les étapes des logigrammes de référence lues dans le graphe ; tableau de couverture
+des hypothèses. Le questionnaire existe en formulaire numérique XLSForm (KoboToolbox, ODK), converti sans
+erreur par pyxform. Contrôle du générateur : chaque hypothèse prévue pour une méthode a au moins une question
+dans l'instrument correspondant (deux trous comblés à la première génération : H04 en entretien, H06 en
+observation). Aucune donnée nominative recueillie.
+
+**Cadre administratif et éthique** et **analyse et restitution** (`cadre_content.js`, `analyse_content.js`,
+`build_cadre_analyse_docx.js`) : lettre d'introduction, note d'information et consentement oral sans nom,
+engagement de confidentialité, protocole de traitement des données (loi n° 29-2019), manuel de l'enquêteur ;
+plan d'analyse, formules des lignes de base et des indicateurs de bout en bout (définitions lues dans le
+graphe), règles de verdict et niveaux de preuve, gabarit du rapport de site, matrice des écarts préremplie
+avec les étapes des huit logigrammes confrontés, gabarit du rapport « pratiques et contraintes » avec le
+tableau des 42 hypothèses. Modèles à compléter : aucun nom, aucun lieu réel. Le kit d'enquête de la
+composante c2 est complet (six documents et le formulaire numérique).
+
 ## 14 octobre 2026 (suite) : orientation, ce qui se passe entre l'étape 13 et l'étape 14, et réponse qui appelle une analyse
 
 Origine : lecture du logigramme d'orientation. Lu seul, il semblait restituer une réponse sans passer par la

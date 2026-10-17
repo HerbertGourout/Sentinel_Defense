@@ -58,6 +58,9 @@ docs() {
   ( cd archi && node build_decisions_docx.js )
   ( cd archi && node build_note_docx.js )
   ( cd archi && node build_realisation_docx.js )
+  ( cd archi/analytique && node build_bilan_docx.js )
+  ( cd archi/donnees && node build_donnees_docx.js )
+  ( cd archi/diagnostic && node build_hypotheses_docx.js && node build_methode_docx.js && node build_instruments_docx.js && { python3 -c "import openpyxl" 2>/dev/null && python3 build_xlsform.py || python build_xlsform.py; } && node build_cadre_analyse_docx.js )
   images
 }
 

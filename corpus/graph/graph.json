@@ -2,7 +2,7 @@
  "meta": {
   "name": "SENTINEL DEFENSE — Blueprint Graph Model",
   "version": "1.0",
-  "corpus": "26 septembre 2026",
+  "corpus": "17 octobre 2026",
   "generator": "corpus/graph/build_graph.js",
   "schema": "corpus/graph/schema.md",
   "nodeTypes": {
@@ -16,11 +16,11 @@
    "Indicator": 131,
    "Maillon": 10,
    "DashboardFamily": 7,
-   "Dashboard": 23,
+   "Dashboard": 30,
    "E2EIndicator": 6,
    "AgentTeam": 11,
    "PlatformLayer": 11,
-   "ArchitecturePoint": 25,
+   "ArchitecturePoint": 36,
    "DecisionSheet": 5,
    "Programme": 1,
    "Deliverable": 14,
@@ -33,8 +33,8 @@
    "DEPENDS_ON": 42,
    "REALIZED_BY": 107,
    "CONTRIBUTES_TO": 44,
-   "ON_MAILLON": 177,
-   "IN_FAMILY": 178,
+   "ON_MAILLON": 182,
+   "IN_FAMILY": 185,
    "HAS_PHASE": 106,
    "HAS_STEP": 416,
    "FLOWS_TO": 426,
@@ -44,24 +44,24 @@
    "MEASURES": 131,
    "REALIZES": 422,
    "ENABLES": 398,
-   "PASSES_TO": 67,
+   "PASSES_TO": 73,
    "MAILLON_OF": 16,
    "BUILT_ON": 12,
-   "GROUNDED_ON": 641,
+   "GROUNDED_ON": 655,
    "SPANS": 12,
    "RESPONSIBLE_FOR": 10,
-   "CONCERNS": 191,
+   "CONCERNS": 252,
    "INSTRUCTS": 5,
    "HAS_WORKSTREAM": 9,
-   "ADDRESSES": 26,
+   "ADDRESSES": 27,
    "PRODUCES": 15,
    "EXERCISES": 23,
    "BASELINES": 8,
    "HAS_GATE": 5,
    "REQUIRES": 15
   },
-  "nodes": 1273,
-  "edges": 4432,
+  "nodes": 1291,
+  "edges": 4526,
   "emptyTypes": [
    "OrganizationUnit",
    "DataAsset",
@@ -705,7 +705,7 @@
    "id": "CS04.4",
    "type": "SubCapability",
    "label": "Lire la situation sur le territoire",
-   "desc": "Normaliser les lieux, projeter sur carte, analyser concentrations, proximités, corridors et évolutions, qualifier les zones sensibles.",
+   "desc": "Reprendre les lieux normalisés par CS02 et lever les ambiguïtés restantes, projeter sur carte, analyser concentrations, proximités, corridors et évolutions, qualifier les zones sensibles.",
    "wf": "geospatial : étapes 3 à 12 ; recherche : étape 7",
    "capability": "CS04"
   },
@@ -850,7 +850,7 @@
    "id": "CS05.5",
    "type": "SubCapability",
    "label": "Qualifier et confirmer une alerte sous contrôle humain",
-   "desc": "Constituer le dossier d'alerte, qualifier nature, gravité et confiance, confirmer ou écarter par un humain, mesurer les faux positifs.",
+   "desc": "Recevoir les signaux, constituer le dossier d'alerte, qualifier sa nature, reprendre et compléter la gravité et la confiance établies par la détection, confirmer ou écarter par un humain, mesurer les faux positifs.",
    "wf": "alertes : étapes 1 à 10C",
    "capability": "CS05"
   },
@@ -1012,7 +1012,7 @@
     "Autorité du commandement préservée : la plateforme prépare, elle ne tranche pas",
     "Traçabilité des motifs et historique des décisions"
    ],
-   "enonce": "CS07 prépare la décision de commandement sans la prendre. Elle consolide la situation à traiter (faits validés, événements, historique, alertes, cartes) l'évalue selon des critères multiples, construit des scénarios comparables avec leurs conséquences et leurs risques, et assemble un dossier d'aide à la décision. Les trois étapes qui suivent (analyse par les responsables compétents, arbitrage du commandement, décision officielle) sont humaines et n'ont volontairement aucun service habilitant associé. La capacité s'achève lorsque la décision, justifiée, est diffusée et prête à être exécutée.",
+   "enonce": "CS07 prépare la décision de commandement sans la prendre. Elle reprend la situation consolidée par CS04, la complète des alertes, des produits d'intelligence, des cartes et de la situation des moyens, l'évalue selon des critères multiples, construit des scénarios comparables avec leurs conséquences et leurs risques, et assemble un dossier d'aide à la décision. Les trois étapes qui suivent (analyse par les responsables compétents, arbitrage du commandement, décision officielle) sont humaines et n'ont volontairement aucun service habilitant associé. La capacité s'achève lorsque la décision, justifiée, est diffusée et prête à être exécutée.",
    "apport": [
     "La décision est plus rapide et mieux documentée : le commandement reçoit une situation consolidée et des options comparées, au lieu d'informations dispersées.",
     "L'incertitude est réduite : faits confirmés, contradictions et hypothèses sont distingués dans le dossier.",
@@ -1092,7 +1092,7 @@
    "id": "CS07.1",
    "type": "SubCapability",
    "label": "Consolider la situation à traiter",
-   "desc": "Réunir faits validés, événements, historique, alertes, cartes et contexte en une situation unique.",
+   "desc": "Reprendre la situation consolidée par CS04 et la compléter des alertes, des produits d'intelligence, des cartes et de la situation des moyens en une situation unique.",
    "wf": "decision : étapes 1 et 2",
    "capability": "CS07"
   },
@@ -1375,7 +1375,7 @@
    "id": "CS09.2",
    "type": "SubCapability",
    "label": "Appliquer classification, compartimentation et diffusion contrôlée",
-   "desc": "Confirmer la classification, vérifier habilitations et besoin d'en connaître, préparer une version par destinataire, transmettre, suivre, restreindre ou révoquer.",
+   "desc": "Confirmer la classification, obtenir pour chaque destinataire la décision du contrôle des accès, préparer une version par destinataire, transmettre, suivre, restreindre ou révoquer.",
    "wf": "diffusion : étapes 1 à 17",
    "capability": "CS09"
   },
@@ -1440,7 +1440,7 @@
     "L'IA progresse sans apprentissage incontrôlé : nouvelles connaissances, exemples, évaluations et prompts sont versionnés et testés avant mise en production."
    ],
    "conditions": [
-    "CS10 ne mesure que ce qui est instrumenté : les 129 indicateurs de pilotage n'ont pas de cible ; leur fixation est un préalable.",
+    "CS10 ne mesure que ce qui est instrumenté : les 131 indicateurs de pilotage n'ont pas de cible ; leur fixation est un préalable.",
     "La boucle d'amélioration continue (retex, 11 vers 7) suppose une gouvernance des référentiels (propriétaires, fréquence de révision) qui n'est pas décrite.",
     "Les retours d'expérience intégrés aux autres logigrammes (alertes 19, incident 18, logistique 16, orientation 18) doivent effectivement alimenter le logigramme RETEX ; le mécanisme de consolidation est À confirmer avec les parties prenantes."
    ],
@@ -1686,7 +1686,7 @@
    "type": "Step",
    "num": "5",
    "label": "Confrontation au fonds et identification des lacunes",
-   "desc": "Ce que la mémoire nationale contient déjà, ce qui manque et ce qui est périmé",
+   "desc": "Ce que la mémoire nationale contient déjà, ce qui manque et ce qui est périmé, par le service commun de recherche",
    "nature": "Gouvernance / sécurité",
    "workflow": "orientation",
    "order": 5,
@@ -2327,6 +2327,7 @@
    "ref": "C21",
    "label": "Réponse directe depuis la mémoire nationale",
    "bullets": [
+    "Recherche par le service commun de recherche (recherche C04)",
     "Éléments déjà validés",
     "Sources et date de validité",
     "Limites et incertitudes connues",
@@ -2619,7 +2620,7 @@
    "type": "Step",
    "num": "8B",
    "label": "Conservation locale temporaire",
-   "desc": "Travail hors ligne et mise en attente",
+   "desc": "Travail hors ligne et mise en attente, assurés par le logigramme hors ligne",
    "nature": "Étape métier",
    "workflow": "collecte",
    "order": 9,
@@ -2634,7 +2635,7 @@
    "type": "Step",
    "num": "9",
    "label": "Synchronisation différée",
-   "desc": "Reprise automatique lorsque la connectivité revient",
+   "desc": "Reprise au retour du réseau, assurée par la synchronisation du logigramme hors ligne",
    "nature": "Étape métier",
    "workflow": "collecte",
    "order": 10,
@@ -2782,9 +2783,8 @@
    "ref": "C06",
    "label": "Gestion automatique de la connectivité",
    "bullets": [
-    "Détection de l'état du réseau",
+    "État du réseau fourni par le logigramme hors ligne (offline : étape 6)",
     "Choix entre envoi immédiat et attente",
-    "Reprise après interruption",
     "Préservation de l'ordre des transmissions"
    ],
    "valeur": "Le fonctionnement ne dépend plus d'une connexion permanente",
@@ -2816,9 +2816,9 @@
    "ref": "C08",
    "label": "Mode hors ligne opérationnel",
    "bullets": [
-    "Stockage local chiffré",
-    "File d'attente sécurisée",
-    "Consultation des éléments disponibles",
+    "Bascule sur le fonctionnement hors ligne (offline : étapes 7B à 9)",
+    "Stockage local chiffré commun",
+    "File d'attente des comptes rendus",
     "Protection contre la perte de données"
    ],
    "valeur": "Continuité de la collecte dans les zones isolées ou à connectivité instable",
@@ -2833,10 +2833,9 @@
    "ref": "C09",
    "label": "Synchronisation différée",
    "bullets": [
-    "Reprise automatique des transmissions",
-    "Contrôle d'intégrité avant envoi",
-    "Détection des conflits",
-    "Gestion des nouvelles versions"
+    "Synchronisation assurée par le logigramme hors ligne (offline : étape 9)",
+    "Contrôle d'intégrité avant intégration",
+    "Gestion des nouvelles versions des comptes rendus"
    ],
    "valeur": "Suppression des ressaisies après coupure et réduction du risque de perte",
    "workflow": "collecte",
@@ -3271,6 +3270,7 @@
    "ref": "C03",
    "label": "Classification fonctionnelle assistée",
    "bullets": [
+    "Lecture préliminaire du contenu, conservée pour la structuration",
     "Reconnaissance du type de document",
     "Identification du domaine métier",
     "Orientation vers le bon circuit",
@@ -3288,7 +3288,7 @@
    "ref": "C04",
    "label": "Contrôle de complétude intelligent",
    "bullets": [
-    "Vérification des champs obligatoires",
+    "Vérification des champs obligatoires sur la lecture préliminaire",
     "Détection des informations absentes",
     "Contrôle des pièces attendues",
     "Signalement des incohérences internes"
@@ -3305,7 +3305,7 @@
    "ref": "C05",
    "label": "Détection des doublons et rapprochements",
    "bullets": [
-    "Comparaison avec les documents existants",
+    "Comparaison avec les documents existants, images comprises",
     "Détection de versions proches",
     "Repérage de signalements identiques",
     "Rattachement à un événement déjà connu"
@@ -3323,7 +3323,7 @@
    "label": "Priorisation automatique",
    "bullets": [
     "Analyse de la gravité déclarée",
-    "Détection des mots et situations critiques",
+    "Détection des mots et situations critiques dans la lecture préliminaire",
     "Prise en compte de la zone et de la mission",
     "Proposition de niveau d'urgence"
    ],
@@ -3900,11 +3900,10 @@
    "ref": "C01",
    "label": "Reconnaissance automatique du contenu",
    "bullets": [
-    "Identification du format",
-    "Détection du type de document",
+    "Reprise du format, du type et de la qualité établis à la qualification",
     "Analyse de la mise en page",
     "Détection de la langue",
-    "Évaluation de la qualité d'entrée"
+    "Choix de la lecture complète adaptée au support"
    ],
    "valeur": "Orientation automatique vers le traitement le plus adapté",
    "workflow": "structuration",
@@ -4541,8 +4540,8 @@
    "id": "step:validation:15",
    "type": "Step",
    "num": "15",
-   "label": "Officialisation et archivage",
-   "desc": "Version, auteur, validateurs, date, statut et restrictions enregistrés",
+   "label": "Officialisation et versement à la mémoire",
+   "desc": "Version, auteur, validateurs, date, statut et restrictions enregistrés ; la conservation relève de la mémoire nationale",
    "nature": "Étape métier",
    "workflow": "validation",
    "order": 19,
@@ -6528,7 +6527,7 @@
    "type": "Step",
    "num": "1",
    "label": "Signal déclencheur",
-   "desc": "Dépassement de seuil, anomalie détectée, récurrence observée ou signalement humain",
+   "desc": "Menace qualifiée transmise par la détection, danger immédiat signalé par la collecte ou signalement humain",
    "nature": "Étape métier",
    "workflow": "alertes",
    "order": 1,
@@ -6618,7 +6617,7 @@
    "type": "Step",
    "num": "6",
    "label": "Évaluation de la gravité",
-   "desc": "Impact potentiel, population exposée, moyens menacés et cinétique",
+   "desc": "Criticité reprise de la détection, complétée de la population exposée, des moyens menacés et de la cinétique",
    "nature": "Étape métier",
    "workflow": "alertes",
    "order": 7,
@@ -6633,7 +6632,7 @@
    "type": "Step",
    "num": "7",
    "label": "Évaluation du niveau de confiance",
-   "desc": "Fiabilité des sources, convergence des indices et contradictions éventuelles",
+   "desc": "Confiance reprise de la détection, contradictions et indices apparus depuis",
    "nature": "Étape métier",
    "workflow": "alertes",
    "order": 8,
@@ -6887,15 +6886,14 @@
    "id": "svc:alertes:C01",
    "type": "Service",
    "ref": "C01",
-   "label": "Surveillance continue multi-source",
+   "label": "Réception centralisée des signaux",
    "bullets": [
-    "Seuils paramétrés par domaine",
-    "Détection d'anomalies statistiques",
-    "Repérage des récurrences",
+    "Menaces qualifiées reçues de la détection (detection : étape 11)",
+    "Danger immédiat signalé par la collecte (collecte : étape 5)",
     "Signalements humains intégrés",
     "Veille permanente sans interruption"
    ],
-   "valeur": "Le signal est détecté sans dépendre de la vigilance d'un seul observateur",
+   "valeur": "Aucun signal ne se perd entre la détection et l'alerte",
    "workflow": "alertes",
    "steps": [
     "1"
@@ -6941,7 +6939,7 @@
    "ref": "C04",
    "label": "Échelle de gravité normalisée",
    "bullets": [
-    "Impact potentiel évalué",
+    "Criticité reprise de la détection (detection : étape 10)",
     "Population et moyens exposés",
     "Cinétique de la menace",
     "Zone et mission concernées",
@@ -6959,9 +6957,9 @@
    "ref": "C05",
    "label": "Évaluation du niveau de confiance",
    "bullets": [
-    "Fiabilité déclarée des sources",
-    "Convergence des indices",
-    "Contradictions signalées",
+    "Confiance reprise de la détection (detection : étape 10)",
+    "Indices nouveaux et leur convergence",
+    "Contradictions apparues depuis",
     "Ancienneté des informations"
    ],
    "valeur": "La décision distingue le fait établi de l'indice isolé",
@@ -7443,7 +7441,7 @@
    "type": "Step",
    "num": "3",
    "label": "Collecte des informations localisées",
-   "desc": "Événements, rapports, alertes, actions, moyens et données logistiques du périmètre",
+   "desc": "Événements, rapports, alertes, actions et moyens du périmètre, puisés dans la mémoire nationale avec leurs lieux déjà normalisés",
    "nature": "Étape métier",
    "workflow": "geospatial",
    "order": 3,
@@ -7458,7 +7456,7 @@
    "type": "Step",
    "num": "4",
    "label": "Normalisation des lieux",
-   "desc": "Toponymes, orthographes variantes, coordonnées, points de repère et désignations locales",
+   "desc": "Lieux normalisés repris de la structuration ; ambiguïtés restantes, points de repère et désignations locales",
    "nature": "Étape métier",
    "workflow": "geospatial",
    "order": 4,
@@ -7473,7 +7471,7 @@
    "type": "Step",
    "num": "5",
    "label": "Rattachement administratif et militaire",
-   "desc": "Département, district, secteur, zone de responsabilité et unité territorialement compétente",
+   "desc": "Rattachement repris de la structuration, complété des zones de responsabilité et de l'unité territorialement compétente",
    "nature": "Étape métier",
    "workflow": "geospatial",
    "order": 5,
@@ -7751,11 +7749,11 @@
    "ref": "C04",
    "label": "Normalisation des toponymes",
    "bullets": [
-    "Variantes orthographiques rapprochées",
+    "Lieux normalisés repris de la structuration (structuration : étape 6)",
     "Référentiel national des lieux",
     "Désignations locales et usuelles",
     "Conversion des systèmes de coordonnées",
-    "Signalement des ambiguïtés"
+    "Signalement des ambiguïtés restantes"
    ],
    "valeur": "Un même lieu écrit de cinq façons ne produit plus cinq points distincts",
    "workflow": "geospatial",
@@ -7769,7 +7767,7 @@
    "ref": "C05",
    "label": "Rattachement territorial automatique",
    "bullets": [
-    "Découpage administratif",
+    "Rattachement repris de la structuration (structuration : étape 7)",
     "Zones de responsabilité militaire",
     "Unité territorialement compétente",
     "Secteurs et sous-secteurs"
@@ -8221,7 +8219,7 @@
    "type": "Step",
    "num": "7",
    "label": "Production des cartes et indicateurs",
-   "desc": "Localisation, évolution, répartition, criticité et situation des moyens",
+   "desc": "Cartes de situation reprises de l'analyse géospatiale ; évolution, répartition, criticité et situation des moyens",
    "nature": "Étape métier",
    "workflow": "production",
    "order": 7,
@@ -8415,7 +8413,7 @@
    "ref": "C07",
    "label": "Génération cohérente des visualisations",
    "bullets": [
-    "Cartes de situation",
+    "Cartes de situation reprises de l'analyse géospatiale (geospatial : étape 14)",
     "Chronologies",
     "Indicateurs",
     "Tableaux de suivi"
@@ -9163,7 +9161,7 @@
    "type": "Step",
    "num": "2",
    "label": "Consolidation de la situation",
-   "desc": "Faits validés, événements, historique, alertes, produits d'intelligence, cartes et contexte",
+   "desc": "Situation reprise de la recherche, complétée des alertes, des produits d'intelligence, des cartes et de la situation des moyens",
    "nature": "Étape métier",
    "workflow": "decision",
    "order": 2,
@@ -9299,9 +9297,8 @@
    "ref": "C01",
    "label": "Construction automatique de la situation",
    "bullets": [
-    "Consolidation multi-sources",
-    "Historique des événements",
-    "Situation géographique",
+    "Situation consolidée reprise de la recherche (recherche : étape 12)",
+    "Alertes et produits d'intelligence",
     "Situation logistique",
     "Situation des unités"
    ],
@@ -11688,7 +11685,7 @@
    "type": "Step",
    "num": "5",
    "label": "Vérification des habilitations",
-   "desc": "Identité, fonction, unité, niveau d'accès et validité de l'habilitation",
+   "desc": "Décision d'accès demandée au contrôle des accès pour chaque destinataire : identité, fonction, validité de l'habilitation",
    "nature": "Gouvernance / sécurité",
    "workflow": "diffusion",
    "order": 5,
@@ -11703,7 +11700,7 @@
    "type": "Step",
    "num": "6",
    "label": "Vérification du besoin d'en connaître",
-   "desc": "Lien réel avec la mission, le dossier, la zone ou l'action concernée",
+   "desc": "Lien réel avec la mission, le dossier, la zone ou l'action concernée, vérifié par le contrôle des accès",
    "nature": "Gouvernance / sécurité",
    "workflow": "diffusion",
    "order": 6,
@@ -11983,8 +11980,8 @@
    "ref": "C05",
    "label": "Contrôle automatisé des habilitations",
    "bullets": [
-    "Niveau d'habilitation",
-    "Validité du compte et de la fonction",
+    "Décision demandée au contrôle des accès (acces : étapes 1 à 8)",
+    "Niveau d'habilitation et validité de la fonction",
     "Unité d'affectation",
     "Statut du terminal utilisé"
    ],
@@ -12000,10 +11997,10 @@
    "ref": "C06",
    "label": "Contrôle du besoin d'en connaître",
    "bullets": [
+    "Vérifié par le contrôle des accès (acces : étape 5)",
     "Mission active",
     "Lien avec le dossier",
-    "Zone de responsabilité",
-    "Action ou fonction concernée"
+    "Zone de responsabilité"
    ],
    "valeur": "Une habilitation élevée ne donne pas automatiquement accès à toute information",
    "workflow": "diffusion",
@@ -12015,12 +12012,11 @@
    "id": "svc:diffusion:C07",
    "type": "Service",
    "ref": "C07",
-   "label": "Décision d'accès explicable",
+   "label": "Application de la décision d'accès",
    "bullets": [
-    "Autoriser",
-    "Autoriser sous conditions",
-    "Exiger une approbation",
-    "Refuser avec justification"
+    "Décision rendue par le contrôle des accès (acces : étape 8)",
+    "Autoriser, sous conditions, sur approbation ou refuser",
+    "Justification conservée avec la diffusion"
    ],
    "valeur": "Décisions homogènes, rapides et entièrement auditables",
    "workflow": "diffusion",
@@ -13352,7 +13348,7 @@
    "type": "Step",
    "num": "6",
    "label": "Mesures conservatoires immédiates",
-   "desc": "Isolement du système, gel des comptes concernés et suspension des diffusions en cours",
+   "desc": "Isolement du système, gel des comptes concernés, suspension des diffusions ; une atteinte à la disponibilité est signalée à la continuité",
    "nature": "Gouvernance / sécurité",
    "workflow": "incident",
    "order": 8,
@@ -13367,7 +13363,7 @@
    "type": "Step",
    "num": "7",
    "label": "Révocation et suspension des accès",
-   "desc": "Retrait des droits, rappel des versions diffusées et invalidation des sessions actives",
+   "desc": "Retrait des droits, rappel des versions diffusées, invalidation des sessions ; effet durable instruit au registre des habilitations",
    "nature": "Gouvernance / sécurité",
    "workflow": "incident",
    "order": 9,
@@ -13683,10 +13679,10 @@
    "ref": "C07",
    "label": "Révocation d'urgence des accès",
    "bullets": [
-    "Retrait immédiat des droits",
+    "Retrait immédiat des droits, par le même mécanisme que le retrait des habilitations",
     "Invalidation des sessions actives",
     "Rappel des versions déjà diffusées",
-    "Retrait des copies hors ligne à la reconnexion",
+    "Effet durable instruit au registre (habilitations : étape 2)",
     "Journalisation de chaque révocation"
    ],
    "valeur": "Ce qui a été diffusé peut être rappelé, y compris sur les terminaux déconnectés",
@@ -15098,7 +15094,7 @@
    "type": "Step",
    "num": "10",
    "label": "Qualification de l'atteinte",
-   "desc": "Périmètre touché, cause présumée, cinétique, données concernées et missions affectées",
+   "desc": "Périmètre touché, cause présumée, cinétique, données et missions affectées ; une cause malveillante présumée est signalée comme incident",
    "nature": "Étape métier",
    "workflow": "continuite",
    "order": 10,
@@ -15188,7 +15184,7 @@
    "type": "Step",
    "num": "14",
    "label": "Restauration et remise en service par priorité",
-   "desc": "Rétablissement dans l'ordre du plan : mémoire, accès, puis capacités de mission et fonctions secondaires",
+   "desc": "Rétablissement dans l'ordre du plan : mémoire, accès, puis capacités de mission ; après accord de la conduite de l'incident si la cause est malveillante",
    "nature": "Étape métier",
    "workflow": "continuite",
    "order": 16,
@@ -17563,7 +17559,7 @@
    "roles": "Commandement, cellules opérationnelles, permanence",
    "pal": "core",
    "maillons": "M1, M4, M5 : vue du commandement",
-   "produits": "Carte de situation et vues par habilitation (geospatial C10, C16, C17, C19) · situation consolidée (recherche C12) · supervision consolidée des alertes (alertes C15) · situation mise à jour par l'exécution (execution C21) · tableau de couverture du plan de recherche (orientation C14)",
+   "produits": "Carte de situation et vues par habilitation (geospatial C10, C16, C17, C19) · situation consolidée (recherche C12) · supervision consolidée des alertes (alertes C13) · situation mise à jour par l'exécution (execution C21) · tableau de couverture du plan de recherche (orientation C12)",
    "manques": "Sources silencieuses (indicateur de bout en bout 5).",
    "indicateurs": 13,
    "parNature": {
@@ -17686,7 +17682,7 @@
    "label": "Flux entrants et couverture des sources",
    "famille": "F4",
    "maillon": "M1",
-   "corpus": "collecte C01–C03, C10–C12 · orientation C14 (couverture du plan) · detection C04 (fraîcheur) · indicateurs collecte (délai production → réception, accusés obtenus) et orientation (délai besoin → restitution, couverture par le fonds)",
+   "corpus": "collecte C01–C03, C10–C12 · orientation C12 (couverture du plan) · detection C04 (fraîcheur) · indicateurs collecte (délai production → réception, accusés obtenus) et orientation (délai besoin → restitution, couverture par le fonds)",
    "statut": "indicateurs",
    "note": "Sources silencieuses : indicateur 5. La chaîne qui va de l'événement à la validation (observation, rapport, réception) est l'indicateur 1 sur son premier tronçon.",
    "order": 1
@@ -17719,7 +17715,7 @@
    "label": "Situation opérationnelle (image commune)",
    "famille": "F1",
    "maillon": "M4",
-   "corpus": "recherche C12 (situation consolidée) · geospatial C10, C16, C17, C19 (carte dynamique, carte de situation, vues par habilitation, vision commune) · alertes C15 · execution C21 · indicateurs recherche et geospatial (temps de réponse, fraîcheur de la carte)",
+   "corpus": "recherche C12 (situation consolidée) · geospatial C10, C16, C17, C19 (carte dynamique, carte de situation, vues par habilitation, vision commune) · alertes C13 · execution C21 · indicateurs recherche et geospatial (temps de réponse, fraîcheur de la carte)",
    "statut": "produit",
    "note": "Comparaison avec la période précédente : geospatial C13 (spatio-temporel), detection C05.",
    "order": 4
@@ -17884,9 +17880,9 @@
    "label": "Sécurité",
    "famille": "F5",
    "maillon": "MT",
-   "corpus": "acces C08–C09 (audit permanent, surveillance des accès) · diffusion C14–C17 (supervision, contrôle continu, révocation) · incident C01–C22 · habilitations C14 (registre des habilitations), C18 (retrait effectif), C19 (absence d'accès résiduel) · indicateurs acces, diffusion, incident, habilitations (refus, droits expirés non révoqués, anomalies d'accès, révocations, comptes sans titulaire, délais de confinement)",
+   "corpus": "acces C08–C09 (audit permanent, surveillance des accès) · diffusion C14–C17 (supervision, contrôle continu, révocation) · incident C01–C22 · habilitations C10 (demandes incomplètes), C14 (registre des habilitations), C15 (revue périodique), C20 (retrait effectif), C21 (absence d'accès résiduel), C23 (parc de droits à jour) · indicateurs acces, diffusion, incident, habilitations (refus, droits expirés non révoqués, anomalies d'accès, révocations, comptes sans titulaire, délais de confinement)",
    "statut": "indicateurs",
-   "note": "Prévention des fuites : point 19. Agents suspendus et outils retirés : homologation C13, C18, C21. Cycle de vie des habilitations : logigramme habilitations ; l'accès d'urgence (« break-glass ») reste à décrire, à instruire avec l'autorité de sécurité.",
+   "note": "Prévention des fuites : point 19. Agents suspendus et outils retirés : homologation C13, C18, C21. Cycle de vie des habilitations : logigramme habilitations, avec une vue propre (demandes incomplètes, revues dues, retraits en attente, comptes sans titulaire) ; l'accès d'urgence (« break-glass ») reste à décrire, à instruire avec l'autorité de sécurité.",
    "order": 19
   },
   {
@@ -17934,6 +17930,83 @@
    "order": 23
   },
   {
+   "id": "dash:24",
+   "type": "Dashboard",
+   "label": "Besoins de renseignement et couverture",
+   "famille": "F1",
+   "maillon": "M1",
+   "corpus": "orientation C01–C02 (guichet, enregistrement), C06 (plan de recherche consolidé), C11 (accusé de prise en compte), C12 (tableau de couverture du plan), C14 (mesure de la couverture du besoin), C15 (règles de clôture ou de relance), C17 (relance et réorientation), C18 (restitution contrôlée), C23 (recherche d'urgence) · indicateurs orientation (délai besoin → restitution, besoins satisfaits, couverture par le fonds, relances, réponses d'urgence non validées)",
+   "statut": "produit",
+   "note": "Le demandeur et le commandement suivent chaque besoin, de son enregistrement à sa restitution. Une réponse d'urgence reste marquée non validée jusqu'à sa validation : point 25.",
+   "order": 24
+  },
+  {
+   "id": "dash:25",
+   "type": "Dashboard",
+   "label": "Alertes actives et permanence",
+   "famille": "F1",
+   "maillon": "M5",
+   "corpus": "alertes C11 (accusé de réception traçable), C12 (affectation et chaîne de responsabilité), C13 (supervision consolidée des alertes), C14 (suivi automatique des délais), C15 (poursuite gouvernée du traitement), C16 (escalades), C17 (clôture officielle), C18 (relance ciblée), C22 (alerte réflexe) · indicateurs alertes (délai signal → notification réflexe, délai notification → accusé de réception, accusés non reçus, escalades, délai de clôture)",
+   "statut": "produit",
+   "note": "Vue de l'officier de permanence : qui détient chaque alerte, ce qui attend un accusé, ce qui dépasse son délai. Le tableau 5 qualifie la menace ; celui-ci suit son traitement. Seuil de l'alerte réflexe et autorité de permanence : point 24.",
+   "order": 25
+  },
+  {
+   "id": "dash:26",
+   "type": "Dashboard",
+   "label": "Exploitation et disponibilité de la plateforme",
+   "famille": "F5",
+   "maillon": "MT",
+   "corpus": "continuite C05 (sauvegarde), C06 (réplication souveraine), C07 (contrôle de restaurabilité), C08 (exercice de reprise), C09 (surveillance de disponibilité), C10 (qualification de l'atteinte), C13 (bascule tracée), C16–C18 (restauration ordonnée, contrôles après reprise), C21 (preuve de continuité) · indicateurs continuite (délai indisponibilité → posture décidée, délai bascule → service rétabli, sauvegardes restaurables, exercices réalisés, reprises conformes, perte de données)",
+   "statut": "indicateurs",
+   "note": "Tableau de l'équipe d'exploitation et de l'autorité de sécurité. La surveillance des serveurs, réseaux et services relève de la couche d'observabilité de la plateforme (couche 10) ; le logigramme continuite en porte les décisions.",
+   "order": 26
+  },
+  {
+   "id": "dash:27",
+   "type": "Dashboard",
+   "label": "Terrain et synchronisation hors ligne",
+   "famille": "F4",
+   "maillon": "M1",
+   "corpus": "offline C02 (cache opérationnel), C04 (protection locale des données), C06 (détection du réseau), C07 (synchronisation sécurisée), C08 (gestion des conflits), C09 (mise à jour opérationnelle), C10 (continuité de service) · collecte C08–C09 (mode hors ligne, synchronisation différée) · incident C01 (guichet de signalement), C07 (révocation d'urgence des accès) · indicateurs offline (disponibilité hors ligne, autonomie, délai retour réseau → synchronisation, conflits, pertes)",
+   "statut": "indicateurs",
+   "note": "Montre les terminaux qui n'ont pas synchronisé, les conflits en attente et les pertes constatées. Effacement à distance d'un terminal perdu : point 14. Équipements et réseaux du terrain : point 15.",
+   "order": 27
+  },
+  {
+   "id": "dash:28",
+   "type": "Dashboard",
+   "label": "Capacité et ressources de calcul",
+   "famille": "F6",
+   "maillon": "plateforme",
+   "corpus": "Couche 10 (observabilité) du modèle agentique · continuite C09 (surveillance de disponibilité), C10 (qualification de l'atteinte de disponibilité)",
+   "statut": "plateforme",
+   "note": "Consommation de calcul, quotas et priorités par mission : point 20. Aucun indicateur du corpus ne mesure la consommation ; le tableau se construit avec la couche d'observabilité.",
+   "order": 28
+  },
+  {
+   "id": "dash:29",
+   "type": "Dashboard",
+   "label": "Chaîne logicielle et mise en service des versions",
+   "famille": "F6",
+   "maillon": "plateforme",
+   "corpus": "homologation C04–C06 (dossier, jeux d'évaluation, mesure de qualité), C13 (registre des agents et des outils), C14 (déploiement progressif réversible), C18 (suspension et retour arrière) · composante c4 de la Phase 0 (Software & AI Factory : gestion des versions, intégration continue, registres, nomenclature logicielle)",
+   "statut": "plateforme",
+   "note": "Suit chaque version de la construction au déploiement : tests, revue, homologation, retour arrière. L'homologation des agents est couverte par le logigramme homologation ; la chaîne de construction relève de la Factory.",
+   "order": 29
+  },
+  {
+   "id": "dash:30",
+   "type": "Dashboard",
+   "label": "Lecture automatique des documents",
+   "famille": "F4",
+   "maillon": "M3",
+   "corpus": "structuration C02 (routage documentaire), C03 (lecture et transcription assistées par IA), C07 (contrôle de cohérence), C08 (mesure de la confiance), C09 (décision de parcours), C10 (prévalidation), C11 (correction humaine assistée), C13 (traçabilité source-donnée) · indicateurs structuration (délai, confiance moyenne, prévalidation automatique, incohérences, charge de correction, erreur résiduelle)",
+   "statut": "indicateurs",
+   "note": "Le tableau du pilote documentaire : il porte les mesures sur lesquelles se prononce la décision de poursuite. Les seuils d'acceptation de la lecture automatique se fixent sur le corpus de test de l'institution.",
+   "order": 30
+  },
+  {
    "id": "e2e:1",
    "type": "E2EIndicator",
    "label": "Délai événement → décision",
@@ -17966,7 +18039,7 @@
    "def": "Écart entre la criticité et l'évolution annoncées d'une menace ou d'une alerte et ce qui a été observé ensuite.",
    "de": "M5",
    "a": "M9",
-   "donnees": "detection C10 (criticité explicable), C12 (réévaluation) · alertes C04–C05 (gravité, confiance), C19 (clôture) · incident C19 (contrôle d'efficacité) · retex C02 (analyse comparative)",
+   "donnees": "detection C10 (criticité explicable), C12 (réévaluation) · alertes C04–C05 (gravité, confiance), C17 (clôture) · incident C17 (contrôle d'efficacité) · retex C02 (analyse comparative)",
    "famille": "Qualité",
    "sens": "À réduire",
    "pourquoi": "Seul moyen de régler les règles de détection sur des faits (incident C07, retex C07) plutôt que sur des impressions ; c'est l'indicateur qui rend les faux négatifs visibles a posteriori.",
@@ -17992,7 +18065,7 @@
    "def": "Capteurs, unités ou sources qui n'ont rien remonté sur la période où une remontée était attendue, rapportés au plan de recherche et au périmètre de veille.",
    "de": "M1",
    "a": "M5",
-   "donnees": "orientation C14 (tableau de couverture), C16 (mesure de la couverture) · collecte C03 (unité d'origine) · detection C01 (surveillance orientée par la mission), C04 (fraîcheur)",
+   "donnees": "orientation C12 (tableau de couverture), C14 (mesure de la couverture) · collecte C03 (unité d'origine) · detection C01 (surveillance orientée par la mission), C04 (fraîcheur)",
    "famille": "Disponibilité",
    "sens": "À réduire",
    "pourquoi": "L'absence de signal est un signal ; aucun indicateur du corpus ne mesure ce qui n'arrive pas. Distingue une zone calme d'une zone aveugle.",
@@ -18167,7 +18240,7 @@
    "type": "PlatformLayer",
    "label": "Mémoire multi-niveaux",
    "contenu": "Mémoire de travail, de mission, d'agent, opérationnelle, nationale ; gouvernance des mémoires (durée de vie, promotion, purge, résumé contrôlé).",
-   "corpus": "Mémoire nationale : CS03 (memoire C01–C12) · mémoire opérationnelle : alertes C15 (supervision des alertes), execution C11, C21 (situation à jour), logistique C03, C21 (parc) · gouvernance : memoire C09–C10.",
+   "corpus": "Mémoire nationale : CS03 (memoire C01–C12) · mémoire opérationnelle : alertes C13 (supervision des alertes), execution C11, C21 (situation à jour), logistique C03, C21 (parc) · gouvernance : memoire C09–C10.",
    "manque": "Mémoires de travail, de mission et d'agent : internes aux agents, sans équivalent, objets de l'architecture logique. Leur classification et leur purge doivent suivre CS09.2 et memoire C09.",
    "niveau": "logique",
    "order": 4
@@ -18207,7 +18280,7 @@
    "type": "PlatformLayer",
    "label": "Logigrammes durables et orchestration",
    "contenu": "Moteur de logigramme (étapes durables, approbations, temporisations, reprises, compensations), état de mission, ordonnancement et priorité, reprise sur échec, service de tâches humaines, terminaison de mission.",
-   "corpus": "Moteur : execution C11–C15, alertes C16–C18, logistique C15–C17 (suivi, délais, relances, escalades) · tâches humaines : validation C01–C15, ia C06, decision C05 · terminaison : alertes C19, execution C18, incident C20 (clôtures officielles) · reprise : offline C07–C08, execution C19.",
+   "corpus": "Moteur : execution C11–C15, alertes C13–C16, logistique C15–C17 (suivi, délais, relances, escalades) · tâches humaines : validation C01–C15, ia C06, decision C05 · terminaison : alertes C17, execution C18, incident C18 (clôtures officielles) · reprise : offline C07–C08, execution C19.",
    "manque": "État de mission global et ordonnancement des missions : point 17.",
    "niveau": "logique",
    "order": 8
@@ -18227,7 +18300,7 @@
    "type": "PlatformLayer",
    "label": "Observabilité, évaluation et exploitation des agents",
    "contenu": "Traces distribuées, métriques, observabilité des modèles et des agents, plateforme d'évaluation, registre d'audit, contrôle d'exploitation (versions, déploiements, suspension, retour arrière, retrait), coûts et capacité, incidents et anomalies.",
-   "corpus": "Registre d'audit : audit C01–C09 · évaluation : retex C02, C07–C08, ia C04 · incidents et anomalies : incident C01–C07 · métriques : les 129 indicateurs de pilotage.",
+   "corpus": "Registre d'audit : audit C01–C09 · évaluation : retex C02, C07–C08, ia C04 · incidents et anomalies : incident C01–C07 · métriques : les 131 indicateurs de pilotage.",
    "manque": "Contrôle d'exploitation des agents (suspension, retour arrière, retrait) : porté par homologation C18, C20 et C21. Coûts et capacité : point 20. Traces techniques : niveau technique.",
    "niveau": "logique / technique",
    "order": 10
@@ -18317,9 +18390,9 @@
   {
    "id": "point:9",
    "type": "ArchitecturePoint",
-   "label": "Frontière CS01 / CS02 sur la détection des doublons.",
-   "kind": "Hypothèse",
-   "detail": "La qualification (CS01.5) détecte les doublons à l'entrée ; la structuration (CS02) identifie relations et doublons entre objets métier. Deux niveaux de doublon coexistent ; la distinction devra être maintenue dans les fiches.",
+   "label": "Frontière CS01 / CS02 : une seule lecture du contenu, deux niveaux de doublon.",
+   "kind": "Décision prise",
+   "detail": "Pour qualifier une photo, un manuscrit ou un message audio, il faut déjà en lire une partie : la qualification (CS01.5) vérifiait le type, les champs attendus et les termes critiques avant la lecture, que seule la structuration faisait. Retenu : la qualification fait une lecture préliminaire (métadonnées, type, qualité, empreinte des images, repérage des champs et des termes critiques ; qualification : étapes 3 à 7) qui décide si l'information entre et avec quelle urgence ; son résultat est conservé et la structuration le reprend sans refaire la reconnaissance, pour la lecture complète et l'extraction des faits (structuration : étapes 2 à 5). Les doublons restent à deux niveaux : à l'entrée, entre informations reçues (qualification : étape 6) ; entre objets métier, par le rapprochement des entités (memoire : étape 6). L'alternative, placer la lecture avant la qualification, déplaçait la frontière entre CS01 et CS02.",
    "origine": "capacites",
    "order": 9
   },
@@ -18418,7 +18491,7 @@
    "type": "ArchitecturePoint",
    "label": "Maîtrise des ressources de calcul, des quotas et des coûts par mission.",
    "kind": "À confirmer",
-   "detail": "Le modèle agentique prévoit des quotas, des budgets, une priorité de mission et une protection contre les boucles d'agents. Le corpus mesure les délais, la qualité et la disponibilité (129 indicateurs) mais pas la consommation de ressources : sur une infrastructure souveraine et bornée, la capacité de calcul est un bien rare à arbitrer entre missions. Relève de CS09.6 (disponibilité) et de CS10.5 (mesure) ; à établir avec la direction de la transformation.",
+   "detail": "Le modèle agentique prévoit des quotas, des budgets, une priorité de mission et une protection contre les boucles d'agents. Le corpus mesure les délais, la qualité et la disponibilité (131 indicateurs) mais pas la consommation de ressources : sur une infrastructure souveraine et bornée, la capacité de calcul est un bien rare à arbitrer entre missions. Relève de CS09.6 (disponibilité) et de CS10.5 (mesure) ; à établir avec la direction de la transformation.",
    "origine": "agentique",
    "order": 20
   },
@@ -18436,7 +18509,7 @@
    "type": "ArchitecturePoint",
    "label": "Aucun chiffre de valeur sans ligne de base mesurée.",
    "kind": "Décision prise",
-   "detail": "Les gains attendus de la plateforme (temps de compréhension d'une situation, délai de parution des produits d'intelligence, délai de détection, corrections évitées) ne sont présentés au ministère qu'en regard d'une mesure de départ établie avec l'institution sur les mêmes indicateurs (les 111 de pilotage et les six de bout en bout). Jusqu'à cette ligne de base, il s'agit d'objectifs et non de résultats ; les pourcentages figurant dans des exemples ou des maquettes sont des illustrations et sont marqués comme telles. Relève de CS10.5.",
+   "detail": "Les gains attendus de la plateforme (temps de compréhension d'une situation, délai de parution des produits d'intelligence, délai de détection, corrections évitées) ne sont présentés au ministère qu'en regard d'une mesure de départ établie avec l'institution sur les mêmes indicateurs (les 131 de pilotage et les six de bout en bout). Jusqu'à cette ligne de base, il s'agit d'objectifs et non de résultats ; les pourcentages figurant dans des exemples ou des maquettes sont des illustrations et sont marqués comme telles. Relève de CS10.5.",
    "origine": "analytique",
    "order": 22
   },
@@ -18466,6 +18539,105 @@
    "detail": "Le logigramme d'orientation pilote la couverture d'un besoin ; il ne traite pas l'information. Dans sa version initiale, les réponses reçues des capteurs servaient à mesurer la couverture du besoin et à constituer la réponse au demandeur sans attendre la qualification (CS01.5) ni la validation (CS02), et le besoin clos entrait dans la mémoire nationale comme une information validée. Retenu le 12 octobre 2026 : chaque réponse rattachée entre dans le circuit de qualification (orientation, étape 13) ; la couverture se mesure sur les informations officielles, dont le statut revient de la validation (orientation, étape 14 ; validation, étape 16) ; la réponse remise ne contient que des éléments validés (étapes 16A et 17), sauf besoin urgent, où elle est remise marquée non validée puis consolidée après validation, comme la voie réflexe prévient le commandement avant de qualifier ; la clôture conserve le dossier du besoin, verse les enseignements au retour d'expérience (CS10) et laisse les informations entrer dans la mémoire nationale par la validation (étape 18). La carte des flux ajoute le retour CS02 vers CS01 et le socle CS03 vers CS01, que la confrontation au fonds (étape 5) supposait déjà.",
    "origine": "capacites",
    "order": 25
+  },
+  {
+   "id": "point:26",
+   "type": "ArchitecturePoint",
+   "label": "Détection et alertes : la menace n'est évaluée qu'une fois.",
+   "kind": "Décision prise",
+   "detail": "Le logigramme alertes ouvrait sur une « surveillance continue multi-source » (anomalies, récurrences) qui refaisait detection C03 et C07, puis réévaluait gravité et confiance (étapes 6 et 7) après la criticité établie par detection (étape 10, qui inclut gravité, urgence et confiance). Retenu : alertes C01 devient la réception centralisée des signaux (menace qualifiée par detection, étape 11 ; danger immédiat de la collecte, étape 5 ; signalement humain) ; les étapes 6 et 7 reprennent la criticité et la confiance de la détection et ne les complètent que de ce qui est propre à l'alerte. Complète le point 2.",
+   "origine": "capacites",
+   "order": 26
+  },
+  {
+   "id": "point:27",
+   "type": "ArchitecturePoint",
+   "label": "Collecte et hors ligne : la coupure de réseau est traitée par un seul logigramme.",
+   "kind": "Décision prise",
+   "detail": "collecte (étapes 7, 8B et 9) et offline (étapes 6, 7B et 9) décrivaient chacun la détection du réseau, la conservation locale et la synchronisation différée, avec des intitulés identiques. Retenu : la collecte renvoie au logigramme offline (passages collecte 8B vers offline 7B et offline 9 vers collecte 10, déjà déclarés) ; ses services C06, C08 et C09 s'appuient sur lui et ne gardent que ce qui est propre au compte rendu (ordre des transmissions, file d'attente, versions).",
+   "origine": "capacites",
+   "order": 27
+  },
+  {
+   "id": "point:28",
+   "type": "ArchitecturePoint",
+   "label": "Diffusion et contrôle des accès : une seule décision d'accès.",
+   "kind": "Décision prise",
+   "detail": "diffusion (étapes 5 à 7) vérifiait habilitations et besoin d'en connaître et rendait une « décision d'accès explicable », comme acces (étapes 4 à 8), sans passage entre les deux. Retenu : pour chaque destinataire, la diffusion demande la décision au contrôle des accès (passage diffusion 5 vers acces 1) et l'applique ; elle garde ce qui lui est propre : périmètre, version autorisée, canal, suivi et révocation.",
+   "origine": "capacites",
+   "order": 28
+  },
+  {
+   "id": "point:29",
+   "type": "ArchitecturePoint",
+   "label": "Structuration et géospatial : les lieux sont normalisés une fois.",
+   "kind": "Décision prise",
+   "detail": "structuration (C05 et C06) et geospatial (C04 et C05) normalisaient chacun les toponymes et rattachaient chacun l'information à un secteur et à une unité. Retenu : normalisation et rattachement se font en structuration (étapes 6 et 7) sur le référentiel national des lieux ; geospatial puise des informations déjà normalisées dans la mémoire nationale (passage memoire 11 vers geospatial 3) et ne traite que les ambiguïtés restantes et les zones de responsabilité.",
+   "origine": "capacites",
+   "order": 29
+  },
+  {
+   "id": "point:30",
+   "type": "ArchitecturePoint",
+   "label": "Recherche et aide à la décision : la situation n'est consolidée qu'une fois.",
+   "kind": "Décision prise",
+   "detail": "decision (étape 2, service C01) reconstruisait la situation que recherche vient de consolider (étape 12), alors que le passage recherche 12 vers decision 1 existe. Retenu : decision reprend la situation de la recherche et la complète des alertes, des produits d'intelligence, des cartes et de la situation des moyens et des unités.",
+   "origine": "capacites",
+   "order": 30
+  },
+  {
+   "id": "point:31",
+   "type": "ArchitecturePoint",
+   "label": "Géospatial et production : les cartes de situation viennent de l'analyse géospatiale.",
+   "kind": "Décision prise",
+   "detail": "production (étape 7, service C07) générait des cartes de situation ; le BRQ les recevait de geospatial (passage geospatial 14 vers brq 7), la production non. Retenu : même passage pour la production (geospatial 14 vers production 7) ; la production garde chronologies, indicateurs et tableaux de suivi.",
+   "origine": "capacites",
+   "order": 31
+  },
+  {
+   "id": "point:32",
+   "type": "ArchitecturePoint",
+   "label": "Révocation d'urgence et cycle des habilitations : un seul mécanisme de retrait, un registre à jour.",
+   "kind": "Décision prise",
+   "detail": "incident C07 (révocation d'urgence) et habilitations C20 (retrait effectif) décrivaient le même retrait technique (droits, sessions, copies hors ligne), et aucun passage ne reportait une révocation d'urgence au registre des habilitations. Retenu : la révocation d'urgence emploie le mécanisme de retrait des habilitations ; son effet durable (maintien du retrait ou restitution après investigation) est instruit par le cycle des habilitations (passage incident 7 vers habilitations 2).",
+   "origine": "capacites",
+   "order": 32
+  },
+  {
+   "id": "point:33",
+   "type": "ArchitecturePoint",
+   "label": "Validation et mémoire : l'archivage relève de la mémoire nationale.",
+   "kind": "Décision prise",
+   "detail": "validation (étape 15, « officialisation et archivage ») puis memoire (étapes 2 et 9) archivaient chacune l'information officielle. Retenu : la validation officialise et produit la preuve d'officialisation (étape 15, renommée « officialisation et versement à la mémoire ») ; la conservation, les versions et les règles de conservation relèvent de memoire seule.",
+   "origine": "capacites",
+   "order": 33
+  },
+  {
+   "id": "point:34",
+   "type": "ArchitecturePoint",
+   "label": "Orientation et recherche : un service commun de recherche dans le fonds, deux usages.",
+   "kind": "Décision prise",
+   "detail": "orientation (étapes 5 et 8B, service C21) et recherche (étape 4, service C04) interrogeaient chacune la mémoire nationale, et chacune ouvre sur l'expression d'un besoin (orientation 1, recherche 1). Retenu : un seul service de recherche dans le fonds (recherche C04), appelé par l'orientation pour confronter un besoin au fonds ; l'orientation reçoit les besoins de renseignement (ce qu'il faut savoir), la recherche les besoins de compréhension d'une situation (ce qu'il faut comprendre maintenant), dont la demande du commandement (passage decision 8 vers recherche 1).",
+   "origine": "capacites",
+   "order": 34
+  },
+  {
+   "id": "point:35",
+   "type": "ArchitecturePoint",
+   "label": "Incident de sécurité et continuité : qui conduit quand une attaque rend la plateforme indisponible.",
+   "kind": "À confirmer",
+   "detail": "Une attaque qui rend un service indisponible déclenchait incident (confinement, étape 6) et continuite (posture, étape 11) sans passage entre eux. Retenu : chacun signale l'autre (passages incident 6 vers continuite 9 et continuite 10 vers incident 1) ; incident conduit le confinement et l'investigation, continuite la posture et la restauration, et la remise en service d'un périmètre compromis attend l'accord de la conduite de l'incident (continuite, étape 14). Reste à fixer l'arbitrage entre conservation des preuves et rétablissement rapide du service, et l'autorité qui le rend : à instruire avec l'autorité de sécurité.",
+   "origine": "capacites",
+   "order": 35
+  },
+  {
+   "id": "point:36",
+   "type": "ArchitecturePoint",
+   "label": "Contrôles successifs sur une même information : ce qui fait autorité à chaque étape.",
+   "kind": "Décision prise",
+   "detail": "Plusieurs logigrammes contrôlent la même propriété à des moments différents ; ce n'est pas un doublon si chacun sait ce qu'il fait. Classification : proposée à la qualification (étape 8), arrêtée à la validation (étape 6), confirmée avant chaque diffusion (diffusion, étape 2), appliquée à chaque accès (acces, étape 6) ; la dernière décision humaine fait autorité. Complétude : mêmes règles sur le terminal (collecte, étape 5) et à la qualification (étape 5), tirées du même référentiel. Corrections : au producteur pour ce qui manque à la source (qualification, étape 10B), à l'opérateur pour une erreur de lecture (structuration, étape 11B), à l'expert pour le fond (validation, étapes 4 et 14B). Doublons : point 9.",
+   "origine": "capacites",
+   "order": 36
   },
   {
    "id": "fd:1",
@@ -19792,7 +19964,7 @@
    "type": "GUARANTEES",
    "from": "CS01",
    "to": "gar:resilience",
-   "text": "Mode déconnecté de bout en bout : cache opérationnel, stockage chiffré, file d'attente, reprise automatique, synchronisation différée (offline, étapes 2 à 11 ; collecte, étapes 8B et 9)."
+   "text": "Mode déconnecté de bout en bout : cache opérationnel, stockage chiffré, file d'attente, reprise automatique, synchronisation différée (offline, étapes 2 à 11, auquel renvoie la collecte aux étapes 8B et 9)."
   },
   {
    "type": "GUARANTEES",
@@ -19888,7 +20060,7 @@
    "type": "GUARANTEES",
    "from": "CS02",
    "to": "gar:auditabilite",
-   "text": "Liaison de la fiche structurée au document original (structuration, étape 13) ; archivage des corrections avec auteur et motif (validation, étape 15) ; boucle de correction tracée (validation, 14B vers 2)."
+   "text": "Liaison de la fiche structurée au document original (structuration, étape 13) ; preuve d'officialisation conservant chaque correction avec son auteur et son motif (validation, étape 15), la conservation relevant de CS03 (memoire, étapes 2 et 9) ; boucle de correction tracée (validation, 14B vers 2)."
   },
   {
    "type": "GUARANTEES",
@@ -20032,7 +20204,7 @@
    "type": "GUARANTEES",
    "from": "CS04",
    "to": "gar:interoperabilite",
-   "text": "Conversion des systèmes de coordonnées et rapprochement des variantes toponymiques (geospatial, étape 4)."
+   "text": "Conversion des systèmes de coordonnées et levée des ambiguïtés de lieux restantes (geospatial, étape 4), sur des lieux normalisés par la structuration (étape 6)."
   },
   {
    "type": "GUARANTEES",
@@ -20605,7 +20777,7 @@
    "quoi": "Fonds interrogeable, situation de référence, informations consolidables",
    "nature": "socle",
    "all": false,
-   "passages": 1
+   "passages": 2
   },
   {
    "type": "DEPENDS_ON",
@@ -20659,7 +20831,7 @@
    "quoi": "Situation comprise, chronologie, faits qualifiés, cartes de situation",
    "nature": "produit",
    "all": false,
-   "passages": 1
+   "passages": 2
   },
   {
    "type": "DEPENDS_ON",
@@ -39766,6 +39938,78 @@
    "order": 67
   },
   {
+   "type": "PASSES_TO",
+   "from": "step:diffusion:5",
+   "to": "step:acces:1",
+   "nature": "suite",
+   "cite": "contrôle des accès",
+   "cote": "de",
+   "de": "CS09",
+   "vers": "CS09",
+   "hors": false,
+   "order": 68
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:memoire:11",
+   "to": "step:geospatial:3",
+   "nature": "appui",
+   "cite": "mémoire nationale",
+   "cote": "vers",
+   "de": "CS03",
+   "vers": "CS04",
+   "hors": false,
+   "order": 69
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:geospatial:14",
+   "to": "step:production:7",
+   "nature": "appui",
+   "cite": "analyse géospatiale",
+   "cote": "vers",
+   "de": "CS04",
+   "vers": "CS06",
+   "hors": false,
+   "order": 70
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:incident:7",
+   "to": "step:habilitations:2",
+   "nature": "suite",
+   "cite": "registre des habilitations",
+   "cote": "de",
+   "de": "CS09",
+   "vers": "CS09",
+   "hors": false,
+   "order": 71
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:incident:6",
+   "to": "step:continuite:9",
+   "nature": "suite",
+   "cite": "signalée à la continuité",
+   "cote": "de",
+   "de": "CS09",
+   "vers": "CS09",
+   "hors": false,
+   "order": 72
+  },
+  {
+   "type": "PASSES_TO",
+   "from": "step:continuite:10",
+   "to": "step:incident:1",
+   "nature": "suite",
+   "cite": "signalée comme incident",
+   "cote": "de",
+   "de": "CS09",
+   "vers": "CS09",
+   "hors": false,
+   "order": 73
+  },
+  {
    "type": "MAILLON_OF",
    "from": "maillon:M1",
    "to": "CS01"
@@ -39892,7 +40136,7 @@
   {
    "type": "GROUNDED_ON",
    "from": "fam:F1",
-   "to": "svc:alertes:C15"
+   "to": "svc:alertes:C13"
   },
   {
    "type": "GROUNDED_ON",
@@ -39902,7 +40146,7 @@
   {
    "type": "GROUNDED_ON",
    "from": "fam:F1",
-   "to": "svc:orientation:C14"
+   "to": "svc:orientation:C12"
   },
   {
    "type": "BUILT_ON",
@@ -40252,7 +40496,7 @@
   {
    "type": "GROUNDED_ON",
    "from": "dash:1",
-   "to": "svc:orientation:C14"
+   "to": "svc:orientation:C12"
   },
   {
    "type": "GROUNDED_ON",
@@ -40407,7 +40651,7 @@
   {
    "type": "GROUNDED_ON",
    "from": "dash:4",
-   "to": "svc:alertes:C15"
+   "to": "svc:alertes:C13"
   },
   {
    "type": "GROUNDED_ON",
@@ -41027,7 +41271,7 @@
   {
    "type": "GROUNDED_ON",
    "from": "dash:19",
-   "to": "svc:habilitations:C14"
+   "to": "svc:habilitations:C10"
   },
   {
    "type": "IN_FAMILY",
@@ -41185,6 +41429,131 @@
    "to": "svc:retex:C10"
   },
   {
+   "type": "IN_FAMILY",
+   "from": "dash:24",
+   "to": "fam:F1"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "dash:24",
+   "to": "maillon:M1"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "dash:24",
+   "to": "svc:orientation:C01"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "dash:24",
+   "to": "svc:orientation:C02"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "dash:25",
+   "to": "fam:F1"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "dash:25",
+   "to": "maillon:M5"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "dash:25",
+   "to": "svc:alertes:C11"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "dash:26",
+   "to": "fam:F5"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "dash:26",
+   "to": "maillon:MT"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "dash:26",
+   "to": "svc:continuite:C05"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "dash:27",
+   "to": "fam:F4"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "dash:27",
+   "to": "maillon:M1"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "dash:27",
+   "to": "svc:offline:C02"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "dash:27",
+   "to": "svc:collecte:C08"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "dash:27",
+   "to": "svc:collecte:C09"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "dash:27",
+   "to": "svc:incident:C01"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "dash:28",
+   "to": "fam:F6"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "dash:28",
+   "to": "svc:continuite:C09"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "dash:29",
+   "to": "fam:F6"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "dash:29",
+   "to": "svc:homologation:C04"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "dash:29",
+   "to": "svc:homologation:C05"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "dash:29",
+   "to": "svc:homologation:C06"
+  },
+  {
+   "type": "IN_FAMILY",
+   "from": "dash:30",
+   "to": "fam:F4"
+  },
+  {
+   "type": "ON_MAILLON",
+   "from": "dash:30",
+   "to": "maillon:M3"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "dash:30",
+   "to": "svc:structuration:C02"
+  },
+  {
    "type": "SPANS",
    "from": "e2e:1",
    "to": "maillon:M1",
@@ -41308,7 +41677,7 @@
   {
    "type": "GROUNDED_ON",
    "from": "e2e:3",
-   "to": "svc:incident:C19"
+   "to": "svc:incident:C17"
   },
   {
    "type": "GROUNDED_ON",
@@ -41362,7 +41731,7 @@
   {
    "type": "GROUNDED_ON",
    "from": "e2e:5",
-   "to": "svc:orientation:C14"
+   "to": "svc:orientation:C12"
   },
   {
    "type": "GROUNDED_ON",
@@ -42889,7 +43258,7 @@
   {
    "type": "GROUNDED_ON",
    "from": "layer:4",
-   "to": "svc:alertes:C15"
+   "to": "svc:alertes:C13"
   },
   {
    "type": "GROUNDED_ON",
@@ -43064,17 +43433,22 @@
   {
    "type": "GROUNDED_ON",
    "from": "layer:8",
+   "to": "svc:alertes:C13"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "layer:8",
+   "to": "svc:alertes:C14"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "layer:8",
+   "to": "svc:alertes:C15"
+  },
+  {
+   "type": "GROUNDED_ON",
+   "from": "layer:8",
    "to": "svc:alertes:C16"
-  },
-  {
-   "type": "GROUNDED_ON",
-   "from": "layer:8",
-   "to": "svc:alertes:C17"
-  },
-  {
-   "type": "GROUNDED_ON",
-   "from": "layer:8",
-   "to": "svc:alertes:C18"
   },
   {
    "type": "GROUNDED_ON",
@@ -43179,7 +43553,7 @@
   {
    "type": "GROUNDED_ON",
    "from": "layer:8",
-   "to": "svc:alertes:C19"
+   "to": "svc:alertes:C17"
   },
   {
    "type": "GROUNDED_ON",
@@ -43189,7 +43563,7 @@
   {
    "type": "GROUNDED_ON",
    "from": "layer:8",
-   "to": "svc:incident:C20"
+   "to": "svc:incident:C18"
   },
   {
    "type": "GROUNDED_ON",
@@ -43619,12 +43993,22 @@
   {
    "type": "CONCERNS",
    "from": "point:9",
+   "to": "CS03"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:9",
    "to": "wf:qualification"
   },
   {
    "type": "CONCERNS",
    "from": "point:9",
    "to": "wf:structuration"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:9",
+   "to": "wf:memoire"
   },
   {
    "type": "CONCERNS",
@@ -44085,6 +44469,301 @@
    "type": "CONCERNS",
    "from": "point:25",
    "to": "wf:validation"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:26",
+   "to": "CS01"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:26",
+   "to": "CS05"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:26",
+   "to": "wf:collecte"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:26",
+   "to": "wf:detection"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:26",
+   "to": "wf:alertes"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:26",
+   "to": "svc:detection:C03"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:26",
+   "to": "svc:alertes:C01"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:27",
+   "to": "CS01"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:27",
+   "to": "wf:collecte"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:27",
+   "to": "wf:offline"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:28",
+   "to": "CS09"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:28",
+   "to": "wf:diffusion"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:28",
+   "to": "wf:acces"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:28",
+   "to": "wf:habilitations"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:29",
+   "to": "CS02"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:29",
+   "to": "CS03"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:29",
+   "to": "CS04"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:29",
+   "to": "wf:structuration"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:29",
+   "to": "wf:memoire"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:29",
+   "to": "wf:geospatial"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:30",
+   "to": "CS04"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:30",
+   "to": "CS05"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:30",
+   "to": "CS07"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:30",
+   "to": "wf:recherche"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:30",
+   "to": "wf:alertes"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:30",
+   "to": "wf:decision"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:31",
+   "to": "CS04"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:31",
+   "to": "CS06"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:31",
+   "to": "wf:geospatial"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:31",
+   "to": "wf:production"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:31",
+   "to": "wf:brq"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:32",
+   "to": "CS09"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:32",
+   "to": "wf:incident"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:32",
+   "to": "wf:habilitations"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:32",
+   "to": "svc:incident:C07"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:32",
+   "to": "svc:habilitations:C20"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:33",
+   "to": "CS02"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:33",
+   "to": "CS03"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:33",
+   "to": "wf:validation"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:33",
+   "to": "wf:memoire"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:34",
+   "to": "CS01"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:34",
+   "to": "CS04"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:34",
+   "to": "CS07"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:34",
+   "to": "wf:orientation"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:34",
+   "to": "wf:recherche"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:34",
+   "to": "wf:decision"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:34",
+   "to": "svc:recherche:C04"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:35",
+   "to": "CS09"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:35",
+   "to": "wf:incident"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:35",
+   "to": "wf:continuite"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:36",
+   "to": "CS01"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:36",
+   "to": "CS02"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:36",
+   "to": "CS09"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:36",
+   "to": "wf:collecte"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:36",
+   "to": "wf:qualification"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:36",
+   "to": "wf:structuration"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:36",
+   "to": "wf:validation"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:36",
+   "to": "wf:diffusion"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:36",
+   "to": "wf:acces"
   },
   {
    "type": "INSTRUCTS",
@@ -44563,6 +45242,11 @@
    "type": "ADDRESSES",
    "from": "ph0:c3",
    "to": "point:20"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c3",
+   "to": "point:35"
   },
   {
    "type": "EXERCISES",

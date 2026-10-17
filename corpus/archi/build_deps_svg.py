@@ -81,7 +81,48 @@ def wrap(s, width):
     return lines
 
 
-# --- cadre ------------------------------------------------------------------------------------
+# --- dépendances déclarées, à tracer toutes ----------------------------------------------------------
+def _ids(s):
+    return ["*"] if s.strip() == "toutes" else [x.strip() for x in s.split("·")]
+
+
+def _court(q):
+    """Libellé d'un lien : le texte de la dépendance sans ses renvois d'étapes entre parenthèses."""
+    import re
+    return re.sub(r"\s*\([^)]*étape[^)]*\)", "", q).strip()
+
+
+DECLARE = {}
+for d in DEPS:
+    for a in _ids(d["de"]):
+        for b in _ids(d["vers"]):
+            DECLARE[(a, b)] = d
+DESSINE = set()
+
+
+def dep(a, b):
+    """Note la dépendance comme tracée et rend son libellé ; échoue si elle n'est pas déclarée."""
+    if (a, b) not in DECLARE:
+        raise SystemExit(f"dépendance non déclarée dans content.js : {a} → {b}")
+    DESSINE.add((a, b))
+    return _court(DECLARE[(a, b)]["quoi"])
+
+
+# --- géométrie ---------------------------------------------------------------------------------------
+H = 850
+FX, FY, FW = M, 78, W - 2 * M
+BX, BW = FX + 26, FW - 52
+SY, SH = FY + 70, 54                      # socle CS03
+ROW_Y = SY + SH + 140                     # chaîne cœur de mission
+RIGHT_LANE = 64                           # couloir à droite : retour de CS10 vers CS03
+COLS = [["CS01"], ["CS02"], ["CS04", "CS05"], ["CS06"], ["CS07"], ["CS08"]]
+BOXW, BOXH, STACKH = 244, 124, 62
+RB = ROW_Y + 2 * STACKH + 8               # bas de la rangée
+LANE_A, LANE_B, LANE_D = RB + 40, RB + 86, RB + 160
+LY, LH = RB + 214, 54                     # CS10
+FH = LY + LH + 22 - FY
+
+# --- cadre ---------------------------------------------------------------------------------------
 add(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">')
 add(f'<rect width="{W}" height="{H}" fill="{C["white"]}"/>')
 add('<defs>')
@@ -94,29 +135,20 @@ add('</defs>')
 text(M, 36, "SENTINEL DEFENSE : dépendances entre capacités souveraines", size=21, weight="bold", spacing=0.4)
 add(f'<line x1="{M}" y1="54" x2="{W - M}" y2="54" stroke="{C["line"]}" stroke-width="1"/>')
 
-# --- cadre transverse CS09 ---------------------------------------------------------------------
-FX, FY, FW, FH = M, 78, W - 2 * M, 574
 rect(FX, FY, FW, FH, C["gov_band"], C["gov_stroke"], sw=1.6, r=10, dash="7 5")
 badge(FX + 16, FY + 14, "CS09", C["gov_badge"])
 text(FX + 84, FY + 30, L1["CS09"]["nom"], size=14.5, weight="bold", fill=C["gov_badge"])
-text(FX + 84, FY + 48, "s'applique à chaque étape des neuf autres capacités : habilitations, classification, traçabilité, contrôle de l'IA",
+text(FX + 84, FY + 48, _court(DECLARE[("CS09", "*")]["quoi"]),
      size=12, fill=C["muted"])
+dep("CS09", "*")
 
-# --- socle CS03 ----------------------------------------------------------------------------------
-BX, BW = FX + 26, FW - 52
-SY, SH = FY + 70, 54
 rect(BX, SY, BW, SH, C["hab_band"], C["hab_stroke"], sw=1.6, r=8)
 badge(BX + 14, SY + 16, "CS03", C["hab_badge"])
 text(BX + 82, SY + 24, L1["CS03"]["nom"], size=14, weight="bold", fill=C["hab_badge"])
-text(BX + 82, SY + 42, "socle : fonds interrogeable, situation de référence, informations consolidables", size=12, fill=C["muted"])
+text(BX + 82, SY + 42, "socle : " + _court(DECLARE[("CS03", "CS01")]["quoi"]).lower(), size=12, fill=C["muted"])
 
-# --- chaîne cœur de mission -----------------------------------------------------------------------
-COLS = [["CS01"], ["CS02"], ["CS04", "CS05"], ["CS06"], ["CS07"], ["CS08"]]
-# boîtes volontairement étroites : l'espace gagné sert aux libellés des dépendances, qui doivent tenir
-# dans l'intervalle entre deux colonnes sans recouvrir les boîtes
-BOXW, BOXH, STACKH = 244, 124, 62
-ROW_Y = SY + SH + 96
-gap = (BW - len(COLS) * BOXW) / (len(COLS) - 1)
+ROWW = BW - RIGHT_LANE
+gap = (ROWW - len(COLS) * BOXW) / (len(COLS) - 1)
 pos = {}
 for i, col in enumerate(COLS):
     x = BX + i * (BOXW + gap)
@@ -136,92 +168,143 @@ for i, col in enumerate(COLS):
                 text(x + 82, y + 22 + j * 15, line, size=12, weight="bold")
             pos[cs] = (x, y, BOXW, STACKH)
 
-# --- apprentissage CS10 ----------------------------------------------------------------------------
-LY, LH = FY + FH - 74, 54
 rect(BX, LY, BW, LH, C["lrn_band"], C["lrn_stroke"], sw=1.6, r=8)
 badge(BX + 14, LY + 16, "CS10", C["lrn_badge"])
 text(BX + 82, LY + 24, L1["CS10"]["nom"], size=14, weight="bold", fill=C["lrn_badge"])
 text(BX + 82, LY + 42, "reçoit les résultats, les écarts, les indicateurs, les corrections humaines et les incidents de toutes les capacités",
      size=12, fill=C["muted"])
 
-# --- dépendances ------------------------------------------------------------------------------------
-QUOI = {(d["de"], d["vers"]): d["quoi"] for d in DEPS}
+
+def lbl(x, y, s, fill=C["muted"], size=10, width=20, anchor="middle", lines=6):
+    rows = wrap(s, width)
+    if len(rows) > lines:
+        raise SystemExit(f"libellé trop long pour sa place : {s}")
+    for j, line in enumerate(rows):
+        text(x, y + j * 12, line, size=size, fill=fill, anchor=anchor)
 
 
-def edge_label(x, y, s, fill=C["muted"], size=10, width=20):
-    for j, line in enumerate(wrap(s, width)[:3]):
-        text(x, y + j * 12, line, size=size, fill=fill, anchor="middle")
+def X(cs, f):
+    return pos[cs][0] + pos[cs][2] * f
 
 
-# chaîne « produit » : d'une colonne à la suivante
-CHAIN = [("CS01", "CS02"), ("CS02", "CS04"), ("CS04", "CS06"), ("CS06", "CS07"), ("CS07", "CS08")]
-LABELS = {
-    ("CS01", "CS02"): "Information qualifiée, identifiée et tracée",
-    ("CS02", "CS04"): "Connaissance structurée et officialisée",
-    ("CS04", "CS06"): "Situation comprise, faits qualifiés, alertes confirmées",
-    ("CS06", "CS07"): "Produits d'intelligence sourcés et validés",
-    ("CS07", "CS08"): "Décision validée, justifiée et diffusée",
-}
-mid_y = ROW_Y + BOXH / 2
-for a, b in CHAIN:
-    xa = pos[a][0] + pos[a][2]
-    xb = pos[b][0]
-    arrow(f"M {xa + 4} {mid_y} L {xb - 8} {mid_y}", C["core_stroke"], width=2.2)
-    edge_label((xa + xb) / 2, mid_y - 26, LABELS[(a, b)])
+def top(cs):
+    return pos[cs][1]
 
-# CS05 rejoint la chaîne au même rang que CS04
-x5, y5, w5, h5 = pos["CS05"]
-arrow(f"M {x5 + w5 + 4} {y5 + h5 / 2} L {pos['CS06'][0] - 8} {y5 + h5 / 2}", C["core_stroke"], width=2.0)
 
-# socle CS03 → CS04 et CS06 : descente verticale ; CS05 est sous CS04, on contourne par la gauche
-for cs in ("CS04", "CS06"):
-    x, y, w, h = pos[cs]
-    cx = x + w / 2
-    arrow(f"M {cx} {SY + SH + 4} L {cx} {y - 8}", C["hab_stroke"], dash="6 4", width=1.8, marker="arrh")
-x5b, y5b, w5b, h5b = pos["CS05"]
-arrow(f"M {x5b - 26} {SY + SH + 4} L {x5b - 26} {y5b + h5b / 2} L {x5b - 8} {y5b + h5b / 2}",
-      C["hab_stroke"], dash="6 4", width=1.8, marker="arrh")
-text(pos["CS04"][0] + BOXW / 2 + 16, SY + SH + 26, "socle", size=11, fill=C["hab_stroke"], anchor="start", italic=True)
+def bot(cs):
+    return pos[cs][1] + pos[cs][3]
 
-# retour CS08 → CS03 (boucle de retour, ocre, par la droite)
-x8, y8, w8, h8 = pos["CS08"]
-arrow(f"M {x8 + w8 / 2} {y8 - 8} C {x8 + w8 / 2} {SY + SH + 40}, {BX + BW - 40} {SY + SH + 40}, {BX + BW - 40} {SY + SH + 6}",
-      C["lrn_stroke"], dash="3 4", width=1.8, marker="arrl")
-edge_label(x8 + w8 / 2 - 40, SY + SH + 58, "Situation mise à jour, comptes rendus d'exécution", C["lrn_stroke"])
 
-# orientation CS07 / CS05 → CS01 (violet, par le bas de la chaîne)
-x1, y1, w1, h1 = pos["CS01"]
-x7, y7, w7, h7 = pos["CS07"]
-back_y = ROW_Y + BOXH + 58
-arrow(f"M {x7 + w7 / 2} {y7 + h7 + 6} C {x7 + w7 / 2} {back_y}, {x1 + w1 / 2} {back_y}, {x1 + w1 / 2} {y1 + h1 + 8}",
-      C["lnk_stroke"], dash="3 4", width=1.8, marker="arrv")
-edge_label((x1 + x7) / 2 + BOXW / 2, back_y + 16, "Orientation : besoin de renseignement à couvrir", C["lnk_stroke"], width=26)
+def mid(cs):
+    return pos[cs][1] + pos[cs][3] / 2
 
-# retours vers CS10 et boucle de CS10 vers l'amont
-xr = x8 + w8 / 2 + 60
-arrow(f"M {xr} {ROW_Y + BOXH + 6} L {xr} {LY - 8}", C["lrn_stroke"], dash="3 4", width=1.8, marker="arrl")
-text(xr - 10, LY - 20, "résultats, écarts, indicateurs", size=11, fill=C["lrn_stroke"], anchor="end")
-xl = x1 + w1 / 2 - 60
-arrow(f"M {xl} {LY - 8} L {xl} {ROW_Y + BOXH + 6}", C["lrn_stroke"], dash="3 4", width=1.8, marker="arrl")
-text(xl + 10, LY - 20, "référentiels, règles, modèles mis à jour", size=11, fill=C["lrn_stroke"])
+
+GREY, GREEN, OCRE, VIOLET = C["core_stroke"], C["hab_stroke"], C["lrn_stroke"], C["lnk_stroke"]
+UP = SY + SH                               # bas du socle
+
+# --- 1. chaîne des produits -------------------------------------------------------------------------
+for a, b in (("CS01", "CS02"), ("CS06", "CS07"), ("CS07", "CS08")):
+    xa, xb = pos[a][0] + BOXW, pos[b][0]
+    arrow(f"M {xa + 4} {mid(a)} L {xb - 8} {mid(b)}", GREY, width=2.2)
+    lbl((xa + xb) / 2, mid(a) - 42, dep(a, b), width=19)
+xa, xb = pos["CS04"][0] + BOXW, pos["CS06"][0]
+arrow(f"M {xa + 4} {mid('CS04')} L {xb - 8} {mid('CS04')}", GREY, width=2.2)
+lbl((xa + xb) / 2, mid("CS04") + 14, dep("CS04", "CS06") + " (vers CS06 et CS07)", width=19); dep("CS04", "CS07")
+arrow(f"M {xa + 4} {mid('CS05')} L {xb - 8} {mid('CS05')}", GREY, width=2.2)
+lbl((xa + xb) / 2, mid("CS05") + 14, dep("CS05", "CS06") + " (vers CS06 et CS07)", width=19); dep("CS05", "CS07")
+
+# --- 2. au-dessus de la chaîne : le socle et ce qui y remonte ---------------------------------------
+for cs, f in (("CS01", 0.12), ("CS04", 0.5), ("CS06", 0.3)):
+    arrow(f"M {X(cs, f)} {UP + 4} L {X(cs, f)} {top(cs) - 8}", GREEN, dash="6 4", width=1.8, marker="arrh")
+    dep("CS03", cs)
+x5 = pos["CS05"][0]
+arrow(f"M {x5 - 26} {UP + 4} L {x5 - 26} {mid('CS05')} L {x5 - 8} {mid('CS05')}", GREEN, dash="6 4", width=1.8, marker="arrh")
+dep("CS03", "CS05")
+text(X("CS04", 0.5) + 8, UP + 22, "socle", size=11, fill=GREEN, italic=True)
+
+# CS02 → CS03 : la connaissance officialisée entre en mémoire
+xc = X("CS02", 0.86)
+arrow(f"M {xc} {top('CS02') - 4} L {xc} {UP + 8}", GREY, width=2.0)
+lbl(xc + 10, UP + 26, dep("CS02", "CS03"), width=15, anchor="start")
+
+# CS02 → CS01 : seule une information validée revient au besoin
+xa, xb = X("CS02", 0.14), X("CS01", 0.86)
+peak = top("CS01") - 70
+arrow(f"M {xa} {top('CS02') - 4} C {xa} {peak}, {xb} {peak}, {xb} {top('CS01') - 8}", OCRE, dash="3 4", width=2.6, marker="arrl")
+lbl((xa + xb) / 2, peak - 42, dep("CS02", "CS01"), fill=OCRE, size=10.5, width=40, lines=4)
+
+# CS07 → CS04 : demande du commandement
+xa, xb, yh = X("CS07", 0.16), X("CS04", 0.84), top("CS04") - 30
+arrow(f"M {xa} {top('CS07') - 4} L {xa} {yh} L {xb} {yh} L {xb} {top('CS04') - 8}", VIOLET, dash="3 4", width=1.8, marker="arrv")
+lbl((X("CS06", 0.3) + xa) / 2 + 6, yh - 40, dep("CS07", "CS04"), fill=VIOLET, width=40, lines=3)
+
+# CS08 → CS03 : situation mise à jour
+xc = X("CS08", 0.75)
+arrow(f"M {xc} {top('CS08') - 4} L {xc} {UP + 8}", OCRE, dash="3 4", width=1.8, marker="arrl")
+lbl(xc - 10, UP + 26, dep("CS08", "CS03"), fill=OCRE, width=22, anchor="end")
+
+# CS10 → CS03 : par le couloir de droite
+xr = BX + BW - RIGHT_LANE / 2
+arrow(f"M {xr} {LY - 4} L {xr} {UP + 8}", OCRE, dash="3 4", width=1.8, marker="arrl")
+ty = (UP + LY) / 2
+add(f'<text x="{xr - 8}" y="{ty}" font-family="{FONT}" font-size="10.5" fill="{OCRE}" text-anchor="middle" '
+    f'transform="rotate(-90 {xr - 8} {ty})">{esc(dep("CS10", "CS03"))}</text>')
+
+# --- 3. sous la chaîne : orientation et retours vers CS01 --------------------------------------------
+# couloir A : CS01 → CS05, le danger immédiat
+xa, xb = X("CS01", 0.88), X("CS05", 0.12)
+arrow(f"M {xa} {bot('CS01') + 4} L {xa} {LANE_A} L {xb} {LANE_A} L {xb} {bot('CS05') + 8}", GREY, width=2.0)
+lbl(X("CS02", 0.62), LANE_A - 6 - 24, dep("CS01", "CS05"), width=40, lines=3, anchor="start")
+
+# couloir B : CS01 ⇄ CS06, la question qui appelle une analyse et le produit d'analyse en retour
+xa, xb = X("CS01", 0.62), X("CS06", 0.2)
+add(f'<path d="M {xa} {bot("CS01") + 8} L {xa} {LANE_B} L {xb} {LANE_B} L {xb} {bot("CS06") + 8}" fill="none" '
+    f'stroke="{VIOLET}" stroke-width="2.0" stroke-dasharray="3 4" marker-start="url(#arrv)" marker-end="url(#arrv)"/>')
+lbl(X("CS02", 0.62), LANE_B + 16, dep("CS01", "CS06") + " ; en retour : " + dep("CS06", "CS01").lower(),
+    fill=VIOLET, width=44, lines=5, anchor="start")
+
+# couloir D : CS07 et CS05 → CS01, le besoin à couvrir
+xa, x5d, x7d = X("CS01", 0.3), X("CS05", 0.88), X("CS07", 0.5)
+arrow(f"M {x7d} {bot('CS07') + 4} L {x7d} {LANE_D} L {xa} {LANE_D} L {xa} {bot('CS01') + 8}", VIOLET, dash="3 4", width=1.8, marker="arrv")
+add(f'<path d="M {x5d} {bot("CS05") + 4} L {x5d} {LANE_D}" fill="none" stroke="{VIOLET}" stroke-width="1.8" stroke-dasharray="3 4"/>')
+dep("CS05", "CS01")
+lbl(X("CS06", 0.62), LANE_D + 16, dep("CS07", "CS01"), fill=VIOLET, width=60, lines=2, anchor="start")
+
+# vers CS10 et retour de CS10
+xc = X("CS08", 0.75)
+arrow(f"M {xc} {bot('CS08') + 4} L {xc} {LY - 8}", OCRE, dash="3 4", width=1.8, marker="arrl")
+lbl(xc - 10, LY - 50, dep("CS08", "CS10"), fill=OCRE, width=34, lines=3, anchor="end")
+for cs in DECLARE:
+    if cs[1] == "CS10":
+        DESSINE.add(cs)
+for cs, f in (("CS02", 0.4), ("CS05", 0.4)):
+    arrow(f"M {X(cs, f)} {LY - 4} L {X(cs, f)} {bot(cs) + 8}", OCRE, dash="3 4", width=1.8, marker="arrl")
+    dep("CS10", cs)
+dep("CS10", "CS09")
+lbl(X("CS05", 0.4) + 10, LY - 14, dep("CS10", "CS02") + " (vers CS02, CS05 et le cadre CS09)", fill=OCRE, width=200, lines=1, anchor="start")
+
+# --- contrôle : toutes les dépendances déclarées sont tracées ----------------------------------------
+manque = sorted(set(DECLARE) - DESSINE)
+if manque:
+    raise SystemExit("dépendances déclarées non tracées : " + ", ".join(f"{a} → {b}" for a, b in manque))
 
 # --- légende -------------------------------------------------------------------------------------
-ly = H - 32
+ly = H - 26
 add(f'<line x1="{M}" y1="{ly - 22}" x2="{W - M}" y2="{ly - 22}" stroke="{C["line"]}" stroke-width="1"/>')
-legend = [("Trait plein", C["core_stroke"], None, "produit consommé en aval"),
-          ("Pointillé long", C["hab_stroke"], "6 4", "socle : la mémoire alimente"),
-          ("Pointillé court", C["lrn_stroke"], "3 4", "boucle de retour"),
-          ("Pointillé court", C["lnk_stroke"], "3 4", "orientation"),
-          ("Cadre", C["gov_stroke"], "7 5", "gouvernance transverse (CS09)")]
+legend = [(GREY, None, "produit consommé en aval"),
+          (GREEN, "6 4", "socle : la mémoire alimente"),
+          (OCRE, "3 4", "boucle de retour"),
+          (VIOLET, "3 4", "orientation"),
+          (C["gov_stroke"], "7 5", "gouvernance transverse (CS09)")]
 lx = M
-for _, color, dash, label in legend:
+for color, dash, label in legend:
     d = f' stroke-dasharray="{dash}"' if dash else ''
     add(f'<line x1="{lx}" y1="{ly - 4}" x2="{lx + 34}" y2="{ly - 4}" stroke="{color}" stroke-width="2.2"{d}/>')
     text(lx + 42, ly, label, size=12, fill=C["muted"])
     lx += 42 + len(label) * 6.6 + 34
-text(W - M, ly, f"{len(DEPS)} dépendances déclarées dans content.js  ·  Proposé par HIDIYA  ·  DIFFUSION RESTREINTE",
+text(W - M, ly, f"{len(DEPS)} dépendances déclarées dans content.js, toutes tracées  ·  Proposé par HIDIYA  ·  DIFFUSION RESTREINTE",
      size=12, fill=C["muted"], anchor="end")
 
 add("</svg>")
 Path(__file__).with_name("dependencies.svg").write_text("\n".join(out), encoding="utf-8")
-print("dependencies.svg écrit")
+print(f"dependencies.svg écrit : {len(DESSINE)} liens tracés")

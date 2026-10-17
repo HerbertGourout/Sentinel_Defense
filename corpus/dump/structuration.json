@@ -17,11 +17,10 @@
    "ref": "C01",
    "title": "Reconnaissance automatique du contenu",
    "bullets": [
-    "Identification du format",
-    "Détection du type de document",
+    "Reprise du format, du type et de la qualité établis à la qualification",
     "Analyse de la mise en page",
     "Détection de la langue",
-    "Évaluation de la qualité d'entrée"
+    "Choix de la lecture complète adaptée au support"
    ],
    "valeur": "Orientation automatique vers le traitement le plus adapté",
    "steps": [

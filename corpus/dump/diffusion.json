@@ -73,8 +73,8 @@
    "ref": "C05",
    "title": "Contrôle automatisé des habilitations",
    "bullets": [
-    "Niveau d'habilitation",
-    "Validité du compte et de la fonction",
+    "Décision demandée au contrôle des accès (acces : étapes 1 à 8)",
+    "Niveau d'habilitation et validité de la fonction",
     "Unité d'affectation",
     "Statut du terminal utilisé"
    ],
@@ -87,10 +87,10 @@
    "ref": "C06",
    "title": "Contrôle du besoin d'en connaître",
    "bullets": [
+    "Vérifié par le contrôle des accès (acces : étape 5)",
     "Mission active",
     "Lien avec le dossier",
-    "Zone de responsabilité",
-    "Action ou fonction concernée"
+    "Zone de responsabilité"
    ],
    "valeur": "Une habilitation élevée ne donne pas automatiquement accès à toute information",
    "steps": [
@@ -99,12 +99,11 @@
   },
   {
    "ref": "C07",
-   "title": "Décision d'accès explicable",
+   "title": "Application de la décision d'accès",
    "bullets": [
-    "Autoriser",
-    "Autoriser sous conditions",
-    "Exiger une approbation",
-    "Refuser avec justification"
+    "Décision rendue par le contrôle des accès (acces : étape 8)",
+    "Autoriser, sous conditions, sur approbation ou refuser",
+    "Justification conservée avec la diffusion"
    ],
    "valeur": "Décisions homogènes, rapides et entièrement auditables",
    "steps": [
@@ -351,13 +350,13 @@
    "num": "5",
    "title": "Vérification des habilitations",
    "nature": "Gouvernance / sécurité",
-   "desc": "Identité, fonction, unité, niveau d'accès et validité de l'habilitation"
+   "desc": "Décision d'accès demandée au contrôle des accès pour chaque destinataire : identité, fonction, validité de l'habilitation"
   },
   {
    "num": "6",
    "title": "Vérification du besoin d'en connaître",
    "nature": "Gouvernance / sécurité",
-   "desc": "Lien réel avec la mission, le dossier, la zone ou l'action concernée"
+   "desc": "Lien réel avec la mission, le dossier, la zone ou l'action concernée, vérifié par le contrôle des accès"
   },
   {
    "num": "7",

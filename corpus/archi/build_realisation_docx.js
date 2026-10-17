@@ -13,7 +13,8 @@ const fs = require('fs');
 const path = require('path');
 const { Document, Packer, Table, WidthType, AlignmentType } = require('docx');
 const K = require('./charte.js');
-const { FAMILLES, PROFILS, COUCHES, OUTILS, LOGIGRAMMES } = require('./realisation_content.js');
+const { FAMILLES, PROFILS, COUCHES, OUTILS, LOGIGRAMMES, COMPOSANTS } = require('./realisation_content.js');
+const CT_lettres = require('./content.js').lettres;
 const { controler, CLES } = require('./realisation_check.js');
 const G = require('../graph/graph.json');
 const { C, CS_PAL, t, p, cell, row, h1, h2, body, badge, headRow, widths, txt, band, spacer, bullets } = K;
@@ -96,6 +97,23 @@ for (const n of Object.keys(COUCHES).map(Number)) {
   });
 }
 A.push(new Table({ columnWidths: ow, width: { size: W, type: WidthType.DXA }, rows: oRows }));
+
+// composants communs : une fonction présente dans plusieurs logigrammes se réalise une fois
+const stepLabel = new Map(G.nodes.filter(n => n.type === 'Step').map(s => [`${s.workflow} ${s.num}`, s.label]));
+for (const c of COMPOSANTS) {
+  for (const e of c.etapes) if (!stepLabel.has(e)) throw new Error(`composant « ${c.nom} » : étape ${e} absente du graphe`);
+  for (const o of c.outils) if (!OUTILS[o]) throw new Error(`composant « ${c.nom} » : outil ${o} inconnu`);
+}
+A.push(h1('', 'Les composants communs'));
+A.push(body([t(`Une même fonction revient dans plusieurs logigrammes : accuser réception, relancer, escalader, clore, décider d'un accès, retirer un droit, chercher dans le fonds. L'analyse des chevauchements entre logigrammes (registre, points 26 à 36) conduit à réaliser chacune une seule fois, comme composant commun, et à l'appeler partout où elle sert. Les ${CT_lettres(COMPOSANTS.length)} composants ci-dessous s'ajoutent au socle ; les chapitres par logigramme les supposent.`, { size: 9.5 })]));
+const cw = widths(W, [18, 30, 32, 20]);
+A.push(new Table({ columnWidths: cw, width: { size: W, type: WidthType.DXA }, rows: [headRow(['Composant', 'Ce qu\'il fait', 'Où il sert', 'Outils candidats'], cw),
+  ...COMPOSANTS.map(c => row([
+    cell(txt(c.nom, { size: S, bold: true, color: C.ink }), cw[0], { fill: C.sentinel.fill }),
+    cell(txt(c.fonction, { size: S }), cw[1]),
+    cell(c.etapes.map(e => txt(`${e} : ${stepLabel.get(e)}`, { size: 7.5 })), cw[2]),
+    cell(txt(c.outils.map(o => OUTILS[o].candidats.join(', ')).join(' ; '), { size: 7.5, color: C.ink }), cw[3]),
+  ]))] }));
 
 // ----------------------------------------------------------------- un chapitre par logigramme
 function chapitre(k, num) {

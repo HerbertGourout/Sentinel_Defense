@@ -1,4 +1,5 @@
 'use strict';
+const { COMPTES } = require('./content.js');
 /**
  * SENTINEL DEFENSE — Fiches détaillées de capacité CS01 à CS10 · partie narrative.
  * Tout le reste de chaque fiche (sous-capacités, services habilitants, contrôles, indicateurs,
@@ -24,7 +25,7 @@ const FICHES = {
     garanties: {
       souverainete: "L'information est captée, enregistrée et qualifiée sur des moyens nationaux ; le capteur reçoit sa question sans connaître l'intention globale (orientation, étape 10).",
       confidentialite: "Classification initiale à l'entrée (qualification, étape 8) ; ordres de recherche restreints par diffusion (orientation, service C12) ; périmètre du demandeur vérifié avant confrontation au fonds (orientation, étape 5).",
-      resilience: "Mode déconnecté de bout en bout : cache opérationnel, stockage chiffré, file d'attente, reprise automatique, synchronisation différée (offline, étapes 2 à 11 ; collecte, étapes 8B et 9).",
+      resilience: "Mode déconnecté de bout en bout : cache opérationnel, stockage chiffré, file d'attente, reprise automatique, synchronisation différée (offline, étapes 2 à 11, auquel renvoie la collecte aux étapes 8B et 9).",
       interoperabilite: "Capture depuis rapport papier, saisie mobile ou web, audio, photo, import de document et systèmes existants (collecte, étape 3). Formats d'échange avec les systèmes existants : " + ACONF + ".",
       auditabilite: "Identifiant unique et horodatage (collecte, étape 4) ; accusés de réception (collecte, étape 11 ; orientation, étape 11) ; journalisation de chaque décision de qualification (qualification, étape 11).",
       securite: "Chiffrement local (collecte, service C03 ; offline, étape 4) ; contrôle d'intégrité à la synchronisation (offline, étape 10) ; mise en quarantaine des contenus suspects (qualification, étape 10C).",
@@ -52,7 +53,7 @@ const FICHES = {
       confidentialite: "Vérification de la sensibilité (classification, compartiment, restrictions, besoin d'en connaître) avant officialisation (validation, étape 6).",
       resilience: "Assurée par CS09.6 ; le document original est conservé à part par CS03.1.",
       interoperabilite: "Reconnaissance du format et orientation vers le parcours adapté (structuration, étapes 2 et 3) ; " + ACONF + " pour les formats d'échange sortants.",
-      auditabilite: "Liaison de la fiche structurée au document original (structuration, étape 13) ; archivage des corrections avec auteur et motif (validation, étape 15) ; boucle de correction tracée (validation, 14B vers 2).",
+      auditabilite: "Liaison de la fiche structurée au document original (structuration, étape 13) ; preuve d'officialisation conservant chaque correction avec son auteur et son motif (validation, étape 15), la conservation relevant de CS03 (memoire, étapes 2 et 9) ; boucle de correction tracée (validation, 14B vers 2).",
       securite: "Assurée par CS09.",
       controle_humain: "Correction humaine assistée en cas de confiance insuffisante (structuration, étape 11B) ; validation par l'opérateur habilité, revue de l'expert, décision de l'autorité (validation, étapes 8A, 9, 12) : le logigramme le plus dense du corpus en contrôle humain.",
     },
@@ -99,7 +100,7 @@ const FICHES = {
       souverainete: "Recherche sur le fonds national, référentiel national des lieux (geospatial, service C04), fonds de carte institutionnels (geospatial, service C10).",
       confidentialite: "Périmètre autorisé défini avant toute recherche (recherche, étape 3) ; couches cartographiques filtrées par classification, zone de compétence et niveau hiérarchique (geospatial, étape 15).",
       resilience: "Mode dégradé de la cartographie sans connexion (geospatial, service C10) ; consultation hors ligne des cartes diffusées (service C18).",
-      interoperabilite: "Conversion des systèmes de coordonnées et rapprochement des variantes toponymiques (geospatial, étape 4).",
+      interoperabilite: "Conversion des systèmes de coordonnées et levée des ambiguïtés de lieux restantes (geospatial, étape 4), sur des lieux normalisés par la structuration (étape 6).",
       auditabilite: "Classement des résultats par pertinence, priorité et fraîcheur (recherche, service C05) ; statut, confiance et sources de chaque information (service C10) ; traçabilité de la source de position (geospatial, service C07) ; cartes datées, versionnées, à diffusion tracée (geospatial, étapes 14 et 16).",
       securite: "Assurée par CS09.",
       controle_humain: "Qualification des faits et incertitudes avant restitution (recherche, étape 10) ; validation de la carte de situation par l'analyste (geospatial, étape 13).",
@@ -162,7 +163,7 @@ const FICHES = {
   },
 
   CS07: {
-    enonce: "CS07 prépare la décision de commandement sans la prendre. Elle consolide la situation à traiter (faits validés, événements, historique, alertes, cartes) l'évalue selon des critères multiples, construit des scénarios comparables avec leurs conséquences et leurs risques, et assemble un dossier d'aide à la décision. Les trois étapes qui suivent (analyse par les responsables compétents, arbitrage du commandement, décision officielle) sont humaines et n'ont volontairement aucun service habilitant associé. La capacité s'achève lorsque la décision, justifiée, est diffusée et prête à être exécutée.",
+    enonce: "CS07 prépare la décision de commandement sans la prendre. Elle reprend la situation consolidée par CS04, la complète des alertes, des produits d'intelligence, des cartes et de la situation des moyens, l'évalue selon des critères multiples, construit des scénarios comparables avec leurs conséquences et leurs risques, et assemble un dossier d'aide à la décision. Les trois étapes qui suivent (analyse par les responsables compétents, arbitrage du commandement, décision officielle) sont humaines et n'ont volontairement aucun service habilitant associé. La capacité s'achève lorsque la décision, justifiée, est diffusée et prête à être exécutée.",
     apport: [
       "La décision est plus rapide et mieux documentée : le commandement reçoit une situation consolidée et des options comparées, au lieu d'informations dispersées.",
       "L'incertitude est réduite : faits confirmés, contradictions et hypothèses sont distingués dans le dossier.",
@@ -253,7 +254,7 @@ const FICHES = {
       controle_humain: "Validation institutionnelle de toute évolution (retex, étape 6) : aucune modification du système n'échappe au contrôle humain.",
     },
     conditions: [
-      "CS10 ne mesure que ce qui est instrumenté : les 129 indicateurs de pilotage n'ont pas de cible ; leur fixation est un préalable.",
+      `CS10 ne mesure que ce qui est instrumenté : les ${COMPTES.indicateurs} indicateurs de pilotage n'ont pas de cible ; leur fixation est un préalable.`,
       "La boucle d'amélioration continue (retex, 11 vers 7) suppose une gouvernance des référentiels (propriétaires, fréquence de révision) qui n'est pas décrite.",
       "Les retours d'expérience intégrés aux autres logigrammes (alertes 19, incident 18, logistique 16, orientation 18) doivent effectivement alimenter le logigramme RETEX ; le mécanisme de consolidation est " + ACONF + ".",
     ],

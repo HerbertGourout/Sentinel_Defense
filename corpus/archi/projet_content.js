@@ -71,7 +71,7 @@ const COMPOSANTES = [
     objectif: "Établir l'état réel des données, du SI, des réseaux, de l'énergie et de la sécurité.",
     activites: "Inventaire et profilage des sources, mesures réseau et énergie, modélisation des menaces, diagnostic cyber.",
     livrables: "Data, Infrastructure et Cybersecurity Assessments.",
-    produit: ['d2', 'd3', 'd4'], points: [8, 15, 20], workflows: ['acces', 'continuite', 'audit'], sous: [], e2e: [] },
+    produit: ['d2', 'd3', 'd4'], points: [8, 15, 20, 35], workflows: ['acces', 'continuite', 'audit'], sous: [], e2e: [] },
   { id: 'c4', titre: "Sentinel Sovereign Lab et Software & AI Factory", debut: 3, fin: 6,
     objectif: "Disposer d'un environnement souverain expérimental et d'une chaîne de développement maîtrisée.",
     activites: "Calcul IA, stockage, réseau de lab ; Git, CI/CD, registres, registre de modèles, SBOM, secrets.",

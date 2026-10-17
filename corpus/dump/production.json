@@ -100,7 +100,7 @@
    "ref": "C07",
    "title": "Génération cohérente des visualisations",
    "bullets": [
-    "Cartes de situation",
+    "Cartes de situation reprises de l'analyse géospatiale (geospatial : étape 14)",
     "Chronologies",
     "Indicateurs",
     "Tableaux de suivi"
@@ -256,7 +256,7 @@
    "num": "7",
    "title": "Production des cartes et indicateurs",
    "nature": "Étape métier",
-   "desc": "Localisation, évolution, répartition, criticité et situation des moyens"
+   "desc": "Cartes de situation reprises de l'analyse géospatiale ; évolution, répartition, criticité et situation des moyens"
   },
   {
    "num": "8",

@@ -334,8 +334,8 @@ check(empreintes.every(e => e.open <= e.points), 'les points ouverts sont un sou
 // points et comptée comme un point ouvert, puisqu'elle ne porte pas de nature.
 check(capabilities(ix).every(c => pointsConcerning(ix, c.id).every(p => p.type === 'ArchitecturePoint')),
   'aucune fiche de décision ne se glisse parmi les points d\'architecture');
-check(sheetsConcerning(ix, 'CS09').length === 1 && pointsConcerning(ix, 'CS09').length === 14,
-  `CS09 : 14 points d'architecture et 1 fiche, comptés séparément`);
+check(sheetsConcerning(ix, 'CS09').length === 1 && pointsConcerning(ix, 'CS09').length === 18,
+  `CS09 : 18 points d'architecture et 1 fiche, comptés séparément`);
 const cs01 = empreintes.find(e => e.id === 'CS01')!;
 check(cs01.subs === 7 && cs01.workflows === 4 && cs01.services === 59,
   `CS01 : ${cs01.subs} sous-capacités, ${cs01.workflows} workflows, ${cs01.services} services`);

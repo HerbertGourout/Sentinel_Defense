@@ -88,9 +88,8 @@
    "ref": "C06",
    "title": "Gestion automatique de la connectivité",
    "bullets": [
-    "Détection de l'état du réseau",
+    "État du réseau fourni par le logigramme hors ligne (offline : étape 6)",
     "Choix entre envoi immédiat et attente",
-    "Reprise après interruption",
     "Préservation de l'ordre des transmissions"
    ],
    "valeur": "Le fonctionnement ne dépend plus d'une connexion permanente",
@@ -116,9 +115,9 @@
    "ref": "C08",
    "title": "Mode hors ligne opérationnel",
    "bullets": [
-    "Stockage local chiffré",
-    "File d'attente sécurisée",
-    "Consultation des éléments disponibles",
+    "Bascule sur le fonctionnement hors ligne (offline : étapes 7B à 9)",
+    "Stockage local chiffré commun",
+    "File d'attente des comptes rendus",
     "Protection contre la perte de données"
    ],
    "valeur": "Continuité de la collecte dans les zones isolées ou à connectivité instable",
@@ -130,10 +129,9 @@
    "ref": "C09",
    "title": "Synchronisation différée",
    "bullets": [
-    "Reprise automatique des transmissions",
-    "Contrôle d'intégrité avant envoi",
-    "Détection des conflits",
-    "Gestion des nouvelles versions"
+    "Synchronisation assurée par le logigramme hors ligne (offline : étape 9)",
+    "Contrôle d'intégrité avant intégration",
+    "Gestion des nouvelles versions des comptes rendus"
    ],
    "valeur": "Suppression des ressaisies après coupure et réduction du risque de perte",
    "steps": [
@@ -268,13 +266,13 @@
    "num": "8B",
    "title": "Conservation locale temporaire",
    "nature": "Étape métier",
-   "desc": "Travail hors ligne et mise en attente"
+   "desc": "Travail hors ligne et mise en attente, assurés par le logigramme hors ligne"
   },
   {
    "num": "9",
    "title": "Synchronisation différée",
    "nature": "Étape métier",
-   "desc": "Reprise automatique lorsque la connectivité revient"
+   "desc": "Reprise au retour du réseau, assurée par la synchronisation du logigramme hors ligne"
   },
   {
    "num": "10",

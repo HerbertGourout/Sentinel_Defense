@@ -107,7 +107,7 @@ module.exports = {
   geospatial: {
     enjeu: 'Ce logigramme produit une situation territoriale partagée : sa réalisation repose sur une base géographique, un référentiel national des lieux et un serveur de couches utilisable hors connexion. La plateforme y ajoute la normalisation des toponymes, le rattachement automatique aux zones de responsabilité, le contrôle de la qualité de localisation et les analyses de densité, de corridors et d\'évolution. Le plus difficile tient au référentiel des lieux et aux désignations locales, ainsi qu\'à la production de vues distinctes selon l\'échelon et l\'habilitation.',
     profils: [
-      { id: 'geomaticien', role: 'Constitue les fonds de carte et le référentiel des lieux, géocode les faits, construit les rattachements territoriaux et les analyses de densité, de corridors et d\'évolution.', services: ['C04', 'C05', 'C06', 'C10', 'C11', 'C12', 'C13'] },
+      { id: 'geomaticien', role: 'Constitue les fonds de carte, reprend les lieux normalisés par la structuration et traite les ambiguïtés restantes, construit les zones de responsabilité et les analyses de densité, de corridors et d\'évolution.', services: ['C04', 'C05', 'C06', 'C10', 'C11', 'C12', 'C13'] },
       { id: 'ing-donnees', role: 'Construit la collecte des événements, alertes, actions, moyens et historiques localisés, et la conversion des systèmes de coordonnées.', services: ['C03', 'C04'] },
       { id: 'analyste-donnees', role: 'Conçoit les seuils de densité, la comparaison avec la moyenne du secteur et les indicateurs d\'évolution entre deux périodes.', services: ['C11', 'C13', 'C14'] },
       { id: 'integrateur-processus', role: 'Réalise le processus : déclenchement, cadrage du périmètre, décision sur la qualité de localisation, reprise auprès de la source, validation par l\'analyste et diffusion.', services: ['C01', 'C02', 'C06', 'C07', 'C08', 'C09', 'C15', 'C18'] },
@@ -125,7 +125,7 @@ module.exports = {
       { id: 'serveur-carto', usage: 'Diffuse les fonds institutionnels et les couches thématiques, y compris en cache pour la consultation hors ligne.', services: ['C10', 'C18', 'C19'] },
       { id: 'cartographie-web', usage: 'Affiche la carte dynamique, les couches activables, l\'incertitude et l\'animation temporelle.', services: ['C09', 'C10', 'C13', 'C19'] },
       { id: 'imagerie', usage: 'Prépare l\'imagerie qui complète les fonds de carte d\'un secteur.', services: ['C10'] },
-      { id: 'resolution-entites', usage: 'Rapproche les variantes orthographiques d\'un même lieu et signale les ambiguïtés.', services: ['C04', 'C08'] },
+      { id: 'resolution-entites', usage: 'Signale les ambiguïtés de lieux qui restent après la normalisation faite par la structuration.', services: ['C04', 'C08'] },
       { id: 'analyse-temporelle', usage: 'Mesure le rythme, la saisonnalité et le déplacement des foyers dans le temps.', services: ['C13', 'C14'] },
       { id: 'moteur-processus', usage: 'Porte le déclenchement, la décision sur la qualité de localisation, la demande de précision à la source et la validation par l\'analyste.', services: ['C01', 'C02', 'C06', 'C08', 'C15'] },
       { id: 'politiques', usage: 'Filtre les couches selon la classification et la zone de compétence du destinataire.', services: ['C03', 'C17'] },

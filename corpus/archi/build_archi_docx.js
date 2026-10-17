@@ -205,7 +205,8 @@ B.push(...h1('3', 'Capability Map : représentation graphique'));
 // la légende du visuel a été retirée dans le document remis (retouche faite dans Word, reportée ici)
 {
   const px = Math.round((A3L_W / 1440) * 96);       // largeur utile en pixels (96 dpi)
-  B.push(image(path.join(__dirname, 'capability_map_exec.png'), px, Math.round(px * 980 / 1800)));
+  const png = fs.readFileSync(path.join(__dirname, 'capability_map_exec.png'));
+  B.push(image(path.join(__dirname, 'capability_map_exec.png'), px, Math.round(px * png.readUInt32BE(20) / png.readUInt32BE(16))));
 }
 
 // =========================================================================
@@ -259,10 +260,12 @@ Cc.push(new Table({ columnWidths: mW, width: { size: W, type: WidthType.DXA }, r
 // =========================================================================
 const D = [];
 D.push(...h1('6', 'Dépendances entre capacités'));
-D.push(body(t('Trait plein : produit consommé en aval. Pointillé : orientation ou boucle de retour. Le cadre CS09 signifie que la gouvernance et la sécurité s\'appliquent à chaque étape de chaque capacité ; CS10 est alimentée par les résultats de toutes les capacités et restitue référentiels, règles et modèles.', { size: 10, color: C.ink2 })));
+D.push(body([t('La carte se lit de gauche à droite, du besoin exprimé à l\'action exécutée ; le cycle se referme par des boucles, toutes tracées ici. La principale ramène la validation à l\'orientation : une information collectée, qualifiée, structurée puis validée revient évaluer la couverture du besoin, qui est restitué ou relancé. ', { size: 10, color: C.ink2 }), t('Trait plein : produit consommé en aval. Pointillé : orientation ou boucle de retour. Le cadre CS09 signifie que la gouvernance et la sécurité s\'appliquent à chaque étape de chaque capacité ; CS10 est alimentée par les résultats de toutes les capacités et restitue référentiels, règles et modèles.', { size: 10, color: C.ink2 })]));
 {
   const px = Math.round((A3L_W / 1440) * 96);
-  D.push(image(path.join(__dirname, 'dependencies.png'), px, Math.round(px * 722 / 3968)));
+  // proportions lues dans le PNG : un rapport écrit en dur a écrasé ce schéma quand il a changé de taille
+  const png = fs.readFileSync(path.join(__dirname, 'dependencies.png'));
+  D.push(image(path.join(__dirname, 'dependencies.png'), px, Math.round(px * png.readUInt32BE(20) / png.readUInt32BE(16))));
 }
 const dW = widths(A3L_W, [12, 14, 10, 64]);
 const dRows = [headRow(['De', 'Vers', 'Nature', 'Ce qui circule'], dW)];

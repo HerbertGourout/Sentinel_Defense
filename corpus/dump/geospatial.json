@@ -60,11 +60,11 @@
    "ref": "C04",
    "title": "Normalisation des toponymes",
    "bullets": [
-    "Variantes orthographiques rapprochées",
+    "Lieux normalisés repris de la structuration (structuration : étape 6)",
     "Référentiel national des lieux",
     "Désignations locales et usuelles",
     "Conversion des systèmes de coordonnées",
-    "Signalement des ambiguïtés"
+    "Signalement des ambiguïtés restantes"
    ],
    "valeur": "Un même lieu écrit de cinq façons ne produit plus cinq points distincts",
    "steps": [
@@ -75,7 +75,7 @@
    "ref": "C05",
    "title": "Rattachement territorial automatique",
    "bullets": [
-    "Découpage administratif",
+    "Rattachement repris de la structuration (structuration : étape 7)",
     "Zones de responsabilité militaire",
     "Unité territorialement compétente",
     "Secteurs et sous-secteurs"
@@ -337,19 +337,19 @@
    "num": "3",
    "title": "Collecte des informations localisées",
    "nature": "Étape métier",
-   "desc": "Événements, rapports, alertes, actions, moyens et données logistiques du périmètre"
+   "desc": "Événements, rapports, alertes, actions et moyens du périmètre, puisés dans la mémoire nationale avec leurs lieux déjà normalisés"
   },
   {
    "num": "4",
    "title": "Normalisation des lieux",
    "nature": "Étape métier",
-   "desc": "Toponymes, orthographes variantes, coordonnées, points de repère et désignations locales"
+   "desc": "Lieux normalisés repris de la structuration ; ambiguïtés restantes, points de repère et désignations locales"
   },
   {
    "num": "5",
    "title": "Rattachement administratif et militaire",
    "nature": "Étape métier",
-   "desc": "Département, district, secteur, zone de responsabilité et unité territorialement compétente"
+   "desc": "Rattachement repris de la structuration, complété des zones de responsabilité et de l'unité territorialement compétente"
   },
   {
    "num": "6",

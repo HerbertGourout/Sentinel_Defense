@@ -44,6 +44,7 @@
    "ref": "C03",
    "title": "Classification fonctionnelle assistée",
    "bullets": [
+    "Lecture préliminaire du contenu, conservée pour la structuration",
     "Reconnaissance du type de document",
     "Identification du domaine métier",
     "Orientation vers le bon circuit",
@@ -58,7 +59,7 @@
    "ref": "C04",
    "title": "Contrôle de complétude intelligent",
    "bullets": [
-    "Vérification des champs obligatoires",
+    "Vérification des champs obligatoires sur la lecture préliminaire",
     "Détection des informations absentes",
     "Contrôle des pièces attendues",
     "Signalement des incohérences internes"
@@ -72,7 +73,7 @@
    "ref": "C05",
    "title": "Détection des doublons et rapprochements",
    "bullets": [
-    "Comparaison avec les documents existants",
+    "Comparaison avec les documents existants, images comprises",
     "Détection de versions proches",
     "Repérage de signalements identiques",
     "Rattachement à un événement déjà connu"
@@ -87,7 +88,7 @@
    "title": "Priorisation automatique",
    "bullets": [
     "Analyse de la gravité déclarée",
-    "Détection des mots et situations critiques",
+    "Détection des mots et situations critiques dans la lecture préliminaire",
     "Prise en compte de la zone et de la mission",
     "Proposition de niveau d'urgence"
    ],

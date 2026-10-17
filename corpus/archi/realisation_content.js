@@ -160,4 +160,32 @@ const OUTILS = {
 const LOGIGRAMMES = Object.assign({},
   ...['a', 'b', 'c', 'd', 'e'].map(l => { try { return require(`./realisation/logigrammes_${l}.js`); } catch (e) { if (e.code === 'MODULE_NOT_FOUND' && e.message.includes(`logigrammes_${l}`)) return {}; throw e; } }));
 
-module.exports = { FAMILLES, PROFILS, COUCHES, OUTILS, LOGIGRAMMES };
+// Composants communs : une même fonction revient dans plusieurs logigrammes ; elle se réalise une fois et sert
+// partout (analyse des chevauchements du 17 octobre 2026, points 26 à 36). `etapes` au format « clé n »,
+// vérifiées dans le graphe par build_realisation_docx.js ; `outils` : clés de OUTILS.
+const COMPOSANTS = [
+  { nom: "Accusé de réception et de prise en compte", fonction: "Preuve horodatée qu'un destinataire a reçu ce qui lui était adressé, et relance s'il ne l'accuse pas.",
+    etapes: ['orientation 11', 'collecte 11', 'alertes 13', 'diffusion 11', 'execution 8'], outils: ['moteur-processus', 'messagerie-securisee', 'journal-audit'] },
+  { nom: "Suivi des délais, relance et escalade", fonction: "Échéance attachée à chaque tâche, relance automatique, escalade hiérarchique tracée quand le délai est dépassé.",
+    etapes: ['alertes 15', 'alertes 17B', 'execution 11', 'execution 13C', 'logistique 11', 'logistique 13B', 'validation 10'], outils: ['moteur-processus', 'gestion-taches'] },
+  { nom: "Ouverture et clôture officielles", fonction: "Acte qui ouvre ou clôt un dossier (alerte, incident, action), avec son auteur, son motif et son historique.",
+    etapes: ['alertes 10A', 'alertes 18', 'incident 5A', 'incident 17', 'execution 16A'], outils: ['moteur-processus', 'journal-audit'] },
+  { nom: "Dossier, décision bornée et datée, registre", fonction: "Même structure pour l'homologation d'un agent et l'habilitation d'une personne : dossier instruit, décision d'une autorité, durée, réserves, inscription au registre, revue.",
+    etapes: ['homologation 4', 'homologation 9', 'homologation 11', 'habilitations 5', 'habilitations 8', 'habilitations 12'], outils: ['moteur-processus', 'base-relationnelle'] },
+  { nom: "Décision d'accès", fonction: "Une seule décision, rendue par le contrôle des accès, pour toute consultation, diffusion ou demande à l'IA (point 28).",
+    etapes: ['acces 8', 'diffusion 7', 'ia 2'], outils: ['politiques', 'identites'] },
+  { nom: "Retrait des accès", fonction: "Un seul mécanisme de retrait (droits, sessions, copies hors ligne), qu'il soit ordonné par le cycle des habilitations, par la diffusion ou en urgence par un incident (point 32).",
+    etapes: ['habilitations 17', 'diffusion 15B', 'incident 7'], outils: ['identites', 'politiques', 'gestion-terminaux'] },
+  { nom: "Recherche dans le fonds", fonction: "Un seul service de recherche dans la mémoire nationale, pour confronter un besoin au fonds comme pour comprendre une situation (point 34).",
+    etapes: ['memoire 11', 'orientation 5', 'orientation 8B', 'recherche 4'], outils: ['recherche-texte', 'index-vectoriel'] },
+  { nom: "Travail hors ligne et synchronisation", fonction: "Conservation locale chiffrée et synchronisation différée, pour la collecte comme pour toute mission sans réseau (point 27).",
+    etapes: ['offline 7B', 'offline 9', 'collecte 8B', 'collecte 9', 'continuite 12C'], outils: ['synchronisation', 'chiffrement-terminal'] },
+  { nom: "Journalisation", fonction: "Chaque logigramme écrit ses décisions dans le même journal d'audit, qui ne se modifie pas.",
+    etapes: ['qualification 11', 'acces 10', 'audit 5', 'audit 8'], outils: ['journal-audit'] },
+  { nom: "Échelles d'urgence, de gravité et de confiance", fonction: "Un même référentiel de niveaux et de critères pour l'information, les alertes et les incidents.",
+    etapes: ['qualification 7', 'structuration 9', 'alertes 6', 'incident 3'], outils: ['base-relationnelle'] },
+  { nom: "Retour d'expérience local", fonction: "Les retours d'expérience propres à une alerte, un incident ou une reprise alimentent le logigramme retex par le même gabarit.",
+    etapes: ['alertes 19', 'incident 18', 'continuite 19', 'retex 1'], outils: ['base-relationnelle', 'formation'] },
+];
+
+module.exports = { FAMILLES, PROFILS, COUCHES, OUTILS, LOGIGRAMMES, COMPOSANTS };

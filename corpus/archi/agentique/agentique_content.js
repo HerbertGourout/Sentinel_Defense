@@ -1,4 +1,5 @@
 'use strict';
+const { COMPTES } = require('../content.js');
 /**
  * SENTINEL DEFENSE — Modèle d'exploitation agentique : rebasage sur la Capability Architecture.
  * Source analysée : diagrammes 2 (organisation des équipes), 3 (correspondance capacités-équipes),
@@ -81,7 +82,7 @@ const PLATFORM = [
     corpus: "Lecture : structuration C01–C03 · recherche : recherche C03–C05, memoire C11 · graphe : memoire C03, C06, C07 · géospatial : geospatial C03–C14, recherche C07 · temporel : recherche C06, C08, detection C05 · référentiels : structuration C05, C12, geospatial C04, logistique C02 · preuves : memoire C02, C05, structuration C13, audit C07.",
     manque: "Aucun : la nature des index (vectoriels, graphe) relève du niveau technique.", niveau: 'logique' },
   { n: 4, couche: "Mémoire multi-niveaux", contenu: "Mémoire de travail, de mission, d'agent, opérationnelle, nationale ; gouvernance des mémoires (durée de vie, promotion, purge, résumé contrôlé).",
-    corpus: "Mémoire nationale : CS03 (memoire C01–C12) · mémoire opérationnelle : alertes C15 (supervision des alertes), execution C11, C21 (situation à jour), logistique C03, C21 (parc) · gouvernance : memoire C09–C10.",
+    corpus: "Mémoire nationale : CS03 (memoire C01–C12) · mémoire opérationnelle : alertes C13 (supervision des alertes), execution C11, C21 (situation à jour), logistique C03, C21 (parc) · gouvernance : memoire C09–C10.",
     manque: "Mémoires de travail, de mission et d'agent : internes aux agents, sans équivalent, objets de l'architecture logique. Leur classification et leur purge doivent suivre CS09.2 et memoire C09.", niveau: 'logique' },
   { n: 5, couche: "Plateforme de modèles souveraine", contenu: "Passerelle unifiée, modèles de langage, vision, audio, plongements et reclassement, routeur de politique (modèle autorisé par mission, déploiement local obligatoire), serveur d'inférence.",
     corpus: "ia C01 (contrôle d'accès IA), C02–C03 (contexte, assistance), C04–C05 (contrôle qualité, explicabilité) · lecture vision et audio : structuration C03 · routeur de politique : ia C01 + acces C06 (politiques).",
@@ -93,13 +94,13 @@ const PLATFORM = [
     corpus: "Événements et notifications : alertes C11–C13, execution C08, C10 · tâches et états : execution C09–C11, logistique C14 · canal sécurisé : CS09.7 (collecte C05, C07 ; diffusion C11).",
     manque: "Annuaire d'agents, délégation et contrats entre agents : sans équivalent, architecture logique. La propagation de la classification entre agents doit être une exigence de CS09.2.", niveau: 'logique' },
   { n: 8, couche: "Logigrammes durables et orchestration", contenu: "Moteur de logigramme (étapes durables, approbations, temporisations, reprises, compensations), état de mission, ordonnancement et priorité, reprise sur échec, service de tâches humaines, terminaison de mission.",
-    corpus: "Moteur : execution C11–C15, alertes C16–C18, logistique C15–C17 (suivi, délais, relances, escalades) · tâches humaines : validation C01–C15, ia C06, decision C05 · terminaison : alertes C19, execution C18, incident C20 (clôtures officielles) · reprise : offline C07–C08, execution C19.",
+    corpus: "Moteur : execution C11–C15, alertes C13–C16, logistique C15–C17 (suivi, délais, relances, escalades) · tâches humaines : validation C01–C15, ia C06, decision C05 · terminaison : alertes C17, execution C18, incident C18 (clôtures officielles) · reprise : offline C07–C08, execution C19.",
     manque: "État de mission global et ordonnancement des missions : point 17.", niveau: 'logique' },
   { n: 9, couche: "Sécurité, politiques et confiance", contenu: "Gestion des identités (utilisateurs, agents, services, terminaux), point de décision de politique, classification et compartiments, expurgation et filtrage, secrets et clés, garde-fous IA, maillage zéro confiance, prévention des fuites.",
     corpus: "Identités : acces C01 · décision de politique : acces C03–C07 · classification : acces C05, diffusion C02, qualification C07, memoire C10 · expurgation : diffusion C08 · secrets : CS09.7 · garde-fous IA : ia C04–C05, incident C07 · surveillance : acces C08–C09.",
     manque: "Prévention des fuites (export, impression, téléchargement, détection de données sensibles) : point 19. Maillage zéro confiance : niveau technique.", niveau: 'logique / technique' },
   { n: 10, couche: "Observabilité, évaluation et exploitation des agents", contenu: "Traces distribuées, métriques, observabilité des modèles et des agents, plateforme d'évaluation, registre d'audit, contrôle d'exploitation (versions, déploiements, suspension, retour arrière, retrait), coûts et capacité, incidents et anomalies.",
-    corpus: "Registre d'audit : audit C01–C09 · évaluation : retex C02, C07–C08, ia C04 · incidents et anomalies : incident C01–C07 · métriques : les 129 indicateurs de pilotage.",
+    corpus: `Registre d'audit : audit C01–C09 · évaluation : retex C02, C07–C08, ia C04 · incidents et anomalies : incident C01–C07 · métriques : les ${COMPTES.indicateurs} indicateurs de pilotage.`,
     manque: "Contrôle d'exploitation des agents (suspension, retour arrière, retrait) : porté par homologation C18, C20 et C21. Coûts et capacité : point 20. Traces techniques : niveau technique.", niveau: 'logique / technique' },
   { n: 11, couche: "Fondation données et infrastructure", contenu: "Plateforme de données, flux et messagerie, orchestration de conteneurs, chaîne de déploiement sécurisée, résilience et reprise, opérations en environnement isolé.",
     corpus: "Résilience et reprise : CS09.6 (continuite C05–C08 : sauvegarde, réplication souveraine, restaurabilité, exercice de reprise ; C16–C18 : restauration ordonnée et conformité) · environnement isolé : point 13 (support physique contrôlé) et offline C01–C10 (bord de réseau).",

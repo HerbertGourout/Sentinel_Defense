@@ -366,7 +366,7 @@ for (const n of nodes.values()) {
 if (JSON.stringify(PJ.CONSTAT).match(PH0_INTERDITS)) problems.push('constat : montant ou lieu');
 
 // les décomptes écrits dans la synthèse de l'étape 1 sont ceux du graphe
-for (const [k, t] of [['logigrammes', 'Workflow'], ['etapes', 'Step'], ['services', 'Service']]) {
+for (const [k, t] of [['logigrammes', 'Workflow'], ['etapes', 'Step'], ['services', 'Service'], ['indicateurs', 'Indicator']]) {
   const n = [...nodes.values()].filter(x => x.type === t).length;
   if (CT.COMPTES[k] !== n) problems.push(`synthèse : ${CT.COMPTES[k]} ${k} écrits, ${n} dans le graphe (content.js, COMPTES)`);
 }
@@ -385,9 +385,14 @@ for (const e of edges) {
   if (!nodes.has(e.to)) problems.push(`arête ${e.type} : cible inconnue ${e.to}`);
 }
 const count = (arr, key) => arr.reduce((a, x) => { a[x[key]] = (a[x[key]] || 0) + 1; return a; }, {});
+// date du corpus : celle de la dernière entrée du journal des révisions, lue et non écrite (elle était restée
+// au 26 septembre 2026 pendant trois semaines de révisions)
+const JOURNAL = fs.readFileSync(path.join(__dirname, '../archi/sentinel-capability-revisions.md'), 'utf8');
+const DATE_CORPUS = (JOURNAL.match(/^## (\d{1,2}(?:er)? [a-zéû]+ \d{4})/m) || [])[1];
+if (!DATE_CORPUS) problems.push('journal des révisions : aucune entrée datée, la date du corpus ne peut pas être lue');
 const graph = {
   meta: {
-    name: 'SENTINEL DEFENSE — Blueprint Graph Model', version: '1.0', corpus: '26 septembre 2026',
+    name: 'SENTINEL DEFENSE — Blueprint Graph Model', version: '1.0', corpus: DATE_CORPUS,
     generator: 'corpus/graph/build_graph.js', schema: 'corpus/graph/schema.md',
     nodeTypes: count([...nodes.values()], 'type'), edgeTypes: count(edges, 'type'),
     nodes: nodes.size, edges: edges.length,
