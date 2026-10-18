@@ -464,7 +464,7 @@ check(etapesPh0.length === gts.length && ph0.nodes.every(n => vus.has(n.id)),
 check(etapesPh0.every((e, i) => e.nodes.includes(gts[i].id)), "chaque pas porte son jalon, dans l'ordre");
 // portée : un dénombrement d'arêtes, rendu une seule fois pour l'écran et l'export
 const c2 = reachCounts(ix, 'ph0:c2');
-check(reachLabel(c2) === '7 points · 4 logigrammes · 4 indicateurs', `portée de la composante 2 : « ${reachLabel(c2)} »`);
+check(reachLabel(c2) === '8 points · 4 logigrammes · 4 indicateurs', `portée de la composante 2 : « ${reachLabel(c2)} »`);
 const ph0Svg = layoutToSvg(ph0, { title: 'Phase 0', colors: PALETTES.charte });
 check(ph0Svg.includes('Livrable 1') && ph0Svg.includes('◆ M5') && ph0Svg.includes(reachLabel(c2)), "l'export SVG porte les mêmes badges et la même portée qu'à l'écran");
 

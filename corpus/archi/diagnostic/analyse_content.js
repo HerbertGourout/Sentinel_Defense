@@ -48,7 +48,7 @@ const RAPPORT_D1 = [
   ['Pratiques réelles', 'Par thème du registre.'],
   ['Contraintes du terrain', 'Équipements, réseaux, énergie, sécurité, charge.'],
   ['Lignes de base', 'Valeurs mesurées, avec leur formule et leur source.'],
-  ['Verdict des hypothèses', 'Tableau des 42 hypothèses : verdict, niveau de preuve, effet sur le cadre.'],
+  ['Verdict des hypothèses', 'Tableau de toutes les hypothèses du registre : verdict, niveau de preuve, effet sur le cadre.'],
   ['Écarts avec les logigrammes', 'Matrice consolidée et ajustements proposés.'],
   ['Conditions d\'adoption', 'Ce qui fera adopter ou refuser les outils ; conséquences pour la conduite du changement.'],
   ['Recommandations pour la suite de la Phase 0', 'Prototypes, pilote, formation, points d\'architecture à instruire.'],

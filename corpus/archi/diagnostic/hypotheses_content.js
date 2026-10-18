@@ -277,6 +277,14 @@ const H = [
     niveaux: ['N4'], sites: ['C'], populations: "État-major, autorité de sécurité",
     critere: "Confirmée ou non : la réponse fixe le périmètre du point d'architecture 10.",
     effet: "Périmètre des bénéficiaires extérieurs de la diffusion." },
+  { id: 'H43', theme: 'T7', priorite: 'Haute',
+    hyp: "Le bulletin quotidien suit un circuit propre : une heure limite de remise, et une validation de sécurité distincte de la relecture par l'analyste.",
+    origine: [{ type: 'logigramme', ref: 'brq' }, { type: 'logigramme', ref: 'production' }, { type: 'point', ref: 1 }],
+    question: "Le bulletin quotidien se produit-il et se valide-t-il autrement que les autres produits d'intelligence ?",
+    methodes: ['O', 'E', 'D'], mesure: "Étapes de validation du bulletin et des autres produits ; qui relit, qui valide la sécurité ; existence et respect d'une heure limite.",
+    niveaux: ['N2', 'N3', 'N4'], sites: ['Z', 'C'], populations: "Rédacteurs et valideurs du bulletin et des autres produits, chefs de cellule",
+    critere: "Confirmée si le bulletin a une heure limite et une validation de sécurité distincte de la relecture, que les autres produits n'ont pas.",
+    effet: "Infirmée : le BRQ devient un gabarit du catalogue des produits et le logigramme brq fusionne avec celui de la production (point 1, tranché au Gate 1)." },
 
   // ------------------------------------------------------------------ T8 Alerte
   { id: 'H28', theme: 'T8', priorite: 'Haute',

@@ -156,10 +156,9 @@ const FICHES = {
     },
     conditions: [
       "La fiabilité du produit est celle de ses sources : CS06 dépend de CS03 pour le fonds et de CS04 et CS05 pour l'analyse.",
-      "La relecture humaine du BRQ (étape 10) n'est pas marquée « contrôle humain » dans la source ; sa nature est à confirmer.",
       "Production et BRQ partagent les mêmes sous-capacités : l'arbitrage « deux logigrammes ou un gabarit » (point 1) conditionne la fiche.",
     ],
-    hypothese: "Production et BRQ sont maintenus comme deux logigrammes distincts réalisant CS06 ; le BRQ est traité comme la variante quotidienne à circuit de validation propre.",
+    hypothese: "Production et BRQ sont maintenus comme deux logigrammes distincts réalisant CS06 ; le BRQ est traité comme la variante quotidienne à circuit de validation propre, ce que le diagnostic terrain vérifie avant le Gate 1 (point 1).",
   },
 
   CS07: {

@@ -53,7 +53,7 @@
    "CONCERNS": 253,
    "INSTRUCTS": 5,
    "HAS_WORKSTREAM": 9,
-   "ADDRESSES": 27,
+   "ADDRESSES": 28,
    "PRODUCES": 15,
    "EXERCISES": 28,
    "BASELINES": 8,
@@ -61,7 +61,7 @@
    "REQUIRES": 15
   },
   "nodes": 1291,
-  "edges": 4532,
+  "edges": 4533,
   "emptyTypes": [
    "OrganizationUnit",
    "DataAsset",
@@ -884,10 +884,9 @@
    ],
    "conditions": [
     "La fiabilité du produit est celle de ses sources : CS06 dépend de CS03 pour le fonds et de CS04 et CS05 pour l'analyse.",
-    "La relecture humaine du BRQ (étape 10) n'est pas marquée « contrôle humain » dans la source ; sa nature est à confirmer.",
     "Production et BRQ partagent les mêmes sous-capacités : l'arbitrage « deux logigrammes ou un gabarit » (point 1) conditionne la fiche."
    ],
-   "hypothese": "Production et BRQ sont maintenus comme deux logigrammes distincts réalisant CS06 ; le BRQ est traité comme la variante quotidienne à circuit de validation propre.",
+   "hypothese": "Production et BRQ sont maintenus comme deux logigrammes distincts réalisant CS06 ; le BRQ est traité comme la variante quotidienne à circuit de validation propre, ce que le diagnostic terrain vérifie avant le Gate 1 (point 1).",
    "maturite": [
     {
      "niveau": 1,
@@ -18321,7 +18320,7 @@
    "type": "ArchitecturePoint",
    "label": "Production et BRQ : deux logigrammes ou un logigramme et un gabarit ?",
    "kind": "Arbitrage",
-   "detail": "Le BRQ est une variante détaillée de la production, avec les mêmes verrous de gouvernance (3, 9, 11, 12 contre 3, 9, 11) et la même relecture humaine (étape 10). Les deux se rattachent à CS06 sur les mêmes sous-capacités. Maintenir deux logigrammes est défendable si le BRQ a un circuit de validation propre ; sinon, un gabarit de produit dans le catalogue institutionnel suffit.",
+   "detail": "Le BRQ est une variante détaillée de la production, avec les mêmes verrous de gouvernance (3, 9, 11, 12 contre 3, 9, 11) et la même relecture humaine (étape 10). Les deux se rattachent à CS06 sur les mêmes sous-capacités. Maintenir deux logigrammes est défendable si le BRQ a un circuit de validation propre ; sinon, un gabarit de produit dans le catalogue institutionnel suffit. Ce qui les distingue aujourd'hui : un déclenchement planifié, une heure limite de remise et une validation de sécurité séparée de la relecture (brq, étapes 10 et 11). Le diagnostic terrain le vérifie (hypothèse H43, composante c2) ; l'arbitrage se tranche au Gate 1 sur son verdict.",
    "origine": "capacites",
    "order": 1
   },
@@ -45137,6 +45136,11 @@
    "type": "PRODUCES",
    "from": "ph0:c2",
    "to": "ph0:d1"
+  },
+  {
+   "type": "ADDRESSES",
+   "from": "ph0:c2",
+   "to": "point:1"
   },
   {
    "type": "ADDRESSES",

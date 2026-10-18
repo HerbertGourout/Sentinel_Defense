@@ -5,6 +5,21 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 18 octobre 2026 (soir) : production et BRQ, l'arbitrage confié au diagnostic
+
+Question du commanditaire : pourquoi un logigramme propre au BRQ à côté de la production ? Constat : étapes 1 à 8
+identiques, treize services quasi doublons, mêmes sous-capacités de CS06 ; trois différences seulement
+(déclenchement planifié, heure limite, validation de sécurité séparée de la relecture).
+
+- Registre des hypothèses : **H43** (thème « Produits et diffusion », priorité haute) : le BRQ suit-il un circuit
+  propre ? Infirmée, le BRQ devient un gabarit du catalogue et brq fusionne avec production. Couverte par le
+  questionnaire (F10) et le guide d'entretien (production) ; le gabarit du rapport d1 ne fige plus le nombre
+  d'hypothèses.
+- Point 1 : les trois différences sont écrites, et l'arbitrage se tranche au Gate 1 sur le verdict de H43 ;
+  instruit aussi par la composante c2.
+- Fiche CS06 : la condition « relecture humaine du BRQ non marquée contrôle humain » était périmée (l'étape 10
+  du BRQ est marquée contrôle humain) : retirée ; l'hypothèse de la fiche renvoie au diagnostic.
+
 ## 18 octobre 2026 (suite) : Phase 0, la chaîne documentaire éprouvée de bout en bout
 
 Constat : le pilote fait passer des documents de la lecture à la validation puis au fonds consulté, mais deux
