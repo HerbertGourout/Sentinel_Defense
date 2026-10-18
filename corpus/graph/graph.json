@@ -2,7 +2,7 @@
  "meta": {
   "name": "SENTINEL DEFENSE — Blueprint Graph Model",
   "version": "1.0",
-  "corpus": "17 octobre 2026",
+  "corpus": "18 octobre 2026",
   "generator": "corpus/graph/build_graph.js",
   "schema": "corpus/graph/schema.md",
   "nodeTypes": {
@@ -50,18 +50,18 @@
    "GROUNDED_ON": 655,
    "SPANS": 12,
    "RESPONSIBLE_FOR": 10,
-   "CONCERNS": 252,
+   "CONCERNS": 253,
    "INSTRUCTS": 5,
    "HAS_WORKSTREAM": 9,
    "ADDRESSES": 27,
    "PRODUCES": 15,
-   "EXERCISES": 23,
+   "EXERCISES": 28,
    "BASELINES": 8,
    "HAS_GATE": 5,
    "REQUIRES": 15
   },
   "nodes": 1291,
-  "edges": 4526,
+  "edges": 4532,
   "emptyTypes": [
    "OrganizationUnit",
    "DataAsset",
@@ -303,7 +303,7 @@
    "id": "CS01.5",
    "type": "SubCapability",
    "label": "Qualifier l'origine, l'intégrité, la complétude et l'urgence",
-   "desc": "Contrôler la provenance, détecter les doublons, qualifier l'urgence, poser une classification initiale et orienter vers acceptation, correction, quarantaine ou rejet motivé.",
+   "desc": "Contrôler la provenance, faire la lecture préliminaire, fixer le type et le domaine métier, vérifier la complétude du document, détecter les doublons, qualifier l'urgence, poser une classification initiale et orienter vers acceptation, correction, quarantaine ou rejet motivé.",
    "wf": "qualification : étapes 1 à 12",
    "capability": "CS01"
   },
@@ -416,7 +416,7 @@
    "id": "CS02.1",
    "type": "SubCapability",
    "label": "Numériser, transcrire et lire tout format de contenu",
-   "desc": "Reconnaître le format, puis lire un texte imprimé, un manuscrit, un message audio, un formulaire ou une photo pour en obtenir un contenu exploitable.",
+   "desc": "Reprendre la lecture préliminaire de la qualification, puis lire un texte imprimé, un manuscrit, un message audio, un formulaire ou une photo pour en obtenir un contenu exploitable.",
    "wf": "structuration : étapes 2 à 4",
    "capability": "CS02"
   },
@@ -440,7 +440,7 @@
    "id": "CS02.4",
    "type": "SubCapability",
    "label": "Détecter les incohérences et qualifier la confiance",
-   "desc": "Signaler les contradictions, calculer un niveau de confiance et orienter vers la prévalidation automatique ou la correction humaine assistée.",
+   "desc": "Signaler les contradictions et les valeurs improbables parmi les valeurs extraites, calculer un niveau de confiance et orienter vers la prévalidation automatique ou la correction humaine assistée.",
    "wf": "structuration : étapes 8 à 11B",
    "capability": "CS02"
   },
@@ -3025,7 +3025,7 @@
    "type": "Step",
    "num": "2",
    "label": "Vérification de l'origine",
-   "desc": "Auteur, unité, site, canal et contexte de production",
+   "desc": "Unité productrice, auteur désigné par sa fonction, site, canal, contexte de production, mission ou dossier associés à la collecte",
    "nature": "Étape métier",
    "workflow": "qualification",
    "order": 2,
@@ -3070,7 +3070,7 @@
    "type": "Step",
    "num": "5",
    "label": "Contrôle de complétude",
-   "desc": "Présence des champs, pièces, dates, lieux et références attendus",
+   "desc": "Pièces, champs obligatoires et mentions attendues (dates, lieux, références) présents dans le document",
    "nature": "Étape métier",
    "workflow": "qualification",
    "order": 5,
@@ -3175,7 +3175,7 @@
    "type": "Step",
    "num": "10C",
    "label": "Mise en quarantaine",
-   "desc": "Contenu suspect, incohérent ou nécessitant une investigation",
+   "desc": "Contenu suspect, d'origine incohérente ou nécessitant une investigation",
    "nature": "Étape métier",
    "workflow": "qualification",
    "order": 12,
@@ -3237,7 +3237,8 @@
    "label": "Vérification automatique de la provenance",
    "bullets": [
     "Lecture des métadonnées disponibles",
-    "Rattachement à l'auteur et à l'unité",
+    "Vérification de l'auteur (fonction) et de l'unité productrice",
+    "Vérification de la mission ou du dossier associés à la collecte (collecte : étape 4)",
     "Vérification du canal de transmission",
     "Détection des incohérences d'origine"
    ],
@@ -3272,7 +3273,7 @@
    "bullets": [
     "Lecture préliminaire du contenu, conservée pour la structuration",
     "Reconnaissance du type de document",
-    "Identification du domaine métier",
+    "Domaine métier fixé ici et repris par la structuration",
     "Orientation vers le bon circuit",
     "Application des règles propres au document"
    ],
@@ -3289,9 +3290,9 @@
    "label": "Contrôle de complétude intelligent",
    "bullets": [
     "Vérification des champs obligatoires sur la lecture préliminaire",
-    "Détection des informations absentes",
+    "Détection des mentions absentes du document",
     "Contrôle des pièces attendues",
-    "Signalement des incohérences internes"
+    "Valeurs extraites contrôlées ensuite par la structuration (structuration : étape 8)"
    ],
    "valeur": "Moins d'allers-retours manuels et meilleure qualité dès l'entrée",
    "workflow": "qualification",
@@ -3324,7 +3325,7 @@
    "bullets": [
     "Analyse de la gravité déclarée",
     "Détection des mots et situations critiques dans la lecture préliminaire",
-    "Prise en compte de la zone et de la mission",
+    "Prise en compte de la zone et de la mission de rattachement",
     "Proposition de niveau d'urgence"
    ],
    "valeur": "Traitement plus rapide des informations critiques et réduction du risque d'alerte tardive",
@@ -3537,7 +3538,7 @@
   {
    "id": "zone:structuration:1",
    "type": "Phase",
-   "label": "Zone 1 · Réception et identification : étapes 1 à 3",
+   "label": "Zone 1 · Réception et reprise de la lecture préliminaire : étapes 1 à 3",
    "at": "1",
    "palette": "business",
    "workflow": "structuration",
@@ -3598,8 +3599,8 @@
    "id": "step:structuration:2",
    "type": "Step",
    "num": "2",
-   "label": "Identification du format",
-   "desc": "Type de support, langue, mise en page et qualité du contenu",
+   "label": "Reprise de la lecture préliminaire",
+   "desc": "Format, type et qualité établis à la qualification ; mise en page et langue",
    "nature": "Étape métier",
    "workflow": "structuration",
    "order": 2,
@@ -3613,7 +3614,7 @@
    "id": "step:structuration:3",
    "type": "Step",
    "num": "3",
-   "label": "Nature du contenu",
+   "label": "Parcours selon la nature établie",
    "desc": "",
    "nature": "Décision",
    "workflow": "structuration",
@@ -3764,7 +3765,7 @@
    "type": "Step",
    "num": "7",
    "label": "Enrichissement contextuel",
-   "desc": "Géolocalisation, rattachement territorial, mission, unité et domaine métier",
+   "desc": "Géolocalisation, rattachement territorial, unités et opérations dont parle le contenu ; domaine métier repris de la qualification",
    "nature": "Étape métier",
    "workflow": "structuration",
    "order": 13,
@@ -3779,7 +3780,7 @@
    "type": "Step",
    "num": "8",
    "label": "Détection des incohérences",
-   "desc": "Valeurs manquantes, ambiguïtés, contradictions ou données improbables",
+   "desc": "Valeurs extraites manquantes, ambiguës, contradictoires ou improbables",
    "nature": "Étape métier",
    "workflow": "structuration",
    "order": 14,
@@ -3869,7 +3870,7 @@
    "type": "Step",
    "num": "13",
    "label": "Liaison au document original",
-   "desc": "Conservation de la source, des versions et des preuves",
+   "desc": "Lien entre la fiche, la source originale et ses versions ; leur conservation relève de la mémoire nationale",
    "nature": "Étape métier",
    "workflow": "structuration",
    "order": 20,
@@ -3992,9 +3993,9 @@
    "bullets": [
     "Coordonnées géographiques",
     "Région, secteur et zone d'intérêt",
-    "Unité de rattachement",
-    "Mission ou opération concernée",
-    "Domaine renseignement, opérations ou logistique"
+    "Unités concernées par le contenu",
+    "Opération évoquée",
+    "Domaine métier repris de la qualification (qualification : étape 4)"
    ],
    "valeur": "Chaque information est replacée dans son contexte opérationnel",
    "workflow": "structuration",
@@ -4008,10 +4009,10 @@
    "ref": "C07",
    "label": "Contrôle de cohérence automatisé",
    "bullets": [
-    "Détection des champs absents",
+    "Champs vides après extraction",
     "Identification des valeurs improbables",
     "Vérification de cohérence temporelle",
-    "Détection de contradictions internes",
+    "Contradictions entre valeurs extraites",
     "Signalement des ambiguïtés"
    ],
    "valeur": "Réduction des erreurs avant l'intégration dans la mémoire nationale",
@@ -4118,7 +4119,7 @@
     "Historique des transformations",
     "Versions et corrections",
     "Identité des validateurs",
-    "Conservation des preuves"
+    "Preuves rattachées à la fiche, conservées par la mémoire (memoire : étape 2)"
    ],
    "valeur": "Toute donnée peut être vérifiée et rattachée à sa source",
    "workflow": "structuration",
@@ -18392,7 +18393,7 @@
    "type": "ArchitecturePoint",
    "label": "Frontière CS01 / CS02 : une seule lecture du contenu, deux niveaux de doublon.",
    "kind": "Décision prise",
-   "detail": "Pour qualifier une photo, un manuscrit ou un message audio, il faut déjà en lire une partie : la qualification (CS01.5) vérifiait le type, les champs attendus et les termes critiques avant la lecture, que seule la structuration faisait. Retenu : la qualification fait une lecture préliminaire (métadonnées, type, qualité, empreinte des images, repérage des champs et des termes critiques ; qualification : étapes 3 à 7) qui décide si l'information entre et avec quelle urgence ; son résultat est conservé et la structuration le reprend sans refaire la reconnaissance, pour la lecture complète et l'extraction des faits (structuration : étapes 2 à 5). Les doublons restent à deux niveaux : à l'entrée, entre informations reçues (qualification : étape 6) ; entre objets métier, par le rapprochement des entités (memoire : étape 6). L'alternative, placer la lecture avant la qualification, déplaçait la frontière entre CS01 et CS02.",
+   "detail": "Pour qualifier une photo, un manuscrit ou un message audio, il faut déjà en lire une partie : la qualification (CS01.5) vérifiait le type, les champs attendus et les termes critiques avant la lecture, que seule la structuration faisait. Retenu : la qualification fait une lecture préliminaire (métadonnées, type, qualité, empreinte des images, repérage des champs et des termes critiques ; qualification : étapes 3 à 7) qui décide si l'information entre et avec quelle urgence ; son résultat est conservé et la structuration le reprend sans refaire la reconnaissance, pour la lecture complète et l'extraction des faits (structuration : étapes 2 à 5). Les doublons restent à deux niveaux : à l'entrée, entre informations reçues (qualification : étape 6) ; entre objets métier, par le rapprochement des entités (memoire : étape 6). L'alternative, placer la lecture avant la qualification, déplaçait la frontière entre CS01 et CS02. Complété le 18 octobre 2026 : la structuration reprend aussi le domaine métier fixé à la qualification (qualification : étape 4 ; structuration : étape 7) et sa décision 3 aiguille selon la nature déjà établie ; la qualification vérifie la provenance (unité productrice, mission ou dossier associés à la collecte), la structuration rattache les unités et les opérations dont parle le contenu ; le lien entre la fiche et sa source est fait par la structuration (étape 13), leur conservation relève de la mémoire (memoire : étape 2).",
    "origine": "capacites",
    "order": 9
   },
@@ -18635,7 +18636,7 @@
    "type": "ArchitecturePoint",
    "label": "Contrôles successifs sur une même information : ce qui fait autorité à chaque étape.",
    "kind": "Décision prise",
-   "detail": "Plusieurs logigrammes contrôlent la même propriété à des moments différents ; ce n'est pas un doublon si chacun sait ce qu'il fait. Classification : proposée à la qualification (étape 8), arrêtée à la validation (étape 6), confirmée avant chaque diffusion (diffusion, étape 2), appliquée à chaque accès (acces, étape 6) ; la dernière décision humaine fait autorité. Complétude : mêmes règles sur le terminal (collecte, étape 5) et à la qualification (étape 5), tirées du même référentiel. Corrections : au producteur pour ce qui manque à la source (qualification, étape 10B), à l'opérateur pour une erreur de lecture (structuration, étape 11B), à l'expert pour le fond (validation, étapes 4 et 14B). Doublons : point 9.",
+   "detail": "Plusieurs logigrammes contrôlent la même propriété à des moments différents ; ce n'est pas un doublon si chacun sait ce qu'il fait. Classification : proposée à la qualification (étape 8), arrêtée à la validation (étape 6), confirmée avant chaque diffusion (diffusion, étape 2), appliquée à chaque accès (acces, étape 6) ; la dernière décision humaine fait autorité. Complétude : mêmes règles sur le terminal (collecte, étape 5) et à la qualification (étape 5), tirées du même référentiel ; elles portent sur le document (pièces, champs obligatoires, mentions attendues), et la structuration contrôle ensuite les valeurs extraites (champs vides après extraction, valeurs improbables, contradictions ; structuration, étape 8). Corrections : au producteur pour ce qui manque à la source (qualification, étape 10B), à l'opérateur pour une erreur de lecture (structuration, étape 11B), à l'expert pour le fond (validation, étapes 4 et 14B). Doublons : point 9.",
    "origine": "capacites",
    "order": 36
   },
@@ -43998,6 +43999,11 @@
   {
    "type": "CONCERNS",
    "from": "point:9",
+   "to": "wf:collecte"
+  },
+  {
+   "type": "CONCERNS",
+   "from": "point:9",
    "to": "wf:qualification"
   },
   {
@@ -45353,7 +45359,17 @@
   {
    "type": "EXERCISES",
    "from": "ph0:c5",
+   "to": "wf:qualification"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c5",
    "to": "wf:structuration"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c5",
+   "to": "wf:memoire"
   },
   {
    "type": "EXERCISES",
@@ -45394,7 +45410,22 @@
   {
    "type": "EXERCISES",
    "from": "ph0:c6",
+   "to": "wf:qualification"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c6",
+   "to": "wf:structuration"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c6",
    "to": "wf:validation"
+  },
+  {
+   "type": "EXERCISES",
+   "from": "ph0:c6",
+   "to": "wf:memoire"
   },
   {
    "type": "EXERCISES",

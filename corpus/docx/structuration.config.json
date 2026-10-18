@@ -6,7 +6,7 @@
   "zones": [
     {
       "at": "A",
-      "label": "Zone 1 · Réception et identification : étapes 1 à 3",
+      "label": "Zone 1 · Réception et reprise de la lecture préliminaire : étapes 1 à 3",
       "palette": "business"
     },
     {

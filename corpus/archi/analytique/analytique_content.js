@@ -167,7 +167,7 @@ const RANGS = [
 const BILAN = [
   { n: 1, rang: 'phase1', role: "Gestionnaires de données, cellule de collecte", decision: "Relancer une source silencieuse, réorienter un canal de collecte" },
   { n: 2, rang: 'pilote' },
-  { n: 3, rang: 'phase1', role: "Gestionnaire de la mémoire, analystes", decision: "Corriger un rattachement, prioriser la structuration d'un fonds" },
+  { n: 3, rang: 'pilote', role: "Gestionnaire de la mémoire, analystes", decision: "Corriger un rattachement, prioriser la structuration d'un fonds" },
   { n: 4, rang: 'phase1' },
   { n: 5, rang: 'phase1' },
   { n: 6, rang: 'pilote', role: "Chefs de cellule de production, relecteurs", decision: "Renforcer la relecture, revoir un gabarit, tenir un délai de parution" },

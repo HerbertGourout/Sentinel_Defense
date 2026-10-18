@@ -6,7 +6,7 @@
  "nDec": 2,
  "nBranches": 8,
  "zones": [
-  "Zone 1 · Réception et identification : étapes 1 à 3",
+  "Zone 1 · Réception et reprise de la lecture préliminaire : étapes 1 à 3",
   "Zone 2 · Lecture et extraction : étapes 4 et 5",
   "Zone 3 · Normalisation et enrichissement : étapes 6 et 7",
   "Zone 4 · Contrôle et confiance : étapes 8 à 11",
@@ -94,9 +94,9 @@
    "bullets": [
     "Coordonnées géographiques",
     "Région, secteur et zone d'intérêt",
-    "Unité de rattachement",
-    "Mission ou opération concernée",
-    "Domaine renseignement, opérations ou logistique"
+    "Unités concernées par le contenu",
+    "Opération évoquée",
+    "Domaine métier repris de la qualification (qualification : étape 4)"
    ],
    "valeur": "Chaque information est replacée dans son contexte opérationnel",
    "steps": [
@@ -107,10 +107,10 @@
    "ref": "C07",
    "title": "Contrôle de cohérence automatisé",
    "bullets": [
-    "Détection des champs absents",
+    "Champs vides après extraction",
     "Identification des valeurs improbables",
     "Vérification de cohérence temporelle",
-    "Détection de contradictions internes",
+    "Contradictions entre valeurs extraites",
     "Signalement des ambiguïtés"
    ],
    "valeur": "Réduction des erreurs avant l'intégration dans la mémoire nationale",
@@ -199,7 +199,7 @@
     "Historique des transformations",
     "Versions et corrections",
     "Identité des validateurs",
-    "Conservation des preuves"
+    "Preuves rattachées à la fiche, conservées par la mémoire (memoire : étape 2)"
    ],
    "valeur": "Toute donnée peut être vérifiée et rattachée à sa source",
    "steps": [
@@ -269,13 +269,13 @@
   },
   {
    "num": "2",
-   "title": "Identification du format",
+   "title": "Reprise de la lecture préliminaire",
    "nature": "Étape métier",
-   "desc": "Type de support, langue, mise en page et qualité du contenu"
+   "desc": "Format, type et qualité établis à la qualification ; mise en page et langue"
   },
   {
    "num": "3",
-   "title": "Nature du contenu",
+   "title": "Parcours selon la nature établie",
    "nature": "Décision",
    "desc": ""
   },
@@ -337,13 +337,13 @@
    "num": "7",
    "title": "Enrichissement contextuel",
    "nature": "Étape métier",
-   "desc": "Géolocalisation, rattachement territorial, mission, unité et domaine métier"
+   "desc": "Géolocalisation, rattachement territorial, unités et opérations dont parle le contenu ; domaine métier repris de la qualification"
   },
   {
    "num": "8",
    "title": "Détection des incohérences",
    "nature": "Étape métier",
-   "desc": "Valeurs manquantes, ambiguïtés, contradictions ou données improbables"
+   "desc": "Valeurs extraites manquantes, ambiguës, contradictoires ou improbables"
   },
   {
    "num": "9",
@@ -379,7 +379,7 @@
    "num": "13",
    "title": "Liaison au document original",
    "nature": "Étape métier",
-   "desc": "Conservation de la source, des versions et des preuves"
+   "desc": "Lien entre la fiche, la source originale et ses versions ; leur conservation relève de la mémoire nationale"
   },
   {
    "num": "14",
@@ -390,7 +390,7 @@
  ],
  "zonesAt": [
   {
-   "label": "Zone 1 · Réception et identification : étapes 1 à 3",
+   "label": "Zone 1 · Réception et reprise de la lecture préliminaire : étapes 1 à 3",
    "at": "1",
    "palette": "business"
   },
@@ -418,7 +418,7 @@
  "decisions": [
   {
    "step": "3",
-   "question": "Nature du contenu",
+   "question": "Parcours selon la nature établie",
    "issues": [
     "→ 3A",
     "→ 3B",

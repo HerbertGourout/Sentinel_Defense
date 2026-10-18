@@ -17,7 +17,8 @@
    "title": "Vérification automatique de la provenance",
    "bullets": [
     "Lecture des métadonnées disponibles",
-    "Rattachement à l'auteur et à l'unité",
+    "Vérification de l'auteur (fonction) et de l'unité productrice",
+    "Vérification de la mission ou du dossier associés à la collecte (collecte : étape 4)",
     "Vérification du canal de transmission",
     "Détection des incohérences d'origine"
    ],
@@ -46,7 +47,7 @@
    "bullets": [
     "Lecture préliminaire du contenu, conservée pour la structuration",
     "Reconnaissance du type de document",
-    "Identification du domaine métier",
+    "Domaine métier fixé ici et repris par la structuration",
     "Orientation vers le bon circuit",
     "Application des règles propres au document"
    ],
@@ -60,9 +61,9 @@
    "title": "Contrôle de complétude intelligent",
    "bullets": [
     "Vérification des champs obligatoires sur la lecture préliminaire",
-    "Détection des informations absentes",
+    "Détection des mentions absentes du document",
     "Contrôle des pièces attendues",
-    "Signalement des incohérences internes"
+    "Valeurs extraites contrôlées ensuite par la structuration (structuration : étape 8)"
    ],
    "valeur": "Moins d'allers-retours manuels et meilleure qualité dès l'entrée",
    "steps": [
@@ -89,7 +90,7 @@
    "bullets": [
     "Analyse de la gravité déclarée",
     "Détection des mots et situations critiques dans la lecture préliminaire",
-    "Prise en compte de la zone et de la mission",
+    "Prise en compte de la zone et de la mission de rattachement",
     "Proposition de niveau d'urgence"
    ],
    "valeur": "Traitement plus rapide des informations critiques et réduction du risque d'alerte tardive",
@@ -248,7 +249,7 @@
    "num": "2",
    "title": "Vérification de l'origine",
    "nature": "Étape métier",
-   "desc": "Auteur, unité, site, canal et contexte de production"
+   "desc": "Unité productrice, auteur désigné par sa fonction, site, canal, contexte de production, mission ou dossier associés à la collecte"
   },
   {
    "num": "3",
@@ -266,7 +267,7 @@
    "num": "5",
    "title": "Contrôle de complétude",
    "nature": "Étape métier",
-   "desc": "Présence des champs, pièces, dates, lieux et références attendus"
+   "desc": "Pièces, champs obligatoires et mentions attendues (dates, lieux, références) présents dans le document"
   },
   {
    "num": "6",
@@ -308,7 +309,7 @@
    "num": "10C",
    "title": "Mise en quarantaine",
    "nature": "Étape métier",
-   "desc": "Contenu suspect, incohérent ou nécessitant une investigation"
+   "desc": "Contenu suspect, d'origine incohérente ou nécessitant une investigation"
   },
   {
    "num": "10D",

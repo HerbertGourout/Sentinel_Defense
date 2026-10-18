@@ -6,13 +6,13 @@ flowchart TB
 
     A["1. Information reçue<br/><small>Document, message, photo, audio,<br/>formulaire ou donnée issue d'un système</small>"]
 
-    B["2. Vérification de l'origine<br/><small>Auteur, unité, site, canal<br/>et contexte de production</small>"]
+    B["2. Vérification de l'origine<br/><small>Unité productrice, auteur désigné par<br/>sa fonction, site, canal, contexte de<br/>production, mission ou dossier<br/>associés à la collecte</small>"]
 
     C["3. Contrôle d'intégrité<br/><small>Document complet, lisible,<br/>non altéré et correctement transmis</small>"]
 
     D["4. Identification du type d'information<br/><small>Renseignement, opération, logistique,<br/>administration, sécurité ou géospatial</small>"]
 
-    E["5. Contrôle de complétude<br/><small>Présence des champs, pièces,<br/>dates, lieux et références attendus</small>"]
+    E["5. Contrôle de complétude<br/><small>Pièces, champs obligatoires et<br/>mentions attendues (dates, lieux,<br/>références) présents dans le document</small>"]
 
     F["6. Détection des doublons<br/><small>Comparaison avec les informations<br/>déjà reçues ou déjà enregistrées</small>"]
 
@@ -26,7 +26,7 @@ flowchart TB
 
     K["10B. Correction demandée<br/><small>Information incomplète ou ambiguë<br/>retournée au producteur</small>"]
 
-    L["10C. Mise en quarantaine<br/><small>Contenu suspect, incohérent<br/>ou nécessitant une investigation</small>"]
+    L["10C. Mise en quarantaine<br/><small>Contenu suspect, d'origine incohérente<br/>ou nécessitant une investigation</small>"]
 
     M["10D. Rejet motivé<br/><small>Information non conforme,<br/>illisible ou hors périmètre</small>"]
 
@@ -38,17 +38,17 @@ flowchart TB
     %% CAPACITES SENTINEL DEFENSE
     %% =====================================================
 
-    SB["SENTINEL DEFENSE<br/><b>Vérification automatique de la provenance</b><br/><br/>• Lecture des métadonnées disponibles<br/>• Rattachement à l'auteur et à l'unité<br/>• Vérification du canal de transmission<br/>• Détection des incohérences d'origine<br/><br/><b>Valeur ajoutée</b><br/>Réduction des informations orphelines<br/>et meilleure confiance dans la source"]
+    SB["SENTINEL DEFENSE<br/><b>Vérification automatique de la provenance</b><br/><br/>• Lecture des métadonnées disponibles<br/>• Vérification de l'auteur (fonction) et de l'unité productrice<br/>• Vérification de la mission ou du dossier associés à la collecte (collecte : étape 4)<br/>• Vérification du canal de transmission<br/>• Détection des incohérences d'origine<br/><br/><b>Valeur ajoutée</b><br/>Réduction des informations orphelines<br/>et meilleure confiance dans la source"]
 
     SC["SENTINEL DEFENSE<br/><b>Contrôle automatisé d'intégrité</b><br/><br/>• Vérification du fichier ou du contenu<br/>• Détection d'altération ou d'incomplétude<br/>• Contrôle des pièces jointes<br/>• Signalement des contenus illisibles<br/><br/><b>Valeur ajoutée</b><br/>Détection précoce des anomalies<br/>avant propagation dans la chaîne"]
 
-    SD["SENTINEL DEFENSE<br/><b>Classification fonctionnelle assistée</b><br/><br/>• Lecture préliminaire du contenu, conservée pour la structuration<br/>• Reconnaissance du type de document<br/>• Identification du domaine métier<br/>• Orientation vers le bon circuit<br/>• Application des règles propres au document<br/><br/><b>Valeur ajoutée</b><br/>Réduction des erreurs d'aiguillage<br/>et traitement plus homogène"]
+    SD["SENTINEL DEFENSE<br/><b>Classification fonctionnelle assistée</b><br/><br/>• Lecture préliminaire du contenu, conservée pour la structuration<br/>• Reconnaissance du type de document<br/>• Domaine métier fixé ici et repris par la structuration<br/>• Orientation vers le bon circuit<br/>• Application des règles propres au document<br/><br/><b>Valeur ajoutée</b><br/>Réduction des erreurs d'aiguillage<br/>et traitement plus homogène"]
 
-    SE["SENTINEL DEFENSE<br/><b>Contrôle de complétude intelligent</b><br/><br/>• Vérification des champs obligatoires sur la lecture préliminaire<br/>• Détection des informations absentes<br/>• Contrôle des pièces attendues<br/>• Signalement des incohérences internes<br/><br/><b>Valeur ajoutée</b><br/>Moins d'allers-retours manuels<br/>et meilleure qualité dès l'entrée"]
+    SE["SENTINEL DEFENSE<br/><b>Contrôle de complétude intelligent</b><br/><br/>• Vérification des champs obligatoires sur la lecture préliminaire<br/>• Détection des mentions absentes du document<br/>• Contrôle des pièces attendues<br/>• Valeurs extraites contrôlées ensuite par la structuration (structuration : étape 8)<br/><br/><b>Valeur ajoutée</b><br/>Moins d'allers-retours manuels<br/>et meilleure qualité dès l'entrée"]
 
     SF["SENTINEL DEFENSE<br/><b>Détection des doublons et rapprochements</b><br/><br/>• Comparaison avec les documents existants, images comprises<br/>• Détection de versions proches<br/>• Repérage de signalements identiques<br/>• Rattachement à un événement déjà connu<br/><br/><b>Valeur ajoutée</b><br/>Réduction des doubles comptages<br/>et meilleure consolidation des faits"]
 
-    SG["SENTINEL DEFENSE<br/><b>Priorisation automatique</b><br/><br/>• Analyse de la gravité déclarée<br/>• Détection des mots et situations critiques dans la lecture préliminaire<br/>• Prise en compte de la zone et de la mission<br/>• Proposition de niveau d'urgence<br/><br/><b>Valeur ajoutée</b><br/>Traitement plus rapide des informations critiques<br/>et réduction du risque d'alerte tardive"]
+    SG["SENTINEL DEFENSE<br/><b>Priorisation automatique</b><br/><br/>• Analyse de la gravité déclarée<br/>• Détection des mots et situations critiques dans la lecture préliminaire<br/>• Prise en compte de la zone et de la mission de rattachement<br/>• Proposition de niveau d'urgence<br/><br/><b>Valeur ajoutée</b><br/>Traitement plus rapide des informations critiques<br/>et réduction du risque d'alerte tardive"]
 
     SH["SENTINEL DEFENSE<br/><b>Classification et compartimentation initiales</b><br/><br/>• Proposition du niveau de sensibilité<br/>• Application de restrictions par domaine<br/>• Identification des groupes autorisés<br/>• Signalement des règles de diffusion<br/><br/><b>Valeur ajoutée</b><br/>Protection de l'information dès son entrée<br/>et réduction des erreurs de diffusion"]
 

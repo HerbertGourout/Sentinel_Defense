@@ -6,9 +6,9 @@ flowchart TB
 
     A["1. Contenu qualifié<br/><small>Document imprimé ou manuscrit,<br/>audio, photo, formulaire ou fichier numérique</small>"]
 
-    B["2. Identification du format<br/><small>Type de support, langue,<br/>mise en page et qualité du contenu</small>"]
+    B["2. Reprise de la lecture préliminaire<br/><small>Format, type et qualité établis à la<br/>qualification ; mise en page et langue</small>"]
 
-    C{"3. Nature du contenu"}
+    C{"3. Parcours selon la nature établie"}
 
     D1["3A. Texte imprimé"]
     D2["3B. Écriture manuscrite"]
@@ -23,9 +23,9 @@ flowchart TB
 
     G["6. Normalisation métier<br/><small>Harmonisation du vocabulaire,<br/>des abréviations, unités et toponymes</small>"]
 
-    H["7. Enrichissement contextuel<br/><small>Géolocalisation, rattachement territorial,<br/>mission, unité et domaine métier</small>"]
+    H["7. Enrichissement contextuel<br/><small>Géolocalisation, rattachement<br/>territorial, unités et opérations dont<br/>parle le contenu ; domaine métier<br/>repris de la qualification</small>"]
 
-    I["8. Détection des incohérences<br/><small>Valeurs manquantes, ambiguïtés,<br/>contradictions ou données improbables</small>"]
+    I["8. Détection des incohérences<br/><small>Valeurs extraites manquantes,<br/>ambiguës, contradictoires ou<br/>improbables</small>"]
 
     J["9. Calcul du niveau de confiance<br/><small>Score global et score<br/>par champ extrait</small>"]
 
@@ -37,7 +37,7 @@ flowchart TB
 
     N["12. Création de la fiche structurée<br/><small>Transformation du document en objet<br/>métier standardisé et exploitable</small>"]
 
-    O["13. Liaison au document original<br/><small>Conservation de la source,<br/>des versions et des preuves</small>"]
+    O["13. Liaison au document original<br/><small>Lien entre la fiche, la source<br/>originale et ses versions ; leur<br/>conservation relève de la mémoire<br/>nationale</small>"]
 
     P["14. Information prête<br/><small>Disponible pour validation finale,<br/>indexation, recherche et analyse</small>"]
 
@@ -55,9 +55,9 @@ flowchart TB
 
     SG["SENTINEL DEFENSE<br/><b>Normalisation du vocabulaire défense</b><br/><br/>• Harmonisation des abréviations<br/>• Correction des variantes orthographiques<br/>• Uniformisation des dates et unités<br/>• Normalisation des noms de lieux<br/>• Rattachement aux référentiels institutionnels<br/><br/><b>Valeur ajoutée</b><br/>Réduction des ambiguïtés<br/>et comparabilité entre services"]
 
-    SH["SENTINEL DEFENSE<br/><b>Enrichissement géospatial et organisationnel</b><br/><br/>• Coordonnées géographiques<br/>• Région, secteur et zone d'intérêt<br/>• Unité de rattachement<br/>• Mission ou opération concernée<br/>• Domaine renseignement, opérations ou logistique<br/><br/><b>Valeur ajoutée</b><br/>Chaque information est replacée<br/>dans son contexte opérationnel"]
+    SH["SENTINEL DEFENSE<br/><b>Enrichissement géospatial et organisationnel</b><br/><br/>• Coordonnées géographiques<br/>• Région, secteur et zone d'intérêt<br/>• Unités concernées par le contenu<br/>• Opération évoquée<br/>• Domaine métier repris de la qualification (qualification : étape 4)<br/><br/><b>Valeur ajoutée</b><br/>Chaque information est replacée<br/>dans son contexte opérationnel"]
 
-    SI["SENTINEL DEFENSE<br/><b>Contrôle de cohérence automatisé</b><br/><br/>• Détection des champs absents<br/>• Identification des valeurs improbables<br/>• Vérification de cohérence temporelle<br/>• Détection de contradictions internes<br/>• Signalement des ambiguïtés<br/><br/><b>Valeur ajoutée</b><br/>Réduction des erreurs avant<br/>l'intégration dans la mémoire nationale"]
+    SI["SENTINEL DEFENSE<br/><b>Contrôle de cohérence automatisé</b><br/><br/>• Champs vides après extraction<br/>• Identification des valeurs improbables<br/>• Vérification de cohérence temporelle<br/>• Contradictions entre valeurs extraites<br/>• Signalement des ambiguïtés<br/><br/><b>Valeur ajoutée</b><br/>Réduction des erreurs avant<br/>l'intégration dans la mémoire nationale"]
 
     SJ["SENTINEL DEFENSE<br/><b>Mesure explicite de la confiance</b><br/><br/>• Score par champ<br/>• Score global du traitement<br/>• Explication des incertitudes<br/>• Seuils adaptés au type de document<br/>• Identification des éléments à contrôler<br/><br/><b>Valeur ajoutée</b><br/>Priorisation du contrôle humain<br/>sur les éléments réellement sensibles"]
 
@@ -69,7 +69,7 @@ flowchart TB
 
     SN["SENTINEL DEFENSE<br/><b>Modèle de données défense standardisé</b><br/><br/>• Fiche événement commune<br/>• Champs métiers harmonisés<br/>• Statuts et niveaux de confiance<br/>• Relations avec unités, lieux et missions<br/>• Compatibilité entre domaines fonctionnels<br/><br/><b>Valeur ajoutée</b><br/>Information comparable, consolidable<br/>et réutilisable à l'échelle nationale"]
 
-    SO["SENTINEL DEFENSE<br/><b>Traçabilité entre source et donnée</b><br/><br/>• Lien avec le document original<br/>• Historique des transformations<br/>• Versions et corrections<br/>• Identité des validateurs<br/>• Conservation des preuves<br/><br/><b>Valeur ajoutée</b><br/>Toute donnée peut être vérifiée<br/>et rattachée à sa source"]
+    SO["SENTINEL DEFENSE<br/><b>Traçabilité entre source et donnée</b><br/><br/>• Lien avec le document original<br/>• Historique des transformations<br/>• Versions et corrections<br/>• Identité des validateurs<br/>• Preuves rattachées à la fiche, conservées par la mémoire (memoire : étape 2)<br/><br/><b>Valeur ajoutée</b><br/>Toute donnée peut être vérifiée<br/>et rattachée à sa source"]
 
     SP["SENTINEL DEFENSE<br/><b>Disponibilité immédiate pour exploitation</b><br/><br/>• Information structurée<br/>• Contexte métier associé<br/>• Niveau de confiance connu<br/>• Source originale accessible<br/>• Donnée prête pour recherche et analyse<br/><br/><b>Valeur ajoutée</b><br/>Passage rapide d'une archive passive<br/>à une connaissance exploitable"]
 

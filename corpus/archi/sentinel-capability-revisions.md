@@ -5,6 +5,41 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 18 octobre 2026 (suite) : Phase 0, la chaîne documentaire éprouvée de bout en bout
+
+Constat : le pilote fait passer des documents de la lecture à la validation puis au fonds consulté, mais deux
+maillons n'étaient éprouvés par aucune composante : qualification (qui porte désormais la lecture
+préliminaire) et memoire (le fonds que la recherche interroge).
+
+- `projet_content.js` : c5 (prototypes) éprouve aussi qualification et memoire ; c6 (pilote et recette) éprouve
+  qualification, structuration, validation, memoire et production, soit la chaîne du terrain au produit.
+  La Phase 0 touche désormais 18 logigrammes sur 25.
+- Bilan des tableaux de bord : le tableau 3 (structuration et connaissance, indicateurs de la mémoire) passe du
+  premier déploiement au socle du pilote.
+
+## 18 octobre 2026 : qualification et structuration, cinq chevauchements résiduels
+
+L'option A (17 octobre) avait corrigé les services de lecture ; une relecture ligne à ligne des deux logigrammes
+relève cinq recouvrements restants, corrigés ici avec leurs effets sur les autres sources.
+
+- **Étapes 2 et 3 de la structuration** : l'étape 2 devient « Reprise de la lecture préliminaire » (format,
+  type et qualité établis à la qualification ; mise en page et langue) ; la décision 3 devient « Parcours selon
+  la nature établie » : elle aiguille, elle ne redétermine pas.
+- **Domaine métier** : fixé à la qualification (étape 4, C03), repris par la structuration (étape 7, C06).
+- **Manques et incohérences** : la qualification contrôle le document (pièces, champs obligatoires, mentions
+  attendues ; étape 5, C04) ; la structuration contrôle les valeurs extraites (champs vides après extraction,
+  valeurs improbables, contradictions ; étape 8, C07). Point 36 complété.
+- **Conservation de l'original** : la structuration fait le lien entre la fiche et sa source (étape 13, C13) ;
+  la conservation relève de la mémoire (memoire : étape 2). La qualification ne garde que la version initiale
+  d'un document renvoyé et la preuve d'une quarantaine.
+- **Unité et mission** : la qualification vérifie la provenance (unité productrice, mission ou dossier associés
+  à la collecte, collecte : étape 4) ; la structuration rattache les unités et les opérations dont parle le
+  contenu.
+- Effets ailleurs : sous-capacités CS01.5, CS02.1 et CS02.4 ; point 9 complété ; Profils et outils (contrôles de
+  qualité, référentiels, archiviste, stockage de la structuration) ; modèle de données (information, lecture
+  préliminaire, fiche structurée) ; registre des hypothèses du diagnostic (doublons : qualification et mémoire).
+  Références Word des deux logigrammes renouvelées.
+
 ## 17 octobre 2026 (soir) : alignements avant consolidation
 
 - Sous-capacités (`content.js`) : descriptions de CS04.4 (lieux repris de CS02), CS05.5 (gravité et confiance

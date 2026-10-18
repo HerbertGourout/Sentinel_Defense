@@ -174,7 +174,7 @@ const H = [
     methodes: ['E', 'D'], mesure: "Doublons relevés dans l'échantillon ; méthode de repérage citée.",
     niveaux: ['N2', 'N3'], sites: ['Z', 'C'], populations: "Cadres d'échelon, analystes",
     critere: "Confirmée si des doublons non signalés sont trouvés dans l'échantillon.",
-    effet: "Priorité de la détection des doublons (qualification, structuration)." },
+    effet: "Priorité de la détection des doublons (qualification ; rapprochement des entités en mémoire)." },
   { id: 'H16', theme: 'T4', priorite: 'Moyenne',
     hyp: "Les abréviations et désignations locales (lieux, unités, matériels) ne sont pas standardisées.",
     origine: [{ type: 'dossier', ref: 'c2 · Qualité des données' }, { type: 'logigramme', ref: 'geospatial' }],
