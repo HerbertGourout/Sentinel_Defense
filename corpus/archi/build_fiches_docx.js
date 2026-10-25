@@ -24,7 +24,7 @@ const CFG = {
   version: 'v1.0', classification: 'DIFFUSION RESTREINTE',
   org: 'SENTINEL DEFENSE  ·  DIRECTION DE LA TRANSFORMATION DATA', orgShort: 'SENTINEL DEFENSE',
   proposedBy: 'HIDIYA', proposedByDesc: 'Cabinet de conseil stratégique en innovation logicielle et intelligence artificielle',
-  date: '26 septembre 2026',
+  date: require('../graph/graph.json').meta.corpus,
 };
 const W = K.A4L_W;
 const { byCS, dumps } = build();
@@ -87,6 +87,10 @@ function fiche(cs, index) {
   // ---- 2. apports
   out.push(h2(`${cs.id}.2   Ce que l'État acquiert`));
   out.push(...bullets(F.apport, { size: 10 }));
+  // une durée citée dans les apports est un objectif (point 22) : la réserve l'accompagne
+  if (F.apport.some(a => /\b(secondes|minutes|heures)\b/.test(a))) {
+    out.push(p(t(RESERVES.apport, { size: 8.5, italic: true, color: C.muted }), { before: 60, after: 0, line: 360 }));
+  }
 
   // ---- 3. garanties
   const gW = widths(W, [16, 84]);
@@ -233,7 +237,7 @@ A.push(body(t('Chaque fiche suit la même structure en onze rubriques, de sorte 
 const GUIDE = [
   ['.1  Énoncé', 'Ce que la capacité permet à l\'État de faire, en une lecture ; carte d\'identité chiffrée en regard.'],
   ['.2  Ce que l\'État acquiert', 'Les effets opérationnels et de souveraineté, extraits des valeurs ajoutées des logigrammes.'],
-  ['.3  Garanties', 'Souveraineté, confidentialité, résilience, interopérabilité, auditabilité, sécurité, contrôle humain : avec l\'étape ou le service qui porte chacune. « : » : garantie assurée par CS09 ; « À confirmer » : non établie par le corpus.'],
+  ['.3  Garanties', 'Souveraineté, confidentialité, résilience, interopérabilité, auditabilité, sécurité, contrôle humain : avec l\'étape ou le service qui porte chacune. « Assurée par … » : garantie portée par une autre capacité, le plus souvent CS09 ; « Non portée » : garantie que la capacité ne porte pas, avec son motif ; « À confirmer » : non établie par le corpus.'],
   ['.4  Sous-capacités et services', 'Le niveau 2 et, sous chaque sous-capacité, les services habilitants de niveau 4 qui la réalisent, cités avec leur référence « Capacité Cnn » du document de logigramme.'],
   ['.5  Logigrammes', 'Réalisateurs principaux et contributeurs, avec acteurs, produits et données sensibles issus de la matrice de traçabilité.'],
   ['.6  Contrôles', 'Toutes les étapes humaines, de gouvernance et de décision des logigrammes réalisateurs, avec leurs boucles.'],
@@ -246,7 +250,7 @@ const GUIDE = [
 const guW = widths(W, [22, 78]);
 A.push(new Table({ columnWidths: guW, width: { size: W, type: WidthType.DXA }, rows: GUIDE.map(([a, b]) => row([
   cell(txt(a, { bold: true, size: 9.5, color: C.ink }), guW[0], { fill: C.bg }), cell(txt(b, { size: 9.5 }), guW[1])])) }));
-A.push(body(t('Les quatre arbitrages laissés ouverts à l\'issue de l\'étape 1 (production et BRQ, périmètre de la gestion des alertes, rattachement de la logistique, dualité de l\'assistance IA) sont traités avec le rattachement principal retenu dans la Capability Map ; chaque fiche concernée porte l\'hypothèse de travail en rubrique .9. Aucun contenu métier n\'est inventé : les rubriques .4 à .8 sont assemblées mécaniquement depuis les ' + Object.keys(dumps).length + ' logigrammes.', { size: 10 }), { before: 160 }));
+A.push(body(t('Les quatre arbitrages laissés ouverts à l\'issue de l\'étape 1 (production et BRQ, périmètre de la gestion des alertes, rattachement de la logistique, dualité de l\'assistance IA) sont traités avec le rattachement principal retenu dans la Capability Map ; chaque fiche concernée porte l\'hypothèse de travail en rubrique .9. Production et BRQ font exception : l\'arbitrage se tranche au Gate 1 de la Phase 0, sur le verdict du diagnostic terrain (hypothèse H43). Aucun contenu métier n\'est inventé : les rubriques .4 à .8 sont assemblées mécaniquement depuis les ' + Object.keys(dumps).length + ' logigrammes.', { size: 10 }), { before: 160 }));
 
 // synthèse de couverture
 A.push(h1('0 bis', 'Vue d\'ensemble : couverture des dix capacités'));

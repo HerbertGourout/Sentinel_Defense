@@ -2,7 +2,7 @@
 /** Profils et outils de réalisation : alertes, production, brq, decision, execution. */
 module.exports = {
   alertes: {
-    enjeu: 'Ce logigramme associe une chaîne de détection permanente et un processus gouverné à délais courts : sa réalisation repose sur un bus d\'événements et un moteur de corrélation en amont, puis sur un moteur de processus qui porte la confirmation humaine, les accusés, les rappels et les escalades. La voie réflexe impose un canal prioritaire qui fonctionne même lorsque la qualification complète n\'a pas commencé. Le plus difficile est le réglage des seuils : il faut mesurer les faux positifs et les alertes manquées pour ajuster la veille sur ses résultats réels.',
+    enjeu: 'Ce logigramme reçoit les menaces qualifiées par la détection, les dangers immédiats signalés par la collecte et les signalements humains, puis les conduit dans un processus gouverné à délais courts : sa réalisation repose sur une réception centralisée des signaux, puis sur un moteur de processus qui porte la confirmation humaine, les accusés, les rappels et les escalades. La voie réflexe impose un canal prioritaire qui fonctionne même lorsque la qualification complète n\'a pas commencé. Le plus difficile est la mesure de la veille : faux positifs et alertes manquées sont à compter pour ajuster les règles de suite et signaler à la détection les seuils à revoir.',
     profils: [
       { id: 'analyste-metier', role: 'Recueille avec la permanence de veille la typologie des alertes, les critères de gravité et de confiance, les motifs de classement sans suite et les délais cibles par niveau ; rédige les critères d\'acceptation de chaque branche de suite à donner.', services: ['C03', 'C04', 'C05', 'C07', 'C14', 'C19'] },
       { id: 'integrateur-processus', role: 'Réalise le processus exécutable : voie réflexe, qualification, confirmation humaine, ouverture officielle, relance de vérification, clôture pour fausse alerte, affectation, suivi des délais, poursuite et escalade ; chaque issue de décision devient une branche tracée.', services: ['C06', 'C07', 'C08', 'C12', 'C14', 'C15', 'C16', 'C17', 'C18', 'C19', 'C22'] },
@@ -24,7 +24,7 @@ module.exports = {
       { id: 'correlation', usage: 'Rapproche le signal des cas connus pour proposer une catégorie et appliquer les règles de suite.', services: ['C03', 'C07'] },
       { id: 'analyse-temporelle', usage: 'Mesure dans le temps les délais, les faux positifs par source et l\'effet des ajustements de seuils.', services: ['C19', 'C20'] },
       { id: 'moteur-processus', usage: 'Porte le cycle de vie de l\'alerte : voie réflexe, confirmation humaine, suite à donner, affectation, délais cibles, rappels, escalade et clôture.', services: ['C06', 'C07', 'C08', 'C12', 'C14', 'C15', 'C16', 'C17', 'C18', 'C19', 'C22'] },
-      { id: 'modele-langage', usage: 'Assiste la constitution du dossier d\'alerte et propose catégorie, gravité et confiance, toujours soumises à la confirmation humaine.', services: ['C02', 'C03', 'C04', 'C05', 'C06'] },
+      { id: 'modele-langage', usage: 'Assiste la constitution du dossier d\'alerte, propose la catégorie et le complément de gravité et de confiance propre à l\'alerte à partir de la criticité établie par la détection, toujours soumis à la confirmation humaine.', services: ['C02', 'C03', 'C04', 'C05', 'C06'] },
       { id: 'serveur-inference', usage: 'Exécute le modèle en local, sans appel à un service extérieur.', services: ['C03', 'C04', 'C05'] },
       { id: 'politiques', usage: 'Détermine les destinataires autorisés selon l\'habilitation, le besoin d\'en connaître et la zone de compétence.', services: ['C09', 'C10'] },
       { id: 'messagerie-securisee', usage: 'Notifie par un canal chiffré adapté à l\'urgence, relance en cas de silence et recueille l\'accusé de réception et de prise en compte.', services: ['C10', 'C11', 'C22'] },
@@ -80,7 +80,7 @@ module.exports = {
       { id: 'ing-ia', role: 'Adapte le modèle de langage local au style du bulletin et à la formulation des hypothèses, limites et incertitudes.', services: ['C06', 'C08'] },
       { id: 'eval-ia', role: 'Mesure sur des bulletins antérieurs la fidélité de la synthèse aux sources et la détection des contradictions et des lacunes.', services: ['C08', 'C09'] },
       { id: 'expert-analyse', role: 'Vérifie que la construction analytique et la relecture servent la méthode : confrontation des hypothèses, niveau de confiance, mention des incertitudes.', services: ['C06', 'C10'] },
-      { id: 'geomaticien', role: 'Produit la carte nationale ou régionale et les chronologies à partir des mêmes données validées que le texte.', services: ['C07'] },
+      { id: 'geomaticien', role: 'Intègre au bulletin la carte de situation reprise de l\'analyse géospatiale et les chronologies, sur les mêmes données validées que le texte.', services: ['C07'] },
       { id: 'analyste-donnees', role: 'Conçoit les indicateurs de criticité et de moyens et leur évolution temporelle insérés dans le bulletin.', services: ['C07'] },
       { id: 'dev-backend', role: 'Réalise le catalogue des produits, le contrôle de concordance texte-carte et de présence des sources, et la conservation de la version officielle.', services: ['C02', 'C09', 'C13'] },
       { id: 'dev-frontend', role: 'Réalise l\'environnement de relecture augmentée : sources accessibles depuis le texte, comparaison des versions, commentaires et confirmation des hypothèses.', services: ['C10'] },
@@ -95,7 +95,7 @@ module.exports = {
       { id: 'cadre-rag', usage: 'Consolide les informations validées, hiérarchise les faits et assiste l\'analyse avec citation des références.', services: ['C04', 'C05', 'C06'] },
       { id: 'modele-langage', usage: 'Préremplit les rubriques, rédige la première synthèse et signale contradictions et lacunes, sous relecture humaine.', services: ['C06', 'C08', 'C09'] },
       { id: 'serveur-inference', usage: 'Exécute le modèle en local, sans appel à un service extérieur.', services: ['C06', 'C08', 'C09'] },
-      { id: 'sig', usage: 'Calcule la carte nationale ou régionale de la situation à partir des données validées.', services: ['C07'] },
+      { id: 'sig', usage: 'Insère la carte nationale ou régionale de situation reprise de l\'analyse géospatiale.', services: ['C07'] },
       { id: 'analyse-temporelle', usage: 'Produit l\'évolution temporelle et la comparaison avec l\'historique des indicateurs du bulletin.', services: ['C06', 'C07'] },
       { id: 'edition-collaborative', usage: 'Porte la relecture augmentée : commentaires, corrections et comparaison des versions du projet.', services: ['C10'] },
       { id: 'generation-documents', usage: 'Met en forme le bulletin selon le modèle institutionnel et produit les versions complète et expurgée.', services: ['C08', 'C12'] },
@@ -103,15 +103,15 @@ module.exports = {
       { id: 'messagerie-securisee', usage: 'Diffuse le bulletin par le canal adapté au destinataire et recueille l\'accusé de réception et de consultation.', services: ['C12'] },
       { id: 'ged', usage: 'Conserve la version officielle dans la mémoire nationale avec ses révisions, ses sources et ses validations.', services: ['C13'] },
     ],
-    vigilance: 'La Phase 0 produit en parallèle de la pratique actuelle quelques éditions du bulletin pour mesurer le temps de rédaction et la qualité du projet généré. Elle vérifie que le circuit de validation tient l\'heure de remise sans contourner la validation sécurité.',
+    vigilance: 'La Phase 0 produit en parallèle de la pratique actuelle quelques éditions du bulletin pour mesurer le temps de rédaction et la qualité du projet généré. Elle vérifie que le circuit de validation tient l\'heure de remise sans contourner la validation sécurité. Le diagnostic terrain établit aussi si le bulletin suit un circuit propre (hypothèse H43) : si ce n\'est pas le cas, il devient un gabarit du catalogue de la production, arbitrage tranché au Gate 1.',
   },
 
   decision: {
-    enjeu: 'Ce logigramme est court mais dense : sa réalisation repose sur la consolidation d\'une situation multi-source, une analyse multicritère et la construction assistée de scénarios réunis dans un dossier d\'aide à la décision. Le commandement arbitre seul ; la plateforme doit lui montrer les informations manquantes, les contradictions et le niveau de confiance de chaque élément. La traçabilité de l\'arbitrage et la préparation de l\'exécution sont aussi exigeantes que l\'analyse.',
+    enjeu: 'Ce logigramme est court mais dense : sa réalisation repose sur la reprise de la situation consolidée par la recherche, complétée des alertes, des produits d\'intelligence, des cartes de l\'analyse géospatiale et de la situation des moyens, puis sur une analyse multicritère et la construction assistée de scénarios réunis dans un dossier d\'aide à la décision. Le commandement arbitre seul ; la plateforme doit lui montrer les informations manquantes, les contradictions et le niveau de confiance de chaque élément. La traçabilité de l\'arbitrage et la préparation de l\'exécution sont aussi exigeantes que l\'analyse.',
     profils: [
       { id: 'analyste-metier', role: 'Recueille avec l\'état-major la forme attendue du dossier, les critères d\'évaluation et le circuit de validation hiérarchique de la décision du commandement.', services: ['C02', 'C04', 'C06'] },
       { id: 'ing-donnees', role: 'Construit la reprise de la situation consolidée par la recherche et son complément : situation logistique, situation des unités, alertes et produits d\'intelligence.', services: ['C01'] },
-      { id: 'geomaticien', role: 'Produit la situation géographique et les cartes du dossier à partir des données consolidées.', services: ['C01', 'C04'] },
+      { id: 'geomaticien', role: 'Intègre au dossier les cartes de situation reprises de l\'analyse géospatiale et la lecture spatiale de la situation reprise de la recherche.', services: ['C01', 'C04'] },
       { id: 'analyste-donnees', role: 'Conçoit l\'analyse multicritère des risques, impacts, contraintes et ressources, et les tableaux de bord du dossier.', services: ['C02', 'C04'] },
       { id: 'ing-rag', role: 'Construit l\'assistance à la construction des scénarios et à l\'analyse humaine : options, conséquences, informations manquantes, contradictions et signaux faibles, avec sources consultables.', services: ['C03', 'C05'] },
       { id: 'ing-ia', role: 'Adapte le modèle de langage local à la comparaison d\'options et à l\'expression du niveau de confiance.', services: ['C02', 'C03'] },
@@ -127,8 +127,8 @@ module.exports = {
       { id: 'cadre-rag', usage: 'Rassemble les sources consultables du dossier et assiste la construction des scénarios avec citation.', services: ['C01', 'C03', 'C04', 'C05'] },
       { id: 'modele-langage', usage: 'Propose les options, leurs avantages, limites et conséquences, et met en évidence contradictions et lacunes.', services: ['C03', 'C05'] },
       { id: 'serveur-inference', usage: 'Exécute le modèle en local, sans appel à un service extérieur.', services: ['C03', 'C05'] },
-      { id: 'graphe-connaissance', usage: 'Relie événements, unités, lieux et moyens pour consolider la situation et retrouver les dépendances.', services: ['C01', 'C02'] },
-      { id: 'sig', usage: 'Calcule la situation géographique et les analyses spatiales des risques et des contraintes.', services: ['C01', 'C02'] },
+      { id: 'graphe-connaissance', usage: 'Relie à la situation reprise de la recherche les unités et les moyens qui la complètent, et retrouve les dépendances.', services: ['C01', 'C02'] },
+      { id: 'sig', usage: 'Calcule les analyses spatiales des risques et des contraintes sur les cartes reprises de l\'analyse géospatiale.', services: ['C01', 'C02'] },
       { id: 'cartographie-web', usage: 'Affiche les cartes de situation dans le dossier d\'aide à la décision.', services: ['C04'] },
       { id: 'tableaux-bord', usage: 'Présente l\'analyse multicritère et les tableaux de bord du dossier.', services: ['C02', 'C04'] },
       { id: 'moteur-processus', usage: 'Porte l\'analyse par les responsables, l\'arbitrage, la validation hiérarchique et la création des actions à exécuter.', services: ['C06', 'C07'] },

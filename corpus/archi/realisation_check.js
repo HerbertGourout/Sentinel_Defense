@@ -10,7 +10,7 @@
 'use strict';
 const path = require('path');
 const fs = require('fs');
-const { FAMILLES, PROFILS, OUTILS, COUCHES, LOGIGRAMMES } = require('./realisation_content.js');
+const { FAMILLES, PROFILS, OUTILS, COUCHES, LOGIGRAMMES, COMPOSANTS } = require('./realisation_content.js');
 
 const CLES = ['orientation', 'collecte', 'qualification', 'offline', 'structuration', 'validation', 'memoire', 'recherche',
   'geospatial', 'detection', 'alertes', 'production', 'brq', 'decision', 'execution', 'logistique', 'diffusion', 'acces',
@@ -45,6 +45,11 @@ function controler(cles = CLES, { complet = true } = {}) {
     regles(o.besoin, `outil ${id} besoin`, ko);
     if (!Array.isArray(o.candidats) || !o.candidats.length) ko(`outil ${id} : aucun candidat`);
   }
+  // composants communs : mêmes règles d'écriture que le reste du document
+  (COMPOSANTS || []).forEach((c, i) => {
+    regles(c.nom, `composant ${i + 1} nom`, ko);
+    regles(c.fonction, `composant ${i + 1} fonction`, ko);
+  });
   if (complet) {
     const absents = CLES.filter(k => !LOGIGRAMMES[k]);
     if (absents.length) ko(`logigrammes non décrits : ${absents.join(' ')}`);

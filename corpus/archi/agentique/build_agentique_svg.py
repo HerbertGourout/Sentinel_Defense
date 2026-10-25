@@ -102,7 +102,7 @@ rect(M, y, W - 2 * M, 62, C["cmd_fill"], C["cmd_stroke"], sw=1.5, r=10)
 add(f'<circle cx="{M + 26}" cy="{y + 31}" r="15" fill="{C["white"]}"/>')
 text(M + 26, y + 36, "3", size=15, weight="bold", fill=C["cmd_fill"], anchor="middle")
 text(M + 50, y + 27, "Le commandement de mission et l'orchestration composent l'état-major numérique adapté à la mission et à son niveau de risque", size=15, weight="bold", fill=C["white"])
-text(M + 50, y + 48, "Interprète l'intention (orientation C01–C04) · sélectionne les capacités requises · mobilise les équipes responsables et contributrices (orientation C11, execution C02–C04) · applique politiques et validations · supervise de bout en bout (execution C09–C11)",
+text(M + 50, y + 48, "Interprète l'intention (orientation C01–C04) · sélectionne les capacités requises · mobilise les équipes responsables et contributrices (orientation C09, execution C02–C04) · applique politiques et validations · supervise de bout en bout (execution C09–C11)",
      size=12, fill="#DCE6F2")
 text(W - M - 16, y + 27, "mécanisme transverse sans porteur dans le corpus : point d'architecture 17", size=12, fill="#FBF0C4", anchor="end", italic=True)
 arrow_down(W / 2, y + 62, y + 82)
@@ -207,11 +207,11 @@ rect(M, y, W - 2 * M, 132, C["white"], C["core_stroke"], sw=1.5, r=10, dash="7 5
 text(M + 20, y + 26, "PLATEFORME COMMUNE SOUVERAINE", size=13, weight="bold", fill=C["core_stroke"], spacing=1.4)
 text(M + 300, y + 26, "les équipes n'ont ni bases, ni modèles, ni connecteurs propres : elles utilisent des services partagés, remplaçables sans toucher aux capacités ni aux logigrammes", size=12, fill=C["muted"], italic=True)
 PLT = [("Connaissance et recherche", "recherche C03–C05 · memoire C11 · structuration C01–C03"),
-       ("Mémoire", "CS03 · memoire C01–C12 · situations actives : alertes C15, execution C21"),
+       ("Mémoire", "CS03 · memoire C01–C12 · situations actives : alertes C13, execution C21"),
        ("Modèles souverains", "ia C01–C07 · structuration C03 (lecture, vision, audio)"),
        ("Outils et connecteurs", "collecte C01–C02 · logistique C02 · homologation : point 16"),
        ("Communication entre agents", "sans équivalent dans le corpus · architecture logique"),
-       ("Logigrammes durables et tâches humaines", "execution C11–C15 · alertes C16–C19 · validation C01–C15"),
+       ("Logigrammes durables et tâches humaines", "execution C11–C15 · alertes C14–C17 · validation C01–C15"),
        ("Politiques et identités", "acces C01–C10 · diffusion C01–C19 · secrets : CS09.7"),
        ("Observabilité et évaluation", "audit C01–C09 · retex C02, C07–C08 · 129 indicateurs")]
 n = len(PLT); gap = 12; cw = (x1 - x0 - gap * (n - 1)) / n

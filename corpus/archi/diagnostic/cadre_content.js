@@ -27,7 +27,7 @@ const NOTE_INFO = {
     'Ce que l\'on vous demande : répondre à des questions sur votre façon de travailler, ou nous laisser observer le parcours d\'un document. On ne vous demande pas le contenu des documents.',
     'Votre participation est volontaire. Vous pouvez refuser de répondre à une question, ou arrêter à tout moment, sans aucune conséquence.',
     'Anonymat : votre nom n\'est noté nulle part. Vos réponses sont rapportées par fonction et regroupées avec celles des autres participants. Aucun résultat ne permettra de vous identifier.',
-    'Vos données sont traitées conformément à la loi n° 29-2019 portant protection des données à caractère personnel, conservées le temps de la Phase 0 et accessibles à la seule équipe d\'enquête.',
+    'Vos données sont traitées conformément à [référence du texte national sur la protection des données à caractère personnel], conservées le temps de la Phase 0 et accessibles à la seule équipe d\'enquête.',
     'Pour toute question : [Fonction et contact du responsable du diagnostic].',
   ],
   consentement: ['Le participant a reçu l\'information ci-dessus.', 'Il accepte de participer.', 'Il accepte une prise de notes (et, pour un groupe, un enregistrement audio si le groupe l\'accepte).',

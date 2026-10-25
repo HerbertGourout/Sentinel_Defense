@@ -27,7 +27,7 @@ const CFG = {
   version: 'v1.0', classification: 'DIFFUSION RESTREINTE',
   org: 'SENTINEL DEFENSE  ·  DIRECTION DE LA TRANSFORMATION DATA', orgShort: 'SENTINEL DEFENSE',
   proposedBy: 'HIDIYA', proposedByDesc: 'Cabinet de conseil stratégique en innovation logicielle et intelligence artificielle',
-  date: '21 septembre 2026',
+  date: require('../graph/graph.json').meta.corpus,
 };
 const W = K.A4L_W;
 
@@ -139,7 +139,7 @@ const reg = [headRow(['Nature', 'Nombre', 'Ce que cela veut dire'], rw)];
 const SENS = {
   'Manque': "Un processus ou un mécanisme absent du dossier. Les manques de modélisation sont portés par des logigrammes dédiés ; ceux qui restent relèvent de la doctrine et font l'objet d'une fiche de décision.",
   'À confirmer': "Une information que les processus ne permettent pas d'établir. Elle reste vide dans le dossier plutôt que d'être supposée.",
-  'Arbitrage': "Un choix de découpage défendable dans les deux sens. Une option a été retenue et documentée ; l'alternative reste écrite.",
+  'Arbitrage': "Un choix de découpage défendable dans les deux sens. Une option a été retenue et documentée ; l'alternative reste écrite. Pour production et BRQ (point 1), l'option se tranche au Gate 1 de la Phase 0.",
   'Hypothèse': "Un choix retenu lors d'une revue, qui peut être infirmé sans remettre en cause la carte.",
   'Décision prise': "Un point tranché dans ce dossier, avec son motif. Il peut être rouvert, en connaissance de cause.",
 };
@@ -183,7 +183,7 @@ B.push(band('Ce qui peut être vérifié par quiconque reprend le dossier', C.ha
 B.push(...bullets([
   "Que chaque référence de service citée dans un texte existe bien dans le processus correspondant.",
   "Que chaque sous-capacité est réalisée par au moins un processus, et chaque service rattaché à au moins une étape.",
-  "Que les documents régénérés sont identiques à ceux remis, à l'octet près.",
+  "Que les documents de logigramme régénérés sont identiques à ceux remis, à l'octet près hors métadonnées.",
   "Qu'aucune fiche de décision n'instruit un point déjà tranché.",
 ], { size: 9.5 }));
 

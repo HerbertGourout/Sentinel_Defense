@@ -24,7 +24,7 @@ const CFG = {
   version: 'v1.0', classification: 'DIFFUSION RESTREINTE',
   org: 'SENTINEL DEFENSE  ·  DIRECTION DE LA TRANSFORMATION DATA', orgShort: 'SENTINEL DEFENSE',
   proposedBy: 'HIDIYA', proposedByDesc: 'Cabinet de conseil stratégique en innovation logicielle et intelligence artificielle',
-  date: '26 septembre 2026',
+  date: require('../../graph/graph.json').meta.corpus,
 };
 const W = K.A4L_W, W3 = K.A3L_W;
 const PAL = { cmd: { fill: 'DCE6F2', stroke: '1F4E79', badge: '1F4E79' }, team: C.sentinel, gov: C.gov, lrn: C.learn };
@@ -54,7 +54,7 @@ A.push(new Table({ columnWidths: posW, width: { size: W, type: WidthType.DXA }, 
   ['Niveau 4', `${N_SVC} services habilitants : ce que la plateforme apporte à chaque étape. Stable ; c'est ici que les technologies apparaissent.`, C.habil],
   ["Modèle d'exploitation agentique", "Comment la plateforme s'organise pour réaliser les niveaux 1 à 4 : équipes, missions, plateforme commune, cycle de vie. Option de réalisation : ce document.", C.sentinel],
   ['Architecture logique', `Domaines, services logiques, interfaces, responsabilités techniques : sans choix de produits. Étape suivante ; les ${N_SVC} services en sont la matière.`, C.core],
-  ['Architecture technique', "Produits, infrastructure, déploiement. Hors périmètre.", C.core],
+  ['Architecture technique', "Produits, infrastructure, déploiement. Hors du présent document : le document Profils et outils propose, pour chacune des onze couches de la section 4, des outils candidats, comme option de réalisation à valider en Phase 0.", C.core],
 ].map(([a, b, pal]) => row([cell(txt(a, { bold: true, size: 9, color: C.ink }), posW[0], { fill: pal.fill }), cell(txt(b, { size: 9 }), posW[1])])) }));
 
 // ============================================================ SECTION B — A3 : vue de synthèse
@@ -70,7 +70,7 @@ B.push(body(t("Lecture de haut en bas. Chaque élément porte l'identifiant de c
 // ============================================================ SECTION C — A4 : équipes, plateforme, points, trame
 const Cc = [];
 Cc.push(h1('3', "Les dix équipes d'agents alignées sur CS01–CS10"));
-Cc.push(body(t("Le principe « une équipe responsable par capacité » est retenu : il donne à chaque capacité un responsable identifiable, et le partage entre équipes se fait dans la plateforme commune, pas par des agents en double. Les frontières des équipes suivent celles des capacités, quatre d'entre elles sont précisées, et trois sous-capacités demandent un agent supplémentaire. Les agents sont cités avec les services habilitants qui les fondent ; « à ajouter » signale un agent que l'alignement sur les capacités impose.", { size: 10, color: C.ink2 })));
+Cc.push(body(t("Le principe « une équipe responsable par capacité » est retenu : il donne à chaque capacité un responsable identifiable, et le partage entre équipes se fait dans la plateforme commune, sans agents en double. Les frontières des équipes suivent celles des capacités, quatre d'entre elles sont précisées, et trois sous-capacités demandent un agent supplémentaire. Les agents sont cités avec les services habilitants qui les fondent ; « à ajouter » signale un agent que l'alignement sur les capacités impose.", { size: 10, color: C.ink2 })));
 const tW = widths(W, [13, 11, 24, 26, 26]);
 const tRows = [headRow(['Équipe', 'Réalise', 'Périmètre (sous-capacités et logigrammes)', 'Agents et services habilitants qui les fondent', 'Choix de découpage et points de vigilance'], tW)];
 for (const tm of AG.TEAMS) {
@@ -86,11 +86,11 @@ for (const tm of AG.TEAMS) {
 }
 Cc.push(new Table({ columnWidths: tW, width: { size: W, type: WidthType.DXA }, rows: tRows }));
 Cc.push(p([t('Bilan de l\'alignement  ', { size: 9, bold: true, color: C.ink }),
-  t("Quatre frontières précisées : l'orientation entre commandement de mission et T1 ; les alertes entièrement en T5 ; la logistique en T8 ; la diffusion contrôlée en T9. Trois porteurs à ajouter : disponibilité des moyens (T8), réponse à incident (T9), assistance à la validation (T2). Deux sous-capacités portées par la plateforme et non par une équipe : CS09.6 et CS09.7. Un mécanisme sans porteur : le commandement de mission (point 17). Aucune équipe ne décide, ne valide ni ne clôture : ces étapes restent humaines dans les dix capacités.", { size: 9, color: C.ink2 })], { before: 100, after: 0, line: 360 }));
+  t("Quatre frontières précisées : l'orientation entre commandement de mission et T1 ; les alertes entièrement en T5 ; la logistique en T8 ; la diffusion contrôlée en T9. Trois porteurs à ajouter : disponibilité des moyens (T8), réponse à incident (T9), assistance à la validation (T2). Deux sous-capacités portées par la plateforme, sans équipe dédiée : CS09.6 et CS09.7. Un mécanisme sans porteur : le commandement de mission (point 17). Aucune équipe ne décide, ne valide ni ne clôture : ces étapes restent humaines dans les dix capacités.", { size: 9, color: C.ink2 })], { before: 100, after: 0, line: 360 }));
 
 Cc.push(new Paragraph({ children: [new PageBreak()] }));
 Cc.push(h1('4', "La plateforme cognitive partagée lue depuis les services habilitants"));
-Cc.push(body(t(`Les onze couches du diagramme 5 sont confrontées au corpus : pour chacune, ce que les ${N_SVC} services portent déjà, souvent l'essentiel, ce qui n'existe pas, et le niveau d'architecture auquel la couche appartient. Le vocabulaire technique est conservé ici parce que ce tableau s'adresse aux architectes : il est la première matière de l'architecture logique. Les ${N_SVC} services, regroupés par famille, en fourniront le contenu ; le modèle agentique en fournit le principe d'organisation.`, { size: 10, color: C.ink2 })));
+Cc.push(body(t(`Les onze couches du diagramme de plateforme cognitive partagée (diagramme 5 de la source) sont confrontées au corpus : pour chacune, ce que les ${N_SVC} services portent déjà, souvent l'essentiel, ce qui n'existe pas, et le niveau d'architecture auquel la couche appartient. Le vocabulaire technique est conservé ici parce que ce tableau s'adresse aux architectes : il est la première matière de l'architecture logique. Les ${N_SVC} services, regroupés par famille, en fourniront le contenu ; le modèle agentique en fournit le principe d'organisation.`, { size: 10, color: C.ink2 })));
 const pW = widths(W, [4, 15, 25, 30, 18, 8]);
 const pRows = [headRow(['N°', 'Couche', 'Ce qu\'elle contient (modèle agentique)', 'Ce que le corpus porte déjà : services habilitants', 'Ce qui n\'existe pas dans le corpus', 'Niveau'], pW)];
 for (const L of AG.PLATFORM) {
@@ -141,7 +141,7 @@ Cc.push(p([t('Message de conclusion, en vocabulaire institutionnel  ', { size: 9
   t("SENTINEL DEFENSE est une organisation numérique souveraine au service du commandement. Chaque demande devient une mission gouvernée ; des équipes numériques spécialisées, une par capacité souveraine, sont mobilisées selon la mission et son risque, s'appuient sur une plateforme commune, conservent leurs preuves et restent soumises aux politiques de sécurité. Les autorités humaines valident, arbitrent et décident : le ministère conserve la maîtrise des données, des modèles, des agents, des infrastructures et de toutes les décisions sensibles.", { size: 9.5, color: C.ink2, italic: true })],
   { before: 40, after: 0, line: 360, border: { left: { style: 'single', size: 18, color: C.sentinel.stroke, space: 8 } }, indent: { left: 120 } }));
 Cc.push(p([t('Suite  ', { size: 9, bold: true, color: C.ink }),
-  t(`L'architecture logique (domaines, services logiques, interfaces, responsabilités techniques, sans choix de produits) peut être dérivée des ${N_SVC} services habilitants regroupés par famille, avec la même garantie de cohérence que le reste du corpus, le tableau 4 servant de principe d'organisation. Préalable : décrire l'orchestration (point 17) ; le cycle de vie des agents est décrit par le logigramme homologation.`, { size: 9, color: C.ink2 })], { before: 80, after: 0, line: 360 }));
+  t(`L'architecture logique (domaines, services logiques, interfaces, responsabilités techniques, sans choix de produits) peut être dérivée des ${N_SVC} services habilitants regroupés par famille, avec la même garantie de cohérence que le reste du corpus, le tableau 4 servant de principe d'organisation. Préalable : décrire l'orchestration (point 17) ; le cycle de vie des agents est décrit par le logigramme homologation. Le document Profils et outils reprend déjà les onze couches : il y range les besoins techniques, propose des outils candidats et décrit les composants communs réalisés une fois pour tous les logigrammes (délais et escalade, journalisation, décision d'accès, retrait des accès, recherche dans le fonds…).`, { size: 9, color: C.ink2 })], { before: 80, after: 0, line: 360 }));
 
 // ============================================================ ASSEMBLAGE
 const doc = new Document({

@@ -37,15 +37,18 @@ const notes = {
   // arête PASSES_TO — un passage tient à ce que le texte nomme, pas à ce que l'institution pratique
   PASSES_TO: "Un passage d'un logigramme à l'autre n'est retenu que si le texte d'une étape le nomme. L'absence de passage dit seulement que le texte des logigrammes ne nomme pas l'échange ; les circuits réels se relèvent au diagnostic métier.",
 
+  // apports des fiches de capacité (« Ce que l'État acquiert ») — les durées citées sont des objectifs (point 22)
+  apport: "Les durées citées (« en quelques secondes », « en quelques heures », « en minutes ») sont des objectifs : elles se confirment par les lignes de base mesurées pendant la Phase 0 (point d'architecture 22).",
+
   // meta.emptyTypes — d'où viennent les couches que le ministère construira
-  emptyTypes: "Ces quatre couches se construisent sur le gabarit du modèle de données remis, à partir des textes officiels publiés : et non à partir de documents transmis à titre privé.",
+  emptyTypes: "Ces quatre couches se construisent sur le gabarit du modèle de données remis (schema.md et modèle conceptuel de données), à partir des seuls textes officiels publiés ; un document transmis à titre privé n'y entre pas.",
 };
 
 /** Les quatre couches que le ministère seul peut construire, et les types du graphe qu'elles rempliront. */
 const couchesMinistere = [
   { titre: "L'organisation réelle : quelles unités portent quelles sous-capacités, qui contribue à quels processus.", types: ["OrganizationUnit"] },
-  { titre: "Le patrimoine de données : quelles données sont produites et consommées à chaque étape.", types: ["DataAsset"] },
-  { titre: "L'architecture logique et technique : quels services applicatifs réalisent les services habilitants, sur quelles technologies.", types: ["LogicalService", "Technology"] },
+  { titre: "Le patrimoine de données réel : quelles bases, quels fonds et quels flux existent, sur le gabarit du modèle conceptuel de données remis (objets génériques, chacun rattaché à l'étape qui le crée).", types: ["DataAsset"] },
+  { titre: "L'architecture logique et technique : quels services applicatifs réalisent les services habilitants, sur quelles technologies retenues ; le document Profils et outils n'en propose que des candidats, à valider en Phase 0.", types: ["LogicalService", "Technology"] },
   { titre: "La trajectoire : quelles sous-capacités sont livrées, dans quel ordre et à quelle échéance.", types: ["RoadmapItem"] },
 ];
 

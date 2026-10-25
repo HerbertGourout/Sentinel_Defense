@@ -1,5 +1,18 @@
 'use strict';
-const { COMPTES } = require('./content.js');
+const { COMPTES, L1, lettres } = require('./content.js');
+// Étapes de gouvernance ou de sécurité portées par les logigrammes des capacités autres que CS09 :
+// comptées dans les exports --dump, jamais écrites à la main.
+const GOUV_HORS_CS09 = (() => {
+  const fs = require('fs'), path = require('path');
+  const cs09 = new Set(L1.find(c => c.id === 'CS09').workflows);
+  let n = 0;
+  for (const c of L1) for (const k of c.workflows) {
+    if (cs09.has(k)) continue;
+    const d = JSON.parse(fs.readFileSync(path.join(__dirname, '../dump', k + '.json'), 'utf8'));
+    n += d.steps.filter(s => /^Gouvernance/.test(s.nature)).length;
+  }
+  return lettres(n);
+})();
 /**
  * SENTINEL DEFENSE — Fiches détaillées de capacité CS01 à CS10 · partie narrative.
  * Tout le reste de chaque fiche (sous-capacités, services habilitants, contrôles, indicateurs,
@@ -15,20 +28,20 @@ const ACONF = 'À confirmer avec les parties prenantes';
 
 const FICHES = {
   CS01: {
-    enonce: "CS01 fait entrer l'information dans le circuit national : qu'elle soit recherchée sur ordre du commandement ou qu'elle apparaisse spontanément sur le terrain. Elle commence par l'expression d'un besoin de renseignement et sa transformation en plan de recherche, se poursuit par la capture multiformat, la collecte mobile et hors ligne, l'identification dès la source et la qualification à l'entrée, et s'achève lorsque l'information, contrôlée localement, transmise et accusée, est disponible pour traitement. C'est la seule capacité qui commande aux capteurs : elle ferme la phase d'orientation du cycle du renseignement, absente du corpus jusqu'à l'ajout du logigramme d'orientation.",
+    enonce: "CS01 fait entrer l'information dans le circuit national : qu'elle soit recherchée sur ordre du commandement ou qu'elle apparaisse spontanément sur le terrain. Elle commence par l'expression d'un besoin de renseignement et sa transformation en plan de recherche, se poursuit par la capture multiformat, la collecte mobile et hors ligne, l'identification dès la source et la qualification à l'entrée, rend l'information, contrôlée localement, transmise et accusée, disponible pour traitement, et s'achève par la restitution au demandeur d'une réponse fondée sur des informations validées (orientation, étapes 14 à 19). C'est la seule capacité qui commande aux capteurs : elle ferme la phase d'orientation du cycle du renseignement, absente du corpus jusqu'à l'ajout du logigramme d'orientation.",
     apport: [
       "Un besoin exprimé par le commandement descend en questions élémentaires, en ordres de recherche attribués aux capteurs compétents, et remonte en réponse dont la couverture est mesurée : sans passer par des messages informels.",
       "Aucune information n'est perdue en zone isolée : production, stockage chiffré et contrôle local sans réseau, synchronisation différée sans intervention humaine, résolution des conflits de version.",
-      "Chaque information porte un identifiant unique, un horodatage et un auteur dès sa création ; la chaîne de traçabilité commence à la source et non à l'arrivée en état-major.",
+      "Chaque information porte un identifiant unique, un horodatage et un auteur dès sa création ; la chaîne de traçabilité commence à la source, dès la création de l'information.",
       "La qualité est contrôlée à l'entrée (provenance, intégrité, doublons, complétude, urgence, classification initiale) et chaque orientation vers acceptation, correction, quarantaine ou rejet est motivée et journalisée.",
     ],
     garanties: {
       souverainete: "L'information est captée, enregistrée et qualifiée sur des moyens nationaux ; le capteur reçoit sa question sans connaître l'intention globale (orientation, étape 10).",
-      confidentialite: "Classification initiale à l'entrée (qualification, étape 8) ; ordres de recherche restreints par diffusion (orientation, service C12) ; périmètre du demandeur vérifié avant confrontation au fonds (orientation, étape 5).",
+      confidentialite: "Classification initiale à l'entrée (qualification, étape 8) ; ordres de recherche restreints par diffusion (orientation, service C10) ; périmètre du demandeur vérifié avant confrontation au fonds (orientation, étape 5).",
       resilience: "Mode déconnecté de bout en bout : cache opérationnel, stockage chiffré, file d'attente, reprise automatique, synchronisation différée (offline, étapes 2 à 11, auquel renvoie la collecte aux étapes 8B et 9).",
       interoperabilite: "Capture depuis rapport papier, saisie mobile ou web, audio, photo, import de document et systèmes existants (collecte, étape 3). Formats d'échange avec les systèmes existants : " + ACONF + ".",
       auditabilite: "Identifiant unique et horodatage (collecte, étape 4) ; accusés de réception (collecte, étape 11 ; orientation, étape 11) ; journalisation de chaque décision de qualification (qualification, étape 11).",
-      securite: "Chiffrement local (collecte, service C03 ; offline, étape 4) ; contrôle d'intégrité à la synchronisation (offline, étape 10) ; mise en quarantaine des contenus suspects (qualification, étape 10C).",
+      securite: "Chiffrement de la transmission (collecte, service C05) et chiffrement local (offline, étape 4) ; contrôle d'intégrité à la synchronisation (offline, étape 10) ; mise en quarantaine des contenus suspects (qualification, étape 10C).",
       controle_humain: "Contrôle local initial avant transmission (collecte, étape 5) ; arbitrage et priorisation du besoin (orientation, étape 6) ; restitution contrôlée au demandeur, sur information validée sauf urgence marquée (orientation, étape 17).",
     },
     conditions: [
@@ -49,10 +62,10 @@ const FICHES = {
       "Chaque version, chaque correction et chaque décision de validation sont historisées : la preuve de responsabilité accompagne l'information officielle.",
     ],
     garanties: {
-      souverainete: "Normalisation sur les référentiels nationaux : toponymes, unités, désignations (structuration, étape 6) ; validation par les autorités de l'institution, et non par un tiers.",
+      souverainete: "Normalisation sur les référentiels nationaux : toponymes, unités, désignations (structuration, étape 6) ; validation par les autorités de l'institution elles-mêmes.",
       confidentialite: "Vérification de la sensibilité (classification, compartiment, restrictions, besoin d'en connaître) avant officialisation (validation, étape 6).",
       resilience: "Assurée par CS09.6 ; le document original est conservé à part par CS03.1.",
-      interoperabilite: "Reconnaissance du format et orientation vers le parcours adapté (structuration, étapes 2 et 3) ; " + ACONF + " pour les formats d'échange sortants.",
+      interoperabilite: "Format, type et qualité repris de la lecture préliminaire de la qualification (structuration, étape 2) et parcours selon la nature établie (étape 3) ; " + ACONF + " pour les formats d'échange sortants.",
       auditabilite: "Liaison de la fiche structurée au document original (structuration, étape 13) ; preuve d'officialisation conservant chaque correction avec son auteur et son motif (validation, étape 15), la conservation relevant de CS03 (memoire, étapes 2 et 9) ; boucle de correction tracée (validation, 14B vers 2).",
       securite: "Assurée par CS09.",
       controle_humain: "Correction humaine assistée en cas de confiance insuffisante (structuration, étape 11B) ; validation par l'opérateur habilité, revue de l'expert, décision de l'autorité (validation, étapes 8A, 9, 12) : le logigramme le plus dense du corpus en contrôle humain.",
@@ -60,7 +73,7 @@ const FICHES = {
     conditions: [
       "La charge de correction humaine (indicateur CS02 · structuration) dépend directement de la qualité de capture en amont (CS01) : une saisie dégradée se paie en heures d'opérateur.",
       "Le seuil de confiance qui déclenche la correction humaine (structuration, décision 10) est un paramètre de doctrine : sa valeur n'est pas fixée dans le corpus.",
-      "Deux niveaux de doublon coexistent : à l'entrée (CS01.5) et entre objets métier (CS02) ; la frontière doit être tenue dans les règles de qualification.",
+      "Deux niveaux de doublon coexistent : à l'entrée, entre informations reçues (CS01.5, qualification : étape 6), et entre objets métier, par le rapprochement des entités (CS03.2, memoire : étape 6) ; la frontière est tranchée au point 9 et doit être tenue dans les règles de qualification.",
     ],
   },
 
@@ -89,7 +102,7 @@ const FICHES = {
   },
 
   CS04: {
-    enonce: "CS04 répond à un besoin opérationnel, non à une requête par mots-clés, par une lecture contextualisée des informations autorisées : cadrage du besoin et du périmètre, recherche fédérée dans documents, événements, rapports, alertes, décisions et actions, contextualisation historique et géographique, chronologie, mise en relation des faits et repérage des contradictions, puis qualification de ce qui est confirmé, supposé ou manquant avant restitution. Sa composante territoriale (normalisation des lieux, projection cartographique, analyse des concentrations, des corridors et des évolutions) en fait aussi la capacité de situation.",
+    enonce: "CS04 répond à un besoin opérationnel, exprimé comme tel, par une lecture contextualisée des informations autorisées : cadrage du besoin et du périmètre, recherche fédérée dans documents, événements, rapports, alertes, décisions et actions, contextualisation historique et géographique, chronologie, mise en relation des faits et repérage des contradictions, puis qualification de ce qui est confirmé, supposé ou manquant avant restitution. Sa composante territoriale (reprise des lieux normalisés par CS02 et levée des ambiguïtés restantes, projection cartographique, analyse des concentrations, des corridors et des évolutions) en fait aussi la capacité de situation.",
     apport: [
       "Le temps de compréhension d'une situation passe de plusieurs heures à quelques secondes ; plusieurs silos autorisés se consultent en une seule recherche.",
       "La lecture territoriale devient une pratique courante : concentrations, corridors sensibles, zones sous tension et évolutions entre périodes apparaissent sur une carte commune à tous les échelons.",
@@ -103,7 +116,7 @@ const FICHES = {
       interoperabilite: "Conversion des systèmes de coordonnées et levée des ambiguïtés de lieux restantes (geospatial, étape 4), sur des lieux normalisés par la structuration (étape 6).",
       auditabilite: "Classement des résultats par pertinence, priorité et fraîcheur (recherche, service C05) ; statut, confiance et sources de chaque information (service C10) ; traçabilité de la source de position (geospatial, service C07) ; cartes datées, versionnées, à diffusion tracée (geospatial, étapes 14 et 16).",
       securite: "Assurée par CS09.",
-      controle_humain: "Qualification des faits et incertitudes avant restitution (recherche, étape 10) ; validation de la carte de situation par l'analyste (geospatial, étape 13).",
+      controle_humain: "Validation et restitution adaptée, après qualification des faits et incertitudes (recherche, étape 11) ; validation de la carte de situation par l'analyste (geospatial, étape 13).",
     },
     conditions: [
       "La pertinence dépend de la richesse et de l'indexation de CS03 ; une mémoire incomplète produit des situations incomplètes sans que l'utilisateur le voie : d'où l'importance de la qualification des lacunes (étape 10).",
@@ -113,7 +126,7 @@ const FICHES = {
   },
 
   CS05: {
-    enonce: "CS05 installe une vigilance continue sur un périmètre de référence : collecte permanente des signaux, contrôle de leur qualité et de leur fraîcheur, analyses temporelle et géographique, détection des anomalies, des récurrences et des corrélations multi-source, construction d'hypothèses explicables et évaluation de la criticité. Lorsqu'un signal devient alerte, la capacité en assure le cycle complet : constitution du dossier, qualification, gravité, confiance, confirmation humaine, notification ciblée, accusé, affectation, suivi des délais, escalade et clôture, jusqu'à la mesure des faux positifs.",
+    enonce: "CS05 installe une vigilance continue sur un périmètre de référence : collecte permanente des signaux, contrôle de leur qualité et de leur fraîcheur, analyses temporelle et géographique, détection des anomalies, des récurrences et des corrélations multi-source, construction d'hypothèses explicables et évaluation de la criticité. Lorsqu'un signal devient alerte, la capacité en assure le cycle complet : constitution du dossier, qualification, reprise de la gravité et de la confiance établies par la détection, confirmation humaine, notification ciblée, accusé, affectation, suivi des délais, escalade et clôture, jusqu'à la mesure des faux positifs.",
     apport: [
       "L'institution passe d'une posture réactive à l'anticipation : les dynamiques émergentes sont identifiées avant de produire leurs effets.",
       "Le délai entre le signal et la confirmation, puis entre la notification et l'accusé, est mesuré et réduit ; un dépassement déclenche l'escalade.",
@@ -123,10 +136,10 @@ const FICHES = {
     garanties: {
       souverainete: "Surveillance sur les données nationales, situation de référence construite par l'institution (detection, étapes 2 et 3) ; typologie institutionnelle des alertes (alertes, service C03).",
       confidentialite: "Ciblage des destinataires par habilitation, besoin d'en connaître, zone de compétence et niveau hiérarchique (alertes, étape 11) ; version de notification conforme à l'habilitation (étape 12).",
-      resilience: "Diffusion différée des alertes en mode hors ligne (alertes, service C12) ; réception des alertes à la mise à jour locale au retour du réseau (offline, service C09).",
-      interoperabilite: ACONF + "les signaux entrants proviennent des logigrammes amont ; les formats de capteurs techniques ne sont pas décrits.",
+      resilience: "Diffusion différée des alertes en mode hors ligne (alertes, service C10) ; réception des alertes à la mise à jour locale au retour du réseau (offline, service C09).",
+      interoperabilite: ACONF + " : les signaux entrants proviennent des logigrammes amont ; les formats de capteurs techniques ne sont pas décrits.",
       auditabilite: "Numéro d'alerte unique, horodatage et autorité confirmante (alertes, étape 10A) ; accusés de réception tracés (étape 13) ; clôture officielle et historisée (étape 18) ; hypothèses explicables (detection, service C09).",
-      securite: "Diffusion sécurisée et graduée, chiffrement de bout en bout (alertes, service C12).",
+      securite: "Diffusion sécurisée et graduée, chiffrement de bout en bout (alertes, service C10).",
       controle_humain: "Validation humaine et orientation (detection, étape 11) ; notification immédiate du commandement en cas de danger immédiat (alertes, étape 3A) ; validation humaine de l'alerte et clôture (alertes, étapes 8 et 18) ; décision de suite à donner à trois issues (alertes, décision 9).",
     },
     conditions: [
@@ -147,7 +160,7 @@ const FICHES = {
     ],
     garanties: {
       souverainete: "Catalogue institutionnel des produits et modèles normalisés (production, étape 2 ; brq, service C02) ; consolidation souveraine multi-source (brq, service C04).",
-      confidentialite: "Périmètre du produit défini avant consolidation (étapes 3) ; classification et adaptation aux destinataires avant publication (production, étape 11 ; brq, étape 12).",
+      confidentialite: "Périmètre du produit défini avant consolidation (production et brq, étape 3) ; classification et adaptation aux destinataires avant publication (production, étape 11 ; brq, étape 12).",
       resilience: "Assurée par CS09.6.",
       interoperabilite: "Modèles institutionnels et rubriques normalisées (brq, service C02) ; " + ACONF + " pour l'échange des produits avec des systèmes tiers.",
       auditabilite: "Citations et sources (production, étape 9) ; versionnement et archivage (production, étape 12 ; brq, étape 12) ; accusé de réception et historisation du BRQ.",
@@ -162,11 +175,11 @@ const FICHES = {
   },
 
   CS07: {
-    enonce: "CS07 prépare la décision de commandement sans la prendre. Elle reprend la situation consolidée par CS04, la complète des alertes, des produits d'intelligence, des cartes et de la situation des moyens, l'évalue selon des critères multiples, construit des scénarios comparables avec leurs conséquences et leurs risques, et assemble un dossier d'aide à la décision. Les trois étapes qui suivent (analyse par les responsables compétents, arbitrage du commandement, décision officielle) sont humaines et n'ont volontairement aucun service habilitant associé. La capacité s'achève lorsque la décision, justifiée, est diffusée et prête à être exécutée.",
+    enonce: "CS07 prépare la décision de commandement sans la prendre. Elle reprend la situation consolidée par CS04, la complète des alertes, des produits d'intelligence, des cartes et de la situation des moyens, l'évalue selon des critères multiples, construit des scénarios comparables avec leurs conséquences et leurs risques, et assemble un dossier d'aide à la décision. Les trois étapes qui suivent (analyse par les responsables compétents, arbitrage du commandement, décision officielle) sont humaines : aucun service n'y décide. L'arbitrage n'a aucun service habilitant ; l'analyse est appuyée par un service d'assistance (decision, service C05) et la décision officielle par un service de traçabilité (service C06). La capacité s'achève lorsque la décision, justifiée, est diffusée et prête à être exécutée.",
     apport: [
       "La décision est plus rapide et mieux documentée : le commandement reçoit une situation consolidée et des options comparées, au lieu d'informations dispersées.",
       "L'incertitude est réduite : faits confirmés, contradictions et hypothèses sont distingués dans le dossier.",
-      "L'autorité du commandement est préservée par construction : trois étapes humaines sans service habilitant.",
+      "L'autorité du commandement est préservée par construction : trois étapes humaines, où les services assistent et tracent sans décider.",
       "Les motifs de chaque décision sont tracés et versés à l'historique des décisions.",
     ],
     garanties: {
@@ -181,7 +194,7 @@ const FICHES = {
     conditions: [
       "La valeur du dossier dépend de CS04 (situation comprise), CS05 (menaces qualifiées) et CS06 (produits) : CS07 n'ajoute pas d'information, elle la met en forme pour décider.",
       "Les critères d'évaluation multicritère (étape 3) relèvent de la doctrine ; ils ne sont pas fixés dans le corpus.",
-      "Les orientations issues de la décision (étape 8) sont consommées par CS01.1 ; ce chaînage est à confirmer dans la pratique.",
+      "Les orientations et demandes issues de la décision (étape 8) sont reçues par l'orientation (CS01.1, orientation : étape 1) et, pour un besoin de compréhension, par la recherche et l'analyse territoriale (CS04, recherche : étape 1 ; geospatial : étape 1) ; ces passages sont nommés par le texte, leur tenue dans la pratique reste à observer.",
     ],
   },
 
@@ -197,7 +210,7 @@ const FICHES = {
       souverainete: "Référentiel unique des moyens (logistique, service C02) ; vision consolidée multi-unités du parc national (logistique, étape 3).",
       confidentialite: "Ordre de tâche en version adaptée au destinataire, sur canal autorisé (execution, service C07) ; restrictions et habilitations dans le dossier d'exécution (service C09).",
       resilience: "Solutions de substitution et mesures palliatives (logistique, étape 8D) ; maintenance planifiée plutôt que subie (étape 8B).",
-      interoperabilite: ACONF + "les échanges avec les systèmes logistiques ou de commandement existants ne sont pas décrits.",
+      interoperabilite: ACONF + " : les échanges avec les systèmes logistiques ou de commandement existants ne sont pas décrits.",
       auditabilite: "Accusé de prise en compte tracé (execution, étape 8) ; clôture officielle et historisée (étape 16A) ; preuve de livraison conservée (logistique, étape 14) ; continuité complète décision-exécution (execution, service C22).",
       securite: "Ordre de tâche numérique sécurisé (execution, étape 7 ; logistique, étape 10).",
       controle_humain: "Validation du résultat (execution, étape 14) ; validation de la réponse logistique par l'autorité, notamment lorsqu'un moyen est retiré à un autre emploi (logistique, étape 9) ; escalade hiérarchique (execution, 13C ; logistique, 13B).",
@@ -220,17 +233,17 @@ const FICHES = {
     ],
     garanties: {
       souverainete: "Hébergement, sauvegarde et reprise souverains : réplication sur un second site national cloisonné et sans dépendance extérieure (continuite, étape 6) ; IA souveraine dont l'apprentissage est contrôlé (ia, service C07).",
-      confidentialite: "Contrôle d'accès en six vérifications (acces, étapes 2 à 7) ; triple contrôle avant diffusion (diffusion, étapes 2, 5, 6) ; version par destinataire et masquage (diffusion, service C08).",
-      resilience: "Rappel des versions diffusées et retrait des copies hors ligne à la reconnexion (incident, service C09) ; sauvegarde complète du patrimoine, réplication souveraine et contrôle de restaurabilité (continuite, étapes 5 à 7) ; exercice de reprise et mesure des écarts (continuite, étape 8) ; restauration ordonnée par priorité (continuite, étape 14).",
+      confidentialite: "Contrôle d'accès en six vérifications (acces, étapes 2 à 7) ; avant diffusion, classification confirmée (diffusion, étape 2) puis décision demandée au contrôle des accès pour chaque destinataire (diffusion, étapes 5 et 6) ; version par destinataire et masquage (diffusion, service C08).",
+      resilience: "Rappel des versions diffusées, y compris sur les terminaux déconnectés, par le mécanisme de retrait des habilitations (incident, service C07 ; point 32) ; sauvegarde complète du patrimoine, réplication souveraine et contrôle de restaurabilité (continuite, étapes 5 à 7) ; exercice de reprise et mesure des écarts (continuite, étape 8) ; restauration ordonnée par priorité (continuite, étape 14).",
       interoperabilite: "Notification aux autorités et partenaires selon les obligations applicables (incident, étape 11A) ; échanges en coalition : " + ACONF + ".",
       auditabilite: "Journal d'audit complet, historique immuable, non-répudiation, restitution de la chaîne de décision (audit, étapes 5 à 10) ; journalisation systématique des accès, refus compris (acces, étape 10).",
       securite: "Confinement immédiat et révocation d'urgence (incident, étapes 6 et 7) ; chiffrement local et en transit (CS09.7, services de collecte, offline et diffusion) ; surveillance continue et révocation automatique (acces, étape 11).",
-      controle_humain: "Décision de diffusion et demande d'approbation (diffusion, étapes 8A, 8B) ; validation du plan de remédiation et clôture de l'incident (incident, étapes 14 et 17) ; analyse humaine de tout résultat IA (ia, étape 7).",
+      controle_humain: "Décision de diffusion et demande d'approbation (diffusion, étapes 8A, 8B) ; validation du plan de remédiation et clôture de l'incident (incident, étapes 14 et 17) ; analyse humaine et validation de tout résultat IA (ia, étapes 7 et 9A) ; instruction et revue périodique des habilitations (habilitations, étapes 7 et 13) ; revue d'homologation et arbitrage de cycle de vie des agents (homologation, étapes 8 et 17) ; validation du plan de continuité, exercice de reprise et retour au service nominal (continuite, étapes 4, 8 et 17A).",
     },
     conditions: [
       "CS09.6 est portée par le logigramme continuite ; deux réserves demeurent, hors corpus : les durées d'interruption et pertes de données admissibles (continuite, étape 2) relèvent de la doctrine de l'institution, et l'exploitant de la plateforme n'est pas désigné (point 11). CS09.7 (sécurisation des secrets) reste diffuse : elle apparaît comme service habilitant sans constituer un processus.",
       "Le cycle de vie administratif des habilitations (arrivée, mutation, montée d'habilitation, départ) est couvert par le logigramme habilitations (point 7) ; les niveaux d'habilitation, les pièces exigées et les délais d'effet relèvent de la réglementation de l'institution, et l'articulation avec les systèmes de gestion du personnel reste à établir (point 10).",
-      "CS09 concentre huit logigrammes, et dix-huit étapes de gouvernance ou de sécurité sont réparties dans les logigrammes des autres capacités : ses sous-capacités doivent rester fermement délimitées pour ne pas devenir un fourre-tout.",
+      `CS09 concentre huit logigrammes, et ${GOUV_HORS_CS09} étapes de gouvernance ou de sécurité sont réparties dans les logigrammes des autres capacités : ses sous-capacités doivent rester fermement délimitées pour ne pas devenir un fourre-tout.`,
     ],
     hypothese: "Le logigramme d'assistance IA est rattaché à CS09.5 pour son volet de contrôle ; son volet d'assistance contribue à CS02, CS04 et CS06. Ce rattachement traduit l'intention de gouvernance et devra être expliqué pour ne pas laisser croire que l'IA n'est qu'une contrainte.",
   },
@@ -239,7 +252,7 @@ const FICHES = {
     enonce: "CS10 fait progresser le dispositif à partir de ses résultats réels. Elle collecte les résultats de mission, les compare aux objectifs, analyse les causes, identifie les améliorations, les soumet à validation institutionnelle, puis fait évoluer référentiels, règles d'analyse, règles de détection, assistants IA et procédures, diffuse les enseignements et enrichit la mémoire nationale. Transverse, elle est alimentée par le retour d'expérience de chaque capacité (indicateurs de pilotage des vingt-cinq logigrammes, faux positifs des alertes, récurrences logistiques, incidents de sécurité, corrections humaines, satisfaction des besoins de renseignement) et restitue ses évolutions à CS02, CS05 et CS09.",
     apport: [
       "Aucun enseignement n'est perdu : chaque mission, chaque alerte, chaque incident laisse une trace exploitée.",
-      "L'amélioration est continue mais jamais incontrôlée : toute évolution des référentiels, des règles ou des modèles passe par une validation institutionnelle.",
+      "L'amélioration est continue et contrôlée : toute évolution des référentiels, des règles ou des modèles passe par une validation institutionnelle.",
       "La performance est mesurée sur des indicateurs rattachés à des étapes précises (délais, qualité, faux positifs, disponibilité) dont les cibles relèvent de la doctrine.",
       "L'IA progresse sans apprentissage incontrôlé : nouvelles connaissances, exemples, évaluations et prompts sont versionnés et testés avant mise en production.",
     ],
@@ -255,7 +268,7 @@ const FICHES = {
     conditions: [
       `CS10 ne mesure que ce qui est instrumenté : les ${COMPTES.indicateurs} indicateurs de pilotage n'ont pas de cible ; leur fixation est un préalable.`,
       "La boucle d'amélioration continue (retex, 11 vers 7) suppose une gouvernance des référentiels (propriétaires, fréquence de révision) qui n'est pas décrite.",
-      "Les retours d'expérience intégrés aux autres logigrammes (alertes 19, incident 18, logistique 16, orientation 18) doivent effectivement alimenter le logigramme RETEX ; le mécanisme de consolidation est " + ACONF + ".",
+      "Les retours d'expérience intégrés aux autres logigrammes (alertes 19, incident 18, orientation 18, continuite 19 ; logistique 16, versé depuis l'étape 17) sont versés au logigramme RETEX par des passages nommés dans le texte (vers retex : étape 1) ; la façon de les consolider est " + ACONF + ".",
     ],
   },
 };
@@ -299,9 +312,9 @@ const MATURITE = {
     "Archives papier et fichiers dispersés ; la connaissance part avec les personnes.",
     "Dépôts numériques par service, sans lien entre eux ni règles de conservation.",
     "Modèle d'objets métier, métadonnées, règles de conservation, de déclassification et de destruction définies.",
-    "Enregistrement souverain, mise en relation, versionnement et mise à disposition selon les droits portés par la plateforme (CS03.1 à CS03.5).",
+    "Enregistrement souverain, mise en relation, versionnement et mise à disposition selon les droits portés par la plateforme (CS03.1 à CS03.5) ; mémoire sauvegardée et reprise sur moyens souverains (CS09.6).",
     "Liens entre entités et rapprochements automatisés ; rétention et déclassification appliquées par règle ; qualité de la mémoire mesurée.",
-    "Mémoire nationale sauvegardée et reprise sur moyens souverains (CS09.6), enrichie en continu par les retours d'exécution et d'expérience.",
+    "Mémoire nationale enrichie en continu par les retours d'exécution et d'expérience, règles de conservation et de déclassification arrêtées par l'institution, gestionnaire de la mémoire désigné.",
   ],
   CS04: [
     "Recherche manuelle dans des dossiers et des mémoires individuelles ; plusieurs heures pour reconstituer une situation.",
@@ -333,7 +346,7 @@ const MATURITE = {
     "Format du dossier de décision, critères d'évaluation et chaîne d'arbitrage définis.",
     "Consolidation, évaluation multicritère, scénarios, dossier et diffusion de la décision portés par la plateforme (CS07.1 à CS07.6) ; décision humaine préservée.",
     "Situations consolidées automatiquement, scénarios comparés systématiquement, délai et complétude des dossiers suivis.",
-    "Historique des décisions et de leurs motifs exploité pour les décisions suivantes ; la plateforme prépare, le commandement tranche : toujours.",
+    "Historique des décisions et de leurs motifs exploité pour les décisions suivantes ; la plateforme prépare et le commandement tranche.",
   ],
   CS08: [
     "Ordres transmis par téléphone ou messagerie ; suivi manuel ; disponibilité des moyens constatée au moment de l'action.",
@@ -347,9 +360,9 @@ const MATURITE = {
     "Droits gérés localement ; diffusion laissée à l'appréciation de chacun ; aucune trace exploitable.",
     "Comptes et mots de passe par application ; journaux partiels et dispersés.",
     "Politique de classification, habilitations, besoin d'en connaître, règles de journalisation et de traitement des incidents définies.",
-    "Contrôle d'accès, diffusion contrôlée, audit, traitement des incidents et contrôle de l'IA portés par la plateforme (CS09.1 à CS09.5).",
+    "Cycle de vie des habilitations, contrôle d'accès, diffusion contrôlée, audit, traitement des incidents, contrôle de l'IA et homologation des agents, continuité et reprise de la plateforme portés par la plateforme (CS09.1 à CS09.6).",
     "Décisions d'accès explicables et révocation automatique, périmètre exposé reconstitué en minutes, politiques vérifiées automatiquement.",
-    "Hébergement, sauvegarde et reprise souverains (CS09.6), chiffrement de bout en bout (CS09.7), cycle de vie administratif des habilitations maîtrisé, chaîne de responsabilité immuable.",
+    "Chiffrement de bout en bout (CS09.7), prévention des fuites d'information, neutralisation d'un terminal compromis, durées d'interruption admissibles fixées par l'institution, chaîne de responsabilité immuable.",
   ],
   CS10: [
     "Enseignements oraux, perdus au changement de personnel.",

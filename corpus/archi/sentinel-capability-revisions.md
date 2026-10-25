@@ -5,6 +5,102 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 25 octobre 2026 : document Étape 1, analyse fine et corrections
+
+Relecture du document Étape 1 confrontée au graphe, à la demande du commanditaire (la ligne « offline » ne se
+trouvait pas à sa place dans la matrice de traçabilité).
+
+- Matrice de traçabilité : rangée dans l'ordre des capacités, comme le texte l'annonçait (offline, CS01,
+  apparaissait au milieu des logigrammes de CS09 ; geospatial et les logigrammes de CS09 étaient aussi hors
+  ordre). Le générateur trie à l'affichage ; l'ordre de `MATRIX` ne change pas.
+- Sous-capacités de la matrice alignées sur les plages de L2 : orientation (CS01.1 et CS01.7, et non CS01.6, qui
+  est celle de la collecte), recherche (CS04.1 à CS04.6), brq (CS06.1 à CS06.6). Un contrôle du générateur fait
+  désormais échouer le document si une ligne ne cite pas toutes les sous-capacités de sa capacité qui la
+  désignent (CS09.7, diffuse, est exclue).
+- Contrôles de la matrice : orientation 5 (confrontation au fonds), structuration 3 (parcours selon la nature
+  établie), production 11 (classification et adaptation), diffusion 5 et 6 (décision du contrôle des accès).
+- Page de garde : date du corpus lue dans le graphe (elle portait le 26 septembre) ; statut « proposition, à
+  valider par l'institution » (il portait « Capability Map validée ») ; nombre de capacités et fourchette des
+  sous-capacités comptés (« entre 3 et 7 » était faux : 5 à 7).
+- Section 2 : réserve ajoutée sur les durées citées dans les effets, qui sont des objectifs (point 22).
+- Section 7 : titre « questions ouvertes et décisions prises » ; paragraphe de clôture calculé depuis le registre
+  et les fiches de décision (il ignorait les points 23 à 36 et la fiche du point 24).
+- Synthèse (content.js) : les dix fiches détaillées existent ; la phrase qui les annonçait « à produire » est
+  corrigée. Point 36 : tournure en antithèse reformulée.
+
+## 25 octobre 2026 (suite) : tous les documents dérivés relus contre le corpus
+
+Relecture de chaque document de `docx/ref/capability/` confronté aux dumps, au registre et aux révisions du 10
+au 18 octobre, qu'une partie des textes rédigés à la main n'avait pas suivies.
+
+**Renvois de service décalés.** Le 12 octobre, alertes, incident et orientation ont été renumérotés (deux
+services déplacés en fin de liste dans chacun). La chaîne vérifie qu'une référence existe, pas qu'elle désigne
+le bon service : une vingtaine de renvois antérieurs pointaient un autre service. Corrigés dans les fiches de décision (FD1 à FD4 :
+confinement et révocation incident C06–C07, périmètre exposé C08), les fiches de capacité (orientation C10,
+alertes C10, incident C07, collecte C05), le modèle agentique et ses schémas, l'architecture analytique (incident
+C08 et C20, offline C07, alertes C13) et le point 17 (orientation C09). Outil de relevé : comparaison des
+dumps successifs dans l'historique, puis `git blame` des lignes qui citent un service renuméroté.
+
+**Corpus (content.js).**
+- CS01.1 : « orientation : étapes 1 à 8D ». L'étape 8D (plan de recherche d'urgence, 10 octobre) n'était dans
+  aucune plage : orientation C23 n'était rattaché à aucune sous-capacité (389 services sur 390 dans les fiches).
+- CS09.7 : « collecte : étape 6 » (sécurisation de la transmission) au lieu de l'étape 4 (identification).
+- Point 10 élargi aux systèmes connexes de l'institution (gestion du personnel) : cinq textes le citaient déjà
+  pour les effectifs et les habilitations, ce que son libellé ne couvrait pas.
+- Matrice decision : les étapes 6 et 8 portent un service (decision C05, C06) ; seule l'étape 7 n'en a aucun.
+- Synthèse : trois cent quatre-vingt-dix cartes (et non trois cent quatre-vingt-huit).
+- brq.mmd : apostrophes typographiques remplacées par l'apostrophe droite des vingt-quatre autres logigrammes ;
+  référence Word renouvelée.
+
+**Pages de garde.** Les six générateurs qui écrivaient une date (26 et 21 septembre, 13 octobre) lisent la date
+du corpus dans le graphe.
+
+**Fiches de décision.** Astérisques de mise en forme imprimés tels quels (« **par le chiffrement** ») retirés.
+
+**Profils et outils.** Alignés sur les points 26 à 36 et la frontière qualification et structuration : recherche
+dans le fonds par le service commun (orientation), coupure de réseau renvoyée au hors ligne (collecte, continuité),
+lieux repris de la structuration (geospatial, recherche), situation reprise de la recherche et cartes de
+l'analyse géospatiale (decision, brq), décision d'accès rendue par le contrôle des accès (diffusion, ia),
+mécanisme commun de retrait (diffusion, incident), criticité reprise de la détection (alertes). Composants :
+escalade à validation 11B (et non à la décision 10), délais à alertes 16 et logistique 12, échelles depuis
+detection 10. Vigilances : H43 et Gate 1 (brq), point 35 (continuité). Les règles d'écriture s'appliquent aux
+composants communs.
+
+**Architecture analytique, tableaux de bord, modèle conceptuel de données.** Nombres calculés (23 tableaux de la
+proposition, 4 à 7 indicateurs par logigramme, part du maillon MT) ; liste des étapes humaines lue dans le
+graphe (elle en omettait cinq logigrammes) ; famille 6 couverte par ia et homologation dès le pilote, seule la
+consommation de calcul relevant de la couche 10 ; « ce qui reste à instruire » limité aux points ouverts. Modèle
+de données : position née en structuration (point 29), situation à recherche 12 (point 30), habilitation
+suspendue en urgence (point 32), preuve d'officialisation (point 33), échelles depuis detection 10 (point 26),
+restitution selon le point 25, relations de l'incident et de l'atteinte (point 35).
+
+**Fiches de capacité (étape 2).** CS01 va jusqu'à la restitution validée ; CS02 situe le second niveau de
+doublon en CS03.2 (point 9) et reprend la lecture préliminaire ; CS04 cite le contrôle humain de recherche à
+l'étape 11 et reprend les lieux de CS02 ; CS05 reprend gravité et confiance de la détection ; CS09 compte ses
+étapes de gouvernance hors CS09 dans les dumps (seize, et non dix-huit), cite la décision d'accès du contrôle des
+accès et les étapes humaines d'ia, habilitations, homologation et continuité ; CS10 ajoute continuite 19 et les
+passages vers retex 1. Maturité : CS09.6 et le cycle des habilitations, décidés (points 6 et 7), passent au niveau
+« Intégré ». Réserve des durées (`reserves.js`, clé `apport`) affichée sous les apports. Production et BRQ :
+arbitrage au Gate 1 sur le verdict de H43.
+
+**Note d'accompagnement.** Point 35 cité parmi les questions ouvertes de l'autorité de sécurité ; point 1 tranché
+au Gate 1 ; lignes de base établies par la Phase 0 (c2, c6) ; « Par où entrer » complété par le modèle
+conceptuel de données, l'architecture analytique, les tableaux de bord, Profils et outils et le kit du
+diagnostic ; vérifiabilité limitée à ce qui est contrôlé (documents de logigramme, à l'octet près hors
+métadonnées).
+
+**Modèle agentique.** Lecture préliminaire en T1 (qualification C03), reprise en T2 ; étape 3A humaine ; voie
+réflexe (alertes C22) dans la production d'alerte ; agent BRQ soumis à H43 ; point 35 en T9 ; renvoi à Profils et
+outils pour l'architecture technique.
+
+**Kit du diagnostic.** Loi nationale citée nommément remplacée par un renvoi entre crochets (le dépôt ne nomme
+aucun pays). Méthodes de 35 hypothèses alignées sur les instruments qui les servent, contrôle rendu
+bidirectionnel (la liste des « exceptions » de triangulation était fausse). Origines : H07 et F1 avec la
+structuration, H16 en structuration (point 29), H25 avec le contrôle des accès (point 28) ; H43 mesure aussi le
+déclenchement ; F2 part du compte rendu immédiat (voie réflexe). Groupes de discussion ouverts au niveau 3.
+Verdict « non établie » ; rapport d1 portant le verdict de H43 pour le Gate 1 ; tableau de couverture lu dans
+le registre (il omettait le point 1) ; version du formulaire numérique dérivée de la date du corpus.
+
 ## 18 octobre 2026 (soir) : production et BRQ, l'arbitrage confié au diagnostic
 
 Question du commanditaire : pourquoi un logigramme propre au BRQ à côté de la production ? Constat : étapes 1 à 8

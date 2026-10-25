@@ -28,7 +28,7 @@ const CFG = {
   version: 'v1.0', classification: 'DIFFUSION RESTREINTE',
   org: 'SENTINEL DEFENSE  ·  DIRECTION DE LA TRANSFORMATION DATA', orgShort: 'SENTINEL DEFENSE',
   proposedBy: 'HIDIYA', proposedByDesc: 'Cabinet de conseil stratégique en innovation logicielle et intelligence artificielle',
-  date: '13 octobre 2026',
+  date: require('../graph/graph.json').meta.corpus,
 };
 const W = K.A4L_W;
 const S = 8.5; // taille du texte des tableaux

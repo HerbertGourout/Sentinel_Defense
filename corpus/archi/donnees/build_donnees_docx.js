@@ -103,7 +103,7 @@ A.push(tableau(['Domaine', 'Objets', 'Logigrammes qui les manipulent'], [24, 50,
 // ---- 3. cycle de vie de l'information
 const info = objById.get('information');
 A.push(h1('3', 'Le cycle de vie de l\'information'));
-A.push(body([t('C\'est l\'objet central : la même information change d\'état de logigramme en logigramme, et seul son statut « officielle » autorise sa restitution au demandeur (boucle de retour vers l\'orientation). Les étapes qui la font évoluer :', { size: 9.5, color: C.ink2 })]));
+A.push(body([t('C\'est l\'objet central : la même information change d\'état de logigramme en logigramme ; la réponse au demandeur ne contient que des informations validées, sauf la réponse d\'urgence, remise marquée non validée puis consolidée (point 25 ; boucle de retour vers l\'orientation). Les étapes qui la font évoluer :', { size: 9.5, color: C.ink2 })]));
 A.push(tableau(['Étape', 'Logigramme', 'Effet sur l\'information'], [40, 18, 42],
   [info.nait, ...info.evolue].map(ref => { const s = steps.get(ref); return [`${ref.split(' ')[1]}  ${s.label}`, wfLabel.get(wfOf(ref)), (ref === info.nait ? 'Naissance : ' : 'Devient : ') + info.cycle[ref]]; })));
 A.push(p(t(`États : ${info.etats.join(', ')}.`, { size: 8.5, italic: true, color: C.muted }), { before: 60, after: 0 }));

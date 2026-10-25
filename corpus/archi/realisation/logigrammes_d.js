@@ -32,14 +32,14 @@ module.exports = {
   },
 
   diffusion: {
-    enjeu: 'Ce logigramme est une chaîne de contrôles successifs avant toute transmission : classification, périmètre, habilitations, besoin d\'en connaître, puis décision d\'accès explicable. Ses briques dominantes sont un moteur de politiques qui rend des décisions motivées, la préparation de versions adaptées par destinataire, la transmission chiffrée et signée sur canal autorisé, et une preuve de diffusion conservée. La difficulté tient à la révocation : rappeler une version déjà reçue suppose que chaque copie soit connue et atteignable.',
+    enjeu: 'Ce logigramme est une chaîne de contrôles successifs avant toute transmission : classification, périmètre, puis décision d\'accès demandée au contrôle des accès pour chaque destinataire (habilitations, besoin d\'en connaître) et appliquée. Ses briques dominantes sont l\'application de cette décision et des règles de canal, la préparation de versions adaptées par destinataire, la transmission chiffrée et signée sur canal autorisé, et une preuve de diffusion conservée. La difficulté tient à la révocation : rappeler une version déjà reçue suppose que chaque copie soit connue et atteignable.',
     profils: [
-      { id: 'arch-securite', role: 'Conçoit la chaîne de contrôle avant transmission, le choix du canal selon la classification et le mécanisme de suspension et de rappel des versions diffusées.', services: ['C02', 'C05', 'C06', 'C10', 'C15', 'C17'] },
+      { id: 'arch-securite', role: 'Conçoit la chaîne de contrôle avant transmission, le choix du canal selon la classification et la suspension et le rappel des versions diffusées, qui emploient le mécanisme commun de retrait des accès.', services: ['C02', 'C05', 'C06', 'C10', 'C15', 'C17'] },
       { id: 'ing-securite', role: 'Écrit les règles de diffusion propres au canal et à la version autorisée, et applique pour chaque destinataire la décision rendue par le contrôle des accès : autoriser, autoriser sous conditions, exiger une approbation ou refuser avec justification.', services: ['C05', 'C06', 'C07', 'C09', 'C15', 'C16'] },
       { id: 'expert-crypto', role: 'Valide le chiffrement, le contrôle d\'intégrité et la signature des transmissions, et la gestion des clés par canal.', services: ['C11'] },
       { id: 'integrateur-processus', role: 'Réalise le processus exécutable : dossier de diffusion, contrôles successifs, demande d\'approbation exceptionnelle, transmission, accusé, relance et escalade, réévaluation des droits.', services: ['C01', 'C03', 'C09', 'C12', 'C15', 'C16', 'C17'] },
       { id: 'dev-backend', role: 'Réalise l\'identification des destinataires à partir de l\'annuaire et des groupes, la préparation de la version autorisée avec masquage de champs et retrait d\'annexes, et le suivi du statut d\'envoi avec reprise.', services: ['C03', 'C04', 'C08', 'C11', 'C12'] },
-      { id: 'ing-donnees', role: 'Relie l\'annuaire institutionnel, les fonctions et les missions actives pour alimenter les listes de diffusion dynamiques et le contrôle du besoin d\'en connaître.', services: ['C04', 'C06'] },
+      { id: 'ing-donnees', role: 'Relie l\'annuaire institutionnel, les fonctions et les missions actives pour alimenter les listes de diffusion dynamiques et la demande transmise au contrôle des accès, qui vérifie le besoin d\'en connaître.', services: ['C04', 'C06'] },
       { id: 'analyste-soc', role: 'Exploite les traces de consultation et la supervision de la diffusion pour repérer les comportements inhabituels, et déclenche la révocation en cas d\'incident.', services: ['C13', 'C14', 'C15', 'C17'] },
       { id: 'analyste-donnees', role: 'Conçoit le tableau de suivi de la diffusion : destinataires atteints, échecs de transmission, retards de consultation.', services: ['C14', 'C19'] },
       { id: 'archiviste', role: 'Définit le contenu, la conservation et la valeur probante de la preuve de diffusion, y compris les traces antérieures à une révocation.', services: ['C17', 'C18', 'C19'] },
@@ -60,7 +60,7 @@ module.exports = {
       { id: 'journal-audit', usage: 'Conserve de façon infalsifiable la version envoyée, le canal, la réception, chaque consultation et la révocation éventuelle.', services: ['C13', 'C17', 'C18', 'C19'] },
       { id: 'tableaux-bord', usage: 'Affiche les destinataires atteints, les échecs de transmission, les retards de consultation et les comportements inhabituels.', services: ['C14', 'C19'] },
     ],
-    vigilance: 'La Phase 0 éprouve la décision d\'accès explicable sur des cas réels de diffusion, avec l\'autorité de sécurité, pour vérifier que les motifs rendus sont compris. Le rappel d\'une version déjà reçue se teste sur terminal déconnecté avant tout engagement.',
+    vigilance: 'La Phase 0 éprouve sur des cas réels de diffusion l\'application de la décision rendue par le contrôle des accès, avec l\'autorité de sécurité, pour vérifier que les motifs rendus sont compris. Le rappel d\'une version déjà reçue se teste sur terminal déconnecté avant tout engagement.',
   },
 
   acces: {
@@ -130,7 +130,7 @@ module.exports = {
     profils: [
       { id: 'analyste-soc', role: 'Qualifie les signalements, propose le niveau de gravité, conduit l\'investigation sur les traces immuables et contrôle l\'efficacité des mesures.', services: ['C01', 'C02', 'C03', 'C13', 'C17', 'C19'] },
       { id: 'arch-securite', role: 'Conçoit le confinement et la révocation d\'urgence, réalisée par le mécanisme commun de retrait des habilitations, et l\'enchaînement entre détection, audit, réponse et continuité.', services: ['C06', 'C07', 'C08'] },
-      { id: 'ing-securite', role: 'Réalise le gel des comptes, l\'invalidation des sessions, le blocage des exports et le rappel des versions diffusées, chacun journalisé.', services: ['C06', 'C07', 'C16'] },
+      { id: 'ing-securite', role: 'Réalise le gel des comptes et le blocage des exports, et déclenche le mécanisme commun de retrait (droits, sessions, versions diffusées), chaque action étant journalisée.', services: ['C06', 'C07', 'C16'] },
       { id: 'ing-infra', role: 'Prépare l\'isolement d\'un système concerné et la restauration contrôlée du service normal.', services: ['C06', 'C16'] },
       { id: 'integrateur-processus', role: 'Réalise le dossier d\'incident exécutable : confirmation, investigation préalable, classement, notification, plan, validation, mise en œuvre, réouverture si récidive, clôture.', services: ['C04', 'C05', 'C10', 'C11', 'C12', 'C14', 'C15', 'C16', 'C17', 'C18', 'C19', 'C20'] },
       { id: 'dev-backend', role: 'Réalise la reconstitution du périmètre exposé à partir du journal d\'audit : documents consultés, consultants, durée d\'exposition, exports et classification.', services: ['C08', 'C22'] },
@@ -147,7 +147,7 @@ module.exports = {
       { id: 'siem', usage: 'Remonte les accès anormaux et les alertes techniques, et ajuste les règles de détection après un signalement non confirmé.', services: ['C01', 'C17', 'C20'] },
       { id: 'journal-audit', usage: 'Fournit les traces immuables qui reconstituent le périmètre exposé et la chronologie des actions de l\'auteur.', services: ['C08', 'C13', 'C22'] },
       { id: 'moteur-processus', usage: 'Porte la confirmation, les décisions de notification et de validation, les délais réglementaires, la mise en œuvre mesure par mesure et la réouverture si récidive.', services: ['C03', 'C04', 'C09', 'C10', 'C11', 'C14', 'C15', 'C16', 'C17'] },
-      { id: 'identites', usage: 'Gèle les comptes impliqués et invalide les sessions actives.', services: ['C06', 'C07'] },
+      { id: 'identites', usage: 'Gèle les comptes impliqués ; l\'invalidation des sessions passe par le mécanisme commun de retrait.', services: ['C06', 'C07'] },
       { id: 'politiques', usage: 'Retire immédiatement les droits par le mécanisme commun de retrait, suspend les diffusions en cours et bloque exports et téléchargements.', services: ['C06', 'C07'] },
       { id: 'gestion-terminaux', usage: 'Retire les copies hors ligne et efface à distance un terminal perdu ou volé, dès sa reconnexion.', services: ['C01', 'C07'] },
       { id: 'renseignement-menace', usage: 'Rapproche l\'incident d\'incidents comparables et partage les indicateurs de menace retenus.', services: ['C02', 'C13'] },

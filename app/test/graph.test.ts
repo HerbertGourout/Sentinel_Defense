@@ -37,7 +37,7 @@ check(subs01.length === 7, 'CS01 : 7 sous-capacités');
 check(subs01[0].id === 'CS01.1' && subs01[1].id === 'CS01.7', 'CS01 : ordre de lecture des flux (CS01.1 puis CS01.7)');
 check(workflowsOf(ix, 'CS01').map(w => w.key).join() === 'orientation,collecte,qualification,offline', 'CS01 : 4 workflows principaux');
 const w011 = workflowsOfSub(ix, 'CS01.1');
-check(w011.length === 1 && w011[0].wf.key === 'orientation' && w011[0].steps.includes('8C'), 'CS01.1 réalisée par orientation, étapes 1 à 8C');
+check(w011.length === 1 && w011[0].wf.key === 'orientation' && w011[0].steps.includes('8D'), 'CS01.1 réalisée par orientation, étapes 1 à 8D');
 check(servicesOfSub(ix, 'CS01.1').length > 0, 'CS01.1 : services rattachés');
 // CS09.6 était la seule sous-capacité sans workflow ; le workflow continuite l'a fermée (point 6)
 check(servicesOfSub(ix, 'CS09.6').length === 23, 'CS09.6 : 23 services habilitants (manque fermé par le workflow continuite)');
@@ -237,7 +237,7 @@ console.log('fidélité aux logigrammes');
   const c05 = f1.nodes.find(n => n.id === 'svc:orientation:C05')?.data as Carte | undefined;
   check(c05 && !c05.issue, "focus : un service d'étape ordinaire ne porte aucune issue de décision");
   const wfCard = f1.nodes.find(n => n.id === 'wf:orientation')?.data as { spec: string; controles: string[] };
-  check(wfCard.spec === 'étapes 1 à 8C' && wfCard.controles.join(' | ') === 'Contrôle humain : ét. 6 | Gouvernance ou sécurité : ét. 5 | Décision : ét. 7 | Boucle : 8C vers 2',
+  check(wfCard.spec === 'étapes 1 à 8D' && wfCard.controles.join(' | ') === 'Contrôle humain : ét. 6 | Gouvernance ou sécurité : ét. 5 | Décision : ét. 7 | Boucle : 8C vers 2',
     `focus : la carte de logigramme porte la plage et les contrôles du segment, comme le document de capacité (${wfCard.controles.join(' · ')})`);
   // toutes les capacités, toutes les sous-capacités : chaque service affiché porte les étapes qu'il enrichit
   let n = 0, ok = true;

@@ -70,7 +70,9 @@ A.push(tableau(['Méthode', 'Ce qu\'elle établit', 'Auprès de qui', 'Comment',
   M.METHODES.map(m => [`${m.code}  ${m.nom}`, m.role, m.aupres, m.comment, m.produit, `${parMethode(m.code).length} : ${parMethode(m.code).map(h => h.id).join(' · ')}`])));
 const seules = R.H.filter(h => h.priorite === 'Haute' && h.methodes.length < 2);
 A.push(h2('Triangulation'));
-A.push(body([t(`Les hypothèses de priorité haute sont vérifiées, lorsque c'est possible, par au moins deux méthodes. Exceptions : ${seules.map(h => `${h.id} (${h.methodes.map(c => R.METHODES[c].toLowerCase()).join(', ')})`).join(' ; ') || 'aucune'}. Pour elles, la mesure directe fait foi ; un entretien en complète l'interprétation.`, { size: 9.5 })]));
+A.push(body([t(seules.length
+  ? `Les hypothèses de priorité haute sont vérifiées, lorsque c'est possible, par au moins deux méthodes. Exceptions : ${seules.map(h => `${h.id} (${h.methodes.map(c => R.METHODES[c].toLowerCase()).join(', ')})`).join(' ; ')}. Pour elles, la méthode prévue fait foi.`
+  : 'Chaque hypothèse de priorité haute est vérifiée par au moins deux méthodes, comptées dans le registre et dans les instruments.', { size: 9.5 })]));
 
 A.push(h1('4', 'Démarche par niveau'));
 A.push(body([t('Reprise du dossier de projet.', { size: 9.5, italic: true, color: C.muted })]));

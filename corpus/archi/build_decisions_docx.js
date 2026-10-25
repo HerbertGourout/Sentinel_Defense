@@ -24,7 +24,7 @@ const CFG = {
   version: 'v1.0', classification: 'DIFFUSION RESTREINTE',
   org: 'SENTINEL DEFENSE  ·  DIRECTION DE LA TRANSFORMATION DATA', orgShort: 'SENTINEL DEFENSE',
   proposedBy: 'HIDIYA', proposedByDesc: 'Cabinet de conseil stratégique en innovation logicielle et intelligence artificielle',
-  date: '21 septembre 2026',
+  date: require('../graph/graph.json').meta.corpus,
 };
 const W = K.A4L_W;
 const POINT = (n) => CT.POINTS[n - 1];

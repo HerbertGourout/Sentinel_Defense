@@ -30,9 +30,9 @@ const SYNTHESE = [
   [`Le corpus (${lettres(COMPTES.logigrammes)} logigrammes, ${lettres(COMPTES.etapes)} étapes, ${lettres(COMPTES.services)} services SENTINEL DEFENSE) constitue la `,
    'Business Process Architecture', ' de la plateforme : il décrit comment les processus opérationnels s\'exécutent, étape après étape, avec leurs points de décision, leurs contrôles humains et leurs verrous de gouvernance. Cette architecture est nécessaire à ceux qui conçoivent, déploient et exploitent. Elle ne répond pas à la question que se pose un décideur.'],
   ['Cette question est la suivante : ', 'quelles capacités souveraines l\'État acquiert-il grâce à SENTINEL DEFENSE ?', ' Un ministre, une direction générale ou un état-major n\'a pas à connaître un logigramme de qualification ni un moteur de recherche. Il doit voir des effets (acquérir sans perdre, comprendre en secondes, détecter avant de subir, décider en connaissance de cause, exécuter avec un responsable) et des garanties : souveraineté, confidentialité, traçabilité, contrôle humain.'],
-  ['La ', 'Capability Architecture', ' répond à cette question en quatre niveaux. Le niveau 1 énonce dix capacités souveraines, stables dans le temps, formulées en effets opérationnels. Le niveau 2 les décompose en sous-capacités, elles aussi formulées comme des résultats et non comme des technologies. Le niveau 3 est constitué des vingt-cinq logigrammes, considérés comme des réalisations qui supportent les capacités, et non comme l\'architecture principale. Le niveau 4 regroupe les services habilitants SENTINEL DEFENSE (les trois cent quatre-vingt-huit cartes de la colonne de droite des documents de logigramme) et c\'est là, et là seulement, que les technologies apparaissent.'],
+  ['La ', 'Capability Architecture', ' répond à cette question en quatre niveaux. Le niveau 1 énonce dix capacités souveraines, stables dans le temps, formulées en effets opérationnels. Le niveau 2 les décompose en sous-capacités, elles aussi formulées comme des résultats et non comme des technologies. Le niveau 3 est constitué des vingt-cinq logigrammes, considérés comme des réalisations qui supportent les capacités, et non comme l\'architecture principale. Le niveau 4 regroupe les services habilitants SENTINEL DEFENSE (les trois cent quatre-vingt-dix cartes de la colonne de droite des documents de logigramme) et c\'est là, et là seulement, que les technologies apparaissent.'],
   ['Trois principes structurent la carte. ', 'Le cycle du renseignement est complet', ' : sept capacités de cœur de mission enchaînent l\'orientation, l\'acquisition, la transformation, la compréhension, la détection, la production, la décision et l\'exécution. ', 'Deux capacités sont transverses', ' : la gouvernance et la sécurité de l\'information (CS09) couvrent l\'ensemble ; l\'apprentissage continu (CS10) se nourrit de toutes les autres. ', 'Une capacité est habilitante', ' : la mémoire nationale de défense (CS03), sans laquelle aucune des autres ne dure.'],
-  ['Le présent document livre la première étape : la Capability Map de niveau 1, sa décomposition de niveau 2, la matrice de traçabilité qui rattache chaque logigramme existant à ses capacités, la vue des dépendances, et les points d\'architecture à arbitrer avant de produire les dix fiches détaillées de capacité. Il n\'invente aucun contenu métier : là où les logigrammes ne permettent pas d\'établir une information, la mention « À confirmer avec les parties prenantes » est portée.'],
+  ['Le présent document livre la première étape : la Capability Map de niveau 1, sa décomposition de niveau 2, la matrice de traçabilité qui rattache chaque logigramme existant à ses capacités, la vue des dépendances, et le registre des points d\'architecture, tranchés ou encore ouverts ; les dix fiches détaillées de capacité (étape 2) en découlent. Il n\'invente aucun contenu métier : là où les logigrammes ne permettent pas d\'établir une information, la mention « À confirmer avec les parties prenantes » est portée.'],
 ];
 
 // ---------------------------------------------------------------------------
@@ -106,7 +106,7 @@ const L1 = [
 // ---------------------------------------------------------------------------
 const L2 = {
   CS01: [
-    { id: 'CS01.1', nom: "Orienter la recherche et planifier la couverture d'un besoin", desc: "Enregistrer un besoin de renseignement, le décomposer en questions élémentaires, le confronter au fonds existant, arbitrer sa priorité et construire le plan de recherche.", wf: "orientation : étapes 1 à 8C" },
+    { id: 'CS01.1', nom: "Orienter la recherche et planifier la couverture d'un besoin", desc: "Enregistrer un besoin de renseignement, le décomposer en questions élémentaires, le confronter au fonds existant, arbitrer sa priorité et construire le plan de recherche.", wf: "orientation : étapes 1 à 8D" },
     { id: 'CS01.2', nom: "Capturer l'information multiformat depuis tout canal", desc: "Accueillir rapport papier, saisie mobile ou web, audio, photo, import de document ou système existant, sans imposer de format unique au producteur.", wf: "collecte : étapes 2 et 3" },
     { id: 'CS01.3', nom: "Assurer la collecte mobile et la continuité hors ligne", desc: "Produire, stocker et contrôler localement sans réseau ; synchroniser au retour de connectivité en résolvant les conflits de version.", wf: "collecte : étapes 7 à 9 ; offline : étapes 1 à 12" },
     { id: 'CS01.4', nom: "Identifier, horodater et tracer dès la source", desc: "Attribuer un identifiant unique, un horodatage et l'auteur à chaque information au moment de sa création.", wf: "collecte : étape 4" },
@@ -176,7 +176,7 @@ const L2 = {
     { id: 'CS09.4', nom: "Détecter, confiner et traiter les incidents de sécurité", desc: "Qualifier et confirmer un incident, confiner, révoquer, reconstituer le périmètre exposé, notifier, investiguer, remédier et clôturer.", wf: "incident : étapes 1 à 19" },
     { id: 'CS09.5', nom: "Contrôler les usages de l'IA et garantir l'autorité humaine", desc: "Borner ce que l'IA peut voir, contrôler ses résultats (sources, contradictions, hallucinations), expliquer, et soumettre à validation humaine avant tout usage opérationnel ; n'admettre en service que des agents et des outils homologués, au niveau d'autonomie accordé.", wf: "ia : étapes 1 à 10 ; homologation : étapes 1 à 15B" },
     { id: 'CS09.6', nom: "Assurer disponibilité, sauvegarde, reprise et souveraineté de l'hébergement", desc: "Garantir la continuité de la plateforme elle-même : sauvegarder le patrimoine, le répliquer sur un site souverain, éprouver la capacité de reprise, décider la posture de continuité en cas d'atteinte, restaurer par ordre de priorité et démontrer la disponibilité.", wf: "continuite : étapes 1 à 20" },
-    { id: 'CS09.7', nom: "Sécuriser données, échanges, clés et secrets", desc: "Chiffrer localement et en transit, protéger les clés. Cette sous-capacité est diffuse : elle apparaît comme service habilitant dans plusieurs logigrammes sans en constituer un.", wf: "collecte : étape 4 ; offline : étape 4 ; diffusion : étape 10 (services habilitants, à confirmer avec les parties prenantes)" },
+    { id: 'CS09.7', nom: "Sécuriser données, échanges, clés et secrets", desc: "Chiffrer localement et en transit, protéger les clés. Cette sous-capacité est diffuse : elle apparaît comme service habilitant dans plusieurs logigrammes sans en constituer un.", wf: "collecte : étape 6 ; offline : étape 4 ; diffusion : étape 10 (services habilitants, à confirmer avec les parties prenantes)" },
   ],
   CS10: [
     { id: 'CS10.1', nom: "Collecter les résultats et les comparer aux objectifs", desc: "Réunir rapports de fin de mission, comptes rendus et preuves ; mesurer les écarts entre attendu et obtenu.", wf: "retex : étapes 1 à 3" },
@@ -192,11 +192,11 @@ const L2 = {
 // 4. MATRICE DE TRAÇABILITÉ — 25 logigrammes
 // ---------------------------------------------------------------------------
 const MATRIX = [
-  { wf: 'orientation', titre: "Orientation et plan de recherche", cs: 'CS01', sous: 'CS01.1 · CS01.6', contrib: 'CS07 · CS04 · CS03 · CS02',
+  { wf: 'orientation', titre: "Orientation et plan de recherche", cs: 'CS01', sous: 'CS01.1 · CS01.7', contrib: 'CS07 · CS04 · CS03 · CS02',
     acteurs: "Commandement (demandeur) ; cellule renseignement ; capteurs et unités de recherche ; services spécialisés.",
     produits: "Plan de recherche ; ordres de recherche ; réponse restituée sur information validée, avec sources et limites (réponse d'urgence marquée non validée) ; besoin capitalisé.",
     donnees: "Besoins et intentions du commandement ; ordres de recherche ; réponses collectées.",
-    controles: "Gouvernance : étape 5 (périmètre autorisé du demandeur). Humain : étapes 6 (arbitrage) et 17 (restitution, sur information validée sauf urgence marquée). Décisions 7 et 15 (couverture comptée sur les réponses validées). Boucles 8C vers 2, 16B vers 9.",
+    controles: "Gouvernance : étape 5 (confrontation au fonds, dans le périmètre autorisé du demandeur). Humain : étapes 6 (arbitrage) et 17 (restitution, sur information validée sauf urgence marquée). Décisions 7 et 15 (couverture comptée sur les réponses validées). Boucles 8C vers 2, 16B vers 9.",
     note: "Rattachement à CS01 validé ; alternative CS07 écartée." },
   { wf: 'collecte', titre: "Collecte et transmission de l'information", cs: 'CS01', sous: 'CS01.2 · CS01.3 · CS01.4 · CS01.6', contrib: 'CS09',
     acteurs: "Producteur (unité de terrain) ; échelon destinataire.",
@@ -213,7 +213,7 @@ const MATRIX = [
     acteurs: "Opérateur ; expert (correction humaine assistée).",
     produits: "Fiche structurée liée au document original ; niveau de confiance.",
     donnees: "Contenu original (papier, manuscrit, audio, photo) ; entités extraites ; positions.",
-    controles: "Décisions 3 (nature du contenu) et 10 (confiance). Humain : étape 11B." },
+    controles: "Décisions 3 (parcours selon la nature établie à la qualification) et 10 (confiance). Humain : étape 11B." },
   { wf: 'validation', titre: "Validation et officialisation", cs: 'CS02', sous: 'CS02.5 · CS02.6', contrib: 'CS09',
     acteurs: "Contrôleur ; opérateur habilité ; expert métier ; autorité hiérarchique.",
     produits: "Information officielle signée ; version officielle ; historique des corrections.",
@@ -224,7 +224,7 @@ const MATRIX = [
     produits: "Objet métier versionné ; métadonnées ; preuves ; index de mise à disposition.",
     donnees: "Sources originales ; preuves ; entités (personnes, unités, lieux, équipements) ; règles de rétention.",
     controles: "Gouvernance : étapes 9 (conservation, déclassification, destruction) et 10 (habilitations)." },
-  { wf: 'recherche', titre: "Recherche et compréhension de situation", cs: 'CS04', sous: 'CS04.1 · CS04.2 · CS04.3 · CS04.5 · CS04.6', contrib: 'CS03',
+  { wf: 'recherche', titre: "Recherche et compréhension de situation", cs: 'CS04', sous: 'CS04.1 à CS04.6', contrib: 'CS03',
     acteurs: "Utilisateur opérationnel ; analyste (" + ACONF + ").",
     produits: "Situation opérationnelle comprise ; chronologie ; faits qualifiés avec sources et incertitudes.",
     donnees: "Fonds autorisé selon mission et habilitation.",
@@ -249,8 +249,8 @@ const MATRIX = [
     acteurs: "Cellule de production ; analyste ; expert ; autorité hiérarchique.",
     produits: "Produit d'intelligence publié et archivé : BRQ, note, rapport, carte, tableau de bord, dossier.",
     donnees: "Faits et sources consolidés ; classification du produit.",
-    controles: "Gouvernance : étapes 3 (périmètre), 9 (cohérence et sources), 11 (diffusion). Humain : étape 10 (relecture et validation hiérarchique)." },
-  { wf: 'brq', titre: "Production, validation et diffusion du BRQ", cs: 'CS06', sous: 'CS06.1 · CS06.5 · CS06.6', contrib: 'CS09',
+    controles: "Gouvernance : étapes 3 (périmètre), 9 (cohérence et sources), 11 (classification et adaptation aux destinataires). Humain : étape 10 (relecture et validation hiérarchique)." },
+  { wf: 'brq', titre: "Production, validation et diffusion du BRQ", cs: 'CS06', sous: 'CS06.1 à CS06.6', contrib: 'CS09',
     acteurs: "Cellule de production ; relecteur humain (étape 10) ; autorité hiérarchique.",
     produits: "BRQ officiellement disponible, diffusé, versionné et archivé.",
     donnees: "Faits et sources consolidés ; classification du produit.",
@@ -260,7 +260,7 @@ const MATRIX = [
     acteurs: "Commandement ; responsables compétents ; cellule d'aide à la décision.",
     produits: "Dossier d'aide à la décision ; scénarios comparés ; décision officielle diffusée.",
     donnees: "Situation consolidée ; scénarios ; décisions et leurs motifs.",
-    controles: "Humain : étapes 6 (analyse), 7 (arbitrage), 8 (décision officielle). Trois étapes sans service habilitant, volontairement." },
+    controles: "Humain : étapes 6 (analyse), 7 (arbitrage), 8 (décision officielle). Aucun service ne décide à ces étapes : l'étape 7 n'en porte aucun, les étapes 6 et 8 reçoivent l'assistance à l'analyse (decision C05) et la traçabilité (decision C06)." },
   { wf: 'execution', titre: "Exécution et suivi des décisions", cs: 'CS08', sous: 'CS08.1 à CS08.6', contrib: 'CS07 · CS09 · CS10',
     acteurs: "Responsable d'action ; contributeurs ; autorité de contrôle ; valideur ; unités exécutantes.",
     produits: "Plan d'action ; ordres de tâche ; compte rendu d'exécution ; situation mise à jour.",
@@ -281,7 +281,7 @@ const MATRIX = [
     acteurs: "Cellule de diffusion ; autorité hiérarchique ; destinataires ; états-majors.",
     produits: "Version autorisée par destinataire ; preuve de diffusion ; suspension ou révocation.",
     donnees: "Information classifiée ; habilitations ; besoin d'en connaître.",
-    controles: "Gouvernance : étapes 2, 5, 6 (triple contrôle). Humain : étapes 8A, 8B. Décisions 7 et 14. Raccord 8B vers 8A." },
+    controles: "Gouvernance : étapes 2 (classification), 5 et 6 (décision demandée au contrôle des accès). Humain : étapes 8A, 8B. Décisions 7 et 14. Raccord 8B vers 8A." },
   { wf: 'acces', titre: "Contrôle d'accès et gouvernance des droits", cs: 'CS09', sous: 'CS09.1', contrib: '-',
     acteurs: "Utilisateur ; autorité d'approbation (étape 9B).",
     produits: "Décision d'accès explicable ; journal ; révocation automatique.",
@@ -376,8 +376,8 @@ const POINTS = [
     detail: "Le chiffrement apparaît dans plusieurs services habilitants (collecte, offline, diffusion) sans constituer un processus. Elle est conservée au niveau 2 pour rendre visible la souveraineté ; sa réalisation relève du niveau 4 (architecture logique)." },
   { kind: 'Décision prise', titre: "Frontière CS01 / CS02 : une seule lecture du contenu, deux niveaux de doublon.",
     detail: "Pour qualifier une photo, un manuscrit ou un message audio, il faut déjà en lire une partie : la qualification (CS01.5) vérifiait le type, les champs attendus et les termes critiques avant la lecture, que seule la structuration faisait. Retenu : la qualification fait une lecture préliminaire (métadonnées, type, qualité, empreinte des images, repérage des champs et des termes critiques ; qualification : étapes 3 à 7) qui décide si l'information entre et avec quelle urgence ; son résultat est conservé et la structuration le reprend sans refaire la reconnaissance, pour la lecture complète et l'extraction des faits (structuration : étapes 2 à 5). Les doublons restent à deux niveaux : à l'entrée, entre informations reçues (qualification : étape 6) ; entre objets métier, par le rapprochement des entités (memoire : étape 6). L'alternative, placer la lecture avant la qualification, déplaçait la frontière entre CS01 et CS02. Complété le 18 octobre 2026 : la structuration reprend aussi le domaine métier fixé à la qualification (qualification : étape 4 ; structuration : étape 7) et sa décision 3 aiguille selon la nature déjà établie ; la qualification vérifie la provenance (unité productrice, mission ou dossier associés à la collecte), la structuration rattache les unités et les opérations dont parle le contenu ; le lien entre la fiche et sa source est fait par la structuration (étape 13), leur conservation relève de la mémoire (memoire : étape 2)." },
-  { kind: 'À confirmer', titre: "Bénéficiaires extérieurs et échanges en coalition.",
-    detail: "Aucun logigramme ne traite l'échange avec des partenaires extérieurs. CS09 mentionne les partenaires parmi ses bénéficiaires sous réserve. Un choix de périmètre est à expliciter." },
+  { kind: 'À confirmer', titre: "Bénéficiaires extérieurs, échanges en coalition et systèmes connexes de l'institution.",
+    detail: "Aucun logigramme ne traite l'échange avec des partenaires extérieurs. CS09 mentionne les partenaires parmi ses bénéficiaires sous réserve. Il en va de même des systèmes de l'institution extérieurs à la plateforme, à commencer par la gestion du personnel : les habilitations et les effectifs disponibles en dépendent, et aucun logigramme ne décrit l'échange. Un choix de périmètre est à expliciter." },
   { kind: 'À confirmer', titre: "Acteurs et données sensibles.",
     detail: "Les acteurs sont extraits des descriptions d'étapes ; leur dénomination institutionnelle exacte (cellule, service, fonction) n'est pas établie. Les données sensibles sont caractérisées à gros grain (classification, habilitations, sources, positions) et devront être qualifiées avec l'autorité de sécurité." },
   { kind: 'Décision prise', titre: "Numérotation CS01–CS10 distincte des références « Capacité Cnn » des documents de logigramme.",
@@ -394,7 +394,7 @@ const POINTS = [
   { origine: 'agentique', kind: 'Décision prise', titre: "Homologation et cycle de vie des agents et des outils : portés par un logigramme dédié.",
     detail: "CS09.5 contrôle l'usage de l'IA (ia, étapes 1 à 10) et CS10.4 fait évoluer règles et assistants (retex, étapes 6 à 9) ; la mise en service d'un agent ou d'un outil appelle un processus propre. Le logigramme homologation le décrit sur tout le cycle : cadrage de l'autonomie, analyse de risque proportionnée, évaluation et cloisonnement, décision d'homologation bornée et datée, registre, déploiement progressif réversible, observation en service, suspension et retour arrière, réévaluation, retrait. Rattachement dual assumé : le contrôle relève de CS09.5, la réévaluation et la sortie de service de CS10.4. Reste à établir, hors corpus : la désignation de l'autorité d'homologation et du responsable IA (point 18)." },
   { origine: 'agentique', kind: 'À confirmer', titre: "Orchestration des missions : contrat de mission, composition des équipes, état de mission.",
-    detail: "Les services existent mais sont dispersés : orientation C01–C04 et C11 (intention, décomposition, attribution), execution C02–C04 et C09–C11 (plan, responsabilités, suivi), validation C11 et C13 (niveau de validation, escalade). Aucun mécanisme ne les relie en un contrat de mission (qui, pour quoi, dans quel périmètre, avec quelles informations, sous quelle classification, dans quels délais, sous quelles validations) ni ne compose dynamiquement les équipes selon le niveau de risque. À décrire comme mécanisme transverse (CS09.1 + CS01.1) ; la formalité doit être proportionnée au risque de la mission." },
+    detail: "Les services existent mais sont dispersés : orientation C01–C04 et C09 (intention, décomposition, attribution), execution C02–C04 et C09–C11 (plan, responsabilités, suivi), validation C11 et C13 (niveau de validation, escalade). Aucun mécanisme ne les relie en un contrat de mission (qui, pour quoi, dans quel périmètre, avec quelles informations, sous quelle classification, dans quels délais, sous quelles validations) ni ne compose dynamiquement les équipes selon le niveau de risque. À décrire comme mécanisme transverse (CS09.1 + CS01.1) ; la formalité doit être proportionnée au risque de la mission." },
   { origine: 'agentique', kind: 'À confirmer', titre: "Rôle de responsable IA et autorité d'homologation.",
     detail: "Le modèle agentique confie à un responsable IA la suspension ou le retrait d'un agent, et à une autorité l'homologation des agents et des outils. Ni l'un ni l'autre n'apparaissent parmi les acteurs des 25 logigrammes (acteurs à confirmer : point 11). Leur désignation institutionnelle, leur rattachement (autorité de sécurité ? direction de la transformation ?) et leur articulation avec le contrôle institutionnel de CS10.3 (retex, étape 6) sont à établir." },
   { origine: 'agentique', kind: 'Manque', titre: "Prévention des fuites d'information : export, impression, téléchargement.",
@@ -436,7 +436,7 @@ const POINTS = [
   { kind: 'À confirmer', titre: "Incident de sécurité et continuité : qui conduit quand une attaque rend la plateforme indisponible.",
     detail: "Une attaque qui rend un service indisponible déclenchait incident (confinement, étape 6) et continuite (posture, étape 11) sans passage entre eux. Retenu : chacun signale l'autre (passages incident 6 vers continuite 9 et continuite 10 vers incident 1) ; incident conduit le confinement et l'investigation, continuite la posture et la restauration, et la remise en service d'un périmètre compromis attend l'accord de la conduite de l'incident (continuite, étape 14). Reste à fixer l'arbitrage entre conservation des preuves et rétablissement rapide du service, et l'autorité qui le rend : à instruire avec l'autorité de sécurité." },
   { kind: 'Décision prise', titre: "Contrôles successifs sur une même information : ce qui fait autorité à chaque étape.",
-    detail: "Plusieurs logigrammes contrôlent la même propriété à des moments différents ; ce n'est pas un doublon si chacun sait ce qu'il fait. Classification : proposée à la qualification (étape 8), arrêtée à la validation (étape 6), confirmée avant chaque diffusion (diffusion, étape 2), appliquée à chaque accès (acces, étape 6) ; la dernière décision humaine fait autorité. Complétude : mêmes règles sur le terminal (collecte, étape 5) et à la qualification (étape 5), tirées du même référentiel ; elles portent sur le document (pièces, champs obligatoires, mentions attendues), et la structuration contrôle ensuite les valeurs extraites (champs vides après extraction, valeurs improbables, contradictions ; structuration, étape 8). Corrections : au producteur pour ce qui manque à la source (qualification, étape 10B), à l'opérateur pour une erreur de lecture (structuration, étape 11B), à l'expert pour le fond (validation, étapes 4 et 14B). Doublons : point 9." },
+    detail: "Plusieurs logigrammes contrôlent la même propriété à des moments différents ; ces contrôles se justifient à condition que chacun sache ce qu'il fait. Classification : proposée à la qualification (étape 8), arrêtée à la validation (étape 6), confirmée avant chaque diffusion (diffusion, étape 2), appliquée à chaque accès (acces, étape 6) ; la dernière décision humaine fait autorité. Complétude : mêmes règles sur le terminal (collecte, étape 5) et à la qualification (étape 5), tirées du même référentiel ; elles portent sur le document (pièces, champs obligatoires, mentions attendues), et la structuration contrôle ensuite les valeurs extraites (champs vides après extraction, valeurs improbables, contradictions ; structuration, étape 8). Corrections : au producteur pour ce qui manque à la source (qualification, étape 10B), à l'opérateur pour une erreur de lecture (structuration, étape 11B), à l'expert pour le fond (validation, étapes 4 et 14B). Doublons : point 9." },
 ];
 
 module.exports = { ACONF, SYNTHESE, COMPTES, lettres, L1, L2, MATRIX, DEPS, POINTS };

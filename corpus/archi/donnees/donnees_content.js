@@ -39,9 +39,9 @@ const DOMAINES = [
 
 // attributs portés par tout objet, qui ne sont pas répétés dans les fiches
 const COMMUNS = [
-  ["Identifiant", "Unique et stable ; jamais réutilisé."],
+  ["Identifiant", "Unique et stable ; il n'est pas réattribué à un autre objet."],
   ["Classification et compartiment", "Portés par l'objet lui-même : l'accès se décide objet par objet (acces : étape 6)."],
-  ["Provenance", "Source, canal, auteur et unité d'origine désignés par fonction et par code ; jamais de nom dans les données d'analyse."],
+  ["Provenance", "Source, canal, auteur et unité d'origine désignés par fonction et par code ; les données d'analyse ne portent aucun nom de personne."],
   ["Horodatages", "Date du fait, date d'enregistrement, date de chaque changement d'état : ce sont eux qui alimentent les indicateurs."],
   ["Identifiant de mission", "Relie l'objet à la mission qui l'a demandé ou produit ; indispensable aux indicateurs de bout en bout (point 17)."],
   ["Version", "Un objet officiel ne s'écrase pas : il se versionne (memoire : étape 8) et s'archive selon les règles de conservation."],
@@ -50,11 +50,11 @@ const COMMUNS = [
 
 const PRINCIPES = [
   "Un objet naît à une étape d'un logigramme et change d'état à d'autres étapes : le modèle ne contient aucun objet que les logigrammes ne manipulent pas, et un objet sans étape de naissance est signalé comme écart.",
-  "L'information a un cycle de vie unique, de brute à officielle ; seule une information validée est restituée au demandeur. Le statut porte donc la boucle de retour vers l'orientation.",
-  "L'original est conservé à côté de ce qui en est extrait (structuration : étape 13 ; memoire : étape 2) : toute donnée remonte à sa source.",
-  "Les traces d'audit ne se modifient pas : on y ajoute. Les preuves (diffusion, habilitations, homologation, continuité) se conservent après la fin de l'objet qu'elles concernent.",
+  "L'information a un cycle de vie unique, de brute à officielle ; la réponse au demandeur ne contient que des informations validées, sauf la réponse d'urgence, remise marquée non validée puis consolidée (point 25). Le statut porte donc la boucle de retour vers l'orientation.",
+  "L'original est relié à ce qui en est extrait (structuration : étape 13) et conservé par la mémoire nationale (memoire : étape 2) : toute donnée remonte à sa source.",
+  "Les traces d'audit sont en ajout seul : une trace enregistrée reste en l'état. Les preuves (diffusion, officialisation, habilitations, homologation, continuité) se conservent après la fin de l'objet qu'elles concernent.",
   "Les référentiels ont un propriétaire désigné par l'institution ; leur évolution suit le retour d'expérience (retex : étape 7) et une validation institutionnelle.",
-  "Chaque objet a une forme de stockage adaptée à sa nature : il n'y a pas une base unique, il y a un modèle commun et plusieurs formes de stockage.",
+  "Chaque objet a une forme de stockage adaptée à sa nature : un modèle commun se décline en plusieurs formes de stockage.",
 ];
 
 const OBJETS = [
@@ -106,9 +106,9 @@ const OBJETS = [
     nait: 'qualification 4', evolue: ['qualification 5', 'qualification 6', 'qualification 7', 'structuration 2', 'structuration 4'],
     liens: ['information', 'source', 'fiche'], stockage: ['base-relationnelle', 'stockage-objet'] },
   { id: 'fiche', dom: 'D2', nom: "Fiche structurée", def: "Ce que la lecture automatique a extrait du document, champ par champ, avec la confiance et les corrections.",
-    attributs: ["champs extraits", "unités et opérations dont parle le contenu", "confiance par champ", "incohérences entre valeurs extraites", "corrections humaines", "lien vers la source conservée en mémoire"],
-    etats: ["proposée", "prévalidée", "corrigée", "contrôlée", "validée"],
-    nait: 'structuration 12', evolue: ['structuration 11A', 'structuration 11B', 'validation 3', 'validation 4', 'validation 14A'],
+    attributs: ["champs extraits", "unités et opérations dont parle le contenu", "confiance par champ", "incohérences entre valeurs extraites", "parcours de confiance (prévalidation automatique ou correction humaine, structuration : étapes 11A et 11B)", "corrections humaines", "lien vers la source conservée en mémoire"],
+    etats: ["créée", "reliée à sa source", "contrôlée", "corrigée", "validée"],
+    nait: 'structuration 12', evolue: ['structuration 13', 'validation 3', 'validation 4', 'validation 14A'],
     liens: ['source', 'information', 'entite', 'evenement'], stockage: ['base-relationnelle', 'recherche-texte'] },
   { id: 'entite', dom: 'D2', nom: "Entité", def: "Ce dont parlent les informations : unité, lieu, équipement, organisation, personne (comme type).",
     attributs: ["type", "désignation normalisée", "alias", "sources"],
@@ -134,8 +134,8 @@ const OBJETS = [
   // ---------------------------------------------------------------- D3 situation et géospatial
   { id: 'position', dom: 'D3', nom: "Position", def: "La localisation d'une information ou d'un événement, avec sa précision.",
     attributs: ["coordonnées", "précision", "lieu nommé", "zone de rattachement"],
-    etats: ["brute", "normalisée", "précise", "élargie à une zone", "à reprendre"],
-    nait: 'geospatial 3', evolue: ['geospatial 4', 'geospatial 7A', 'geospatial 7B', 'geospatial 7C'],
+    etats: ["extraite", "normalisée", "rattachée", "ambiguïtés levées", "précise", "élargie à une zone", "à reprendre"],
+    nait: 'structuration 5', evolue: ['structuration 6', 'structuration 7', 'geospatial 4', 'geospatial 7A', 'geospatial 7B', 'geospatial 7C'],
     liens: ['evenement', 'zone', 'ref_lieux'], stockage: ['sig'] },
   { id: 'zone', dom: 'D3', nom: "Zone sensible", def: "Un espace qui appelle l'attention : concentration, corridor, évolution.",
     attributs: ["géométrie", "type", "période", "motif"],
@@ -149,8 +149,8 @@ const OBJETS = [
     liens: ['zone', 'position', 'diffusion'], stockage: ['sig', 'serveur-carto'] },
   { id: 'situation', dom: 'D3', nom: "Situation opérationnelle", def: "Les faits qualifiés, la chronologie et les incertitudes sur un périmètre, à une date.",
     attributs: ["périmètre autorisé", "faits retenus", "chronologie", "incertitudes"],
-    etats: ["constituée", "restituée", "mise à jour"],
-    nait: 'recherche 11', evolue: ['decision 2', 'execution 18'],
+    etats: ["consolidée", "reprise par l'aide à la décision", "mise à jour"],
+    nait: 'recherche 12', evolue: ['decision 2', 'execution 18'],
     liens: ['evenement', 'carte', 'dossier'], stockage: ['base-relationnelle', 'recherche-texte'] },
 
   // ---------------------------------------------------------------- D4 détection et alertes
@@ -251,8 +251,8 @@ const OBJETS = [
     liens: ['habilitation', 'trace'], stockage: ['identites'] },
   { id: 'habilitation', dom: 'G1', nom: "Habilitation", def: "Le droit d'accès accordé à une identité : niveau, compartiments, besoin d'en connaître, durée.",
     attributs: ["niveau", "compartiments", "besoin d'en connaître", "décision (autorité, date)", "dates de revue et de fin"],
-    etats: ["demandée", "accordée", "complément demandé", "refusée ou ajournée", "maintenue", "ajustée", "retirée"],
-    nait: 'habilitations 5', evolue: ['habilitations 9A', 'habilitations 9B', 'habilitations 9C', 'habilitations 12', 'habilitations 15A', 'habilitations 15B', 'habilitations 17', 'habilitations 19'],
+    etats: ["demandée", "accordée", "complément demandé", "refusée ou ajournée", "maintenue", "ajustée", "suspendue en urgence", "retirée"],
+    nait: 'habilitations 5', evolue: ['habilitations 9A', 'habilitations 9B', 'habilitations 9C', 'habilitations 12', 'habilitations 15A', 'habilitations 15B', 'incident 7', 'habilitations 2', 'habilitations 17', 'habilitations 19'],
     liens: ['identite', 'ref_classification'], stockage: ['base-relationnelle', 'politiques'] },
   { id: 'mission', dom: 'G1', nom: "Mission", def: "Le cadre qui justifie un accès et relie les objets d'une même opération.",
     attributs: ["objet", "périmètre autorisé", "période", "responsables (fonction)"],
@@ -267,21 +267,21 @@ const OBJETS = [
     liens: ['identite', 'mission', 'trace'], stockage: ['politiques', 'journal-audit'] },
 
   // ---------------------------------------------------------------- G2 traçabilité et incidents
-  { id: 'trace', dom: 'G2', nom: "Trace d'audit", def: "Qui a fait quoi, sur quel objet, dans quel contexte ; on y ajoute, on n'y modifie rien.",
+  { id: 'trace', dom: 'G2', nom: "Trace d'audit", def: "Qui a fait quoi, sur quel objet, dans quel contexte ; une trace enregistrée reste en l'état.",
     attributs: ["acteur", "objet", "action", "terminal", "localisation", "résultat du contrôle de politique"],
     etats: ["enregistrée", "consolidée"],
     nait: 'audit 5', evolue: ['audit 8'],
     liens: ['identite', 'preuve'], stockage: ['journal-audit', 'siem'] },
-  { id: 'preuve', dom: 'G2', nom: "Preuve", def: "L'élément conservé pour démontrer qu'une règle a été suivie : diffusion, habilitation, homologation, continuité.",
+  { id: 'preuve', dom: 'G2', nom: "Preuve", def: "L'élément conservé pour démontrer qu'une règle a été suivie : officialisation, diffusion, habilitation, homologation, continuité.",
     attributs: ["nature", "objet concerné", "traces rassemblées", "durée de conservation"],
     etats: ["consolidée", "restituée"],
-    nait: 'audit 8', evolue: ['audit 10', 'diffusion 16', 'habilitations 19', 'homologation 18', 'continuite 18'],
+    nait: 'audit 8', evolue: ['audit 10', 'validation 15', 'diffusion 16', 'habilitations 19', 'homologation 18', 'continuite 18'],
     liens: ['trace'], stockage: ['journal-audit', 'ged'] },
   { id: 'incident', dom: 'G2', nom: "Incident de sécurité", def: "Une atteinte ou une suspicion d'atteinte, de son signalement à sa clôture.",
     attributs: ["nature", "gravité", "urgence", "périmètre exposé", "impact", "notification", "cause", "plan de remédiation"],
     etats: ["signalé", "confirmé", "en vérification", "classé sans suite", "confiné", "en remédiation", "clos"],
     nait: 'incident 1', evolue: ['incident 5A', 'incident 5B', 'incident 5C', 'incident 6', 'incident 8', 'incident 12', 'incident 16', 'incident 17'],
-    liens: ['trace', 'identite'], stockage: ['gestion-incidents'] },
+    liens: ['trace', 'identite', 'habilitation', 'atteinte'], stockage: ['gestion-incidents'] },
 
   // ---------------------------------------------------------------- T1 agents et modèles
   { id: 'agent', dom: 'T1', nom: "Agent ou outil d'IA", def: "Un composant d'IA mis en service, avec son emploi homologué et son statut.",
@@ -309,7 +309,7 @@ const OBJETS = [
   { id: 'synchro', dom: 'T2', nom: "Lot de synchronisation", def: "Ce qu'un terminal renvoie au retour du réseau, avec les conflits éventuels.",
     attributs: ["terminal", "éléments transmis", "empreintes", "conflits et leur résolution"],
     etats: ["en attente", "transmis", "contrôlé", "en conflit", "intégré"],
-    nait: 'offline 9', evolue: ['offline 10', 'offline 11', 'collecte 9'],
+    nait: 'offline 9', evolue: ['offline 10', 'offline 11', 'collecte 10'],
     liens: ['cache', 'information'], stockage: ['synchronisation'] },
 
   // ---------------------------------------------------------------- T3 continuité
@@ -327,7 +327,7 @@ const OBJETS = [
     attributs: ["services atteints", "qualification", "posture", "contrôles après reprise"],
     etats: ["détectée", "qualifiée", "en service dégradé", "basculée", "suspendue", "rétablie", "reprise incomplète"],
     nait: 'continuite 9', evolue: ['continuite 10', 'continuite 12A', 'continuite 12B', 'continuite 12C', 'continuite 14', 'continuite 17A', 'continuite 17B'],
-    liens: ['service_essentiel', 'preuve'], stockage: ['base-relationnelle', 'supervision'] },
+    liens: ['service_essentiel', 'preuve', 'incident'], stockage: ['base-relationnelle', 'supervision'] },
 
   // ---------------------------------------------------------------- P1 mesure et préfiguration
   { id: 'mesure', dom: 'P1', nom: "Mesure d'indicateur", def: "Une valeur d'indicateur de pilotage, calculée à partir des horodatages des étapes.",
@@ -338,7 +338,7 @@ const OBJETS = [
   { id: 'ligne_base', dom: 'P1', nom: "Ligne de base", def: "La mesure de départ d'un indicateur, contre laquelle tout gain se compare (point 22).",
     attributs: ["indicateur", "formule", "source de la mesure", "période", "valeur mesurée"],
     etats: ["à mesurer", "mesurée", "validée par l'institution"],
-    nait: '', note: "Mesurée au diagnostic terrain de la Phase 0 (composante c2), hors des logigrammes.",
+    nait: '', note: "Mesurée en Phase 0, hors des logigrammes : au diagnostic terrain (composante c2) et, pour les indicateurs de bout en bout prévision contre réalité et effet attendu contre effet observé, au pilote (composante c6).",
     evolue: [],
     liens: ['mesure'], stockage: ['base-relationnelle'] },
   { id: 'corpus_test', dom: 'P1', nom: "Corpus documentaire de test", def: "Les documents authentiques numérisés et annotés qui servent à régler et évaluer la lecture automatique.",
@@ -361,7 +361,7 @@ const REFERENTIELS = [
   { id: 'ref_unites', nom: "Unités et désignations", contenu: "Structure des unités (types, échelons, rattachements) et leurs désignations ; le contenu réel se construit au ministère.", utilise: ['structuration 6', 'geospatial 5', 'execution 3'], stockage: ['ontologie', 'base-relationnelle'] },
   { id: 'ref_vocabulaire', nom: "Vocabulaire défense et typologies", contenu: "Termes, abréviations, types d'informations, de documents et d'événements.", utilise: ['qualification 4', 'structuration 6'], stockage: ['ontologie'] },
   { id: 'ref_classification', nom: "Classification et compartiments", contenu: "Niveaux de classification, compartiments, règles de marquage.", utilise: ['qualification 8', 'validation 6', 'diffusion 2', 'acces 6'], stockage: ['politiques'] },
-  { id: 'ref_echelles', nom: "Échelles d'urgence, de gravité et de confiance", contenu: "Niveaux et critères de chaque échelle, communs à l'information, aux alertes et aux incidents.", utilise: ['qualification 7', 'structuration 9', 'alertes 6', 'alertes 7', 'incident 3'], stockage: ['base-relationnelle'] },
+  { id: 'ref_echelles', nom: "Échelles d'urgence, de gravité et de confiance", contenu: "Niveaux et critères de chaque échelle, communs à l'information, aux alertes et aux incidents.", utilise: ['qualification 7', 'structuration 9', 'detection 10', 'alertes 6', 'alertes 7', 'incident 3'], stockage: ['base-relationnelle'] },
   { id: 'ref_moyens', nom: "Types de moyens", contenu: "Catégories d'équipements, caractéristiques, règles de maintenance.", utilise: ['logistique 2', 'logistique 3'], stockage: ['gestion-logistique'] },
   { id: 'ref_produits', nom: "Catalogue des produits institutionnels", contenu: "Types de produits, gabarits officiels, règles de classification et de diffusion.", utilise: ['production 2', 'brq 2'], stockage: ['ged'] },
   { id: 'ref_regles', nom: "Règles d'analyse et de détection", contenu: "Règles de corrélation et de détection, seuils, règles de qualification.", utilise: ['detection 7', 'detection 8', 'qualification 9'], stockage: ['correlation'] },

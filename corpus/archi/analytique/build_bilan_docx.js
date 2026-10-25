@@ -31,6 +31,11 @@ const indParWf = new Map();
 for (const i of G.nodes.filter(n => n.type === 'Indicator')) { if (!indParWf.has(i.workflow)) indParWf.set(i.workflow, []); indParWf.get(i.workflow).push(i.label); }
 const Maj = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const L = CT.lettres;
+// étapes de contrôle humain, lues dans le graphe (tableau 18, marqué `humains`)
+const WF_ORDRE = G.nodes.filter(n => n.type === 'Workflow').sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).map(w => w.key);
+const humParWf = WF_ORDRE.map(k => [k, G.nodes.filter(n => n.type === 'Step' && n.workflow === k && n.human).sort((a, b) => a.order - b.order).map(s => s.num)]).filter(([, ns]) => ns.length);
+const ETAPES_HUMAINES = `Étapes de contrôle humain de ${L(humParWf.length)} logigrammes sur ${L(WF_ORDRE.length)} : ${humParWf.map(([k, ns]) => `${k} ét. ${ns.join(', ')}`).join(' · ')}`;
+const corpusDe = (d) => (d.humains ? d.corpus.replace('Étapes de contrôle humain des logigrammes', ETAPES_HUMAINES) : d.corpus);
 
 // ---------------------------------------------------------------- assemblage des lignes
 const err = [];
@@ -45,7 +50,7 @@ const lignes = AN.DASHBOARDS.map(d => {
     for (const k of seg.replace(/\([^)]*\)/g, ' ').split(/[\s,]+/)) if (wfKeys.has(k)) cites.add(k);
   const inds = [...cites].filter(k => indParWf.has(k)).map(k => [k, indParWf.get(k)]);
   const points = [...new Set([...d.note.matchAll(/points? (\d+)/g)].map(m => +m[1]))];
-  return { ...d, rang: b.rang, role: dm ? dm.role : b.role, decision: dm ? dm.decision : b.decision, demarrage: !!dm,
+  return { ...d, corpus: corpusDe(d), rang: b.rang, role: dm ? dm.role : b.role, decision: dm ? dm.decision : b.decision, demarrage: !!dm,
     cote: TECHNIQUE.has(d.fam) ? 'technique' : 'opérationnel', inds, points };
 }).filter(Boolean);
 for (const b of AN.BILAN) if (!AN.DASHBOARDS.some(d => d.n === b.n)) err.push(`bilan : tableau ${b.n} inconnu`);
@@ -65,7 +70,7 @@ const parRang = (ls, r) => ls.filter(l => l.rang === r);
 const A = [];
 A.push(h1('', 'Lire ce document'));
 A.push(...bullets([
-  `Le bilan retient ${L(lignes.length)} tableaux de bord : les ${L(lignes.filter(l => l.origine !== 'bilan').length)} de l'architecture analytique et ${L(lignes.filter(l => l.origine === 'bilan').length)} tableaux ajoutés pour couvrir la permanence, les besoins de renseignement, le terrain, la lecture automatique et l'exploitation de la plateforme.`,
+  `Le bilan retient ${L(lignes.length)} tableaux de bord : les ${L(lignes.filter(l => l.origine !== 'bilan').length)} de la proposition analysée par l'architecture analytique et ${L(lignes.filter(l => l.origine === 'bilan').length)} tableaux ajoutés pour couvrir la permanence, les besoins de renseignement, le terrain, la lecture automatique et l'exploitation de la plateforme.`,
   `Côté opérationnel : ${L(parCote('opérationnel').length)} tableaux pour le commandement, les analystes, la permanence, les responsables de mission et la direction. Côté technique : ${L(parCote('technique').length)} tableaux pour les gestionnaires de données, l'équipe IA et plateforme, l'exploitation, la sécurité et l'audit. Le côté se déduit de la famille du tableau.`,
   'Pour chaque tableau : qui le lit, la décision qu\'il sert, ce que le corpus fournit déjà (services des logigrammes), les indicateurs de pilotage qui l\'alimentent, son statut et son rang de mise en place.',
   'Un tableau qui ne sert aucune décision n\'est pas retenu. Les indicateurs n\'ont pas encore de cible : les valeurs se fixent sur une ligne de base mesurée avec l\'institution.',
@@ -111,8 +116,9 @@ const ligneTb = (l) => {
 
 // ---------------------------------------------------------------- 4. ce qui reste à instruire
 A.push(h1('4', 'Ce qui reste à instruire'));
-A.push(body([t('Points du registre d\'architecture cités par les tableaux : tant qu\'ils restent ouverts, la part du tableau qu\'ils concernent ne se construit pas.', { size: 9.5, color: C.ink2 })]));
-const pts = [...new Set(lignes.flatMap(l => l.points))].sort((a, b) => a - b);
+A.push(body([t('Points du registre d\'architecture encore ouverts cités par les tableaux : tant qu\'ils restent ouverts, la part du tableau qu\'ils concernent ne se construit pas.', { size: 9.5, color: C.ink2 })]));
+// un point « Décision prise » n'a plus rien à instruire : il reste cité dans la note du tableau, pas ici
+const pts = [...new Set(lignes.flatMap(l => l.points))].filter(n => CT.POINTS[n - 1].kind !== 'Décision prise').sort((a, b) => a - b);
 const pW = widths(W, [6, 44, 14, 36]);
 A.push(new Table({ columnWidths: pW, width: { size: W, type: WidthType.DXA }, rows: [headRow(['Point', 'Intitulé', 'Nature', 'Tableaux concernés'], pW),
   ...pts.map(n => { const pt = CT.POINTS[n - 1]; return row([
@@ -124,7 +130,7 @@ A.push(new Table({ columnWidths: pW, width: { size: W, type: WidthType.DXA }, ro
 // ---------------------------------------------------------------- 5. garde-fous
 A.push(h1('5', 'Règles communes à tous les tableaux'));
 A.push(...bullets(AN.GARDE_FOUS.map(g => g.regle), { size: 9.5 }));
-A.push(body([t(`Les ${L(CT.COMPTES.indicateurs)} indicateurs de pilotage des logigrammes et les six indicateurs de bout en bout sont décrits dans le document Architecture analytique, avec le maillon et l'étape où chacun se mesure.`, { size: 9.5, color: C.ink2 })], { before: 80 }));
+A.push(body([t(`Les ${L(CT.COMPTES.indicateurs)} indicateurs de pilotage des logigrammes et les six indicateurs de bout en bout sont répartis par maillon et par famille dans le document Architecture analytique ; l'étape où chacun se mesure figure dans le document de son logigramme.`, { size: 9.5, color: C.ink2 })], { before: 80 }));
 
 const doc = new Document({ creator: CFG.proposedBy, title: CFG.title, styles: K.docStyles(),
   sections: [{ properties: K.secProps(K.A4), ...K.hf(W, CFG), children: A }] });

@@ -19,6 +19,10 @@ const { notes: RESERVES } = require('../reserves.js');
 // a porté « 22 logigrammes » et « 320 services » pendant cinq jours après l'ajout de trois logigrammes.
 const { dumps: DUMPS } = require('./map_services.js').build();
 const N_WF = CT.MATRIX.length;
+const GRAPHE = require('../graph/graph.json');
+const N_CAP = CT.L1.length;
+const NB_SOUS = Object.values(CT.L2).map(v => v.length);
+const DECISIONS = require('./decisions_content.js').DECISIONS;
 const N_SVC = Object.values(DUMPS).reduce((a, d) => a + d.services.length, 0);
 
 const OUT = path.join(__dirname, 'SENTINEL_DEFENSE_Capability_Architecture_Etape1.docx');
@@ -28,7 +32,7 @@ const CFG = {
   version: 'v1.0', classification: 'DIFFUSION RESTREINTE',
   org: 'SENTINEL DEFENSE  ·  DIRECTION DE LA TRANSFORMATION DATA', orgShort: 'SENTINEL DEFENSE',
   proposedBy: 'HIDIYA', proposedByDesc: 'Cabinet de conseil stratégique en innovation logicielle et intelligence artificielle',
-  date: '26 septembre 2026',
+  date: GRAPHE.meta.corpus,
 };
 
 // ---- palette du corpus --------------------------------------------------
@@ -156,13 +160,13 @@ A.push(p(t('Quelles capacités souveraines l\'État acquiert-il grâce à SENTIN
 A.push(p(t(CFG.subtitle, { size: 10.5, color: C.ink2 }), { after: 120 }));
 A.push(p([t('Version ', { size: 9, color: C.muted }), t(CFG.version, { size: 9, bold: true, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }),
   t(CFG.date, { size: 9, color: C.ink }), t('    ·    ', { size: 9, color: C.muted2 }), t(CFG.classification, { size: 9, bold: true, color: C.ink }),
-  t('    ·    Statut : ', { size: 9, color: C.muted }), t('Capability Map validée', { size: 9, bold: true, color: C.accent })], { after: 240 }));
+  t('    ·    Statut : ', { size: 9, color: C.muted }), t('proposition, à valider par l\'institution', { size: 9, bold: true, color: C.accent })], { after: 240 }));
 
 // cartouche des quatre niveaux
 const lvlW = widths(W, [25, 25, 25, 25]);
 A.push(new Table({ columnWidths: lvlW, width: { size: W, type: WidthType.DXA }, borders: TABLE_NOB, rows: [row([
-  ['Niveau 1', 'Capacités souveraines', '10 capacités formulées en effets opérationnels et en souveraineté. Le présent document.', C.core],
-  ['Niveau 2', 'Sous-capacités', 'Entre 3 et 7 par capacité, formulées comme des résultats. Le présent document.', C.core],
+  ['Niveau 1', 'Capacités souveraines', `${N_CAP} capacités formulées en effets opérationnels et en souveraineté. Le présent document.`, C.core],
+  ['Niveau 2', 'Sous-capacités', `Entre ${Math.min(...NB_SOUS)} et ${Math.max(...NB_SOUS)} par capacité, formulées comme des résultats. Le présent document.`, C.core],
   ['Niveau 3', 'Logigrammes opérationnels', `${N_WF} documents A3 produits : réalisations qui supportent les capacités.`, C.habil],
   ['Niveau 4', 'Services habilitants', `${N_SVC} services SENTINEL DEFENSE : colonne de droite des logigrammes. Seul niveau où apparaissent les technologies.`, C.learn],
 ].map(([a, b, c, pal], i) => cell([
@@ -196,6 +200,7 @@ for (const c of CT.L1) {
 }
 A.push(new Table({ columnWidths: l1W, width: { size: W, type: WidthType.DXA }, rows: l1Rows }));
 A.push(p(t(RESERVES.Capability, { size: 8.5, italic: true, color: C.muted }), { before: 100, after: 0, line: 360 }));
+A.push(p(t("Les durées citées dans les effets (« en quelques secondes », « en quelques heures ») sont des objectifs : elles se confirment par les lignes de base mesurées pendant la Phase 0 (point d'architecture 22).", { size: 8.5, italic: true, color: C.muted }), { before: 60, after: 0, line: 360 }));
 
 // =========================================================================
 // SECTION B — diagramme capability map (A3 paysage)
@@ -238,7 +243,14 @@ Cc.push(...h1('5', 'Matrice de traçabilité : du logigramme aux contrôles, par
 Cc.push(body(t(`Les ${N_WF} logigrammes sont rattachés, dans l'ordre des capacités. Les acteurs sont extraits des descriptions d\'étapes ; les contrôles reprennent les étapes marquées « gouvernance », « contrôle humain », les décisions et les boucles de chaque source. Les rattachements ambigus sont signalés en italique sous le nom du logigramme.`, { size: 10, color: C.ink2 })));
 const mW = widths(W, [12, 5, 9, 7, 15, 16, 14, 22]);
 const mRows = [headRow(['Logigramme', 'CS', 'Sous-capacités', 'Contrib.', 'Acteurs concernés', 'Produits / résultats', 'Données sensibles', 'Contrôles humains et de sécurité'], mW)];
-for (const m of CT.MATRIX) {
+// sous-capacités de la capacité principale dont la plage cite ce logigramme (L2) : la matrice doit les citer toutes
+// CS09.7 reste diffuse : portée par des services habilitants, sans processus propre ; elle n'est pas attendue ici
+const sousDe = (m) => CT.L2[m.cs].filter(x => !/services habilitants/.test(x.wf || '')).filter(x => (x.wf || '').split(';').some(r => r.trim().startsWith(m.wf + ' '))).map(x => x.id);
+const citees = (txt) => { const r = []; for (const g of txt.split('·')) { const a = g.match(/CS(\d\d)\.(\d)(?:\s*à\s*CS\d\d\.(\d))?/); if (a) for (let i = +a[2]; i <= +(a[3] || a[2]); i++) r.push(`CS${a[1]}.${i}`); } return r; };
+for (const m of CT.MATRIX) { const att = sousDe(m), ecr = citees(m.sous); const manque = att.filter(x => !ecr.includes(x)), trop = ecr.filter(x => !att.includes(x)); if (manque.length || trop.length) throw new Error(`matrice, ${m.wf} : sous-capacités ${m.sous} ; attendues d'après L2 : ${att.join(' · ')}`); }
+const ORDRE_CS = CT.L1.map(c => c.id);
+const MATRICE = CT.MATRIX.map((m, i) => ({ m, i })).sort((a, b) => ORDRE_CS.indexOf(a.m.cs) - ORDRE_CS.indexOf(b.m.cs) || a.i - b.i).map(x => x.m);
+for (const m of MATRICE) {
   const pal = CS_PAL(m.cs);
   const wfCell = [txt(m.titre, { bold: true, size: 8.5, color: C.ink }), p(t(m.wf, { size: 7.5, color: C.muted }), { after: 0 })];
   if (m.note) wfCell.push(p(t(m.note, { size: 7.5, italic: true, color: C.gov.badge }), { before: 50, after: 0, line: 230 }));
@@ -282,7 +294,7 @@ D.push(new Table({ columnWidths: dW, width: { size: A3L_W, type: WidthType.DXA }
 // SECTION E — points à valider + annexes (A4 paysage)
 // =========================================================================
 const E = [];
-E.push(...h1('7', 'Points d\'architecture à valider avant les fiches détaillées'));
+E.push(...h1('7', 'Points d\'architecture : questions ouvertes et décisions prises'));
 E.push(body(t('Les points ci-dessous sont classés par nature : arbitrage à rendre, hypothèse retenue à confirmer, manque identifié, information à établir avec les parties prenantes, décision déjà prise. Aucun ne bloque la validation de la carte ; plusieurs conditionnent le contenu des fiches CS01 à CS10.', { size: 10, color: C.ink2 })));
 const KIND_PAL = { 'Arbitrage': C.learn, 'Hypothèse': C.core, 'Manque': C.gov, 'À confirmer': C.core, 'Décision prise': C.habil };
 const pW = widths(W, [4, 11, 30, 55]);
@@ -297,7 +309,18 @@ CT.POINTS.forEach((pt, i) => {
   ]));
 });
 E.push(new Table({ columnWidths: pW, width: { size: W, type: WidthType.DXA }, rows: pRows }));
-E.push(p(t(`Ce document se lit avec les dix fiches détaillées (étape 2), les dix flux de capacité, le modèle d'exploitation agentique et l'architecture analytique, qui rattachent les ${N_SVC} services habilitants (niveau 4). Les points 6, 7 et 16 sont portés par les logigrammes continuite, habilitations et homologation. Les points 13 à 15, 17 à 20 et 21 à 22, tous vérifiés dans le corpus, sont à instruire avec l'autorité de sécurité, les unités de terrain et la direction de la transformation ; les points 8, 13, 14 et 19, qui relèvent de la doctrine de sécurité, font chacun l'objet d'une fiche de décision.`, { size: 9.5, bold: true, color: C.ink }), { before: 160, after: 0, line: 360 }));
+{
+  const par = (k) => CT.POINTS.map((pt, i) => [pt, i + 1]).filter(([pt]) => pt.kind === k).map(([, n]) => n);
+  const liste = (ns) => ns.length > 1 ? ns.slice(0, -1).join(', ') + ' et ' + ns[ns.length - 1] : String(ns[0]);
+  const fiches = DECISIONS.map(d => d.point);
+  const phrases = [
+    `Ce document se lit avec les dix fiches détaillées (étape 2), les dix flux de capacité, le modèle d'exploitation agentique et l'architecture analytique, qui rattachent les ${N_SVC} services habilitants (niveau 4).`,
+    `Sont tranchés les points ${liste(par('Décision prise'))}.`,
+    `Restent ouverts : les arbitrages ${liste(par('Arbitrage'))} ; l'hypothèse ${liste(par('Hypothèse'))} ; les manques ${liste(par('Manque'))} ; les points à confirmer ${liste(par('À confirmer'))}, à établir avec l'autorité de sécurité, les unités de terrain et la direction de la transformation.`,
+    `Les points ${liste(fiches)}, qui relèvent de la doctrine de l'institution, font chacun l'objet d'une fiche de décision.`,
+  ];
+  E.push(p(t(phrases.join(' '), { size: 9.5, bold: true, color: C.ink }), { before: 160, after: 0, line: 360 }));
+}
 
 // annexe A — source Mermaid
 E.push(new Paragraph({ children: [new PageBreak()] }));

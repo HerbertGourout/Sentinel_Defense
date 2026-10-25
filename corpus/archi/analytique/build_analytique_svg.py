@@ -114,7 +114,7 @@ sy, sh = 450, 108
 band(sy, sh, "B · TABLEAUX DE SITUATION : le monde tel que la plateforme le montre : des produits des capacités, pas des indicateurs",
      C["eff_band"], C["eff_stroke"], C["eff_badge"], note="on ne pilote pas la plateforme avec une carte ; on ne comprend pas une situation avec un taux de rejet")
 SIT = [("Carte de situation et vues par habilitation", "geospatial C10, C16, C17, C19"), ("Chronologies et antécédents", "recherche C06, C08"),
-       ("Anomalies, corrélations, hypothèses", "detection C07–C09"), ("Alertes ouvertes et supervision", "alertes C15"),
+       ("Anomalies, corrélations, hypothèses", "detection C07–C09"), ("Alertes ouvertes et supervision", "alertes C13"),
        ("Exécution en cours et situation à jour", "execution C11, C21"), ("Parc et disponibilité des moyens", "logistique C03, C21"),
        ("Options comparées et dossier de décision", "decision C02–C04")]
 n = len(SIT); gap = 12; cw = (x1 - x0 - gap * (n - 1)) / n

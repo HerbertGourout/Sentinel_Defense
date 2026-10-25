@@ -26,7 +26,7 @@ const METHODES = [
     aupres: 'Responsables et acteurs clés de chaque circuit, par population.', comment: 'Guide d\'entretien par population ; entretien individuel ; notes anonymisées.',
     produit: 'Synthèses d\'entretien codées par hypothèse.' },
   { code: 'G', nom: 'Groupe de discussion', role: 'Faire émerger les irritants, les contournements et les attentes prioritaires partagés.',
-    aupres: 'Agents des niveaux 1 et 2.', comment: 'Guide d\'animation ; groupe homogène par niveau ; aucun supérieur hiérarchique présent.',
+    aupres: 'Agents des niveaux 1 et 2 ; analystes des structures de niveau 3.', comment: 'Guide d\'animation ; groupe homogène par niveau ; aucun supérieur hiérarchique présent.',
     produit: 'Synthèse des irritants et des attentes, sans attribution nominative.' },
   { code: 'O', nom: 'Observation directe', role: 'Mesurer les délais réels et les écarts avec les logigrammes en suivant un document de bout en bout.',
     aupres: 'Un flux réel par site (compte rendu, incident, bulletin, recherche en archives).', comment: 'Grille d\'observation horodatée ; l\'observateur n\'intervient pas.',
@@ -62,7 +62,7 @@ const ECHANTILLON = [
   ['Entretiens de niveau 4', 'Huit entretiens au ministère et à l\'état-major', 'Décision du dimensionnement de la Phase 0', 'Fonctions à désigner par l\'institution'],
   ['Questionnaires par site', 'À fixer selon l\'effectif présent ; tous les agents concernés si l\'effectif est réduit', 'Paramètre à fixer avec l\'institution', 'Vise la représentativité par niveau et par type de site'],
   ['Entretiens par site', 'Au moins un par population présente sur le site', 'Paramètre à fixer avec l\'institution', 'Couvre chaque population du tableau des populations'],
-  ['Groupes de discussion', 'Un par site de niveau 1 et un par échelon', 'Démarche par niveau du dossier', 'Sans supérieur hiérarchique'],
+  ['Groupes de discussion', 'Un par site de niveau 1, un par échelon et un par structure de niveau 3', 'Démarche par niveau du dossier', 'Sans supérieur hiérarchique'],
   ['Observations directes', 'Un flux réel suivi par site, sur une demi-journée au niveau 1', 'Démarche par niveau du dossier', 'Complétée par des reconstitutions sur dossiers passés'],
   ['Documents numérisés', '3 000 (fourchette du dossier : 2 000 à 5 000)', 'Dossier de projet et décision du dimensionnement', 'Répartis selon les types de documents et de sites'],
   ['Documents annotés (référence)', '800 (fourchette du dossier : 200 à 2 000)', 'Dossier de projet et décision du dimensionnement', 'Échantillon de la numérisation, pour mesurer la lecture automatique'],
@@ -81,7 +81,7 @@ const ETHIQUE = [
   'Participation volontaire, information préalable des participants, droit de refuser ou d\'interrompre.',
   'Anonymat : aucun nom dans les questionnaires, les synthèses ni les rapports ; les personnes sont désignées par leur fonction.',
   'Documents authentiques : numérisation avec l\'accord de l\'autorité compétente, chaîne de garde, stockage chiffré, accès limité aux personnes autorisées.',
-  'Données personnelles : traitement conforme à la loi n° 29-2019 portant protection des données à caractère personnel ; conservation limitée à la durée de la Phase 0, sauf décision contraire de l\'institution.',
+  'Données personnelles : traitement conforme à [référence du texte national sur la protection des données à caractère personnel] ; conservation limitée à la durée de la Phase 0, sauf décision contraire de l\'institution.',
   'Engagement de confidentialité signé par chaque enquêteur.',
 ];
 
@@ -101,7 +101,7 @@ const CONTROLE_QUALITE = [
   'Formation commune des enquêteurs et manuel de l\'enquêteur.',
   'Relecture quotidienne des questionnaires saisis ; contrôle de cohérence automatique du formulaire numérique.',
   'Double codage d\'une partie des entretiens pour vérifier la cohérence de l\'analyse.',
-  "Triangulation : chaque hypothèse de priorité haute est vérifiée, lorsque c'est possible, par au moins deux méthodes ; les exceptions sont listées ci-dessous.",
+  "Triangulation : chaque hypothèse de priorité haute est vérifiée, lorsque c'est possible, par au moins deux méthodes ; la section 3 le vérifie et liste les exceptions éventuelles.",
 ];
 
 module.exports = { OBJECTIFS, METHODES, POPULATIONS, ECHANTILLON, CRITERES_SITES, ETHIQUE, ROLES, CONTROLE_QUALITE };

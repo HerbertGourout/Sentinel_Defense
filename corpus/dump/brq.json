@@ -17,18 +17,18 @@
    "title": "Déclenchement planifié ou événementiel",
    "bullets": [
     "Calendrier institutionnel",
-    "Détection d’un événement critique",
+    "Détection d'un événement critique",
     "Alerte confirmée",
     "Demande du commandement"
    ],
-   "valeur": "Le bon processus de production est lancé sans dépendre uniquement d’un rappel manuel",
+   "valeur": "Le bon processus de production est lancé sans dépendre uniquement d'un rappel manuel",
    "steps": [
     "1"
    ]
   },
   {
    "ref": "C02",
-   "title": "Catalogue national des produits d’intelligence",
+   "title": "Catalogue national des produits d'intelligence",
    "bullets": [
     "Modèles normalisés",
     "Rubriques obligatoires",
@@ -78,7 +78,7 @@
     "Pertinence pour le destinataire",
     "Niveau de confiance"
    ],
-   "valeur": "Le produit met en avant les éléments qui exigent réellement l’attention",
+   "valeur": "Le produit met en avant les éléments qui exigent réellement l'attention",
    "steps": [
     "5"
    ]
@@ -89,10 +89,10 @@
    "bullets": [
     "Situation générale et par zone",
     "Tendances et vulnérabilités",
-    "Comparaison avec l’historique",
+    "Comparaison avec l'historique",
     "Hypothèses, limites et incertitudes"
    ],
-   "valeur": "Passage d’une compilation documentaire à une intelligence contextualisée",
+   "valeur": "Passage d'une compilation documentaire à une intelligence contextualisée",
    "steps": [
     "6"
    ]
@@ -149,7 +149,7 @@
     "Commentaires et corrections",
     "Confirmation ou rejet des hypothèses"
    ],
-   "valeur": "L’analyste se concentre sur l’interprétation et le jugement professionnel",
+   "valeur": "L'analyste se concentre sur l'interprétation et le jugement professionnel",
    "steps": [
     "10"
    ]
@@ -163,7 +163,7 @@
     "Classification confirmée",
     "Autorisation de diffusion"
    ],
-   "valeur": "La chaîne hiérarchique est respectée sans perdre la visibilité sur l’avancement",
+   "valeur": "La chaîne hiérarchique est respectée sans perdre la visibilité sur l'avancement",
    "steps": [
     "11"
    ]
@@ -192,7 +192,7 @@
     "Historique des révisions",
     "Conservation dans la mémoire nationale"
    ],
-   "valeur": "Chaque produit devient un actif durable pour la décision, l’analyse et le RETEX",
+   "valeur": "Chaque produit devient un actif durable pour la décision, l'analyse et le RETEX",
    "steps": [
     "13"
    ]
@@ -257,7 +257,7 @@
   },
   {
    "num": "6",
-   "title": "Construction de l’analyse",
+   "title": "Construction de l'analyse",
    "nature": "Étape métier",
    "desc": "Contexte, chronologie, situation par zone, hypothèses, risques, conséquences et incertitudes"
   },
@@ -299,7 +299,7 @@
   },
   {
    "num": "13",
-   "title": "Produit d’intelligence officiellement disponible",
+   "title": "Produit d'intelligence officiellement disponible",
    "nature": "Étape métier",
    "desc": "BRQ, synthèse, carte ou rapport validé, sourcé, classifié, diffusé et réutilisable"
   }

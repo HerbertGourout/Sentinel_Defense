@@ -18,6 +18,17 @@ const { DOCS, build } = require('../map_services.js');
 const N_IND = DATA.indicators.length;
 const N_WF = Object.keys(DOCS).length;
 const N_TB = AN.DASHBOARDS.length, N_BILAN = AN.DASHBOARDS.filter(d => d.origine === 'bilan').length;
+const N_PROP = N_TB - N_BILAN;   // tableaux de la proposition analysée
+// fourchette d'indicateurs par logigramme et part du maillon transverse, comptées dans les données
+const indParWfN = Object.values(DATA.indicators.reduce((a, i) => { a[i.k] = (a[i.k] || 0) + 1; return a; }, {}));
+const IND_MIN = Math.min(...indParWfN), IND_MAX = Math.max(...indParWfN);
+const N_IND_MT = DATA.indicators.filter(i => i.maillon === 'MT').length;
+// étapes de contrôle humain, lues dans le graphe (tableau 18)
+const G = require('../../graph/graph.json');
+const WF_ORDRE = G.nodes.filter(n => n.type === 'Workflow').sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).map(w => w.key);
+const humParWf = WF_ORDRE.map(k => [k, G.nodes.filter(n => n.type === 'Step' && n.workflow === k && n.human).sort((a, b) => a.order - b.order).map(s => s.num)]).filter(([, ns]) => ns.length);
+const ETAPES_HUMAINES = `Étapes de contrôle humain de ${CT.lettres(humParWf.length)} logigrammes sur ${CT.lettres(WF_ORDRE.length)} : ${humParWf.map(([k, ns]) => `${k} ét. ${ns.join(', ')}`).join(' · ')}`;
+const corpusDe = (d) => (d.humains ? d.corpus.replace('Étapes de contrôle humain des logigrammes', ETAPES_HUMAINES) : d.corpus);
 const Maj = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const N_SVC = Object.values(build().dumps).reduce((a, d) => a + d.services.length, 0);
 const { C, t, p, cell, row, h1, h2, body, badge, headRow, widths, txt, bullets, band, spacer, bd, NOB, TABLE_NOB, unsplittable } = K;
@@ -28,7 +39,7 @@ const CFG = {
   version: 'v1.0', classification: 'DIFFUSION RESTREINTE',
   org: 'SENTINEL DEFENSE  ·  DIRECTION DE LA TRANSFORMATION DATA', orgShort: 'SENTINEL DEFENSE',
   proposedBy: 'HIDIYA', proposedByDesc: 'Cabinet de conseil stratégique en innovation logicielle et intelligence artificielle',
-  date: '26 septembre 2026',
+  date: require('../../graph/graph.json').meta.corpus,
 };
 const W = K.A4L_W, W3 = K.A3L_W;
 const PAL = { core: C.core, habil: C.habil, gov: C.gov, learn: C.learn, effect: { fill: 'DCE6F2', stroke: '1F4E79', badge: '1F4E79' } };
@@ -50,14 +61,14 @@ A.push(p([t('Version ', { size: 9, color: C.muted }), t(CFG.version, { size: 9, 
 A.push(h1('1', "Synthèse : ce que mesure la plateforme, et ce qu'elle montre"));
 for (const para of AN.SYNTHESE) A.push(body(para.map((s, i) => t(s, { size: 10.5, color: C.ink2, bold: i % 2 === 1 }))));
 A.push(h2("Source analysée et méthode"));
-A.push(body(t(`Une proposition indépendante de ${AN.DASHBOARDS.length} tableaux de bord organisés en sept familles, sur une chaîne qui va de la source au retour d'expérience (qualité, structuration, situation, détection, intelligence, décision, exécution). Chaque tableau a été confronté aux ${N_WF} logigrammes : les produits de situation qu'ils décrivent (services habilitants), les ${N_IND} indicateurs de pilotage qu'ils portent (répartis mécaniquement par famille et par maillon à partir des exports du générateur), et ce qu'ils ne mesurent pas. Les logigrammes continuite, homologation et habilitations sont rattachés au maillon transverse et portent six indicateurs chacun.`, { size: 10, color: C.ink2 })));
+A.push(body(t(`Une proposition indépendante de ${N_PROP} tableaux de bord organisés en sept familles, sur une chaîne qui va de la source au retour d'expérience (qualité, structuration, situation, détection, intelligence, décision, exécution). Chaque tableau a été confronté aux ${N_WF} logigrammes : les produits de situation qu'ils décrivent (services habilitants), les ${N_IND} indicateurs de pilotage qu'ils portent (répartis mécaniquement par famille et par maillon à partir des exports du générateur), et ce qu'ils ne mesurent pas. Les logigrammes continuite, homologation et habilitations sont rattachés au maillon transverse et portent six indicateurs chacun.`, { size: 10, color: C.ink2 })));
 A.push(h2("Position dans l'architecture"));
 const posW = widths(W, [22, 78]);
 A.push(new Table({ columnWidths: posW, width: { size: W, type: WidthType.DXA }, rows: [
   ["Ce qu'elle spécifie", "CS10.5 - mesurer la performance, les faux positifs et les récurrences ; et la mise en forme des produits de situation de CS04, CS05, CS06 (cartes, chronologies, alertes, exécution).", C.core],
-  ["Ce qu'elle réutilise", `${N_IND} indicateurs de pilotage (4 à 6 par logigramme, chacun mesuré à une étape) ; les services de situation, de cartographie, de supervision et d'audit des ${N_WF} logigrammes ; les effets de niveau 1 et les échelles de maturité des fiches.`, C.habil],
+  ["Ce qu'elle réutilise", `${N_IND} indicateurs de pilotage (${IND_MIN} à ${IND_MAX} par logigramme, chacun mesuré à une étape) ; les services de situation, de cartographie, de supervision et d'audit des ${N_WF} logigrammes ; les effets de niveau 1 et les échelles de maturité des fiches.`, C.habil],
   ["Ce qu'elle ajoute", "Six indicateurs de bout en bout (décision d'architecture) ; sept familles de tableaux par rôle ; un ensemble de démarrage ; quatre garde-fous, dont la règle « ligne de base avant tout chiffre de valeur » (point 22).", C.sentinel],
-  ["Ce qu'elle ne fait pas", "Elle ne choisit ni outil de visualisation ni méthode statistique : niveau technique. Les tableaux propres aux agents et aux modèles (famille 6) relèvent de la couche d'observabilité de la plateforme (modèle agentique, couche 10).", C.core],
+  ["Ce qu'elle ne fait pas", "Elle ne choisit ni outil de visualisation ni méthode statistique : niveau technique. Pour les agents et les modèles (famille 6), la qualité et le cycle de vie viennent des logigrammes ia et homologation ; le coût et la consommation de calcul relèvent de la couche d'observabilité de la plateforme (modèle agentique, couche 10 ; point 20).", C.core],
 ].map(([a, b, pal]) => row([cell(txt(a, { bold: true, size: 9, color: C.ink }), posW[0], { fill: pal.fill }), cell(txt(b, { size: 9 }), posW[1])])) }));
 
 // ============================================================ SECTION B — A3 : vue de synthèse
@@ -73,7 +84,7 @@ B.push(body(t("Lecture de haut en bas. Les maillons sont les capacités lues com
 const Cc = [];
 // ---- 3. maillons
 Cc.push(h1('3', `La chaîne de mesure : dix maillons, ${N_IND} indicateurs répartis`));
-Cc.push(body(t("Chaque maillon est une capacité (ou une paire de sous-capacités) lue comme une mesure ; les indicateurs de pilotage des logigrammes s'y répartissent mécaniquement. Le maillon transverse, gouvernance et sécurité, porte à lui seul un quart des indicateurs : c'est la traduction chiffrée de « CS09 couvre tout ».", { size: 10, color: C.ink2 })));
+Cc.push(body(t(`Chaque maillon est une capacité (ou une paire de sous-capacités) lue comme une mesure ; les indicateurs de pilotage des logigrammes s'y répartissent mécaniquement. Le maillon transverse, gouvernance et sécurité, porte à lui seul ${N_IND_MT} des ${N_IND} indicateurs : c'est la traduction chiffrée de « CS09 couvre tout ».`, { size: 10, color: C.ink2 })));
 const mW = widths(W, [5, 18, 16, 12, 6, 43]);
 const mRows = [headRow(['N°', 'Question de la chaîne', 'Maillon', 'Capacités', 'Indic.', 'Indicateurs de pilotage du corpus (exemples) : logigrammes'], mW)];
 for (const m of AN.MAILLONS) {
@@ -94,7 +105,7 @@ Cc.push(new Table({ columnWidths: mW, width: { size: W, type: WidthType.DXA }, r
 
 // ---- 4. familles
 Cc.push(h1('4', "Sept familles de tableaux de bord, par rôle : les mêmes données, des vues adaptées"));
-Cc.push(body(t("Sept familles plutôt qu'un écran par tableau : chaque famille répond à un rôle, couvre des maillons, et se nourrit des mêmes indicateurs et des mêmes produits que les autres, et non des chiffres différents selon la direction. Les comptes sont ceux des indicateurs de pilotage existants ; la colonne « ce qui manque » renvoie aux indicateurs de bout en bout (section 6) et au registre des points.", { size: 10, color: C.ink2 })));
+Cc.push(body(t("Sept familles plutôt qu'un écran par tableau : chaque famille répond à un rôle, couvre des maillons, et se nourrit des mêmes indicateurs et des mêmes produits que les autres : chaque direction lit les mêmes chiffres. Les comptes sont ceux des indicateurs de pilotage existants ; la colonne « ce qui manque » renvoie aux indicateurs de bout en bout (section 6) et au registre des points.", { size: 10, color: C.ink2 })));
 const fW = widths(W, [15, 15, 8, 6, 34, 22]);
 const fRows = [headRow(['Famille', 'Rôles', 'Maillons', 'Indic.', 'Produits de situation et services du corpus', 'Ce qui manque'], fW)];
 for (const f of AN.FAMILLES) {
@@ -125,7 +136,7 @@ for (const d of AN.DASHBOARDS) {
     cell(txt(d.nom, { bold: true, size: 9, color: C.ink }), dW[1], { fill: C.bg }),
     cell(txt(d.fam === 'transverse' ? 'transverse' : `${d.fam} ${famById[d.fam].nom}`, { size: 8, color: C.ink2 }), dW[2]),
     cell(txt(d.m, { size: 8, color: C.ink2 }), dW[3]),
-    cell(txt(d.corpus, { size: 8 }), dW[4]),
+    cell(txt(corpusDe(d), { size: 8 }), dW[4]),
     cell(p(badge(sl, sp, 7.5), { after: 0 }), dW[5], { valign: VerticalAlign.TOP }),
     cell(txt(d.note, { size: 8, color: C.ink2, italic: true }), dW[6]),
   ]));
@@ -163,7 +174,7 @@ Cc.push(p([t('Décision  ', { size: 9, bold: true, color: C.ink }),
 // ---- 7. démarrage
 Cc.push(new Paragraph({ children: [new PageBreak()] }));
 Cc.push(h1('7', "Ensemble de démarrage : six tableaux, chacun rattaché à une décision et à un rôle"));
-Cc.push(body(t("Un tableau n'existe que s'il éclaire une décision que quelqu'un prend. Les six tableaux ci-dessous couvrent les cinq familles métier et le maillon transverse ; ils se construisent sur des produits et des indicateurs existants. Le tableau de valeur ministérielle (famille 7) vient après les lignes de base ; les tableaux d'agents et de modèles (famille 6) viennent avec la plateforme.", { size: 10, color: C.ink2 })));
+Cc.push(body(t("Un tableau n'existe que s'il éclaire une décision que quelqu'un prend. Les six tableaux ci-dessous couvrent les cinq familles métier et le maillon transverse ; ils se construisent sur des produits et des indicateurs existants. Le tableau de valeur ministérielle (famille 7) vient après les lignes de base. Pour les agents et les modèles (famille 6), ce que portent les logigrammes ia et homologation se mesure dès le pilote (bilan des tableaux indispensables) ; la consommation de calcul vient avec la couche d'observabilité.", { size: 10, color: C.ink2 })));
 const gW = widths(W, [18, 6, 8, 26, 20, 22]);
 const gRows = [headRow(['Tableau', 'N°', 'Famille', 'Décision qu\'il éclaire', 'Qui agit', 'Matière du corpus'], gW)];
 for (const g of AN.DEMARRAGE) {

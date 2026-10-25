@@ -94,7 +94,7 @@ A.push(body([t('Le diagnostic terrain de la Phase 0 (composante c2) ', { size: 9
 A.push(...bullets([
   'Une hypothèse n\'est pas un résultat. Elle se discute avec les responsables avant l\'enquête : on la garde, on la reformule, on l\'écarte ou on en ajoute. La colonne « Après échange » sert à noter ces décisions.',
   'Chaque hypothèse dit d\'où elle vient (rubrique du dossier de projet, logigramme, point d\'architecture, indicateur, ligne de base), quelle question elle pose, quelles méthodes y répondent, ce que l\'on relève, ce qui la confirme ou l\'infirme, et ce qui change dans le cadre si elle est infirmée.',
-  'Les questionnaires, guides d\'entretien et grilles d\'observation seront construits à partir de ce registre : chaque question renverra à une hypothèse.',
+  'Les questionnaires, guides d\'entretien et grilles d\'observation sont construits à partir de ce registre (document « Instruments d\'enquête ») : chaque question renvoie à une hypothèse.',
   'Aucun chiffre n\'est posé à l\'avance. Les seules valeurs citées (heures d\'électricité, latence) sont les hypothèses de dimensionnement du dossier de projet, que les mesures remplaceront.',
 ], { size: 9.5 }));
 A.push(tableau(['Méthodes', 'Niveaux', 'Types de sites'], [34, 33, 33], [[
@@ -108,8 +108,8 @@ A.push(h2('Ce que le registre couvre dans le cadre'));
 const cov = (type, liste, lib) => liste.map(x => [lib(x), H.filter(h => h.origine.some(o => o.type === type && o.ref === x)).map(h => h.id).join(' · ')]);
 A.push(tableau(['Élément du cadre', 'Hypothèses'], [50, 50], [
   ...cov('logigramme', [...new Set(H.flatMap(h => h.origine.filter(o => o.type === 'logigramme').map(o => o.ref)))], k => `Logigramme « ${wfLabel[k]} »`),
-  ...cov('point', [10, 11, 15, 21, 22, 24], p => `Point d'architecture ${p}`),
-  ...cov('e2e', [1, 2, 5, 6], e => `Indicateur « ${e2eLabel[e]} »`),
+  ...cov('point', [...cites('point')].sort((a, b) => a - b), p => `Point d'architecture ${p}`),
+  ...cov('e2e', c2.e2e, e => `Indicateur « ${e2eLabel[e]} »`),
   ...cov('base', [1, 2, 3], b => `Ligne de base ${b} : ${BASES[b]}`),
 ]));
 
@@ -129,7 +129,7 @@ A.push(...bullets([
   'Avant l\'enquête : parcourir le registre avec chaque responsable concerné, noter dans « Après échange » ce qui est confirmé d\'emblée, reformulé, écarté ou ajouté, et les sites ou populations à préciser.',
   'Une hypothèse confirmée d\'emblée par un responsable reste à vérifier sur le terrain : la pratique peut différer de la règle.',
   'Une hypothèse ajoutée reçoit un identifiant à la suite et une origine (« échange avec … », par fonction, sans nom).',
-  'Après l\'enquête : chaque hypothèse reçoit son verdict (confirmée, nuancée, infirmée), la preuve qui le fonde et l\'effet sur le cadre, repris dans le rapport « pratiques et contraintes ».',
+  'Après l\'enquête : chaque hypothèse reçoit son verdict (confirmée, nuancée, infirmée, non établie), la preuve qui le fonde et l\'effet sur le cadre, repris dans le rapport « pratiques et contraintes ».',
 ], { size: 9.5 }));
 
 const doc = new Document({ creator: 'HIDIYA', title: CFG.title, styles: K.docStyles(),

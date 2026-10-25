@@ -68,7 +68,7 @@ module.exports = {
   },
 
   recherche: {
-    enjeu: 'Ce logigramme répond à un besoin opérationnel par une situation comprise : sa réalisation repose sur une recherche fédérée et gouvernée par les habilitations, puis sur une recherche augmentée qui cite ses sources. La plateforme y ajoute la contextualisation historique et géographique, la chronologie, le graphe des relations et des contradictions, et la séparation explicite entre faits, hypothèses et lacunes. Le plus difficile tient au filtrage par habilitation appliqué avant toute réponse et à l\'honnêteté de la restitution sur ses incertitudes.',
+    enjeu: 'Ce logigramme répond à un besoin opérationnel par une situation comprise : sa réalisation repose sur une recherche fédérée et gouvernée par les habilitations, réalisée une fois comme service commun de recherche dans le fonds et appelée aussi par l\'orientation, puis sur une recherche augmentée qui cite ses sources. La plateforme y ajoute la contextualisation historique et géographique, la chronologie, le graphe des relations et des contradictions, et la séparation explicite entre faits, hypothèses et lacunes. Le plus difficile tient au filtrage par habilitation appliqué avant toute réponse et à l\'honnêteté de la restitution sur ses incertitudes.',
     profils: [
       { id: 'ing-rag', role: 'Construit la chaîne de recherche augmentée : interprétation de la question, recherche textuelle et sémantique, classement, synthèse citant chaque source.', services: ['C01', 'C04', 'C05', 'C06', 'C11'] },
       { id: 'ing-ia', role: 'Adapte le modèle local à l\'interprétation de l\'intention et règle le reclassement selon la pertinence métier, la priorité de mission et la fiabilité de la source.', services: ['C01', 'C05', 'C10'] },
@@ -76,9 +76,9 @@ module.exports = {
       { id: 'arch-securite', role: 'Conçoit le filtrage par besoin d\'en connaître, classification et compartimentation, appliqué avant la constitution du contexte transmis au modèle.', services: ['C02', 'C03'] },
       { id: 'ing-securite', role: 'Met en œuvre le rattachement de l\'utilisateur à son unité et à sa mission et le masquage des données non autorisées.', services: ['C02', 'C03'] },
       { id: 'ing-connaissance', role: 'Tient le graphe des acteurs et des événements, le rapprochement multi-source et la détection des versions divergentes.', services: ['C06', 'C09'] },
-      { id: 'geomaticien', role: 'Géolocalise les faits, les rattache aux zones militaires et construit les analyses de proximité.', services: ['C07'] },
+      { id: 'geomaticien', role: 'Lit les faits sur la situation territoriale partagée de l\'analyse géospatiale, avec les lieux normalisés par la structuration, et construit les analyses de proximité.', services: ['C07'] },
       { id: 'analyste-donnees', role: 'Conçoit la chronologie : ordonnancement, détection des séquences, mesure des délais entre faits.', services: ['C08'] },
-      { id: 'dev-backend', role: 'Réalise la fédération des sources textuelles, événementielles, cartographiques, audio et des pièces jointes derrière une interface unique.', services: ['C04', 'C08'] },
+      { id: 'dev-backend', role: 'Réalise la fédération des sources textuelles, événementielles, cartographiques, audio et des pièces jointes derrière une interface unique, qui est aussi le service commun de recherche dans le fonds appelé par l\'orientation.', services: ['C04', 'C08'] },
       { id: 'dev-frontend', role: 'Réalise la restitution multimodale : synthèse, carte, chronologie, graphe de relations et dossier détaillé avec preuves.', services: ['C07', 'C09', 'C11', 'C12'] },
       { id: 'expert-analyse', role: 'Vérifie que la restitution qualifie le statut et le niveau de confiance de chaque information et présente les sources contradictoires.', services: ['C10'] },
       { id: 'concepteur-ux', role: 'Conçoit les représentations adaptées à chaque niveau de commandement et la lecture des incertitudes.', services: ['C11', 'C12'] },
@@ -95,7 +95,7 @@ module.exports = {
       { id: 'politiques', usage: 'Évalue le contexte de l\'utilisateur et filtre les résultats selon habilitation, classification et compartimentation.', services: ['C02', 'C03'] },
       { id: 'identites', usage: 'Fournit l\'identité, l\'unité, la mission et le rôle qui construisent le contexte de la demande.', services: ['C02'] },
       { id: 'graphe-connaissance', usage: 'Explore les relations entre acteurs et événements et met en évidence les versions divergentes.', services: ['C09'] },
-      { id: 'sig', usage: 'Géolocalise les faits, les rattache aux zones et calcule les proximités.', services: ['C07'] },
+      { id: 'sig', usage: 'Lit la situation territoriale partagée de l\'analyse géospatiale et calcule les proximités.', services: ['C07'] },
       { id: 'cartographie-web', usage: 'Affiche la situation territoriale dans la restitution.', services: ['C07', 'C11', 'C12'] },
       { id: 'transcription', usage: 'Rend interrogeables les contenus audio parmi les sources fédérées.', services: ['C04'] },
       { id: 'interface-web', usage: 'Porte la saisie du besoin, la chronologie, le graphe et le dossier détaillé avec preuves.', services: ['C08', 'C09', 'C11', 'C12'] },
@@ -105,7 +105,7 @@ module.exports = {
   },
 
   geospatial: {
-    enjeu: 'Ce logigramme produit une situation territoriale partagée : sa réalisation repose sur une base géographique, un référentiel national des lieux et un serveur de couches utilisable hors connexion. La plateforme y ajoute la normalisation des toponymes, le rattachement automatique aux zones de responsabilité, le contrôle de la qualité de localisation et les analyses de densité, de corridors et d\'évolution. Le plus difficile tient au référentiel des lieux et aux désignations locales, ainsi qu\'à la production de vues distinctes selon l\'échelon et l\'habilitation.',
+    enjeu: 'Ce logigramme produit une situation territoriale partagée : sa réalisation repose sur une base géographique, des informations puisées dans la mémoire nationale avec leurs lieux déjà normalisés par la structuration, et un serveur de couches utilisable hors connexion. La plateforme y ajoute le traitement des ambiguïtés de lieux restantes, le rattachement aux zones de responsabilité, le contrôle de la qualité de localisation et les analyses de densité, de corridors et d\'évolution. Le plus difficile tient aux désignations locales que la structuration n\'a pas résolues, ainsi qu\'à la production de vues distinctes selon l\'échelon et l\'habilitation.',
     profils: [
       { id: 'geomaticien', role: 'Constitue les fonds de carte, reprend les lieux normalisés par la structuration et traite les ambiguïtés restantes, construit les zones de responsabilité et les analyses de densité, de corridors et d\'évolution.', services: ['C04', 'C05', 'C06', 'C10', 'C11', 'C12', 'C13'] },
       { id: 'ing-donnees', role: 'Construit la collecte des événements, alertes, actions, moyens et historiques localisés, et la conversion des systèmes de coordonnées.', services: ['C03', 'C04'] },
@@ -121,7 +121,7 @@ module.exports = {
       { id: 'autorite-securite', role: 'Fixe les règles de classification des couches, de masquage des positions protégées et de diffusion des cartes.', services: ['C17', 'C18'] },
     ],
     outils: [
-      { id: 'sig', usage: 'Porte les données localisées, le géocodage, les rattachements territoriaux et les analyses de densité, de proximité et d\'évolution.', services: ['C03', 'C04', 'C05', 'C06', 'C07', 'C09', 'C11', 'C12', 'C13'] },
+      { id: 'sig', usage: 'Porte les données localisées reprises de la structuration, les zones de responsabilité et les analyses de densité, de proximité et d\'évolution.', services: ['C03', 'C04', 'C05', 'C06', 'C07', 'C09', 'C11', 'C12', 'C13'] },
       { id: 'serveur-carto', usage: 'Diffuse les fonds institutionnels et les couches thématiques, y compris en cache pour la consultation hors ligne.', services: ['C10', 'C18', 'C19'] },
       { id: 'cartographie-web', usage: 'Affiche la carte dynamique, les couches activables, l\'incertitude et l\'animation temporelle.', services: ['C09', 'C10', 'C13', 'C19'] },
       { id: 'imagerie', usage: 'Prépare l\'imagerie qui complète les fonds de carte d\'un secteur.', services: ['C10'] },
@@ -133,7 +133,7 @@ module.exports = {
       { id: 'base-relationnelle', usage: 'Conserve les périmètres, les versions de carte, le dossier de validation et le rattachement aux décisions prises.', services: ['C02', 'C15', 'C16', 'C19'] },
       { id: 'messagerie-securisee', usage: 'Diffuse les cartes aux destinataires et recueille les accusés de réception.', services: ['C18'] },
     ],
-    vigilance: 'Le référentiel des lieux et les désignations locales sont la condition de tout le logigramme : la Phase 0 mesure sur des rapports réels la part des localisations résolues sans reprise. La production de vues distinctes par échelon et le masquage des positions protégées s\'éprouvent avec l\'autorité de sécurité.',
+    vigilance: 'La qualité des lieux normalisés en amont par la structuration conditionne tout le logigramme : la Phase 0 mesure sur des rapports réels la part des localisations qui arrivent résolues et celles qui demandent encore une reprise. La production de vues distinctes par échelon et le masquage des positions protégées s\'éprouvent avec l\'autorité de sécurité.',
   },
 
   detection: {

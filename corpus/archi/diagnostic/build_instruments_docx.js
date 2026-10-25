@@ -6,7 +6,8 @@
  *   node build_instruments_docx.js --check
  *
  * Contrôles : chaque question renvoie à des hypothèses existantes ; chaque hypothèse prévue pour une méthode a au
- * moins une question dans l'instrument correspondant (Q questionnaire, E guides, G groupe, O grille) ; chaque
+ * moins une question dans l'instrument correspondant (Q questionnaire, E guides, G groupe, O grille), et une
+ * hypothèse servie par un instrument porte la méthode de cet instrument ; chaque
  * liste de choix existe ; les logigrammes de la grille existent ; règles d'écriture.
  */
 'use strict';
@@ -47,7 +48,11 @@ for (const f of I.FLUX) {
   for (const h of f.hyp) { if (!ids.has(h)) err.push(`flux ${f.id} : hypothèse ${h} inconnue`); couvre.O.add(h); }
 }
 for (const r of I.RELEVES_SITE) for (const h of r.hyp) couvre.O.add(h);
-for (const h of R.H) for (const m of ['Q', 'E', 'G', 'O']) if (h.methodes.includes(m) && !couvre[m].has(h.id)) err.push(`${h.id} prévoit « ${R.METHODES[m]} » sans question dans l'instrument`);
+for (const s of [...I.INTRO_ENTRETIEN, ...I.GROUPE.regles, ...I.GROUPE.sequences.map(x => x.contenu), ...I.FLUX.map(f => f.consigne), ...I.RELEVES_SITE.map(r => r.texte)]) regles(s, 'texte');
+for (const h of R.H) for (const m of ['Q', 'E', 'G', 'O']) {
+  if (h.methodes.includes(m) && !couvre[m].has(h.id)) err.push(`${h.id} prévoit « ${R.METHODES[m]} » sans question dans l'instrument`);
+  if (!h.methodes.includes(m) && couvre[m].has(h.id)) err.push(`${h.id} est servie par l'instrument « ${R.METHODES[m]} », absent de ses méthodes`);
+}
 if (err.length) { err.forEach(e => console.error('ERREUR ' + e)); process.exit(1); }
 
 // export du questionnaire pour le formulaire numérique
@@ -79,7 +84,7 @@ A.push(...bullets([
 
 // questionnaire
 A.push(h1('1', 'Questionnaire'));
-A.push(body([t('Une version par niveau : la colonne « Niveaux » indique à qui la question est posée. Les choix proposés sont des catégories de réponse et non des valeurs attendues.', { size: 9.5 })]));
+A.push(body([t('Une version par niveau : la colonne « Niveaux » indique à qui la question est posée. Les choix proposés sont des catégories de réponse ; aucune valeur n\'est attendue.', { size: 9.5 })]));
 for (const [sec, lib] of I.SECTIONS) {
   const qs = I.QUESTIONS.filter(x => x.section === sec);
   A.push(h2(`${sec}  ${lib}`));

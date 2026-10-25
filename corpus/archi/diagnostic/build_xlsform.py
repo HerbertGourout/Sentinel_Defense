@@ -15,6 +15,13 @@ D = json.load(open(os.path.join(ICI, 'questionnaire.json'), encoding='utf-8'))
 OUT = os.path.normpath(os.path.join(ICI, '..', '..', 'docx', 'ref', 'capability', 'SENTINEL_DEFENSE_Diagnostic_Questionnaire_XLSForm.xlsx'))
 TOUS = {'N1', 'N2', 'N3', 'N4'}
 
+# version du formulaire : date du corpus (graph.json, meta.corpus, « 25 octobre 2026 ») au format AAAAMMJJ01
+MOIS = {'janvier': 1, 'février': 2, 'mars': 3, 'avril': 4, 'mai': 5, 'juin': 6, 'juillet': 7, 'août': 8,
+        'septembre': 9, 'octobre': 10, 'novembre': 11, 'décembre': 12}
+GRAPHE = json.load(open(os.path.join(ICI, '..', '..', 'graph', 'graph.json'), encoding='utf-8'))
+_j, _m, _a = GRAPHE['meta']['corpus'].split()
+VERSION = f"{int(_a):04d}{MOIS[_m]:02d}{int(_j.removesuffix('er')):02d}01"
+
 wb = Workbook()
 sv = wb.active; sv.title = 'survey'
 sv.append(['type', 'name', 'label', 'hint', 'required', 'relevant', 'constraint', 'constraint_message'])
@@ -49,7 +56,7 @@ for nom, liste in D['CHOIX'].items():
 
 st = wb.create_sheet('settings')
 st.append(['form_title', 'form_id', 'version', 'default_language'])
-st.append(['SENTINEL DEFENSE : diagnostic terrain, questionnaire', 'sentinel_diagnostic_p0', '2026101601', 'Français (fr)'])
+st.append(['SENTINEL DEFENSE : diagnostic terrain, questionnaire', 'sentinel_diagnostic_p0', VERSION, 'Français (fr)'])
 for ws in wb.worksheets:
     for c in ws[1]: c.font = Font(bold=True)
     for col in ws.columns: ws.column_dimensions[col[0].column_letter].width = 22 if col[0].column_letter != 'C' else 70

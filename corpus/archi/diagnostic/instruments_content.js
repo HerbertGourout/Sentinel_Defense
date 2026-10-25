@@ -144,7 +144,7 @@ const QUESTIONS = [
 const INTRO_ENTRETIEN = [
   'Présentation de l\'enquêteur et du mandat de l\'institution ; objet de l\'entretien : comprendre les pratiques réelles pour concevoir un outil adapté.',
   'Anonymat : aucun nom ne sera noté ; les propos sont rapportés par fonction. Droit de ne pas répondre ou d\'interrompre.',
-  'Aucune information classifiée n\'est demandée : on parle de la façon de travailler, pas du contenu des documents.',
+  'Aucune information classifiée n\'est demandée : on parle de la façon de travailler ; le contenu des documents n\'est pas demandé.',
 ];
 const T = (titre, questions) => ({ titre, questions });
 const q = (texte, hyp, relances = []) => ({ texte, hyp, relances });
@@ -229,10 +229,10 @@ const GROUPE = {
 // pour chaque flux : logigrammes de référence (étapes lues dans le graphe), hypothèses, ce que l'on relève
 const COLONNES_OBS = ['N°', 'Heure début', 'Heure fin', 'Étape observée', 'Étape du logigramme', 'Acteur (fonction)', 'Support', 'Attente (motif)', 'Recopie', 'Perte ou ajout d\'information', 'Écart avec le logigramme'];
 const FLUX = [
-  { id: 'F1', titre: 'Un compte rendu, de l\'unité à l\'échelon', logigrammes: ['collecte', 'qualification', 'validation'], niveaux: ['N1', 'N2'],
+  { id: 'F1', titre: 'Un compte rendu, de l\'unité à l\'échelon', logigrammes: ['collecte', 'qualification', 'structuration', 'validation'], niveaux: ['N1', 'N2'],
     hyp: ['H01', 'H04', 'H05', 'H06', 'H07', 'H08', 'H09', 'H10', 'H12'], consigne: 'Suivre un compte rendu réel du fait à sa réception et à sa validation à l\'échelon ; noter chaque attente et chaque recopie. Une demi-journée au niveau 1.' },
-  { id: 'F2', titre: 'Un incident ou une alerte', logigrammes: ['alertes'], niveaux: ['N1', 'N2'],
-    hyp: ['H09', 'H10'], consigne: 'Reconstituer, sur dossier ou à chaud, le délai de chaque étape d\'un incident signalé, jusqu\'à la notification du commandement.' },
+  { id: 'F2', titre: 'Un incident ou une alerte', logigrammes: ['collecte', 'alertes'], niveaux: ['N1', 'N2'],
+    hyp: ['H09', 'H10', 'H28'], consigne: 'Reconstituer, sur dossier ou à chaud, le délai de chaque étape d\'un incident signalé, du compte rendu immédiat de l\'unité jusqu\'à la notification du commandement ; noter le canal de l\'alerte et le délai du compte rendu écrit.' },
   { id: 'F3', titre: 'La production d\'un bulletin', logigrammes: ['brq', 'production'], niveaux: ['N2', 'N3'],
     hyp: ['H10', 'H24', 'H43'], consigne: 'Suivre une édition du bulletin, de la consolidation à la remise ; noter les contributeurs, le temps passé, l\'heure de remise, qui relit et qui valide la sécurité ; comparer avec la validation d\'un autre produit d\'intelligence.' },
   { id: 'F4', titre: 'Une recherche en archives', logigrammes: ['memoire'], niveaux: ['N2', 'N3'],

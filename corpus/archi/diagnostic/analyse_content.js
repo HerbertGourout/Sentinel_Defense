@@ -24,7 +24,7 @@ const LIGNES_BASE = [
 ];
 
 const VERDICTS = [
-  ['Confirmée', 'Les mesures et au moins un autre instrument concordent avec l\'hypothèse.'],
+  ['Confirmée', 'Les instruments prévus pour l\'hypothèse concordent avec elle, dont la mesure directe quand elle existe.'],
   ['Nuancée', 'L\'hypothèse se vérifie pour certains niveaux ou types de sites seulement, ou les instruments divergent en partie.'],
   ['Infirmée', 'Les mesures ou la majorité des témoignages contredisent l\'hypothèse.'],
   ['Non établie', 'Les données sont insuffisantes pour conclure ; on dit lesquelles manquent.'],
@@ -43,7 +43,7 @@ const RAPPORT_SITE = [
 ];
 
 const RAPPORT_D1 = [
-  ['Synthèse', 'Ce que le terrain confirme, nuance et infirme ; les lignes de base mesurées ; les conséquences pour le cadre.'],
+  ['Synthèse', 'Ce que le terrain confirme, nuance et infirme ; les lignes de base mesurées ; les conséquences pour le cadre ; le verdict de H43, remis pour l\'arbitrage entre production et BRQ (point 1) au Gate 1.'],
   ['Méthode et échantillon réalisé', 'Sites, populations, effectifs réalisés au regard du plan ; limites.'],
   ['Pratiques réelles', 'Par thème du registre.'],
   ['Contraintes du terrain', 'Équipements, réseaux, énergie, sécurité, charge.'],
