@@ -118,7 +118,7 @@ deck('05_Deck_J3_Atelier_technique.pptx', 'Atelier technique', {}, (d) => {
 // ---------------------------------------------------------------------------------- 06 : séance restreinte
 deck('06_Deck_J4_Phase0_budget_RESTREINT.pptx', 'Séance restreinte', { restreint: true }, (d) => {
   B.couverture(d, { sousTitre: 'La Phase 0 et la proposition', ligne: 'Jour 4  ·  Proposé par HIDIYA' });
-  B.demarche(d); B.pourquoiP0(d); B.etapePrealable(d); B.chiffresP0(d); B.resultats(d); B.postes(d); B.rh(d); B.reserve(d);
+  B.demarche(d); B.pourquoiP0(d); B.etapePrealable(d); B.chiffresP0(d); B.dejaPretsPhase0(d); B.resultats(d); B.postes(d); B.rh(d); B.reserve(d);
   B.gantt(d); B.jalons(d); B.garde(d); B.comites(d); B.decisionsFin(d); B.chiffrage(d);
   B.objections(d, { restreint: true }); B.chemin(d);
   B.suite(d, {

@@ -22,4 +22,20 @@ const LIVRABLES = [
     'Support de démonstration disponible dès le lancement de la Phase 0.'],
 ];
 
-module.exports = { LIVRABLES };
+// Travaux de la Phase 0 déjà réalisés (option retenue le 22 octobre 2026). Ils sont distincts de l'étape préalable,
+// qui est facturée à part (LIVRABLES) ; eux ne s'ajoutent pas au prix : ils sont compris dans le budget de la
+// Phase 0, dans la composante qu'ils font progresser, et permettent de démarrer sans délai. Ils se présentent, ils ne se remettent qu'après engagement. [travail, contenu, composante, effet]
+const DEJA_PRETS = [
+  ['Kit du diagnostic terrain', "Registre des hypothèses, note méthodologique et plan d'échantillonnage, questionnaire numérique, guides d'entretien et grille d'observation, cadre administratif et éthique, plan d'analyse et gabarits de restitution.",
+    'c2', "Le diagnostic démarre dès le lancement ; les instruments se discutent avec les responsables au lieu d'être conçus."],
+  ['Modèle conceptuel de données', "Les objets de données que les logigrammes créent et font évoluer, leurs états, les référentiels partagés et les formes de stockage.",
+    'c3', "La grille de l'évaluation des données est prête : les bases du ministère s'y confrontent objet par objet."],
+  ['Bilan des tableaux de bord', "Les tableaux de bord indispensables, opérationnels et techniques, leur lecteur, la décision qu'ils servent et leur rang de mise en place.",
+    'c6', "Les tableaux du pilote et leurs lignes de base sont désignés à l'avance."],
+  ['Profils, outils et composants communs', "Pour chaque logigramme : profils, rôles, outils candidats à poids ouverts ; composants communs réalisés une fois ; fiches de poste.",
+    'c4', "Le recrutement et l'équipement du laboratoire peuvent être lancés dès la signature."],
+  ['Programme de formation', "Programme modulaire, des fondations de l'intelligence artificielle à l'application à la Défense, avec ateliers et livrables par direction.",
+    'c8', "La formation des équipes commence sans délai de conception."],
+];
+
+module.exports = { LIVRABLES, DEJA_PRETS };

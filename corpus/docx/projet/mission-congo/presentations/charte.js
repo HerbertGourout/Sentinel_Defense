@@ -90,14 +90,15 @@ function nouveauDeck(etiquette, { restreint = false, titre = '' } = {}) {
 
   // plan de la présentation : titre et pages du dossier citées, diapositive par diapositive (lu par les discours)
   const plan = [];
-  /** `vue` : l'adresse de l'explorateur à ouvrir si la question vient ; vérifiée, puis portée par les notes. */
+  /** `vue` : l'adresse de l'explorateur correspondante, vérifiée et gardée dans le plan (discours) ; le premier séjour
+   *  se tient sans démonstration : les notes renvoient à la page du dossier. */
   const contenu = (kicker, titre, pages, notes, { taille, vue } = {}) => {
     const s = pres.addSlide({ masterName: 'CONTENU' });
     plan.push({ titre, pages, ...(vue ? { vue: verifierVue(vue) } : {}) });
     s.addText(kicker.toUpperCase(), { placeholder: 'kicker' });
     s.addText(titre, { placeholder: 'title', ...(taille ? { fontSize: taille } : {}) });
     if (pages) source(s, pages);
-    const n = [notes, vue && `Si la question vient, ouvrir dans l'explorateur : ${vue}`].filter(Boolean).join('\n\n');
+    const n = [notes, pages && `Si la question vient : renvoyer au dossier de projet, page ${pages}.`].filter(Boolean).join('\n\n');
     if (n) s.addNotes(n);
     return s;
   };

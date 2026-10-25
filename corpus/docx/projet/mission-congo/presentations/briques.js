@@ -122,6 +122,25 @@ function dejaConstruit(d) {
     { x: M, y: 6.22, w: W - 2 * M, h: 0.45, fontSize: 15 });
 }
 
+/** Séance restreinte : les travaux de la Phase 0 déjà réalisés, compris dans son budget et distincts de l'étape
+ *  préalable, facturée à part (etape_prealable.js, DEJA_PRETS). */
+function dejaPretsPhase0(d) {
+  const { K, T, W, M } = d;
+  const { DEJA_PRETS } = require('../etape_prealable');
+  const PJ = require('../../../../archi/projet_content.js');
+  const s = d.contenu('Phase 0  ·  Restreint', 'Déjà prêts : la Phase 0 peut démarrer dès la signature', '',
+    "Ces travaux ne s'ajoutent pas au prix : ils sont compris dans le budget de la Phase 0, dans la composante qu'ils font progresser, et ils sont distincts de l'étape préalable, facturée à part. Ce qu'ils achètent au ministère, c'est du temps : le diagnostic, le recrutement et la formation commencent dès le lancement. On les présente ; on les remet après engagement.");
+  const h = (t) => ({ text: t, options: { bold: true, color: K.accent, fill: { color: K.panel2 }, fontSize: 12 } });
+  const rows = [[h('Déjà réalisé'), h('Composante'), h('Ce qu\'il permet')],
+    ...DEJA_PRETS.map(([l, , k, e]) => [{ text: l, options: { bold: true } }, `${k} ${PJ.COMPOSANTES.find(x => x.id === k).titre}`, e])];
+  s.addTable(rows, {
+    x: M, y: 1.95, w: W - 2 * M, colW: [3.0, 3.6, 5.53], fontFace: 'Calibri', fontSize: 12, color: K.text,
+    fill: { color: K.panel }, border: { type: 'solid', pt: 0.75, color: K.line }, valign: 'middle', margin: 0.08, rowH: 0.58,
+  });
+  T(s, [{ text: 'Compris dans le budget de la Phase 0  ', options: { bold: true, color: K.accent } }, { text: "sans supplément ; distincts de l'étape préalable, facturée à part.", options: { color: K.soft } }],
+    { x: M, y: 6.3, w: W - 2 * M, h: 0.4, fontSize: 15 });
+}
+
 /** Séance restreinte : ce que couvre exactement la prestation de l'étape préalable (etape_prealable.js). */
 function etapePrealable(d) {
   const { K, T, W, M } = d;
@@ -141,14 +160,14 @@ function etapePrealable(d) {
 }
 
 /**
- * Diapositive gardée en réserve : la question probable, la vue de l'explorateur qui y répond, le document
- * de référence. Les vues sont vérifiées dans le graphe ; le document d'un logigramme ou d'une capacité est
- * nommé d'après le graphe.
+ * Diapositive gardée en réserve : la question probable et le document de référence qui y répond. Les vues sont
+ * vérifiées dans le graphe ; le document d'un logigramme ou d'une capacité est nommé d'après le graphe. Pas de
+ * colonne d'adresse de l'explorateur : le premier séjour se tient sans démonstration.
  */
 function pourAllerPlusLoin(d, lignes) {
   const { K, T, G, W, M } = d;
-  const s = d.contenu('En réserve', "Pour aller plus loin, dans l'explorateur", '',
-    "Diapositive de réserve : on y revient quand une question appelle le détail, et l'on bascule sur l'explorateur à la vue indiquée.");
+  const s = d.contenu('En réserve', 'Pour aller plus loin', '',
+    "Diapositive de réserve : on y revient quand une question appelle le détail. Le document de référence fait partie de l'étape préalable : on le cite, on ne le remet pas.");
   const doc = (vue, defaut) => {
     const [, genre, id] = vue.replace(/^#\//, '').match(/^(flux|capacite|parcours)\/([^/]+)/) || [];
     if (genre === 'flux') return `Logigramme : ${G.nodes.find(n => n.id === `wf:${id}`).label}`;
@@ -156,10 +175,10 @@ function pourAllerPlusLoin(d, lignes) {
     return defaut;
   };
   const h = (t) => ({ text: t, options: { bold: true, color: K.accent, fill: { color: K.panel2 }, fontSize: 12 } });
-  const rows = [[h('Question probable'), h("Vue de l'explorateur"), h('Document de référence')],
-    ...lignes.map(([q, vue, defaut]) => [q, { text: d.verifierVue(vue), options: { color: K.accent, fontFace: 'Consolas', fontSize: 12 } }, doc(vue, defaut)])];
+  const rows = [[h('Question probable'), h('Document de référence')],
+    ...lignes.map(([q, vue, defaut]) => [q, doc(d.verifierVue(vue), defaut)])];
   s.addTable(rows, {
-    x: M, y: 1.95, w: W - 2 * M, colW: [5.6, 2.9, 3.63], fontFace: 'Calibri', fontSize: 13, color: K.text,
+    x: M, y: 1.95, w: W - 2 * M, colW: [7.4, 4.73], fontFace: 'Calibri', fontSize: 13, color: K.text,
     fill: { color: K.panel }, border: { type: 'solid', pt: 0.75, color: K.line }, valign: 'middle', margin: 0.08, rowH: 0.55,
   });
 }
@@ -743,7 +762,9 @@ function voieReflexe(d) {
     T(s, n, { x: M, y, w: 0.55, h: 0.55, fontSize: 18, bold: true, color: K.accent, align: 'center', valign: 'middle' });
     T(s, t, { x: M + 0.8, y: y - 0.05, w: 6.0, h: 1.25, fontSize: 18 });
   });
-  const ih = 4.7, iw = ih * 1200 / 1390;
+  // proportions lues dans l'image : elle se refait à chaque révision du logigramme des alertes
+  const png = require('fs').readFileSync(path.join(MEDIAS, 'voie_reflexe.png'));
+  const ih = 4.7, iw = ih * png.readUInt32BE(16) / png.readUInt32BE(20);
   box(s, W - M - iw - 0.2, 1.85, iw + 0.2, ih + 0.2, 'EEF2F6');
   s.addImage({ path: path.join(MEDIAS, 'voie_reflexe.png'), x: W - M - iw - 0.1, y: 1.95, w: iw, h: ih });
 }
@@ -1596,7 +1617,7 @@ function prochaines(d) {
 }
 
 module.exports = {
-  couverture, decisionAttendue, parcours, atlasLecture, ficheCapacite, fluxCapacites, mesures, garde, objections, competences, chemin, textesNationaux, dejaConstruit, etapePrealable, pourAllerPlusLoin, constat, obstacles, reponse, benefices, capacites, effets, scenarioIntro, scenario, voieReflexe, principe, echecs,
+  couverture, decisionAttendue, parcours, atlasLecture, ficheCapacite, fluxCapacites, mesures, garde, objections, competences, chemin, textesNationaux, dejaConstruit, etapePrealable, dejaPretsPhase0, pourAllerPlusLoin, constat, obstacles, reponse, benefices, capacites, effets, scenarioIntro, scenario, voieReflexe, principe, echecs,
   demarche, jalons, diagnostic, souverainete, gouvernance, suite, programme,
   brq, sites, documents, methodes, parcoursCR, protocole,
   garanties9, validation4, reseau, offline, ocr, rag, tiers, pra, securite, support, goNoGo,
