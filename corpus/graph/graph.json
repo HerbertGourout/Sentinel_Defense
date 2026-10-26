@@ -2,7 +2,7 @@
  "meta": {
   "name": "SENTINEL DEFENSE — Blueprint Graph Model",
   "version": "1.0",
-  "corpus": "25 octobre 2026",
+  "corpus": "26 octobre 2026",
   "generator": "corpus/graph/build_graph.js",
   "schema": "corpus/graph/schema.md",
   "nodeTypes": {
@@ -98,13 +98,13 @@
   ],
   "notes": {
    "maturite": "Échelle commune aux dix capacités. Le corpus de logigrammes et de services habilitants décrit la cible de niveau 4 (surlignée) ; le niveau 5 suppose la levée des points ouverts de la rubrique .9. Le niveau de départ de l'institution n'est pas établi par le corpus : cette échelle est une proposition, à calibrer avec elle.",
-   "Capability": "Lecture des types : Cœur de mission : produit directement un effet opérationnel. Habilitante : conditionne la durée et la profondeur de toutes les autres. Transverse : s'applique à chaque étape de chaque capacité. Les notions « partage et continuité opérationnelle » et « disponibilité et résilience » sont portées en sous-capacités (CS01.3, CS09.2, CS09.6) et non en capacités de niveau 1.",
+   "Capability": "Lecture des types : Cœur de mission : produit directement un effet opérationnel. Habilitante : conditionne la durée et la profondeur de toutes les autres. Transverse : s'applique à chaque étape de chaque capacité. Les notions « partage et continuité opérationnelle » et « disponibilité et résilience » sont portées en sous-capacités (CS01.3, CS09.2, CS09.6) plutôt qu'en capacités de niveau 1.",
    "Indicator": "Les cibles sont à fixer par l'institution : elles relèvent de la doctrine, non de l'outil.",
    "DecisionSheet": "Écrire un processus à la place de l'autorité compétente exposerait ce dossier à deux issues également mauvaises : être approuvé sans examen, ou être jugé hors périmètre. Ces questions sont posées pour être tranchées ailleurs.",
    "Programme": "Proposition du cabinet HIDIYA, à valider par l'institution. La Phase 0 prépare la trajectoire, elle ne la fixe pas : la trajectoire se construit au ministère (couche vide « RoadmapItem »). Le budget de la proposition n'est pas repris ici.",
    "Workstream": "Calendrier indicatif : les composantes se chevauchent. Le rattachement aux points d'architecture, aux logigrammes et aux indicateurs dit ce que la composante instruit ou met à l'épreuve : pas ce qu'elle livre.",
    "Gate": "Le mois d'un jalon n'est pas fixé : il se déduit de la fin de la dernière composante qui produit ce que le jalon exige. Le franchissement d'un jalon est prononcé par l'institution.",
-   "dossier": "Détail repris du dossier de projet. Les seuils, volumes et ordres de grandeur sont ceux que la Phase 0 doit vérifier ou mesurer, pas des engagements : ils s'arrêtent avec l'institution. La composition des instances et la désignation des personnes relèvent d'elle.",
+   "dossier": "Détail repris du dossier de projet. Les seuils, volumes et ordres de grandeur sont ceux que la Phase 0 doit vérifier ou mesurer, sans valeur d'engagement : ils s'arrêtent avec l'institution. La composition des instances et la désignation des personnes relèvent d'elle.",
    "PASSES_TO": "Un passage d'un logigramme à l'autre n'est retenu que si le texte d'une étape le nomme. L'absence de passage dit seulement que le texte des logigrammes ne nomme pas l'échange ; les circuits réels se relèvent au diagnostic métier.",
    "apport": "Les durées citées (« en quelques secondes », « en quelques heures », « en minutes ») sont des objectifs : elles se confirment par les lignes de base mesurées pendant la Phase 0 (point d'architecture 22).",
    "emptyTypes": "Ces quatre couches se construisent sur le gabarit du modèle de données remis (schema.md et modèle conceptuel de données), à partir des seuls textes officiels publiés ; un document transmis à titre privé n'y entre pas."
@@ -135,7 +135,7 @@
     },
     {
      "titre": "Vulnérabilité du papier",
-     "texte": "Le support papier reste exposé à des risques connus : perte, destruction, fuite, falsification, dégradation dans le temps. Cela tient aux limites physiques du support, pas à la discipline des militaires."
+     "texte": "Le support papier reste exposé à des risques connus : perte, destruction, fuite, falsification, dégradation dans le temps. Cela tient aux limites physiques du support ; la discipline des militaires n'est pas en cause."
     }
    ],
    "conclusion": "Pour répondre à ces défis, les documents doivent devenir un actif numérique, structuré, sécurisé et exploitable."
@@ -1063,7 +1063,7 @@
     "desc": "Faits validés, alertes confirmées, produits d'intelligence et cartes de situation sont réunis."
    },
    "effet": {
-    "titre": "Effet souverain (une décision plus rapide, mieux documentée, tracée et diffusée) prise par le commandement et non par la plateforme"
+    "titre": "Effet souverain (une décision plus rapide, mieux documentée, tracée et diffusée) prise par le commandement, que la plateforme prépare et trace"
    },
    "ordreLecture": [
     "CS07.1",
@@ -18510,7 +18510,7 @@
    "type": "ArchitecturePoint",
    "label": "Aucun chiffre de valeur sans ligne de base mesurée.",
    "kind": "Décision prise",
-   "detail": "Les gains attendus de la plateforme (temps de compréhension d'une situation, délai de parution des produits d'intelligence, délai de détection, corrections évitées) ne sont présentés au ministère qu'en regard d'une mesure de départ établie avec l'institution sur les mêmes indicateurs (les 131 de pilotage et les six de bout en bout). Jusqu'à cette ligne de base, il s'agit d'objectifs et non de résultats ; les pourcentages figurant dans des exemples ou des maquettes sont des illustrations et sont marqués comme telles. Relève de CS10.5.",
+   "detail": "Les gains attendus de la plateforme (temps de compréhension d'une situation, délai de parution des produits d'intelligence, délai de détection, corrections évitées) ne sont présentés au ministère qu'en regard d'une mesure de départ établie avec l'institution sur les mêmes indicateurs (les 131 de pilotage et les six de bout en bout). Jusqu'à cette ligne de base, il s'agit d'objectifs, que seule la mesure transformera en résultats ; les pourcentages figurant dans des exemples ou des maquettes sont des illustrations et sont marqués comme telles. Relève de CS10.5.",
    "origine": "analytique",
    "order": 22
   },
@@ -18718,7 +18718,7 @@
      "consequences": "Le cache devient illisible passé un délai sans synchronisation, sans qu'aucun ordre n'ait à parvenir au terminal. Seule option qui agisse sans réseau. Tension directe avec CS01.3 : une unité isolée durablement perdrait son cache opérationnel, le délai est un arbitrage entre confidentialité et continuité."
     }
    ],
-   "eclairage": "Le corpus protège aujourd'hui un terminal perdu par le chiffrement, pas par l'effacement. Toute option fondée sur un ordre transmis (B) suppose le réseau, que l'hypothèse du terminal capturé exclut : seule l'option C produit un effet dans le cas qui motive la question.",
+   "eclairage": "Le corpus protège aujourd'hui un terminal perdu par le chiffrement seul, sans effacement. Toute option fondée sur un ordre transmis (B) suppose le réseau, que l'hypothèse du terminal capturé exclut : seule l'option C produit un effet dans le cas qui motive la question.",
    "effets": "Option C : révision conjointe de CS09.4 et de CS01.3, et ajout d'un délai d'expiration, valeur relevant de la doctrine, non du corpus.",
    "point": 14,
    "cs": "CS09.4",
@@ -19064,7 +19064,7 @@
    "dossier": [
     {
      "titre": "Ce que l'étude terrain doit faire",
-     "intro": "L'étude terrain est la première pierre de la Phase 0 : observer, écouter et documenter, pas supposer. Elle est menée sur le terrain, avec les acteurs réels (visites, entretiens, observations) et fournit une base empirique solide pour la suite du projet.",
+     "intro": "L'étude terrain est la première pierre de la Phase 0 : observer, écouter et documenter plutôt que supposer. Elle est menée sur le terrain, avec les acteurs réels (visites, entretiens, observations) et fournit une base empirique solide pour la suite du projet.",
      "items": [
       {
        "titre": "Décrire les pratiques réelles",

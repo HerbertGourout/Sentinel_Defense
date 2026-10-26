@@ -68,7 +68,7 @@ const DECISIONS = [
       { titre: "C : Expiration automatique du cache sans reconnexion",
         consequences: "Le cache devient illisible passé un délai sans synchronisation, sans qu'aucun ordre n'ait à parvenir au terminal. Seule option qui agisse sans réseau. Tension directe avec CS01.3 : une unité isolée durablement perdrait son cache opérationnel, le délai est un arbitrage entre confidentialité et continuité." },
     ],
-    eclairage: "Le corpus protège aujourd'hui un terminal perdu par le chiffrement, pas par l'effacement. Toute option fondée sur un ordre transmis (B) suppose le réseau, que l'hypothèse du terminal capturé exclut : seule l'option C produit un effet dans le cas qui motive la question.",
+    eclairage: "Le corpus protège aujourd'hui un terminal perdu par le chiffrement seul, sans effacement. Toute option fondée sur un ordre transmis (B) suppose le réseau, que l'hypothèse du terminal capturé exclut : seule l'option C produit un effet dans le cas qui motive la question.",
     effets: "Option C : révision conjointe de CS09.4 et de CS01.3, et ajout d'un délai d'expiration, valeur relevant de la doctrine, non du corpus.",
   },
   {

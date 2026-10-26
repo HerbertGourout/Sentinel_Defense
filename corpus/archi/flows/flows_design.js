@@ -149,7 +149,7 @@ module.exports = {
     slug: 'Soutenir_Decision_Commandement',
     entree: { titre: "Entrée : une situation appelle une décision de commandement",
       desc: "Faits validés, alertes confirmées, produits d'intelligence et cartes de situation sont réunis." },
-    effet: { titre: "Effet souverain (une décision plus rapide, mieux documentée, tracée et diffusée) prise par le commandement et non par la plateforme" },
+    effet: { titre: "Effet souverain (une décision plus rapide, mieux documentée, tracée et diffusée) prise par le commandement, que la plateforme prépare et trace" },
     ordre: ['CS07.1', 'CS07.2', 'CS07.3', 'CS07.4', 'CS07.5', 'CS07.6'],
     classes: { 'CS07.5': 'human', 'CS07.6': 'governance' },
     zones: [

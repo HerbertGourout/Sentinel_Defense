@@ -5,6 +5,16 @@
 sources de génération sont à jour des révisions ci-dessous ; les deux synthèses Markdown citées n'ont pas
 été réécrites.
 
+## 26 octobre 2026 : antithèses résiduelles dans les textes lus
+
+Le contrôle d'écriture des supports du séminaire, qui refuse toute antithèse dans un texte projeté, a relevé
+six tournures « X et non Y » ou « X, pas Y » restées dans des textes du corpus que les présentations citent :
+la synthèse de l'étape 1 (deux fois), le point 22, l'effet souverain de CS07, la réserve sur les types de
+capacité et celle du dossier de projet, l'éclairage de la fiche FD3, deux textes du constat de la Phase 0, et
+une phrase du générateur de l'étape 1. Toutes reformulées sans changer le sens (« prise par le commandement,
+que la plateforme prépare et trace » ; « plutôt qu'en capacités de niveau 1 » ; « par le chiffrement seul,
+sans effacement »…). Les adjectifs composés (« non classifié », « non répudiable ») restent tels quels.
+
 ## 25 octobre 2026 : document Étape 1, analyse fine et corrections
 
 Relecture du document Étape 1 confrontée au graphe, à la demande du commanditaire (la ligne « offline » ne se

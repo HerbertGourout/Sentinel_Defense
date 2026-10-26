@@ -28,7 +28,7 @@ const CONSTAT = {
     { titre: "Silos institutionnels", texte: "Chaque force et chaque état-major travaille avec ses propres documents et circuits. C'est logique opérationnellement, mais cela rend plus difficile une vision consolidée et une circulation fluide de l'information." },
     { titre: "Archives inexploitables", texte: "Les rapports s'accumulent dans des classeurs et des dépôts, sans indexation commune, ce qui complique la détection de tendances, de récurrences ou de schémas adverses." },
     { titre: "Erreurs et lenteurs", texte: "Les ressaisies manuelles, la diversité des formats et les délais de transmission entraînent des erreurs et des lenteurs. Ce n'est pas lié aux équipes, mais aux contraintes de charge et d'outillage." },
-    { titre: "Vulnérabilité du papier", texte: "Le support papier reste exposé à des risques connus : perte, destruction, fuite, falsification, dégradation dans le temps. Cela tient aux limites physiques du support, pas à la discipline des militaires." },
+    { titre: "Vulnérabilité du papier", texte: "Le support papier reste exposé à des risques connus : perte, destruction, fuite, falsification, dégradation dans le temps. Cela tient aux limites physiques du support ; la discipline des militaires n'est pas en cause." },
   ],
   conclusion: "Pour répondre à ces défis, les documents doivent devenir un actif numérique, structuré, sécurisé et exploitable.",
 };
@@ -176,7 +176,7 @@ const DOSSIER = {
 
   c2: [
     { titre: "Ce que l'étude terrain doit faire",
-      intro: "L'étude terrain est la première pierre de la Phase 0 : observer, écouter et documenter, pas supposer. Elle est menée sur le terrain, avec les acteurs réels (visites, entretiens, observations) et fournit une base empirique solide pour la suite du projet.",
+      intro: "L'étude terrain est la première pierre de la Phase 0 : observer, écouter et documenter plutôt que supposer. Elle est menée sur le terrain, avec les acteurs réels (visites, entretiens, observations) et fournit une base empirique solide pour la suite du projet.",
       items: [
         { titre: "Décrire les pratiques réelles", texte: "Documenter la production, la circulation, l'archivage et l'usage des documents opérationnels dans leur diversité géographique et institutionnelle : unités urbaines, périurbaines, rurales, états-majors, directions centrales et chaînes de transmission." },
         { titre: "Identifier les contraintes", texte: "Cartographier les obstacles opérationnels, techniques, humains et organisationnels : connectivité, électricité, équipement, charge de travail, confidentialité, habitudes documentaires, hétérogénéité des supports." },

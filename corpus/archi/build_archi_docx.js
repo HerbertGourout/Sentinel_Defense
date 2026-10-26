@@ -219,7 +219,7 @@ B.push(...h1('3', 'Capability Map : représentation graphique'));
 // =========================================================================
 const Cc = [];
 Cc.push(...h1('4', 'Décomposition de niveau 2 : sous-capacités'));
-Cc.push(body(t('Chaque sous-capacité est formulée comme un résultat attendu et non comme une technologie. La colonne de droite indique les logigrammes qui la réalisent, avec les étapes concernées. Aucune sous-capacité n\'est sans logigramme ; CS09.7 reste diffuse (présente comme service habilitant dans plusieurs logigrammes sans constituer un processus) et la carte le dit.', { size: 10, color: C.ink2 })));
+Cc.push(body(t('Chaque sous-capacité est formulée comme un résultat attendu ; aucune technologie n\'y figure. La colonne de droite indique les logigrammes qui la réalisent, avec les étapes concernées. Aucune sous-capacité n\'est sans logigramme ; CS09.7 reste diffuse (présente comme service habilitant dans plusieurs logigrammes sans constituer un processus) et la carte le dit.', { size: 10, color: C.ink2 })));
 const l2W = widths(W, [7, 27, 41, 25]);
 for (const c of CT.L1) {
   const pal = CS_PAL(c.id);
